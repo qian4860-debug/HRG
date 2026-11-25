@@ -40,6 +40,7 @@
 | 34 | [LTC2217 SH_AMP 原理](34_LTC2217_SH_AMP原理_20261119.md) | LTC2217 输入采样保持子系统：自举开关、底板采样、采样/补偿电容、两级放大器、CMFB、SH_CALIBRATION/DAC、时钟与偏置 | 本次 |
 | 35 | [LTC2217 SH_AMP 晶体管级原理](35_LTC2217_SH_AMP晶体管级原理_20261119.md) | AMP4/AMP5/AMP3/AMP2 拓扑、CMFB/SH_CMFB、SH_CLK_GEN、SH_BIAS、SH_CALIBRATION/2 的晶体管级工作与联调 | 本次 |
 | 36 | [LTC2255 各部分电路原理](36_LTC2255各部分电路原理_20261123.md) | LTC2255 顶层 9+5 流水线分簇、INPUT_SH、BOOTSTRAP、SHA、AMP4/AMP3、BIAS1、CMFB、CLK_BUF、灵活参考 | 本次 |
+| 37 | [Pipelined_ADC 全电路原理](37_Pipelined_ADC全电路原理_20261125.md) | 6×1.5 位 + 2 位 Flash 全链路、SHA_1、自举开关、STAGE_1to6、sub_ADC/DAC、OTA_high_gain、SC_CMFB、StrongArm、IBIAS | 本次 |
 | 36 | [方向梳理与下一步计划](36_方向梳理与下一步计划_20261119.md) | 两条主线+支撑/场景线、C→A→B 论文序、真实频差读出缺口、ADC 规格冻结、台架/家务与停损点 | 本次 |
 | — | [HRG_WA_DSH（提问与落地记录）](HRG_WA_DSH.md) | 用户全部提问原文 + 做了什么 + 结论 + 产出 + 提交哈希 | `3aa23fa` |
 
