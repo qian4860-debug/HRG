@@ -1,0 +1,301 @@
+{
+  "scope": "native fixed-step PEC gyro; 6 ms sample checks, 240 ms frame and paired gain checks",
+  "score_windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "runs": [
+    {
+      "bits": 12,
+      "arm": "clean",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 4.4408920985006262E-16,
+      "body_max_delta_rad": 2.0040799532036746E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 12,
+      "arm": "noise",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 4.4408920985006262E-16,
+      "body_max_delta_rad": 4.0081599064073492E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 12,
+      "arm": "dither",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 4.4408920985006262E-16,
+      "body_max_delta_rad": 6.0121720969752435E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 12,
+      "arm": "both",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 4.4408920985006262E-16,
+      "body_max_delta_rad": 4.0081599064073492E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 12,
+      "arm": "both",
+      "truth_mrad_s": -0.3,
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "compared_trace_rows": 20401,
+      "compared_frames": 408,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 6.6613381477509392E-16,
+      "body_max_delta_rad": 4.0089730580367133E-16,
+      "native_rates_mrad_s": [
+        -0.19523915250606119,
+        -0.35073131832237769
+      ],
+      "matlab_rates_mrad_s": [
+        -0.19523915250751125,
+        -0.35073131832234428
+      ]
+    },
+    {
+      "bits": 12,
+      "arm": "both",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "compared_trace_rows": 20401,
+      "compared_frames": 408,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 6.6613381477509392E-16,
+      "body_max_delta_rad": 4.0088375327651526E-16,
+      "native_rates_mrad_s": [
+        0.37964916559491241,
+        0.33180357811295697
+      ],
+      "matlab_rates_mrad_s": [
+        0.37964916559689615,
+        0.33180357811331579
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "clean",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 2.2204460492503131E-16,
+      "body_max_delta_rad": 4.0081556712426129E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "noise",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 6.6613381477509392E-16,
+      "body_max_delta_rad": 0,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "dither",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 2.2204460492503131E-16,
+      "body_max_delta_rad": 2.0040799532036746E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "both",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "compared_trace_rows": 32641,
+      "compared_frames": 10,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 2.2204460492503131E-16,
+      "body_max_delta_rad": 4.0081599064073492E-16,
+      "native_rates_mrad_s": [
+        null,
+        null
+      ],
+      "matlab_rates_mrad_s": [
+        null,
+        null
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "both",
+      "truth_mrad_s": -0.3,
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "compared_trace_rows": 20401,
+      "compared_frames": 408,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 6.6613381477509392E-16,
+      "body_max_delta_rad": 6.0123076222468042E-16,
+      "native_rates_mrad_s": [
+        -0.49936145959921174,
+        -0.2074605286434012
+      ],
+      "matlab_rates_mrad_s": [
+        -0.49936145959988842,
+        -0.20746052864331657
+      ]
+    },
+    {
+      "bits": 16,
+      "arm": "both",
+      "truth_mrad_s": 0.3,
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "compared_trace_rows": 20401,
+      "compared_frames": 408,
+      "adc_dac_code_mismatches": 0,
+      "events_match": true,
+      "max_azimuth_delta_rad": 6.6613381477509392E-16,
+      "body_max_delta_rad": 6.0129852486046076E-16,
+      "native_rates_mrad_s": [
+        0.0939504445324929,
+        0.39911954195420407
+      ],
+      "matlab_rates_mrad_s": [
+        0.093950444535295469,
+        0.39911954195490351
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "bits": 12,
+      "amplitude_mrad_s": 0.3,
+      "native_gain": [
+        0.95814719683495608,
+        1.1375581607255578
+      ],
+      "directions_ok": [
+        true,
+        true
+      ],
+      "pair_pass": [
+        true,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "amplitude_mrad_s": 0.3,
+      "native_gain": [
+        0.98885317355284108,
+        1.0109667843293422
+      ],
+      "directions_ok": [
+        true,
+        true
+      ],
+      "pair_pass": [
+        true,
+        true
+      ]
+    }
+  ]
+}

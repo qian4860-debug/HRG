@@ -1,0 +1,5021 @@
+{
+  "scope": "Synthetic sample-quantized 5.44 MS/s closed loop with exact periodic carrier, no ADC timing skew",
+  "windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "duration_s": 0.24,
+  "sample_rate_Hz": 5.44E+6,
+  "noise_input_rms_V": 1E-5,
+  "dither_rms_LSB": 0.5,
+  "baseline_trajectories_matched": 15,
+  "max_baseline_delta_mrad_s": 2.9743429941220256E-11,
+  "streams": [
+    {
+      "rep": 1,
+      "noise_seed": 167,
+      "dither_seeds": [
+        1.103515245E+9,
+        2.246822519E+9
+      ],
+      "head_samples": [
+        [
+          -1.7320506728751928,
+          -1.7320506720686437,
+          -0.84201168059024079,
+          0.080121667933897356
+        ],
+        [
+          -0.69008635643239125,
+          -0.68874383544362672,
+          -1.56685175391236,
+          -1.7108984629685371
+        ],
+        [
+          -0.25601203682707158,
+          0.058195022573838594,
+          1.1147675465973572,
+          0.852458421131685
+        ],
+        [
+          -1.1576499644333471,
+          1.214249067677053,
+          -0.70692373319921409,
+          -0.88446335124952769
+        ]
+      ],
+      "realized_rms": [
+        1.0002682570610983,
+        1.0008453736601477,
+        1.0008483203458027,
+        1.0002290429025056
+      ],
+      "channel_corr": [
+        [
+          1,
+          0.0002879045960000262,
+          0.0017476114690818422,
+          0.00050643082826261484
+        ],
+        [
+          0.0002879045960000262,
+          1,
+          -0.0013703394712400569,
+          -0.00017969592157781006
+        ],
+        [
+          0.0017476114690818422,
+          -0.0013703394712400569,
+          1,
+          -0.000516231230897848
+        ],
+        [
+          0.00050643082826261484,
+          -0.00017969592157781006,
+          -0.000516231230897848,
+          1
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "noise_seed": 10177,
+      "dither_seeds": [
+        1.103525252E+9,
+        2.246832526E+9
+      ],
+      "head_samples": [
+        [
+          -1.7320425993196154,
+          -1.7320425985130663,
+          -0.84200360945431041,
+          0.08012973906982776
+        ],
+        [
+          -1.1078577194506247,
+          -1.1065151984618602,
+          -1.0093864663348391,
+          -1.1534331753910163
+        ],
+        [
+          -0.44761397879730425,
+          -0.1334069193963941,
+          1.1952629822466865,
+          0.93295385678101428
+        ],
+        [
+          -1.4008086934980442,
+          0.97109033861235572,
+          -0.85077116577215606,
+          -1.0283107838224697
+        ]
+      ],
+      "realized_rms": [
+        0.999732420994743,
+        1.0000860207028019,
+        1.0006493915001589,
+        0.99968186186958008
+      ],
+      "channel_corr": [
+        [
+          1,
+          -0.00077648945121597712,
+          0.0017517661827310756,
+          0.00066380874778599469
+        ],
+        [
+          -0.00077648945121597712,
+          1,
+          0.00073877362951231106,
+          -0.00056718280946893573
+        ],
+        [
+          0.0017517661827310756,
+          0.00073877362951231106,
+          1,
+          -0.00036683265384542896
+        ],
+        [
+          0.00066380874778599469,
+          -0.00056718280946893573,
+          -0.00036683265384542896,
+          1
+        ]
+      ]
+    },
+    {
+      "rep": 3,
+      "noise_seed": 20177,
+      "dither_seeds": [
+        1.103535256E+9,
+        2.24684253E+9
+      ],
+      "head_samples": [
+        [
+          -1.732034533829528,
+          -1.7320345330229789,
+          -0.841995540738027,
+          0.080137807786111154
+        ],
+        [
+          -1.5390542923565034,
+          -1.5377117713677388,
+          -0.45208830135777123,
+          -0.59613501041394834
+        ],
+        [
+          -0.31718489963888419,
+          -0.0029778402379740353,
+          0.12507237262522086,
+          -0.13723675284045123
+        ],
+        [
+          -1.1142464377024606,
+          1.2576525944079395,
+          -0.84572330137228369,
+          -1.0232629194225973
+        ]
+      ],
+      "realized_rms": [
+        1.0004650853530943,
+        0.99998845338455911,
+        1.0000047220017569,
+        1.0002631357001481
+      ],
+      "channel_corr": [
+        [
+          1,
+          0.0015565995210041579,
+          -0.0010209315305446292,
+          0.00097324383760822718
+        ],
+        [
+          0.0015565995210041579,
+          1,
+          -0.00046280165090543523,
+          0.00014902898921420742
+        ],
+        [
+          -0.0010209315305446292,
+          -0.00046280165090543523,
+          1,
+          -0.0017244113275993798
+        ],
+        [
+          0.00097324383760822718,
+          0.00014902898921420742,
+          -0.0017244113275993798,
+          1
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66843692543847866,
+      "min_margin_V": 0.33156307456152134,
+      "corrected_error_mrad_s": [
+        -1.2646958657019987,
+        0.076959162149189075
+      ],
+      "corrected_rate_mrad_s": [
+        -2.2646958657019987,
+        -0.92304083785081092
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668593720983536,
+      "min_margin_V": 0.331406279016464,
+      "corrected_error_mrad_s": [
+        -0.4534410669199942,
+        0.11162610311893728
+      ],
+      "corrected_rate_mrad_s": [
+        -1.4534410669199942,
+        -0.88837389688106272
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668603420100247,
+      "min_margin_V": 0.331396579899753,
+      "corrected_error_mrad_s": [
+        -0.6042398598257317,
+        -0.051654998981796929
+      ],
+      "corrected_rate_mrad_s": [
+        -1.6042398598257317,
+        -1.0516549989817969
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66859865877838032,
+      "min_margin_V": 0.33140134122161968,
+      "corrected_error_mrad_s": [
+        -0.26582747128719042,
+        0.037464298256930317
+      ],
+      "corrected_rate_mrad_s": [
+        -1.2658274712871904,
+        -0.96253570174306968
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66884355985293287,
+      "min_margin_V": 0.33115644014706713,
+      "corrected_error_mrad_s": [
+        -0.094642565183968186,
+        -0.16832671478341155
+      ],
+      "corrected_rate_mrad_s": [
+        -1.0946425651839682,
+        -1.1683267147834115
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66884729496185968,
+      "min_margin_V": 0.33115270503814032,
+      "corrected_error_mrad_s": [
+        -0.65160145901926869,
+        -0.03643900262244415
+      ],
+      "corrected_rate_mrad_s": [
+        -1.6516014590192687,
+        -1.0364390026224441
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668844653878959,
+      "min_margin_V": 0.331155346121041,
+      "corrected_error_mrad_s": [
+        -0.12583867622442035,
+        -0.014236316454687925
+      ],
+      "corrected_rate_mrad_s": [
+        -1.1258386762244204,
+        -1.0142363164546879
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66897313281270943,
+      "min_margin_V": 0.33102686718729057,
+      "corrected_error_mrad_s": [
+        0.0029259251924921292,
+        -0.097621469003804862
+      ],
+      "corrected_rate_mrad_s": [
+        -0.99707407480750787,
+        -1.0976214690038049
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.6689869334147559,
+      "min_margin_V": 0.3310130665852441,
+      "corrected_error_mrad_s": [
+        -0.67571606396126582,
+        -0.010908965015547167
+      ],
+      "corrected_rate_mrad_s": [
+        -1.6757160639612658,
+        -1.0109089650155472
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66900714800021288,
+      "min_margin_V": 0.33099285199978712,
+      "corrected_error_mrad_s": [
+        -0.18222794449729007,
+        -0.076957047433058534
+      ],
+      "corrected_rate_mrad_s": [
+        -1.18222794449729,
+        -1.0769570474330585
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668421784372035,
+      "min_margin_V": 0.33157821562796497,
+      "corrected_error_mrad_s": [
+        -1.0595526066510825,
+        0.052531568273899765
+      ],
+      "corrected_rate_mrad_s": [
+        -1.3595526066510826,
+        -0.24746843172610022
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858392475868311,
+      "min_margin_V": 0.33141607524131689,
+      "corrected_error_mrad_s": [
+        -0.31766074381588766,
+        0.068433680767376021
+      ],
+      "corrected_rate_mrad_s": [
+        -0.61766074381588765,
+        -0.23156631923262397
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858777002952885,
+      "min_margin_V": 0.33141222997047115,
+      "corrected_error_mrad_s": [
+        -0.54271418913051783,
+        -0.061712279428687511
+      ],
+      "corrected_rate_mrad_s": [
+        -0.84271418913051788,
+        -0.3617122794286875
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858935155042343,
+      "min_margin_V": 0.33141064844957657,
+      "corrected_error_mrad_s": [
+        -0.26598674015891882,
+        0.0526087227881262
+      ],
+      "corrected_rate_mrad_s": [
+        -0.56598674015891881,
+        -0.24739127721187379
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66883213287803089,
+      "min_margin_V": 0.33116786712196911,
+      "corrected_error_mrad_s": [
+        -0.023468001687889706,
+        -0.11614194314038889
+      ],
+      "corrected_rate_mrad_s": [
+        -0.32346800168788969,
+        -0.41614194314038888
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668837506750301,
+      "min_margin_V": 0.33116249324969904,
+      "corrected_error_mrad_s": [
+        -0.4703666654069753,
+        0.057374673901609052
+      ],
+      "corrected_rate_mrad_s": [
+        -0.77036666540697529,
+        -0.24262532609839094
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66882533369001018,
+      "min_margin_V": 0.33117466630998982,
+      "corrected_error_mrad_s": [
+        -0.14530596379725524,
+        -0.082605540796103549
+      ],
+      "corrected_rate_mrad_s": [
+        -0.44530596379725523,
+        -0.38260554079610354
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66896590730941308,
+      "min_margin_V": 0.33103409269058692,
+      "corrected_error_mrad_s": [
+        0.10476084749782238,
+        -0.050731318343282983
+      ],
+      "corrected_rate_mrad_s": [
+        -0.1952391525021776,
+        -0.35073131834328297
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66897907728221373,
+      "min_margin_V": 0.33102092271778627,
+      "corrected_error_mrad_s": [
+        -0.70987687056935278,
+        0.015848639153373756
+      ],
+      "corrected_rate_mrad_s": [
+        -1.0098768705693528,
+        -0.28415136084662623
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66898333027437917,
+      "min_margin_V": 0.33101666972562083,
+      "corrected_error_mrad_s": [
+        -0.22086981429714175,
+        -0.12235431693786925
+      ],
+      "corrected_rate_mrad_s": [
+        -0.52086981429714174,
+        -0.42235431693786923
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66841578825552883,
+      "min_margin_V": 0.33158421174447117,
+      "corrected_error_mrad_s": [
+        -1.006105066549142,
+        -0.061390237520361782
+      ],
+      "corrected_rate_mrad_s": [
+        -1.006105066549142,
+        -0.061390237520361782
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858112601339315,
+      "min_margin_V": 0.33141887398660685,
+      "corrected_error_mrad_s": [
+        -0.36550163534528018,
+        0.034458974466249584
+      ],
+      "corrected_rate_mrad_s": [
+        -0.36550163534528018,
+        0.034458974466249584
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858288899559215,
+      "min_margin_V": 0.33141711100440785,
+      "corrected_error_mrad_s": [
+        -0.49029489734307397,
+        -0.081605030146945173
+      ],
+      "corrected_rate_mrad_s": [
+        -0.49029489734307397,
+        -0.081605030146945173
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858560897018615,
+      "min_margin_V": 0.33141439102981385,
+      "corrected_error_mrad_s": [
+        -0.24072460266249995,
+        0.10056581624500174
+      ],
+      "corrected_rate_mrad_s": [
+        -0.24072460266249995,
+        0.10056581624500174
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66882875982198819,
+      "min_margin_V": 0.33117124017801181,
+      "corrected_error_mrad_s": [
+        -0.059511908027383625,
+        -0.137336434752909
+      ],
+      "corrected_rate_mrad_s": [
+        -0.059511908027383625,
+        -0.137336434752909
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66883364839336557,
+      "min_margin_V": 0.33116635160663443,
+      "corrected_error_mrad_s": [
+        -0.43096487630148606,
+        0.13561097152053433
+      ],
+      "corrected_rate_mrad_s": [
+        -0.43096487630148606,
+        0.13561097152053433
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66881912848399383,
+      "min_margin_V": 0.33118087151600617,
+      "corrected_error_mrad_s": [
+        -0.20701073257236663,
+        -0.068750841207582236
+      ],
+      "corrected_rate_mrad_s": [
+        -0.20701073257236663,
+        -0.068750841207582236
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66896268739999409,
+      "min_margin_V": 0.33103731260000591,
+      "corrected_error_mrad_s": [
+        0.18581948049029584,
+        -0.017441879625531516
+      ],
+      "corrected_rate_mrad_s": [
+        0.18581948049029584,
+        -0.017441879625531516
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66897536180577821,
+      "min_margin_V": 0.33102463819422179,
+      "corrected_error_mrad_s": [
+        -0.68614335841277319,
+        0.0076434839328748585
+      ],
+      "corrected_rate_mrad_s": [
+        -0.68614335841277319,
+        0.0076434839328748585
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668973409805461,
+      "min_margin_V": 0.33102659019453895,
+      "corrected_error_mrad_s": [
+        -0.28169036680276066,
+        -0.15034722637211029
+      ],
+      "corrected_rate_mrad_s": [
+        -0.28169036680276066,
+        -0.15034722637211029
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.668411289690088,
+      "min_margin_V": 0.331588710309912,
+      "corrected_error_mrad_s": [
+        -0.92617210845180575,
+        -0.20058462255237874
+      ],
+      "corrected_rate_mrad_s": [
+        -0.62617210845180571,
+        0.099415377447621245
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66857858126006708,
+      "min_margin_V": 0.33142141873993292,
+      "corrected_error_mrad_s": [
+        -0.2163291941577109,
+        0.018515007670201811
+      ],
+      "corrected_rate_mrad_s": [
+        0.083670805842289087,
+        0.3185150076702018
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66857793596918025,
+      "min_margin_V": 0.33142206403081975,
+      "corrected_error_mrad_s": [
+        -0.4193768517687369,
+        -0.072890423542049221
+      ],
+      "corrected_rate_mrad_s": [
+        -0.11937685176873691,
+        0.22710957645795077
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66858191396715161,
+      "min_margin_V": 0.33141808603284839,
+      "corrected_error_mrad_s": [
+        -0.21841189230417657,
+        0.094679976304627211
+      ],
+      "corrected_rate_mrad_s": [
+        0.08158810769582342,
+        0.3946799763046272
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66882604699838466,
+      "min_margin_V": 0.33117395300161534,
+      "corrected_error_mrad_s": [
+        0.021184507247576645,
+        -0.12268515101122929
+      ],
+      "corrected_rate_mrad_s": [
+        0.32118450724757663,
+        0.1773148489887707
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66882958790618907,
+      "min_margin_V": 0.33117041209381093,
+      "corrected_error_mrad_s": [
+        -0.519905025678126,
+        0.18460985726319107
+      ],
+      "corrected_rate_mrad_s": [
+        -0.21990502567812603,
+        0.48460985726319106
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66881302277124288,
+      "min_margin_V": 0.33118697722875712,
+      "corrected_error_mrad_s": [
+        -0.276176686052242,
+        -0.054411054479337473
+      ],
+      "corrected_rate_mrad_s": [
+        0.023823313947757996,
+        0.24558894552066252
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66895950101913615,
+      "min_margin_V": 0.33104049898086385,
+      "corrected_error_mrad_s": [
+        0.079649165595900961,
+        0.031803578093645535
+      ],
+      "corrected_rate_mrad_s": [
+        0.37964916559590095,
+        0.33180357809364552
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66897157847564015,
+      "min_margin_V": 0.33102842152435985,
+      "corrected_error_mrad_s": [
+        -0.758954173644828,
+        0.024756872909041439
+      ],
+      "corrected_rate_mrad_s": [
+        -0.458954173644828,
+        0.32475687290904143
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66896420902844966,
+      "min_margin_V": 0.33103579097155034,
+      "corrected_error_mrad_s": [
+        -0.36941959798375074,
+        -0.1436680002238809
+      ],
+      "corrected_rate_mrad_s": [
+        -0.069419597983750747,
+        0.15633199977611908
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66840463429298236,
+      "min_margin_V": 0.33159536570701764,
+      "corrected_error_mrad_s": [
+        -0.76788574175904967,
+        -0.14371671094387184
+      ],
+      "corrected_rate_mrad_s": [
+        0.23211425824095033,
+        0.85628328905612816
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66857278844200263,
+      "min_margin_V": 0.33142721155799737,
+      "corrected_error_mrad_s": [
+        -0.20136833767384155,
+        0.011194963268448932
+      ],
+      "corrected_rate_mrad_s": [
+        0.79863166232615845,
+        1.0111949632684489
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66856747120534932,
+      "min_margin_V": 0.33143252879465068,
+      "corrected_error_mrad_s": [
+        -0.44017192780046643,
+        -0.10333617519410843
+      ],
+      "corrected_rate_mrad_s": [
+        0.55982807219953357,
+        0.89666382480589157
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66857424951213662,
+      "min_margin_V": 0.33142575048786338,
+      "corrected_error_mrad_s": [
+        -0.15760015517335479,
+        0.14244044165809089
+      ],
+      "corrected_rate_mrad_s": [
+        0.84239984482664521,
+        1.1424404416580909
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66881935997245978,
+      "min_margin_V": 0.33118064002754022,
+      "corrected_error_mrad_s": [
+        0.05788322419636871,
+        -0.17768560002375144
+      ],
+      "corrected_rate_mrad_s": [
+        1.0578832241963687,
+        0.82231439997624856
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66882045121368172,
+      "min_margin_V": 0.33117954878631828,
+      "corrected_error_mrad_s": [
+        -0.63933454183164229,
+        0.1258617999926297
+      ],
+      "corrected_rate_mrad_s": [
+        0.36066545816835771,
+        1.1258617999926297
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66880107120021,
+      "min_margin_V": 0.33119892879978996,
+      "corrected_error_mrad_s": [
+        -0.18683541060395514,
+        -0.12527768103309989
+      ],
+      "corrected_rate_mrad_s": [
+        0.81316458939604486,
+        0.87472231896690011
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66895165593872152,
+      "min_margin_V": 0.33104834406127848,
+      "corrected_error_mrad_s": [
+        0.15363506235314861,
+        0.042677435188344326
+      ],
+      "corrected_rate_mrad_s": [
+        1.1536350623531486,
+        1.0426774351883443
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66896354345605058,
+      "min_margin_V": 0.33103645654394942,
+      "corrected_error_mrad_s": [
+        -0.744382312218241,
+        0.15439003821170227
+      ],
+      "corrected_rate_mrad_s": [
+        0.255617687781759,
+        1.1543900382117023
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.66894020255293507,
+      "min_margin_V": 0.33105979744706493,
+      "corrected_error_mrad_s": [
+        -0.33172231071138658,
+        -0.11667215934838993
+      ],
+      "corrected_rate_mrad_s": [
+        0.66827768928861342,
+        0.88332784065161007
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78844277158087439,
+      "min_margin_V": 0.21155722841912561,
+      "corrected_error_mrad_s": [
+        0.35197229185082879,
+        0.12792467814677144
+      ],
+      "corrected_rate_mrad_s": [
+        -0.64802770814917121,
+        -0.87207532185322856
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78859998001920817,
+      "min_margin_V": 0.21140001998079183,
+      "corrected_error_mrad_s": [
+        0.66817196739255436,
+        -0.023925951632630671
+      ],
+      "corrected_rate_mrad_s": [
+        -0.33182803260744564,
+        -1.0239259516326307
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78861203272651337,
+      "min_margin_V": 0.21138796727348663,
+      "corrected_error_mrad_s": [
+        0.50848940121791175,
+        -0.056868154640967283
+      ],
+      "corrected_rate_mrad_s": [
+        -0.49151059878208825,
+        -1.0568681546409673
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.788612274950153,
+      "min_margin_V": 0.21138772504984704,
+      "corrected_error_mrad_s": [
+        0.49410402304363843,
+        0.11022696224669182
+      ],
+      "corrected_rate_mrad_s": [
+        -0.50589597695636157,
+        -0.88977303775330818
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78885335254748157,
+      "min_margin_V": 0.21114664745251843,
+      "corrected_error_mrad_s": [
+        0.52624990304193453,
+        -0.039823858985540861
+      ],
+      "corrected_rate_mrad_s": [
+        -0.47375009695806547,
+        -1.0398238589855409
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886261998517138,
+      "min_margin_V": 0.21113738001482862,
+      "corrected_error_mrad_s": [
+        0.42377320021487952,
+        0.11297940432018461
+      ],
+      "corrected_rate_mrad_s": [
+        -0.57622679978512048,
+        -0.88702059567981539
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886161769732033,
+      "min_margin_V": 0.21113838230267967,
+      "corrected_error_mrad_s": [
+        0.1231738085999089,
+        0.040331566627742843
+      ],
+      "corrected_rate_mrad_s": [
+        -0.8768261914000911,
+        -0.95966843337225716
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78896136134068173,
+      "min_margin_V": 0.21103863865931827,
+      "corrected_error_mrad_s": [
+        0.85605429530414234,
+        -0.04614783590854743
+      ],
+      "corrected_rate_mrad_s": [
+        -0.14394570469585766,
+        -1.0461478359085474
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899481135564387,
+      "min_margin_V": 0.21100518864435613,
+      "corrected_error_mrad_s": [
+        0.12841898759701198,
+        0.05663888380858495
+      ],
+      "corrected_rate_mrad_s": [
+        -0.871581012402988,
+        -0.943361116191415
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.7889893597586588,
+      "min_margin_V": 0.2110106402413412,
+      "corrected_error_mrad_s": [
+        0.30478879330531561,
+        0.17684106583277737
+      ],
+      "corrected_rate_mrad_s": [
+        -0.69521120669468439,
+        -0.82315893416722263
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78844681033995367,
+      "min_margin_V": 0.21155318966004633,
+      "corrected_error_mrad_s": [
+        0.37104630909739605,
+        -0.011611488145894466
+      ],
+      "corrected_rate_mrad_s": [
+        0.071046309097396065,
+        -0.31161148814589446
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78860238302316943,
+      "min_margin_V": 0.21139761697683057,
+      "corrected_error_mrad_s": [
+        0.763926344828177,
+        0.14894049453856065
+      ],
+      "corrected_rate_mrad_s": [
+        0.463926344828177,
+        -0.15105950546143934
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.788614957598705,
+      "min_margin_V": 0.21138504240129496,
+      "corrected_error_mrad_s": [
+        0.51527329485610984,
+        0.0649973334021842
+      ],
+      "corrected_rate_mrad_s": [
+        0.21527329485610985,
+        -0.2350026665978158
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.7886168669357051,
+      "min_margin_V": 0.2113831330642949,
+      "corrected_error_mrad_s": [
+        0.53299004969228991,
+        0.22014814879215044
+      ],
+      "corrected_rate_mrad_s": [
+        0.23299004969228992,
+        -0.079851851207849545
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78885876993213488,
+      "min_margin_V": 0.21114123006786512,
+      "corrected_error_mrad_s": [
+        0.50460205895587351,
+        -0.08648372590062825
+      ],
+      "corrected_rate_mrad_s": [
+        0.20460205895587352,
+        -0.38648372590062824
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886671489379834,
+      "min_margin_V": 0.21113328510620166,
+      "corrected_error_mrad_s": [
+        0.4800585726499827,
+        0.077431622787866278
+      ],
+      "corrected_rate_mrad_s": [
+        0.18005857264998271,
+        -0.22256837721213371
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886580872862389,
+      "min_margin_V": 0.21113419127137611,
+      "corrected_error_mrad_s": [
+        0.14317322798441998,
+        -0.050207934252563591
+      ],
+      "corrected_rate_mrad_s": [
+        -0.15682677201558,
+        -0.35020793425256358
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78896611988387688,
+      "min_margin_V": 0.21103388011612312,
+      "corrected_error_mrad_s": [
+        0.93820626397417239,
+        0.030486653594277213
+      ],
+      "corrected_rate_mrad_s": [
+        0.63820626397417235,
+        -0.26951334640572278
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899678280673324,
+      "min_margin_V": 0.21100321719326676,
+      "corrected_error_mrad_s": [
+        0.15702823155559908,
+        0.1137474878746681
+      ],
+      "corrected_rate_mrad_s": [
+        -0.1429717684444009,
+        -0.18625251212533189
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899239664201859,
+      "min_margin_V": 0.21100760335798141,
+      "corrected_error_mrad_s": [
+        0.2183506390631722,
+        0.13871168707952042
+      ],
+      "corrected_rate_mrad_s": [
+        -0.081649360936827786,
+        -0.16128831292047957
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78844855111642753,
+      "min_margin_V": 0.21155144888357247,
+      "corrected_error_mrad_s": [
+        0.35896436914509589,
+        -0.14124371418031395
+      ],
+      "corrected_rate_mrad_s": [
+        0.35896436914509589,
+        -0.14124371418031395
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78860414644777277,
+      "min_margin_V": 0.21139585355222723,
+      "corrected_error_mrad_s": [
+        0.856736983702014,
+        0.12718147015231893
+      ],
+      "corrected_rate_mrad_s": [
+        0.856736983702014,
+        0.12718147015231893
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78861607809912337,
+      "min_margin_V": 0.21138392190087663,
+      "corrected_error_mrad_s": [
+        0.469650446218859,
+        0.084004117339613035
+      ],
+      "corrected_rate_mrad_s": [
+        0.469650446218859,
+        0.084004117339613035
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.7886188733778744,
+      "min_margin_V": 0.2113811266221256,
+      "corrected_error_mrad_s": [
+        0.50330957352726,
+        0.18147292999495437
+      ],
+      "corrected_rate_mrad_s": [
+        0.50330957352726,
+        0.18147292999495437
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886083119284367,
+      "min_margin_V": 0.21113916880715633,
+      "corrected_error_mrad_s": [
+        0.47013791824741052,
+        -0.15277285384993222
+      ],
+      "corrected_rate_mrad_s": [
+        0.47013791824741052,
+        -0.15277285384993222
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886827180434316,
+      "min_margin_V": 0.21113172819565684,
+      "corrected_error_mrad_s": [
+        0.42081418292386863,
+        0.058549674237211288
+      ],
+      "corrected_rate_mrad_s": [
+        0.42081418292386863,
+        0.058549674237211288
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886762613124706,
+      "min_margin_V": 0.21113237386875294,
+      "corrected_error_mrad_s": [
+        0.17796884964627915,
+        -0.018777437764020362
+      ],
+      "corrected_rate_mrad_s": [
+        0.17796884964627915,
+        -0.018777437764020362
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78896821674139039,
+      "min_margin_V": 0.21103178325860961,
+      "corrected_error_mrad_s": [
+        0.96018738926817271,
+        -0.017899758733041265
+      ],
+      "corrected_rate_mrad_s": [
+        0.96018738926817271,
+        -0.017899758733041265
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899764738769429,
+      "min_margin_V": 0.21100235261230571,
+      "corrected_error_mrad_s": [
+        0.10691685750021415,
+        0.13531048811840832
+      ],
+      "corrected_rate_mrad_s": [
+        0.10691685750021415,
+        0.13531048811840832
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899370223962018,
+      "min_margin_V": 0.21100629776037982,
+      "corrected_error_mrad_s": [
+        0.25139942466667703,
+        0.17580581319379496
+      ],
+      "corrected_rate_mrad_s": [
+        0.25139942466667703,
+        0.17580581319379496
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78845054382896373,
+      "min_margin_V": 0.21154945617103627,
+      "corrected_error_mrad_s": [
+        0.36736061162863637,
+        -0.064528472046703977
+      ],
+      "corrected_rate_mrad_s": [
+        0.66736061162863636,
+        0.235471527953296
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78860669295667862,
+      "min_margin_V": 0.21139330704332138,
+      "corrected_error_mrad_s": [
+        0.849649428419301,
+        0.16036403263742266
+      ],
+      "corrected_rate_mrad_s": [
+        1.1496494284193011,
+        0.46036403263742265
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78861737027143108,
+      "min_margin_V": 0.21138262972856892,
+      "corrected_error_mrad_s": [
+        0.4488430825974597,
+        0.0013788706052077493
+      ],
+      "corrected_rate_mrad_s": [
+        0.74884308259745969,
+        0.30137887060520774
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78862065046442764,
+      "min_margin_V": 0.21137934953557236,
+      "corrected_error_mrad_s": [
+        0.583317226110837,
+        0.14309475104431041
+      ],
+      "corrected_rate_mrad_s": [
+        0.88331722611083707,
+        0.4430947510443104
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886293130366925,
+      "min_margin_V": 0.21113706869633075,
+      "corrected_error_mrad_s": [
+        0.53999137242483175,
+        -0.084299734945159077
+      ],
+      "corrected_rate_mrad_s": [
+        0.83999137242483179,
+        0.21570026505484091
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.7888692928089851,
+      "min_margin_V": 0.2111307071910149,
+      "corrected_error_mrad_s": [
+        0.36492700015669038,
+        0.095731875973861569
+      ],
+      "corrected_rate_mrad_s": [
+        0.66492700015669037,
+        0.39573187597386156
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886968234687094,
+      "min_margin_V": 0.21113031765312906,
+      "corrected_error_mrad_s": [
+        0.17069981968424602,
+        0.023312606396034552
+      ],
+      "corrected_rate_mrad_s": [
+        0.470699819684246,
+        0.32331260639603454
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78897043531988154,
+      "min_margin_V": 0.21102956468011846,
+      "corrected_error_mrad_s": [
+        0.96024212279797183,
+        0.01527913010578813
+      ],
+      "corrected_rate_mrad_s": [
+        1.2602421227979719,
+        0.31527913010578812
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899984063839079,
+      "min_margin_V": 0.21100015936160921,
+      "corrected_error_mrad_s": [
+        0.032603062868865995,
+        0.14695417519403559
+      ],
+      "corrected_rate_mrad_s": [
+        0.332603062868866,
+        0.44695417519403557
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899474642701106,
+      "min_margin_V": 0.21100525357298894,
+      "corrected_error_mrad_s": [
+        0.27175227442498923,
+        0.10256349792999409
+      ],
+      "corrected_rate_mrad_s": [
+        0.57175227442498922,
+        0.40256349792999407
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78845469075827534,
+      "min_margin_V": 0.21154530924172466,
+      "corrected_error_mrad_s": [
+        0.38184084090607229,
+        0.07186327971786044
+      ],
+      "corrected_rate_mrad_s": [
+        1.3818408409060723,
+        1.0718632797178604
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.788612743011115,
+      "min_margin_V": 0.21138725698888505,
+      "corrected_error_mrad_s": [
+        0.726288550152588,
+        0.13700353005514798
+      ],
+      "corrected_rate_mrad_s": [
+        1.726288550152588,
+        1.137003530055148
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78861996582764893,
+      "min_margin_V": 0.21138003417235107,
+      "corrected_error_mrad_s": [
+        0.546883811261351,
+        -0.1307753786021516
+      ],
+      "corrected_rate_mrad_s": [
+        1.546883811261351,
+        0.8692246213978484
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78862552763738325,
+      "min_margin_V": 0.21137447236261675,
+      "corrected_error_mrad_s": [
+        0.56864698845074857,
+        0.13801720337803847
+      ],
+      "corrected_rate_mrad_s": [
+        1.5686469884507486,
+        1.1380172033780385
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78886795684049527,
+      "min_margin_V": 0.21113204315950473,
+      "corrected_error_mrad_s": [
+        0.570085438646827,
+        -0.14478534712241031
+      ],
+      "corrected_rate_mrad_s": [
+        1.570085438646827,
+        0.85521465287758969
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.788873226698162,
+      "min_margin_V": 0.21112677330183804,
+      "corrected_error_mrad_s": [
+        0.34290224445608253,
+        0.10155120764163117
+      ],
+      "corrected_rate_mrad_s": [
+        1.3429022444560825,
+        1.1015512076416312
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78887403385415777,
+      "min_margin_V": 0.21112596614584223,
+      "corrected_error_mrad_s": [
+        0.18774202399537754,
+        0.058994501206476979
+      ],
+      "corrected_rate_mrad_s": [
+        1.1877420239953775,
+        1.058994501206477
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78897529400608524,
+      "min_margin_V": 0.21102470599391476,
+      "corrected_error_mrad_s": [
+        0.78411621501529361,
+        0.10614018711095174
+      ],
+      "corrected_rate_mrad_s": [
+        1.7841162150152936,
+        1.1061401871109517
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78900621289804918,
+      "min_margin_V": 0.21099378710195082,
+      "corrected_error_mrad_s": [
+        -0.053901824892972683,
+        0.078062012472487785
+      ],
+      "corrected_rate_mrad_s": [
+        0.94609817510702732,
+        1.0780620124724878
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.78899810999829045,
+      "min_margin_V": 0.21100189000170955,
+      "corrected_error_mrad_s": [
+        0.282393483559757,
+        0.1415717098726188
+      ],
+      "corrected_rate_mrad_s": [
+        1.282393483559757,
+        1.1415717098726188
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53474355515083716,
+      "min_margin_V": 0.46525644484916284,
+      "corrected_error_mrad_s": [
+        -0.43795658526459391,
+        -0.011680911611357203
+      ],
+      "corrected_rate_mrad_s": [
+        -1.4379565852645939,
+        -1.0116809116113572
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.5348754599489095,
+      "min_margin_V": 0.4651245400510905,
+      "corrected_error_mrad_s": [
+        -0.22117613981280715,
+        0.10011625636659738
+      ],
+      "corrected_rate_mrad_s": [
+        -1.2211761398128071,
+        -0.89988374363340262
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.5348805092972202,
+      "min_margin_V": 0.4651194907027798,
+      "corrected_error_mrad_s": [
+        -0.55058068523953585,
+        -0.042240385387048773
+      ],
+      "corrected_rate_mrad_s": [
+        -1.5505806852395358,
+        -1.0422403853870488
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487796403122123,
+      "min_margin_V": 0.46512203596877877,
+      "corrected_error_mrad_s": [
+        -0.32199793091931395,
+        0.070042359165129908
+      ],
+      "corrected_rate_mrad_s": [
+        -1.3219979309193139,
+        -0.92995764083487009
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53476876223414593,
+      "min_margin_V": 0.46523123776585407,
+      "corrected_error_mrad_s": [
+        -0.38475047499179094,
+        -0.027756465710126355
+      ],
+      "corrected_rate_mrad_s": [
+        -1.3847504749917909,
+        -1.0277564657101264
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53476896750130221,
+      "min_margin_V": 0.46523103249869779,
+      "corrected_error_mrad_s": [
+        -0.40622573362028036,
+        0.002995087863116086
+      ],
+      "corrected_rate_mrad_s": [
+        -1.4062257336202804,
+        -0.99700491213688391
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53476859824516676,
+      "min_margin_V": 0.46523140175483324,
+      "corrected_error_mrad_s": [
+        -0.41379375073064173,
+        -0.032255809315500095
+      ],
+      "corrected_rate_mrad_s": [
+        -1.4137937507306417,
+        -1.0322558093155
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53489592264170116,
+      "min_margin_V": 0.46510407735829884,
+      "corrected_error_mrad_s": [
+        -0.19081338183268581,
+        0.090248112732391084
+      ],
+      "corrected_rate_mrad_s": [
+        -1.1908133818326858,
+        -0.90975188726760892
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53489474484497235,
+      "min_margin_V": 0.46510525515502765,
+      "corrected_error_mrad_s": [
+        -0.58458357916247228,
+        -0.037904884124004834
+      ],
+      "corrected_rate_mrad_s": [
+        -1.5845835791624723,
+        -1.0379048841240048
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53489613753093967,
+      "min_margin_V": 0.46510386246906033,
+      "corrected_error_mrad_s": [
+        -0.3135863358337001,
+        0.060720808476421029
+      ],
+      "corrected_rate_mrad_s": [
+        -1.3135863358337,
+        -0.939279191523579
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53473459655253675,
+      "min_margin_V": 0.46526540344746325,
+      "corrected_error_mrad_s": [
+        -0.40301493467089683,
+        -0.020358830420615648
+      ],
+      "corrected_rate_mrad_s": [
+        -0.70301493467089682,
+        -0.32035883042061564
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486532178394652,
+      "min_margin_V": 0.46513467821605348,
+      "corrected_error_mrad_s": [
+        -0.21458426941144376,
+        0.11138921809030089
+      ],
+      "corrected_rate_mrad_s": [
+        -0.51458426941144375,
+        -0.1886107819096991
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486957909621069,
+      "min_margin_V": 0.46513042090378931,
+      "corrected_error_mrad_s": [
+        -0.53731362911273473,
+        -0.03906522593458428
+      ],
+      "corrected_rate_mrad_s": [
+        -0.83731362911273477,
+        -0.33906522593458427
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.534870609879399,
+      "min_margin_V": 0.46512939012060095,
+      "corrected_error_mrad_s": [
+        -0.29740240823134961,
+        0.068315342248118777
+      ],
+      "corrected_rate_mrad_s": [
+        -0.5974024082313496,
+        -0.23168465775188121
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.534759875062977,
+      "min_margin_V": 0.46524012493702305,
+      "corrected_error_mrad_s": [
+        -0.36065174605807476,
+        -0.029415637261247407
+      ],
+      "corrected_rate_mrad_s": [
+        -0.66065174605807475,
+        -0.3294156372612474
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.534760674794678,
+      "min_margin_V": 0.46523932520532196,
+      "corrected_error_mrad_s": [
+        -0.420737149323757,
+        -0.010888560349728071
+      ],
+      "corrected_rate_mrad_s": [
+        -0.720737149323757,
+        -0.31088856034972806
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475768350723829,
+      "min_margin_V": 0.46524231649276171,
+      "corrected_error_mrad_s": [
+        -0.39139908953321484,
+        -0.027017796912050751
+      ],
+      "corrected_rate_mrad_s": [
+        -0.69139908953321483,
+        -0.32701779691205074
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53488629855836045,
+      "min_margin_V": 0.46511370144163955,
+      "corrected_error_mrad_s": [
+        -0.19936145964164775,
+        0.092539471361249792
+      ],
+      "corrected_rate_mrad_s": [
+        -0.49936145964164774,
+        -0.2074605286387502
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53488148504649558,
+      "min_margin_V": 0.46511851495350442,
+      "corrected_error_mrad_s": [
+        -0.560544081431982,
+        -0.039560552424744877
+      ],
+      "corrected_rate_mrad_s": [
+        -0.860544081431982,
+        -0.33956055242474487
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487736832637411,
+      "min_margin_V": 0.46512263167362589,
+      "corrected_error_mrad_s": [
+        -0.32790756563906115,
+        0.055540125865132323
+      ],
+      "corrected_rate_mrad_s": [
+        -0.62790756563906114,
+        -0.24445987413486767
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.5347311421726102,
+      "min_margin_V": 0.4652688578273898,
+      "corrected_error_mrad_s": [
+        -0.4090716819353003,
+        -0.016055832226381607
+      ],
+      "corrected_rate_mrad_s": [
+        -0.4090716819353003,
+        -0.016055832226381607
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486323853393369,
+      "min_margin_V": 0.46513676146606631,
+      "corrected_error_mrad_s": [
+        -0.22662764694049997,
+        0.10622262008919538
+      ],
+      "corrected_rate_mrad_s": [
+        -0.22662764694049997,
+        0.10622262008919538
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486595505783951,
+      "min_margin_V": 0.46513404494216049,
+      "corrected_error_mrad_s": [
+        -0.547458705071604,
+        -0.04480427402589527
+      ],
+      "corrected_rate_mrad_s": [
+        -0.547458705071604,
+        -0.04480427402589527
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486749836790426,
+      "min_margin_V": 0.46513250163209574,
+      "corrected_error_mrad_s": [
+        -0.31680357819656391,
+        0.065746442399897381
+      ],
+      "corrected_rate_mrad_s": [
+        -0.31680357819656391,
+        0.065746442399897381
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475604638881624,
+      "min_margin_V": 0.46524395361118376,
+      "corrected_error_mrad_s": [
+        -0.36615122839768049,
+        -0.037260524625570571
+      ],
+      "corrected_rate_mrad_s": [
+        -0.36615122839768049,
+        -0.037260524625570571
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475726056192119,
+      "min_margin_V": 0.46524273943807881,
+      "corrected_error_mrad_s": [
+        -0.41573113673425971,
+        -0.0082317775161850747
+      ],
+      "corrected_rate_mrad_s": [
+        -0.41573113673425971,
+        -0.0082317775161850747
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475443128520772,
+      "min_margin_V": 0.46524556871479228,
+      "corrected_error_mrad_s": [
+        -0.38335592675588759,
+        -0.0248303269838121
+      ],
+      "corrected_rate_mrad_s": [
+        -0.38335592675588759,
+        -0.0248303269838121
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53488421187087742,
+      "min_margin_V": 0.46511578812912258,
+      "corrected_error_mrad_s": [
+        -0.19968455793827164,
+        0.10169757202715615
+      ],
+      "corrected_rate_mrad_s": [
+        -0.19968455793827164,
+        0.10169757202715615
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487581234379711,
+      "min_margin_V": 0.46512418765620289,
+      "corrected_error_mrad_s": [
+        -0.55208025259962223,
+        -0.035067248392847923
+      ],
+      "corrected_rate_mrad_s": [
+        -0.55208025259962223,
+        -0.035067248392847923
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487187386848611,
+      "min_margin_V": 0.46512812613151389,
+      "corrected_error_mrad_s": [
+        -0.3402367266722704,
+        0.058364753009454276
+      ],
+      "corrected_rate_mrad_s": [
+        -0.3402367266722704,
+        0.058364753009454276
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53472788920028858,
+      "min_margin_V": 0.46527211079971142,
+      "corrected_error_mrad_s": [
+        -0.39209317016416256,
+        -0.026492866352785971
+      ],
+      "corrected_rate_mrad_s": [
+        -0.092093170164162574,
+        0.273507133647214
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486116783858251,
+      "min_margin_V": 0.46513883216141749,
+      "corrected_error_mrad_s": [
+        -0.22900258759591183,
+        0.10020011522510608
+      ],
+      "corrected_rate_mrad_s": [
+        0.070997412404088162,
+        0.40020011522510607
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486225843548363,
+      "min_margin_V": 0.46513774156451637,
+      "corrected_error_mrad_s": [
+        -0.56844021446868886,
+        -0.04554113817655403
+      ],
+      "corrected_rate_mrad_s": [
+        -0.26844021446868888,
+        0.25445886182344596
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486450916448669,
+      "min_margin_V": 0.46513549083551331,
+      "corrected_error_mrad_s": [
+        -0.33401919344415915,
+        0.0724603475389804
+      ],
+      "corrected_rate_mrad_s": [
+        -0.034019193444159157,
+        0.37246034753898039
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475220495306086,
+      "min_margin_V": 0.46524779504693914,
+      "corrected_error_mrad_s": [
+        -0.36577060165254111,
+        -0.021452951229566086
+      ],
+      "corrected_rate_mrad_s": [
+        -0.065770601652541116,
+        0.2785470487704339
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475388572673743,
+      "min_margin_V": 0.46524611427326257,
+      "corrected_error_mrad_s": [
+        -0.41428734313625204,
+        -0.0060667904048744559
+      ],
+      "corrected_rate_mrad_s": [
+        -0.11428734313625205,
+        0.29393320959512553
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53475121043388385,
+      "min_margin_V": 0.46524878956611615,
+      "corrected_error_mrad_s": [
+        -0.39902965495148845,
+        -0.030321367523468257
+      ],
+      "corrected_rate_mrad_s": [
+        -0.099029654951488466,
+        0.26967863247653173
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53488217731506549,
+      "min_margin_V": 0.46511782268493451,
+      "corrected_error_mrad_s": [
+        -0.2060495555169389,
+        0.099119541958223034
+      ],
+      "corrected_rate_mrad_s": [
+        0.093950444483061085,
+        0.399119541958223
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487266070694273,
+      "min_margin_V": 0.46512733929305727,
+      "corrected_error_mrad_s": [
+        -0.54834871204206093,
+        -0.02919037061782509
+      ],
+      "corrected_rate_mrad_s": [
+        -0.24834871204206094,
+        0.2708096293821749
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486921782050145,
+      "min_margin_V": 0.46513078217949855,
+      "corrected_error_mrad_s": [
+        -0.299497183724516,
+        0.065850667479673386
+      ],
+      "corrected_rate_mrad_s": [
+        0.000502816275483986,
+        0.36585066747967337
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.5347211711886739,
+      "min_margin_V": 0.4652788288113261,
+      "corrected_error_mrad_s": [
+        -0.42054727051577179,
+        -0.023401184154000942
+      ],
+      "corrected_rate_mrad_s": [
+        0.57945272948422821,
+        0.97659881584599906
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53485646552352217,
+      "min_margin_V": 0.46514353447647783,
+      "corrected_error_mrad_s": [
+        -0.20702239971171743,
+        0.10893586081836948
+      ],
+      "corrected_rate_mrad_s": [
+        0.79297760028828257,
+        1.1089358608183695
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53485380273692462,
+      "min_margin_V": 0.46514619726307538,
+      "corrected_error_mrad_s": [
+        -0.57373638553333628,
+        -0.044371574719085816
+      ],
+      "corrected_rate_mrad_s": [
+        0.42626361446666372,
+        0.95562842528091418
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.5348583904745543,
+      "min_margin_V": 0.4651416095254457,
+      "corrected_error_mrad_s": [
+        -0.31786745679225581,
+        0.055462019824571884
+      ],
+      "corrected_rate_mrad_s": [
+        0.68213254320774419,
+        1.0554620198245719
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53474579723604132,
+      "min_margin_V": 0.46525420276395868,
+      "corrected_error_mrad_s": [
+        -0.37240755954316163,
+        -0.021391230413674855
+      ],
+      "corrected_rate_mrad_s": [
+        0.62759244045683837,
+        0.97860876958632514
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53474694345160656,
+      "min_margin_V": 0.46525305654839344,
+      "corrected_error_mrad_s": [
+        -0.40474467089296007,
+        -0.0016378759852850866
+      ],
+      "corrected_rate_mrad_s": [
+        0.59525532910703993,
+        0.99836212401471491
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53474360641731078,
+      "min_margin_V": 0.46525639358268922,
+      "corrected_error_mrad_s": [
+        -0.39818962182620021,
+        -0.03291470697504284
+      ],
+      "corrected_rate_mrad_s": [
+        0.60181037817379979,
+        0.96708529302495716
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53487743634015494,
+      "min_margin_V": 0.46512256365984506,
+      "corrected_error_mrad_s": [
+        -0.21524076054945662,
+        0.094528994191955373
+      ],
+      "corrected_rate_mrad_s": [
+        0.78475923945054338,
+        1.0945289941919554
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486594616666072,
+      "min_margin_V": 0.46513405383333928,
+      "corrected_error_mrad_s": [
+        -0.585777129586649,
+        -0.032451530669461714
+      ],
+      "corrected_rate_mrad_s": [
+        0.41422287041335104,
+        0.96754846933053829
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.53486305460194616,
+      "min_margin_V": 0.46513694539805384,
+      "corrected_error_mrad_s": [
+        -0.31768322806326521,
+        0.064477724305638473
+      ],
+      "corrected_rate_mrad_s": [
+        0.68231677193673479,
+        1.0644777243056385
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63075298921270007,
+      "min_margin_V": 0.36924701078729993,
+      "corrected_error_mrad_s": [
+        0.39517596113798392,
+        0.028655384423583063
+      ],
+      "corrected_rate_mrad_s": [
+        -0.60482403886201608,
+        -0.97134461557641694
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.6308803928249701,
+      "min_margin_V": 0.3691196071750299,
+      "corrected_error_mrad_s": [
+        0.55920628831406893,
+        0.0866254995048582
+      ],
+      "corrected_rate_mrad_s": [
+        -0.44079371168593107,
+        -0.91337450049514179
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630889461586528,
+      "min_margin_V": 0.36911053841347197,
+      "corrected_error_mrad_s": [
+        0.25073457658743992,
+        0.030719147574660655
+      ],
+      "corrected_rate_mrad_s": [
+        -0.74926542341256008,
+        -0.96928085242533935
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63088995195986119,
+      "min_margin_V": 0.36911004804013881,
+      "corrected_error_mrad_s": [
+        0.5002960956630722,
+        0.091413060704236049
+      ],
+      "corrected_rate_mrad_s": [
+        -0.4997039043369278,
+        -0.908586939295764
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63077811109629423,
+      "min_margin_V": 0.36922188890370577,
+      "corrected_error_mrad_s": [
+        0.41017971755050853,
+        0.025983264928267635
+      ],
+      "corrected_rate_mrad_s": [
+        -0.58982028244949147,
+        -0.97401673507173236
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63077904947346264,
+      "min_margin_V": 0.36922095052653736,
+      "corrected_error_mrad_s": [
+        0.40032366453953239,
+        0.032978762770680126
+      ],
+      "corrected_rate_mrad_s": [
+        -0.59967633546046761,
+        -0.96702123722931987
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63077868649389623,
+      "min_margin_V": 0.36922131350610377,
+      "corrected_error_mrad_s": [
+        0.39725572622267935,
+        0.0263684625933287
+      ],
+      "corrected_rate_mrad_s": [
+        -0.60274427377732065,
+        -0.9736315374066713
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089956546637493,
+      "min_margin_V": 0.36910043453362507,
+      "corrected_error_mrad_s": [
+        0.5519930714019845,
+        0.079593051298038509
+      ],
+      "corrected_rate_mrad_s": [
+        -0.4480069285980155,
+        -0.92040694870196149
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089960347491836,
+      "min_margin_V": 0.36910039652508164,
+      "corrected_error_mrad_s": [
+        0.23553777844207147,
+        0.048033302937574907
+      ],
+      "corrected_rate_mrad_s": [
+        -0.76446222155792853,
+        -0.95196669706242509
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090182091333424,
+      "min_margin_V": 0.36909817908666576,
+      "corrected_error_mrad_s": [
+        0.54324874981161919,
+        0.10285082804085421
+      ],
+      "corrected_rate_mrad_s": [
+        -0.45675125018838081,
+        -0.89714917195914579
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63075613947270825,
+      "min_margin_V": 0.36924386052729175,
+      "corrected_error_mrad_s": [
+        0.38227167025431674,
+        0.03070654046048904
+      ],
+      "corrected_rate_mrad_s": [
+        0.082271670254316753,
+        -0.26929345953951095
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630882747772445,
+      "min_margin_V": 0.369117252227555,
+      "corrected_error_mrad_s": [
+        0.56996142895929514,
+        0.0999057645682882
+      ],
+      "corrected_rate_mrad_s": [
+        0.26996142895929515,
+        -0.20009423543171179
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089181256827831,
+      "min_margin_V": 0.36910818743172169,
+      "corrected_error_mrad_s": [
+        0.27530607609548358,
+        0.031770888599422342
+      ],
+      "corrected_rate_mrad_s": [
+        -0.024693923904516413,
+        -0.26822911140057765
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089355154740712,
+      "min_margin_V": 0.36910644845259288,
+      "corrected_error_mrad_s": [
+        0.53239582261770813,
+        0.093163523696875888
+      ],
+      "corrected_rate_mrad_s": [
+        0.23239582261770814,
+        -0.2068364763031241
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078116839645126,
+      "min_margin_V": 0.36921883160354874,
+      "corrected_error_mrad_s": [
+        0.41362720048385127,
+        0.015498194122619491
+      ],
+      "corrected_rate_mrad_s": [
+        0.11362720048385128,
+        -0.2845018058773805
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078207605740932,
+      "min_margin_V": 0.36921792394259068,
+      "corrected_error_mrad_s": [
+        0.37615628842136872,
+        0.029233344116699533
+      ],
+      "corrected_rate_mrad_s": [
+        0.076156288421368734,
+        -0.27076665588330046
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078193699278218,
+      "min_margin_V": 0.36921806300721782,
+      "corrected_error_mrad_s": [
+        0.38772239236007267,
+        0.0228688043096838
+      ],
+      "corrected_rate_mrad_s": [
+        0.087722392360072676,
+        -0.27713119569031619
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090357728500246,
+      "min_margin_V": 0.36909642271499754,
+      "corrected_error_mrad_s": [
+        0.568410573899105,
+        0.079448492062489079
+      ],
+      "corrected_rate_mrad_s": [
+        0.268410573899105,
+        -0.22055150793751091
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090407512534152,
+      "min_margin_V": 0.36909592487465848,
+      "corrected_error_mrad_s": [
+        0.23461586803489584,
+        0.041180592126732807
+      ],
+      "corrected_rate_mrad_s": [
+        -0.065384131965104147,
+        -0.25881940787326718
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090542904218638,
+      "min_margin_V": 0.36909457095781362,
+      "corrected_error_mrad_s": [
+        0.52699321191306181,
+        0.088525377509627329
+      ],
+      "corrected_rate_mrad_s": [
+        0.22699321191306182,
+        -0.21147462249037266
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63075754755873059,
+      "min_margin_V": 0.36924245244126941,
+      "corrected_error_mrad_s": [
+        0.39941951317659707,
+        0.017714619366538
+      ],
+      "corrected_rate_mrad_s": [
+        0.39941951317659707,
+        0.017714619366538
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63088378574837278,
+      "min_margin_V": 0.36911621425162722,
+      "corrected_error_mrad_s": [
+        0.57626320914314832,
+        0.085038470002165786
+      ],
+      "corrected_rate_mrad_s": [
+        0.57626320914314832,
+        0.085038470002165786
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089278590463016,
+      "min_margin_V": 0.36910721409536984,
+      "corrected_error_mrad_s": [
+        0.25641864017345217,
+        0.03669581157282803
+      ],
+      "corrected_rate_mrad_s": [
+        0.25641864017345217,
+        0.03669581157282803
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089508965905583,
+      "min_margin_V": 0.36910491034094417,
+      "corrected_error_mrad_s": [
+        0.55546071088074667,
+        0.098338842874019422
+      ],
+      "corrected_rate_mrad_s": [
+        0.55546071088074667,
+        0.098338842874019422
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078248544673288,
+      "min_margin_V": 0.36921751455326712,
+      "corrected_error_mrad_s": [
+        0.40824992137836386,
+        0.014347565976424895
+      ],
+      "corrected_rate_mrad_s": [
+        0.40824992137836386,
+        0.014347565976424895
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078330595844034,
+      "min_margin_V": 0.36921669404155966,
+      "corrected_error_mrad_s": [
+        0.38752438583461229,
+        0.027811829452703163
+      ],
+      "corrected_rate_mrad_s": [
+        0.38752438583461229,
+        0.027811829452703163
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078342147114419,
+      "min_margin_V": 0.36921657852885581,
+      "corrected_error_mrad_s": [
+        0.39133279367809276,
+        0.021747949364697598
+      ],
+      "corrected_rate_mrad_s": [
+        0.39133279367809276,
+        0.021747949364697598
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090521066327221,
+      "min_margin_V": 0.36909478933672779,
+      "corrected_error_mrad_s": [
+        0.57346917546575471,
+        0.071269186300792667
+      ],
+      "corrected_rate_mrad_s": [
+        0.57346917546575471,
+        0.071269186300792667
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090622457835877,
+      "min_margin_V": 0.36909377542164123,
+      "corrected_error_mrad_s": [
+        0.22830222361465338,
+        0.048566884887377336
+      ],
+      "corrected_rate_mrad_s": [
+        0.22830222361465338,
+        0.048566884887377336
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090696327892359,
+      "min_margin_V": 0.36909303672107641,
+      "corrected_error_mrad_s": [
+        0.50760090211082443,
+        0.086151836443284474
+      ],
+      "corrected_rate_mrad_s": [
+        0.50760090211082443,
+        0.086151836443284474
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630758939551615,
+      "min_margin_V": 0.369241060448385,
+      "corrected_error_mrad_s": [
+        0.42044112516364079,
+        0.017608826682349754
+      ],
+      "corrected_rate_mrad_s": [
+        0.72044112516364078,
+        0.31760882668234974
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630885841939321,
+      "min_margin_V": 0.36911415806067904,
+      "corrected_error_mrad_s": [
+        0.56996135440157114,
+        0.077631074711518977
+      ],
+      "corrected_rate_mrad_s": [
+        0.86996135440157119,
+        0.37763107471151897
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089383823070688,
+      "min_margin_V": 0.36910616176929312,
+      "corrected_error_mrad_s": [
+        0.24229175431472821,
+        0.035995361165991779
+      ],
+      "corrected_rate_mrad_s": [
+        0.5422917543147282,
+        0.33599536116599177
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089656211943623,
+      "min_margin_V": 0.36910343788056377,
+      "corrected_error_mrad_s": [
+        0.5541915371507955,
+        0.086211916173996039
+      ],
+      "corrected_rate_mrad_s": [
+        0.85419153715079554,
+        0.38621191617399603
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078368520845784,
+      "min_margin_V": 0.36921631479154216,
+      "corrected_error_mrad_s": [
+        0.40509109552670658,
+        0.01248388033580039
+      ],
+      "corrected_rate_mrad_s": [
+        0.70509109552670657,
+        0.31248388033580038
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078459791435992,
+      "min_margin_V": 0.36921540208564008,
+      "corrected_error_mrad_s": [
+        0.38753881170831112,
+        0.027317100785235304
+      ],
+      "corrected_rate_mrad_s": [
+        0.6875388117083111,
+        0.32731710078523529
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078496678324247,
+      "min_margin_V": 0.36921503321675753,
+      "corrected_error_mrad_s": [
+        0.39283217562464018,
+        0.021610835516091775
+      ],
+      "corrected_rate_mrad_s": [
+        0.69283217562464017,
+        0.32161083551609176
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090686186273726,
+      "min_margin_V": 0.36909313813726274,
+      "corrected_error_mrad_s": [
+        0.57880453547527533,
+        0.079648006982887043
+      ],
+      "corrected_rate_mrad_s": [
+        0.87880453547527537,
+        0.37964800698288703
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090822264076685,
+      "min_margin_V": 0.36909177735923315,
+      "corrected_error_mrad_s": [
+        0.2391140142919102,
+        0.040321665470793022
+      ],
+      "corrected_rate_mrad_s": [
+        0.53911401429191019,
+        0.340321665470793
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090846603575723,
+      "min_margin_V": 0.36909153396424277,
+      "corrected_error_mrad_s": [
+        0.49920120284764963,
+        0.092471351246036115
+      ],
+      "corrected_rate_mrad_s": [
+        0.79920120284764962,
+        0.3924713512460361
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "rep": 0,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63076225386963036,
+      "min_margin_V": 0.36923774613036964,
+      "corrected_error_mrad_s": [
+        0.39653558306847114,
+        0.0060256003805916336
+      ],
+      "corrected_rate_mrad_s": [
+        1.3965355830684711,
+        1.0060256003805916
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.6308907183650001,
+      "min_margin_V": 0.3691092816349999,
+      "corrected_error_mrad_s": [
+        0.54602808576508188,
+        0.079606221157253021
+      ],
+      "corrected_rate_mrad_s": [
+        1.5460280857650819,
+        1.079606221157253
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63089607782127921,
+      "min_margin_V": 0.36910392217872079,
+      "corrected_error_mrad_s": [
+        0.24813105004570746,
+        0.028747991780120552
+      ],
+      "corrected_rate_mrad_s": [
+        1.2481310500457075,
+        1.0287479917801206
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63090021214744318,
+      "min_margin_V": 0.36909978785255682,
+      "corrected_error_mrad_s": [
+        0.5370384975502136,
+        0.080036891266181076
+      ],
+      "corrected_rate_mrad_s": [
+        1.5370384975502136,
+        1.0800368912661811
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630786922844637,
+      "min_margin_V": 0.369213077155363,
+      "corrected_error_mrad_s": [
+        0.41589470589159605,
+        -0.00011871040969280156
+      ],
+      "corrected_rate_mrad_s": [
+        1.4158947058915961,
+        0.9998812895903072
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078805424916984,
+      "min_margin_V": 0.36921194575083016,
+      "corrected_error_mrad_s": [
+        0.40281421607884282,
+        0.015541587841233939
+      ],
+      "corrected_rate_mrad_s": [
+        1.4028142160788428,
+        1.0155415878412339
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 0,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63078848257370113,
+      "min_margin_V": 0.36921151742629887,
+      "corrected_error_mrad_s": [
+        0.39043865688848767,
+        0.0055385169511514842
+      ],
+      "corrected_rate_mrad_s": [
+        1.3904386568884877,
+        1.0055385169511515
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 1,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63091085573659211,
+      "min_margin_V": 0.36908914426340789,
+      "corrected_error_mrad_s": [
+        0.57269156185302772,
+        0.064557391491114613
+      ],
+      "corrected_rate_mrad_s": [
+        1.5726915618530277,
+        1.0645573914911146
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 2,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.63091327927284058,
+      "min_margin_V": 0.36908672072715942,
+      "corrected_error_mrad_s": [
+        0.2320987267475445,
+        0.038352612806891839
+      ],
+      "corrected_rate_mrad_s": [
+        1.2320987267475445,
+        1.0383526128068918
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "rep": 3,
+      "truth_mrad_s": 1,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_LSB": 0.5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "peak_V": 0.630912204066185,
+      "min_margin_V": 0.369087795933815,
+      "corrected_error_mrad_s": [
+        0.49772466337734156,
+        0.092292224328312633
+      ],
+      "corrected_rate_mrad_s": [
+        1.4977246633773416,
+        1.0922922243283126
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1205 @@
+{
+  "scope": "Synthetic; arithmetic and coverage checks. Performance failures are retained.",
+  "windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "abs_limit_mrad_s": 0.25,
+  "pair_gain_tolerance": 0.05,
+  "trajectories": 200,
+  "scored_trajectories": 200,
+  "minimum_margin_V": 0.21099378710195082,
+  "groups": [
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "window": 0,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 0,
+      "zero_planned": 1,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.222300830332128,
+          "gain_max": 1.222300830332128
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.2484050619714746,
+          "gain_max": 1.2484050619714746
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "window": 1,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 5,
+      "zero_planned": 1,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.5781396819562025,
+          "gain_max": 0.5781396819562025
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.8896620634534695,
+          "gain_max": 0.8896620634534695
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 5,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 2,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0792914130912372,
+          "gain_max": 1.2055622289363017
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.054113658056918,
+          "gain_max": 1.1260363646230762
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.9168022115047096,
+          "gain_max": 1.070118755860835
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.9497844300747558,
+          "gain_max": 1.0524880717005802
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 9,
+      "zero_planned": 3,
+      "zero_pass": 2,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 2,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.7818821295750221,
+          "gain_max": 1.0744208482257773
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 2,
+          "pair_pass": 1,
+          "gain_min": 0.9695016328102326,
+          "gain_max": 1.0762628946901684
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 0.9890946535485994,
+          "gain_max": 1.21205863893597
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.944479317710794,
+          "gain_max": 1.081150401307537
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 7,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.7524170271889851,
+          "gain_max": 0.958147196830131
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.9252528168929517,
+          "gain_max": 1.0753545685803283
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 0.9644771945233138,
+          "gain_max": 1.1375581607282141
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.9801424440423343,
+          "gain_max": 1.0826495016136248
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "window": 0,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 0,
+      "zero_planned": 1,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9938571708854005,
+          "gain_max": 0.9938571708854005
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0149342745276217,
+          "gain_max": 1.0149342745276217
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "window": 1,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 5,
+      "zero_planned": 1,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.9118050268319841,
+          "gain_max": 0.9118050268319841
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9719693007855446,
+          "gain_max": 0.9719693007855446
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 0,
+      "zero_planned": 3,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.8892829795689166,
+          "gain_max": 1.142871805985207
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0191972050217197,
+          "gain_max": 1.037271482703555
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.8715776704202666,
+          "gain_max": 1.01903923016477
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 0.9630463880194078,
+          "gain_max": 1.0804647408438894
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 5,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.8081140458445129,
+          "gain_max": 1.0589821891149307
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9595645221206015,
+          "gain_max": 1.0322841076977343
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 1.003639984925782,
+          "gain_max": 1.1225342344143303
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 0.9475192559315653,
+          "gain_max": 1.0093314672893672
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 6,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 2,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.7926247188554448,
+          "gain_max": 1.0890027256030286
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 0,
+          "gain_min": 0.9088395937550077,
+          "gain_max": 0.9888023451272208
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 1,
+          "gain_min": 0.9397530180841228,
+          "gain_max": 1.0553444788656126
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 2,
+          "gain_min": 0.9823653220199207,
+          "gain_max": 1.0761440115097496
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "window": 0,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 0,
+      "zero_planned": 1,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.018202940844557,
+          "gain_max": 1.018202940844557
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0087046573744112,
+          "gain_max": 1.0087046573744112
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "clean",
+      "window": 1,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 5,
+      "zero_planned": 1,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9897766067797161,
+          "gain_max": 0.9897766067797161
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9941398637286781,
+          "gain_max": 0.9941398637286781
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 5,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9389720246453175,
+          "gain_max": 0.9759694696925533
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9884221498530998,
+          "gain_max": 1.0070768700505448
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "noise",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9813514952246754,
+          "gain_max": 1.006908342151436
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.992709830329721,
+          "gain_max": 1.004409802225886
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 0,
+      "zero_planned": 3,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9872823909695438,
+          "gain_max": 1.010749676979175
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0007405313636601,
+          "gain_max": 1.0078020644522208
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "dither",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9944940489809708,
+          "gain_max": 1.0132711433861357
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9976835180757995,
+          "gain_max": 1.0031826176482257
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 5,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 2,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9888531735411814,
+          "gain_max": 1.047350636524242
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9877863106416146,
+          "gain_max": 0.9994032247879117
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 28.125,
+      "arm": "both",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 1.0109667843282888,
+          "gain_max": 1.0172836363448665
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 1.0018784579146087,
+          "gain_max": 1.0027266767272716
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "window": 0,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 0,
+      "zero_planned": 1,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0636157581822068,
+          "gain_max": 1.0636157581822068
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 1.0006798109652437,
+          "gain_max": 1.0006798109652437
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "clean",
+      "window": 1,
+      "planned": 5,
+      "scored": 5,
+      "absolute_pass": 5,
+      "zero_planned": 1,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9781704770364346,
+          "gain_max": 0.9781704770364346
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 1,
+          "scored": 1,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9886851079785043,
+          "gain_max": 0.9886851079785043
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 2,
+      "zero_planned": 3,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 1,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9449761303654077,
+          "gain_max": 1.036326190888479
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9934108987255065,
+          "gain_max": 1.0183712009435708
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "noise",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9628755169053845,
+          "gain_max": 1.007040787610949
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9943119152809725,
+          "gain_max": 0.99901442210273
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 0,
+      "zero_planned": 3,
+      "zero_pass": 0,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 0,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9857731584047588,
+          "gain_max": 1.018970872144904
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 0,
+          "pair_pass": 0,
+          "gain_min": 0.9965914653329042,
+          "gain_max": 1.0028574941705437
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "dither",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9949761436886347,
+          "gain_max": 0.9979033853440133
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9869490123310198,
+          "gain_max": 0.9912814125352769
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "window": 0,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 5,
+      "zero_planned": 3,
+      "zero_pass": 1,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 1,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9536799848909798,
+          "gain_max": 1.0173232692936174
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 1,
+          "pair_pass": 1,
+          "gain_min": 0.9772379567828612,
+          "gain_max": 1.0103492452255216
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "beta_deg": 5.625,
+      "arm": "both",
+      "window": 1,
+      "planned": 15,
+      "scored": 15,
+      "absolute_pass": 15,
+      "zero_planned": 3,
+      "zero_pass": 3,
+      "shared_seed_pairs": [
+        {
+          "amplitude_mrad_s": 0.3,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.9985684555734337,
+          "gain_max": 1.0065766228940147
+        },
+        {
+          "amplitude_mrad_s": 1,
+          "planned": 3,
+          "scored": 3,
+          "directions_pass": 3,
+          "both_absolute_pass": 3,
+          "pair_pass": 3,
+          "gain_min": 0.992482170096538,
+          "gain_max": 0.9951596549346584
+        }
+      ]
+    }
+  ],
+  "native": {
+    "short_runs": 8,
+    "long_runs": 4,
+    "raw_codes_compared_at_logged_times_only": true,
+    "adc_dac_code_mismatches": 0,
+    "max_azimuth_delta_rad": 6.661338147750939e-16,
+    "max_body_delta_rad": 6.012985248604608e-16,
+    "max_rate_delta_mrad_s": 5.223438348522791e-11,
+    "native_shared_seed_pairs": [
+      {
+        "bits": 12,
+        "window": 0,
+        "corrected_positive_mrad_s": 0.3796491655949124,
+        "corrected_negative_mrad_s": -0.1952391525060612,
+        "gain": 0.9581471968349561,
+        "directions_ok": true,
+        "both_absolute_pass": true,
+        "pair_pass": true
+      },
+      {
+        "bits": 12,
+        "window": 1,
+        "corrected_positive_mrad_s": 0.33180357811295697,
+        "corrected_negative_mrad_s": -0.3507313183223777,
+        "gain": 1.1375581607255578,
+        "directions_ok": true,
+        "both_absolute_pass": true,
+        "pair_pass": false
+      },
+      {
+        "bits": 16,
+        "window": 0,
+        "corrected_positive_mrad_s": 0.0939504445324929,
+        "corrected_negative_mrad_s": -0.49936145959921174,
+        "gain": 0.9888531735528411,
+        "directions_ok": true,
+        "both_absolute_pass": true,
+        "pair_pass": true
+      },
+      {
+        "bits": 16,
+        "window": 1,
+        "corrected_positive_mrad_s": 0.39911954195420407,
+        "corrected_negative_mrad_s": -0.2074605286434012,
+        "gain": 1.0109667843293422,
+        "directions_ok": true,
+        "both_absolute_pass": true,
+        "pair_pass": true
+      }
+    ]
+  },
+  "kernel": [
+    {
+      "adc_bits": 12,
+      "frames": 408,
+      "adc_channel_samples": 652800,
+      "dac_channel_samples": 652800,
+      "adc_mismatches": 0,
+      "dac_mismatches": 0,
+      "max_candidate_column_differences": [
+        0,
+        8.022249531336456e-12,
+        8.021583397521681e-12,
+        3.552713678800501e-15,
+        0,
+        0,
+        0,
+        0,
+        3.4068749340740445e-15,
+        0
+      ],
+      "injected_voltage_check_V": 1.1088677719095497e-16,
+      "max_peak_delta_V": 2.371325358296872e-12
+    },
+    {
+      "adc_bits": 16,
+      "frames": 408,
+      "adc_channel_samples": 652800,
+      "dac_channel_samples": 652800,
+      "adc_mismatches": 0,
+      "dac_mismatches": 0,
+      "max_candidate_column_differences": [
+        0,
+        7.705613924713361e-12,
+        7.704059612478886e-12,
+        3.552713678800501e-15,
+        0,
+        0,
+        0,
+        0,
+        3.4069223679190908e-15,
+        0
+      ],
+      "injected_voltage_check_V": 1.1054796401205325e-16,
+      "max_peak_delta_V": 3.5491609651217004e-12
+    }
+  ]
+}

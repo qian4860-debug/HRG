@@ -1,0 +1,1253 @@
+{
+  "scope": "fixed independent physical ADC apertures; original uniform digital reference, no random jitter",
+  "window_seconds": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "baseline": [
+    {
+      "bits": 12,
+      "trajectories": 5,
+      "max_error_delta_mrad_s": 2.9743429941220256e-11
+    },
+    {
+      "bits": 16,
+      "trajectories": 5,
+      "max_error_delta_mrad_s": 2.407873900267532e-11
+    }
+  ],
+  "oracle_checks": [
+    {
+      "bits": 12,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "max_differences": {
+        "azimuth4_rad": 2.6645352591003757e-15,
+        "body_rad": 3.406949472973403e-15,
+        "corrected_error_mrad_s": 3.6816549808804666e-11
+      }
+    },
+    {
+      "bits": 16,
+      "offset_eighths": [
+        4,
+        0
+      ],
+      "max_differences": {
+        "azimuth4_rad": 3.3306690738754696e-15,
+        "body_rad": 4.008092143771569e-15,
+        "corrected_error_mrad_s": 2.4003021792395884e-12
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "min_headroom_V": 0.33156307456152134,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.2223008303321279,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.2484050619714746,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.5781396819562025,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.8896620634534695,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        1,
+        0
+      ],
+      "min_headroom_V": 0.33156457643610326,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.2318391647608535,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.33761361037059,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 4,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.6015380624991759,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.8650966350233221,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        1
+      ],
+      "min_headroom_V": 0.3315586313379859,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 3,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.3323873853210553,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.2954063060226615,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 1,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.46157168561413076,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.6574090013395797,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        4,
+        0
+      ],
+      "min_headroom_V": 0.3315708401565469,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 3,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.8945140525718348,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9110883902826189,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 4,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9157206385566332,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.7876209688014405,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "min_headroom_V": 0.3315274019535638,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0560158588752209,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0770611163093928,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.3936865723477572,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.1962054700261648,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        4,
+        4
+      ],
+      "min_headroom_V": 0.33153371056360936,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.45605066875241107,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.6701426913821527,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.2657407932831628,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0622515398397485,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "min_headroom_V": 0.3313691416330984,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 3,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9443552656331784,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0024905956505754,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 1,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0963919844639798,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0208873900935145,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        1,
+        0
+      ],
+      "min_headroom_V": 0.3313585455184337,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 2,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.1914857436070414,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0073736124628496,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.2317671813304527,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.007049618774948,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        1
+      ],
+      "min_headroom_V": 0.33137901435081374,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 5,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.098302987376283,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.1278741314366636,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 1,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.2200220979021867,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0311446150409642,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        4,
+        0
+      ],
+      "min_headroom_V": 0.33132515262053597,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.27511808122071,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.2093618415064262,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.7731120814527942,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.8708477810310601,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "min_headroom_V": 0.331403534285601,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 3,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.36229113527976,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.2411116216660534,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9973001726702596,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0767367824052032,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        4,
+        4
+      ],
+      "min_headroom_V": 0.331354198408916,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0272539350203431,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9218124303703049,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.1032899231863489,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9240168868045117,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "min_headroom_V": 0.46525644484916284,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0182029408445572,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0087046573744112,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9897766067797161,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9941398637286781,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        1,
+        0
+      ],
+      "min_headroom_V": 0.4652573288474906,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0067699677383188,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9754214382782478,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9951222620871136,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0085447684908464,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        1
+      ],
+      "min_headroom_V": 0.46525409350757096,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0288378951472383,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0100704084059544,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0051858313803501,
+              "directions": true,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9947753483527684,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        4,
+        0
+      ],
+      "min_headroom_V": 0.4652595291535204,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0216799833824897,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0089803697449733,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0023248335102346,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9979219795434023,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "min_headroom_V": 0.4652240799356687,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0014841599405824,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9986872037778125,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0157724614072323,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0035803026261492,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_eighths": [
+        4,
+        4
+      ],
+      "min_headroom_V": 0.4652288968911349,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9765893079272764,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9938000259970226,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9703823787404707,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9874757569675335,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "min_headroom_V": 0.46509875425238856,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0341469515636683,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0104946061878093,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0094801350648575,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9988547228533735,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        1,
+        0
+      ],
+      "min_headroom_V": 0.4650887281605075,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9789258267198009,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.012896263275232,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.990166455524442,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9976736588570553,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        1
+      ],
+      "min_headroom_V": 0.4651046436456471,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0195237875680354,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9982503024180118,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0122043733992887,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9981005092152125,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        4,
+        0
+      ],
+      "min_headroom_V": 0.46505916384020174,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9682241303133057,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0130760299117638,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0136990633132978,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0018884399821275,
+              "directions": false,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "min_headroom_V": 0.46512269042830245,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0208180422428756,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 1.0141182931083816,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9921505631281184,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9967435336647166,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_eighths": [
+        4,
+        4
+      ],
+      "min_headroom_V": 0.46508153386425777,
+      "adc_clips": 0,
+      "dac_clips": 0,
+      "duty": 1.0,
+      "windows": [
+        {
+          "single_pass": 5,
+          "pair_pass": 2,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 1.0149789897568475,
+              "directions": true,
+              "passed": true
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9893943901211004,
+              "directions": true,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "single_pass": 0,
+          "pair_pass": 0,
+          "pairs": [
+            {
+              "amplitude_mrad_s": 0.3,
+              "gain": 0.9857221976270791,
+              "directions": false,
+              "passed": false
+            },
+            {
+              "amplitude_mrad_s": 1,
+              "gain": 0.9991397932010746,
+              "directions": true,
+              "passed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

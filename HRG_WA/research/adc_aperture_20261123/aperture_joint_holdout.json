@@ -1,0 +1,1082 @@
+{
+  "scope": "two held-out PRNG seed sets, fixed Y aperture delay and prequantization additive disturbances",
+  "beta_deg": 28.125,
+  "seeds_noiseX_ditherX_ditherY": [
+    [
+      32749,
+      1.804289383E+9,
+      8.46930887E+8
+    ],
+    [
+      65539,
+      1.681692777E+9,
+      1.714636915E+9
+    ]
+  ],
+  "noise_input_rms_V": 1E-5,
+  "dither_rms_LSB": 0.5,
+  "duration_s": 0.24,
+  "sample_rate_Hz": 5.44E+6,
+  "windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "rows": [
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33100395251608705,
+      "rate_mrad_s": [
+        -0.97578712237465981,
+        -0.37900636200789412
+      ],
+      "error_mrad_s": [
+        -0.67578712237465988,
+        -0.079006362007894126
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33101033310026584,
+      "rate_mrad_s": [
+        -0.722797827084015,
+        -0.057543124920511481
+      ],
+      "error_mrad_s": [
+        -0.722797827084015,
+        -0.057543124920511481
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33101665838405925,
+      "rate_mrad_s": [
+        -0.38140352649205067,
+        0.2006120585350479
+      ],
+      "error_mrad_s": [
+        -0.6814035264920506,
+        -0.099387941464952084
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33098603153118855,
+      "rate_mrad_s": [
+        -1.7528374830087674,
+        -1.359393375343326
+      ],
+      "error_mrad_s": [
+        -1.4528374830087674,
+        -1.059393375343326
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33099738974036397,
+      "rate_mrad_s": [
+        -1.4570760821297022,
+        -1.0719631729933126
+      ],
+      "error_mrad_s": [
+        -1.4570760821297022,
+        -1.0719631729933126
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33100534793504988,
+      "rate_mrad_s": [
+        -1.0798181731429506,
+        -0.735480897505274
+      ],
+      "error_mrad_s": [
+        -1.3798181731429506,
+        -1.0354808975052741
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46511142353690349,
+      "rate_mrad_s": [
+        -0.57514872888113255,
+        -0.33415705180173505
+      ],
+      "error_mrad_s": [
+        -0.27514872888113256,
+        -0.034157051801735061
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46511508400270185,
+      "rate_mrad_s": [
+        -0.27159167625326286,
+        -0.032890103025834359
+      ],
+      "error_mrad_s": [
+        -0.27159167625326286,
+        -0.032890103025834359
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46511734193597254,
+      "rate_mrad_s": [
+        0.064235309915848443,
+        0.27232450684651965
+      ],
+      "error_mrad_s": [
+        -0.23576469008415155,
+        -0.027675493153480335
+      ],
+      "absolute_pass": [
+        true,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46509933655569791,
+      "rate_mrad_s": [
+        -1.4280440869762074,
+        -1.4032744081216022
+      ],
+      "error_mrad_s": [
+        -1.1280440869762074,
+        -1.1032744081216022
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46510672622643945,
+      "rate_mrad_s": [
+        -1.1177452537315553,
+        -1.1053676202412626
+      ],
+      "error_mrad_s": [
+        -1.1177452537315553,
+        -1.1053676202412626
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46510899117642124,
+      "rate_mrad_s": [
+        -0.82937383778652884,
+        -0.79650625408429421
+      ],
+      "error_mrad_s": [
+        -1.1293738377865288,
+        -1.0965062540842943
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33102519755081472,
+      "rate_mrad_s": [
+        -1.601927596251838,
+        -0.19400172399780238
+      ],
+      "error_mrad_s": [
+        -1.301927596251838,
+        0.10599827600219761
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33103020710006015,
+      "rate_mrad_s": [
+        -1.3389980769230139,
+        0.063902185423398525
+      ],
+      "error_mrad_s": [
+        -1.3389980769230139,
+        0.063902185423398525
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33103508730281672,
+      "rate_mrad_s": [
+        -1.0626156303309664,
+        0.36462163765957539
+      ],
+      "error_mrad_s": [
+        -1.3626156303309664,
+        0.0646216376595754
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33100253065233065,
+      "rate_mrad_s": [
+        -1.8829693001192915,
+        -1.3988877672179085
+      ],
+      "error_mrad_s": [
+        -1.5829693001192915,
+        -1.0988877672179085
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33101721514154225,
+      "rate_mrad_s": [
+        -1.5009180416164756,
+        -1.0222376285668615
+      ],
+      "error_mrad_s": [
+        -1.5009180416164756,
+        -1.0222376285668615
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "gain": 10,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 0.0001,
+      "dither_rms_V": 0.000244140625,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.33102405762637688,
+      "rate_mrad_s": [
+        -1.2388706259311986,
+        -0.66343629233800061
+      ],
+      "error_mrad_s": [
+        -1.5388706259311986,
+        -0.96343629233800065
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46510761914480581,
+      "rate_mrad_s": [
+        -0.671993015009286,
+        -0.27879270649866317
+      ],
+      "error_mrad_s": [
+        -0.371993015009286,
+        0.021207293501336821
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46511174810892897,
+      "rate_mrad_s": [
+        -0.35468076068460225,
+        0.025025638909737708
+      ],
+      "error_mrad_s": [
+        -0.35468076068460225,
+        0.025025638909737708
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "offset_ns": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46511586240275715,
+      "rate_mrad_s": [
+        -0.052108722419853606,
+        0.32246928251658474
+      ],
+      "error_mrad_s": [
+        -0.35210872241985358,
+        0.022469282516584754
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": -0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46509505526416206,
+      "rate_mrad_s": [
+        -1.5748338252813994,
+        -1.3415397819065307
+      ],
+      "error_mrad_s": [
+        -1.2748338252813993,
+        -1.0415397819065306
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46510408005303894,
+      "rate_mrad_s": [
+        -1.2556452326871201,
+        -1.0426908607656087
+      ],
+      "error_mrad_s": [
+        -1.2556452326871201,
+        -1.0426908607656087
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "gain": 8,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "offset_ns": [
+        0,
+        91.911764705882362
+      ],
+      "truth_mrad_s": 0.3,
+      "adc_pin_noise_rms_V": 8E-5,
+      "dither_rms_V": 1.52587890625E-5,
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_connected_margin_V": 0.46510936075979414,
+      "rate_mrad_s": [
+        -0.94780556324504173,
+        -0.75207112803768961
+      ],
+      "error_mrad_s": [
+        -1.2478055632450418,
+        -1.0520711280376895
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "bits": 12,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "gain": [
+        0.99063932647101527,
+        0.96603070090490339
+      ],
+      "directions": [
+        false,
+        true
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ],
+      "pair_pass": [
+        false,
+        true
+      ],
+      "zero_speed_pass": [
+        false,
+        true
+      ],
+      "all_three_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 12,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "gain": [
+        1.1216988497763614,
+        1.0398541297300867
+      ],
+      "directions": [
+        false,
+        false
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ],
+      "pair_pass": [
+        false,
+        false
+      ],
+      "zero_speed_pass": [
+        false,
+        false
+      ],
+      "all_three_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "gain": [
+        1.0656400646616351,
+        1.0108025977470911
+      ],
+      "directions": [
+        true,
+        true
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ],
+      "pair_pass": [
+        false,
+        true
+      ],
+      "zero_speed_pass": [
+        false,
+        true
+      ],
+      "all_three_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "rep": 1,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "gain": [
+        0.9977837486494644,
+        1.0112802567288468
+      ],
+      "directions": [
+        false,
+        false
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ],
+      "pair_pass": [
+        false,
+        false
+      ],
+      "zero_speed_pass": [
+        false,
+        false
+      ],
+      "all_three_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "gain": [
+        0.89885327653478608,
+        0.93103893609562971
+      ],
+      "directions": [
+        false,
+        true
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ],
+      "pair_pass": [
+        false,
+        false
+      ],
+      "zero_speed_pass": [
+        false,
+        true
+      ],
+      "all_three_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 12,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "gain": [
+        1.0734977903134884,
+        1.22575245813318
+      ],
+      "directions": [
+        false,
+        false
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ],
+      "pair_pass": [
+        false,
+        false
+      ],
+      "zero_speed_pass": [
+        false,
+        false
+      ],
+      "all_three_pass": [
+        false,
+        false
+      ]
+    },
+    {
+      "bits": 16,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        0
+      ],
+      "gain": [
+        1.033140487649054,
+        1.0021033150254133
+      ],
+      "directions": [
+        false,
+        true
+      ],
+      "absolute_pass": [
+        false,
+        true
+      ],
+      "pair_pass": [
+        false,
+        true
+      ],
+      "zero_speed_pass": [
+        false,
+        true
+      ],
+      "all_three_pass": [
+        false,
+        true
+      ]
+    },
+    {
+      "bits": 16,
+      "rep": 2,
+      "offset_eighths": [
+        0,
+        4
+      ],
+      "gain": [
+        1.0450471033939295,
+        0.98244775644806848
+      ],
+      "directions": [
+        false,
+        false
+      ],
+      "absolute_pass": [
+        false,
+        false
+      ],
+      "pair_pass": [
+        false,
+        false
+      ],
+      "zero_speed_pass": [
+        false,
+        false
+      ],
+      "all_three_pass": [
+        false,
+        false
+      ]
+    }
+  ]
+}
