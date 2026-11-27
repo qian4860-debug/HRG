@@ -1,0 +1,134 @@
+{
+  "scope": "16b G8 X/Y = 0/8 sixteenths, calibrated, three independent rate seeds",
+  "max_threads": 1,
+  "rows": [
+    {
+      "truth_mrad_s": -0.3,
+      "adc_codes": 652800,
+      "dac_codes": 652800,
+      "adc_mismatch_XY": [
+        5,
+        2
+      ],
+      "dac_mismatch_XY": [
+        14,
+        16
+      ],
+      "max_adc_delta_LSB": 1,
+      "max_dac_delta_LSB": 1,
+      "matched_frame_flags": 408,
+      "first": {
+        "device": "adc",
+        "channel": 1,
+        "tick": 1.151282E+6,
+        "time_s": 0.21163272058823532,
+        "slow_code": -8817,
+        "fast_code": -8818,
+        "slow_voltage_V": -0.26908874511637437,
+        "fast_voltage_V": -0.26908874512176173,
+        "boundary_V": -0.2690887451171875,
+        "slow_signed_distance_LSB": 2.6644556783139706E-8,
+        "fast_signed_distance_LSB": -1.4988836483098567E-7
+      },
+      "fast_rate_mrad_s": [
+        -0.59827815667219919,
+        -0.34737346349134862
+      ],
+      "per_tick_rate_mrad_s": [
+        -0.59827815664297079,
+        -0.34744905054243769
+      ]
+    },
+    {
+      "truth_mrad_s": 0,
+      "adc_codes": 652800,
+      "dac_codes": 652800,
+      "adc_mismatch_XY": [
+        0,
+        0
+      ],
+      "dac_mismatch_XY": [
+        0,
+        0
+      ],
+      "max_adc_delta_LSB": 0,
+      "max_dac_delta_LSB": 0,
+      "matched_frame_flags": 408,
+      "first": {
+        "device": "none"
+      },
+      "fast_rate_mrad_s": [
+        -0.32359575865136969,
+        -0.11744446177373694
+      ],
+      "per_tick_rate_mrad_s": [
+        -0.32359575863653689,
+        -0.117444461775428
+      ]
+    },
+    {
+      "truth_mrad_s": 0.3,
+      "adc_codes": 652800,
+      "dac_codes": 652800,
+      "adc_mismatch_XY": [
+        0,
+        0
+      ],
+      "dac_mismatch_XY": [
+        0,
+        0
+      ],
+      "max_adc_delta_LSB": 0,
+      "max_dac_delta_LSB": 0,
+      "matched_frame_flags": 408,
+      "first": {
+        "device": "none"
+      },
+      "fast_rate_mrad_s": [
+        0.099626452870881274,
+        0.28306982889983234
+      ],
+      "per_tick_rate_mrad_s": [
+        0.099626452883930419,
+        0.28306982889427668
+      ]
+    }
+  ],
+  "fast": {
+    "gain": [
+      1.1631743492384674,
+      1.0507388206519683
+    ],
+    "direction": [
+      true,
+      true
+    ],
+    "pair_pass": [
+      false,
+      false
+    ],
+    "zero_pass": [
+      false,
+      true
+    ]
+  },
+  "per_tick": {
+    "gain": [
+      1.1631743492115021,
+      1.0508647990611906
+    ],
+    "direction": [
+      true,
+      true
+    ],
+    "pair_pass": [
+      false,
+      false
+    ],
+    "zero_pass": [
+      false,
+      true
+    ]
+  },
+  "max_rate_difference_mrad_s": 7.55870510890655E-5
+}

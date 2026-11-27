@@ -1,0 +1,6806 @@
+{
+  "scope": "absolute aperture vs a known phase at each ADC input; synthetic closed loop",
+  "sample_rate_Hz": 5.44E+6,
+  "duration_s": 0.24,
+  "windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ],
+  "noise_input_rms_V": 1E-5,
+  "dither_rms_LSB": 0.5,
+  "ref_seed": 560071,
+  "calibrations": [
+    {
+      "bits": 12,
+      "offset_16": [
+        0,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.865237549583342E-11,
+          7.392967469567769E-11
+        ],
+        "amplitude_min_V": [
+          0.61999445888686044,
+          0.52999467862175675
+        ],
+        "residual_max_V": [
+          0.00017792022049742005,
+          0.00017724678724042507
+        ],
+        "spread_s": [
+          5.2921802581904679E-10,
+          3.4927403621118149E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        0,
+        1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.865237549583342E-11,
+          1.1392953555685701E-8
+        ],
+        "amplitude_min_V": [
+          0.61999445888686044,
+          0.52999289725980447
+        ],
+        "residual_max_V": [
+          0.00017792022049742005,
+          0.00017415041277274614
+        ],
+        "spread_s": [
+          5.2921802581904679E-10,
+          6.5172096240591358E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.865237549583342E-11,
+          -1.1567573972368362E-8
+        ],
+        "amplitude_min_V": [
+          0.61999445888686044,
+          0.52998915616375619
+        ],
+        "residual_max_V": [
+          0.00017792022049742005,
+          0.00017488016486066869
+        ],
+        "spread_s": [
+          5.2921802581904679E-10,
+          6.6958325983635113E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        1,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          1.1493765431444356E-8,
+          7.392967469567769E-11
+        ],
+        "amplitude_min_V": [
+          0.61999268655225626,
+          0.52999467862175675
+        ],
+        "residual_max_V": [
+          0.00017654285073556312,
+          0.00017724678724042507
+        ],
+        "spread_s": [
+          3.0168328245472823E-10,
+          3.4927403621118149E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.1538804405779589E-8,
+          7.392967469567769E-11
+        ],
+        "amplitude_min_V": [
+          0.61999108801648517,
+          0.52999467862175675
+        ],
+        "residual_max_V": [
+          0.0001796940357189061,
+          0.00017724678724042507
+        ],
+        "spread_s": [
+          4.4847682947005953E-10,
+          3.4927403621118149E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        1,
+        1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          1.1493765431444356E-8,
+          1.1392953555685701E-8
+        ],
+        "amplitude_min_V": [
+          0.61999268655225626,
+          0.52999289725980447
+        ],
+        "residual_max_V": [
+          0.00017654285073556312,
+          0.00017415041277274614
+        ],
+        "spread_s": [
+          3.0168328245472823E-10,
+          6.5172096240591358E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.1538804405779589E-8,
+          -1.1567573972368362E-8
+        ],
+        "amplitude_min_V": [
+          0.61999108801648517,
+          0.52998915616375619
+        ],
+        "residual_max_V": [
+          0.0001796940357189061,
+          0.00017488016486066869
+        ],
+        "spread_s": [
+          4.4847682947005953E-10,
+          6.6958325983635113E-10
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "offset_16": [
+        0,
+        8
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.865237549583342E-11,
+          9.19258639883758E-8
+        ],
+        "amplitude_min_V": [
+          0.61999445888686044,
+          0.52999159480352054
+        ],
+        "residual_max_V": [
+          0.00017792022049742005,
+          0.00017675266918617342
+        ],
+        "spread_s": [
+          5.2921802581904679E-10,
+          6.8567751669873021E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        0,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.3552486288626848E-11,
+          1.6759165978789022E-12
+        ],
+        "amplitude_min_V": [
+          0.61999601906169455,
+          0.5299955061384739
+        ],
+        "residual_max_V": [
+          0.00010241157545675993,
+          0.00010122744051067672
+        ],
+        "spread_s": [
+          3.0959958576996945E-10,
+          2.6732203195704017E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        0,
+        1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.3552486288626848E-11,
+          1.1498513310927484E-8
+        ],
+        "amplitude_min_V": [
+          0.61999601906169455,
+          0.52999511441643654
+        ],
+        "residual_max_V": [
+          0.00010241157545675993,
+          0.00010120683822982146
+        ],
+        "spread_s": [
+          3.0959958576996945E-10,
+          2.9206731363973037E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.3552486288626848E-11,
+          -1.1484004421905129E-8
+        ],
+        "amplitude_min_V": [
+          0.61999601906169455,
+          0.52999520700085656
+        ],
+        "residual_max_V": [
+          0.00010241157545675993,
+          0.00010103337893030099
+        ],
+        "spread_s": [
+          3.0959958576996945E-10,
+          2.6486700699483118E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        1,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          1.1471765060936428E-8,
+          1.6759165978789022E-12
+        ],
+        "amplitude_min_V": [
+          0.61999617386314154,
+          0.5299955061384739
+        ],
+        "residual_max_V": [
+          0.00010217420942133989,
+          0.00010122744051067672
+        ],
+        "spread_s": [
+          2.971471719649034E-10,
+          2.6732203195704017E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.1498284304421786E-8,
+          1.6759165978789022E-12
+        ],
+        "amplitude_min_V": [
+          0.61999630145394491,
+          0.5299955061384739
+        ],
+        "residual_max_V": [
+          0.00010189279509992932,
+          0.00010122744051067672
+        ],
+        "spread_s": [
+          3.1078442048364328E-10,
+          2.6732203195704017E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        1,
+        1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          1.1471765060936428E-8,
+          1.1498513310927484E-8
+        ],
+        "amplitude_min_V": [
+          0.61999617386314154,
+          0.52999511441643654
+        ],
+        "residual_max_V": [
+          0.00010217420942133989,
+          0.00010120683822982146
+        ],
+        "spread_s": [
+          2.971471719649034E-10,
+          2.9206731363973037E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.1498284304421786E-8,
+          -1.1484004421905129E-8
+        ],
+        "amplitude_min_V": [
+          0.61999630145394491,
+          0.52999520700085656
+        ],
+        "residual_max_V": [
+          0.00010189279509992932,
+          0.00010103337893030099
+        ],
+        "spread_s": [
+          3.1078442048364328E-10,
+          2.6486700699483118E-10
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "offset_16": [
+        0,
+        8
+      ],
+      "ref_seed": 560071,
+      "calibration": {
+        "ok": true,
+        "reason": "valid",
+        "delay_s": [
+          -1.3552486288626848E-11,
+          9.1916685198103454E-8
+        ],
+        "amplitude_min_V": [
+          0.61999601906169455,
+          0.52999533369852314
+        ],
+        "residual_max_V": [
+          0.00010241157545675993,
+          0.00010129943551477258
+        ],
+        "spread_s": [
+          3.0959958576996945E-10,
+          2.5938614589599869E-10
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3310205959542879,
+      "rate_mrad_s": [
+        -0.76397025930486784,
+        -0.32289035666347693
+      ],
+      "error_mrad_s": [
+        -0.46397025930486785,
+        -0.022890356663476941
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102053306259205,
+      "rate_mrad_s": [
+        -0.77319162024785826,
+        -0.31562062686987652
+      ],
+      "error_mrad_s": [
+        -0.47319162024785827,
+        -0.01562062686987653
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3310383796144204,
+      "rate_mrad_s": [
+        0.041625344822440957,
+        -0.16839410080471293
+      ],
+      "error_mrad_s": [
+        0.041625344822440957,
+        -0.16839410080471293
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103854237326069,
+      "rate_mrad_s": [
+        0.039541056065298646,
+        -0.18504719461550706
+      ],
+      "error_mrad_s": [
+        0.039541056065298646,
+        -0.18504719461550706
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101057210944851,
+      "rate_mrad_s": [
+        -0.21269728819988248,
+        0.13309143520590005
+      ],
+      "error_mrad_s": [
+        -0.51269728819988247,
+        -0.16690856479409993
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101050919316366,
+      "rate_mrad_s": [
+        -0.23783088535258259,
+        0.12148148656651532
+      ],
+      "error_mrad_s": [
+        -0.53783088535258261,
+        -0.17851851343348468
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090677009615055,
+      "rate_mrad_s": [
+        -0.66127013826287,
+        -0.35404245599562056
+      ],
+      "error_mrad_s": [
+        -0.36127013826286997,
+        -0.054042455995620575
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090669610385226,
+      "rate_mrad_s": [
+        -0.63815385648134337,
+        -0.34594777053370079
+      ],
+      "error_mrad_s": [
+        -0.33815385648134338,
+        -0.045947770533700805
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.330869741075313,
+      "rate_mrad_s": [
+        -0.091949974278908414,
+        0.080798981473771944
+      ],
+      "error_mrad_s": [
+        -0.091949974278908414,
+        0.080798981473771944
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.330869725594522,
+      "rate_mrad_s": [
+        -0.069433180300232544,
+        0.084660772892653141
+      ],
+      "error_mrad_s": [
+        -0.069433180300232544,
+        0.084660772892653141
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088829745643789,
+      "rate_mrad_s": [
+        -0.26274067211297003,
+        0.56595792146651369
+      ],
+      "error_mrad_s": [
+        -0.56274067211297,
+        0.2659579214665137
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088823465751638,
+      "rate_mrad_s": [
+        -0.25293460753081287,
+        0.56984387658381508
+      ],
+      "error_mrad_s": [
+        -0.55293460753081281,
+        0.26984387658381509
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101961476568953,
+      "rate_mrad_s": [
+        -1.2594500081493287,
+        -0.46970562635069218
+      ],
+      "error_mrad_s": [
+        -0.95945000814932868,
+        -0.1697056263506922
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102180508574475,
+      "rate_mrad_s": [
+        -1.0807621894259711,
+        -0.27725916701637754
+      ],
+      "error_mrad_s": [
+        -0.78076218942597109,
+        0.02274083298362245
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103543091305621,
+      "rate_mrad_s": [
+        -0.36732592841784967,
+        -0.30709610254948327
+      ],
+      "error_mrad_s": [
+        -0.36732592841784967,
+        -0.30709610254948327
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103688676314869,
+      "rate_mrad_s": [
+        -0.26951306152782745,
+        -0.25941372982986577
+      ],
+      "error_mrad_s": [
+        -0.26951306152782745,
+        -0.25941372982986577
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.331011268635652,
+      "rate_mrad_s": [
+        -0.37225245818139069,
+        -0.057738147334880363
+      ],
+      "error_mrad_s": [
+        -0.67225245818139068,
+        -0.35773814733488035
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101255107081307,
+      "rate_mrad_s": [
+        -0.17849464109035068,
+        0.0938397649787277
+      ],
+      "error_mrad_s": [
+        -0.47849464109035067,
+        -0.20616023502127229
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33091137793279146,
+      "rate_mrad_s": [
+        -0.35154485512057931,
+        -0.39087417910704358
+      ],
+      "error_mrad_s": [
+        -0.051544855120579325,
+        -0.0908741791070436
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090806064369438,
+      "rate_mrad_s": [
+        -0.4432319459407193,
+        -0.36361305401426042
+      ],
+      "error_mrad_s": [
+        -0.14323194594071931,
+        -0.063613054014260428
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087292085264253,
+      "rate_mrad_s": [
+        -0.17707218424477358,
+        -0.13039551036860753
+      ],
+      "error_mrad_s": [
+        -0.17707218424477358,
+        -0.13039551036860753
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087030244135152,
+      "rate_mrad_s": [
+        -0.26329790081176879,
+        0.039359236107297087
+      ],
+      "error_mrad_s": [
+        -0.26329790081176879,
+        0.039359236107297087
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33089025648584525,
+      "rate_mrad_s": [
+        -0.51603579792026066,
+        0.38158167797740561
+      ],
+      "error_mrad_s": [
+        -0.8160357979202606,
+        0.08158167797740562
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088686158858349,
+      "rate_mrad_s": [
+        -0.28062211445733137,
+        0.57261863370340094
+      ],
+      "error_mrad_s": [
+        -0.58062211445733136,
+        0.27261863370340095
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102096131413183,
+      "rate_mrad_s": [
+        -0.89090651598785375,
+        -0.20888439362414116
+      ],
+      "error_mrad_s": [
+        -0.59090651598785371,
+        0.091115606375858832
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101896419513033,
+      "rate_mrad_s": [
+        -0.89393237653569546,
+        -0.27691540582158497
+      ],
+      "error_mrad_s": [
+        -0.59393237653569542,
+        0.023084594178415019
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103695605289241,
+      "rate_mrad_s": [
+        -0.25755906682368396,
+        -0.0492284216842143
+      ],
+      "error_mrad_s": [
+        -0.25755906682368396,
+        -0.0492284216842143
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103693482672791,
+      "rate_mrad_s": [
+        -0.27198635890110351,
+        -0.24447405851512122
+      ],
+      "error_mrad_s": [
+        -0.27198635890110351,
+        -0.24447405851512122
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101195768703551,
+      "rate_mrad_s": [
+        -0.235426928414662,
+        0.24046752705940591
+      ],
+      "error_mrad_s": [
+        -0.535426928414662,
+        -0.059532472940594078
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101048982678738,
+      "rate_mrad_s": [
+        -0.10041687082950695,
+        0.053890528247072828
+      ],
+      "error_mrad_s": [
+        -0.40041687082950694,
+        -0.24610947175292716
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3309042409579751,
+      "rate_mrad_s": [
+        -0.607059452282503,
+        -0.11464641654306822
+      ],
+      "error_mrad_s": [
+        -0.30705945228250303,
+        0.18535358345693176
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090843664545933,
+      "rate_mrad_s": [
+        -0.62348501892163954,
+        -0.2979633215809685
+      ],
+      "error_mrad_s": [
+        -0.32348501892163956,
+        0.00203667841903149
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086484818656614,
+      "rate_mrad_s": [
+        -0.0074730822702300413,
+        0.047135683864697804
+      ],
+      "error_mrad_s": [
+        -0.0074730822702300413,
+        0.047135683864697804
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086779492239138,
+      "rate_mrad_s": [
+        -0.12758436320795918,
+        0.08721013552099284
+      ],
+      "error_mrad_s": [
+        -0.12758436320795918,
+        0.08721013552099284
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088563455876774,
+      "rate_mrad_s": [
+        -0.032172392201944268,
+        0.59253347883010477
+      ],
+      "error_mrad_s": [
+        -0.33217239220194428,
+        0.29253347883010478
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3308891390144304,
+      "rate_mrad_s": [
+        -0.039281415916687872,
+        0.50543435577910822
+      ],
+      "error_mrad_s": [
+        -0.33928141591668787,
+        0.20543435577910824
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102154710387044,
+      "rate_mrad_s": [
+        -0.73492147724074264,
+        -0.29800060448578408
+      ],
+      "error_mrad_s": [
+        -0.43492147724074265,
+        0.001999395514215907
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3310201914583123,
+      "rate_mrad_s": [
+        -0.64748388917361788,
+        -0.32144401734043615
+      ],
+      "error_mrad_s": [
+        -0.34748388917361789,
+        -0.021444017340436161
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103834387604991,
+      "rate_mrad_s": [
+        0.14192398001178597,
+        -0.19781075844118737
+      ],
+      "error_mrad_s": [
+        0.14192398001178597,
+        -0.19781075844118737
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103841144015966,
+      "rate_mrad_s": [
+        0.090032090141825422,
+        -0.10297399153923648
+      ],
+      "error_mrad_s": [
+        0.090032090141825422,
+        -0.10297399153923648
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101123967311519,
+      "rate_mrad_s": [
+        -0.11524991453975121,
+        0.12230124770364216
+      ],
+      "error_mrad_s": [
+        -0.41524991453975119,
+        -0.17769875229635784
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101044744814268,
+      "rate_mrad_s": [
+        -0.25665674993940529,
+        0.084161068686859783
+      ],
+      "error_mrad_s": [
+        -0.55665674993940528,
+        -0.21583893131314019
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090113559784118,
+      "rate_mrad_s": [
+        -0.43713814187237443,
+        -0.095287562434980017
+      ],
+      "error_mrad_s": [
+        -0.13713814187237444,
+        0.20471243756501997
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090792912195932,
+      "rate_mrad_s": [
+        -0.53551465665816733,
+        -0.39668148272577081
+      ],
+      "error_mrad_s": [
+        -0.23551465665816734,
+        -0.096681482725770818
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086381467142945,
+      "rate_mrad_s": [
+        -0.00413458717099992,
+        0.1486927759774786
+      ],
+      "error_mrad_s": [
+        -0.00413458717099992,
+        0.1486927759774786
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087037222912996,
+      "rate_mrad_s": [
+        0.010745981790411346,
+        -0.023886081933287322
+      ],
+      "error_mrad_s": [
+        0.010745981790411346,
+        -0.023886081933287322
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3308822468535968,
+      "rate_mrad_s": [
+        -0.46515685204353763,
+        0.69090175444777346
+      ],
+      "error_mrad_s": [
+        -0.76515685204353767,
+        0.39090175444777348
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088832506363375,
+      "rate_mrad_s": [
+        -0.475749810055064,
+        0.4850419203168872
+      ],
+      "error_mrad_s": [
+        -0.77574981005506394,
+        0.18504192031688721
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102022904258521,
+      "rate_mrad_s": [
+        -0.761083871645283,
+        -0.38648845219228511
+      ],
+      "error_mrad_s": [
+        -0.461083871645283,
+        -0.086488452192285126
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102157276135391,
+      "rate_mrad_s": [
+        -0.72651012731099229,
+        -0.45281631391974636
+      ],
+      "error_mrad_s": [
+        -0.4265101273109923,
+        -0.15281631391974637
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103781655406284,
+      "rate_mrad_s": [
+        0.06402263697553659,
+        -0.24114957914845783
+      ],
+      "error_mrad_s": [
+        0.06402263697553659,
+        -0.24114957914845783
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103794917924989,
+      "rate_mrad_s": [
+        0.096208934002930832,
+        -0.21654233545860752
+      ],
+      "error_mrad_s": [
+        0.096208934002930832,
+        -0.21654233545860752
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101085203101066,
+      "rate_mrad_s": [
+        -0.11235615520677658,
+        0.10833719209909728
+      ],
+      "error_mrad_s": [
+        -0.4123561552067766,
+        -0.1916628079009027
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101047945986761,
+      "rate_mrad_s": [
+        -0.086445304224308836,
+        0.11182397430924498
+      ],
+      "error_mrad_s": [
+        -0.38644530422430884,
+        -0.188176025690755
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33091296241896184,
+      "rate_mrad_s": [
+        -0.808195749155661,
+        -0.3941869182700331
+      ],
+      "error_mrad_s": [
+        -0.508195749155661,
+        -0.094186918270033115
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090577162605106,
+      "rate_mrad_s": [
+        -0.77799018245241414,
+        -0.2475582676473668
+      ],
+      "error_mrad_s": [
+        -0.47799018245241415,
+        0.052441732352633191
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087499616804628,
+      "rate_mrad_s": [
+        -0.14053594279436105,
+        -0.034627922016847341
+      ],
+      "error_mrad_s": [
+        -0.14053594279436105,
+        -0.034627922016847341
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086986629317505,
+      "rate_mrad_s": [
+        -0.0825901700239885,
+        0.027006235854146483
+      ],
+      "error_mrad_s": [
+        -0.0825901700239885,
+        0.027006235854146483
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.330893568470901,
+      "rate_mrad_s": [
+        -0.37278465603267158,
+        0.37942433441634676
+      ],
+      "error_mrad_s": [
+        -0.67278465603267157,
+        0.079424334416346776
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088802369969084,
+      "rate_mrad_s": [
+        -0.46404247925847825,
+        0.60205721833279457
+      ],
+      "error_mrad_s": [
+        -0.76404247925847824,
+        0.30205721833279459
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101996833611846,
+      "rate_mrad_s": [
+        -0.97270945890777172,
+        -0.39159378939004913
+      ],
+      "error_mrad_s": [
+        -0.67270945890777178,
+        -0.091593789390049141
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102142502529264,
+      "rate_mrad_s": [
+        -0.9200729042639163,
+        -0.28615027052342468
+      ],
+      "error_mrad_s": [
+        -0.62007290426391637,
+        0.013849729476575312
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103521818339343,
+      "rate_mrad_s": [
+        -0.38622393841438007,
+        -0.30668107480699658
+      ],
+      "error_mrad_s": [
+        -0.38622393841438007,
+        -0.30668107480699658
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103682242561683,
+      "rate_mrad_s": [
+        -0.26176625953993216,
+        -0.21779039097343417
+      ],
+      "error_mrad_s": [
+        -0.26176625953993216,
+        -0.21779039097343417
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3310115388054532,
+      "rate_mrad_s": [
+        -0.29223580764610657,
+        -0.071897888193235143
+      ],
+      "error_mrad_s": [
+        -0.5922358076461065,
+        -0.3718978881932351
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101230576914065,
+      "rate_mrad_s": [
+        -0.22429703604052739,
+        0.073933241430390664
+      ],
+      "error_mrad_s": [
+        -0.52429703604052735,
+        -0.22606675856960934
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090701289852986,
+      "rate_mrad_s": [
+        -0.29853103449975077,
+        -0.2602993419557505
+      ],
+      "error_mrad_s": [
+        0.0014689655002492197,
+        0.039700658044249493
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090938292577865,
+      "rate_mrad_s": [
+        -0.33649061482695636,
+        -0.40234623173666917
+      ],
+      "error_mrad_s": [
+        -0.036490614826956369,
+        -0.10234623173666918
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086802489294642,
+      "rate_mrad_s": [
+        -0.20169368555483749,
+        0.035394936237990789
+      ],
+      "error_mrad_s": [
+        -0.20169368555483749,
+        0.035394936237990789
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087108629011819,
+      "rate_mrad_s": [
+        -0.17763151318228732,
+        -0.071385534823223754
+      ],
+      "error_mrad_s": [
+        -0.17763151318228732,
+        -0.071385534823223754
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3308839321600392,
+      "rate_mrad_s": [
+        -0.4156356308678823,
+        0.55832234144138648
+      ],
+      "error_mrad_s": [
+        -0.71563563086788229,
+        0.25832234144138649
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1493765431444356E-8,
+        1.1392953555685701E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088686852832006,
+      "rate_mrad_s": [
+        -0.48030028182373108,
+        0.48196011770242264
+      ],
+      "error_mrad_s": [
+        -0.780300281823731,
+        0.18196011770242265
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.3310211343424424,
+      "rate_mrad_s": [
+        -0.72702100616189047,
+        -0.23140741887315885
+      ],
+      "error_mrad_s": [
+        -0.42702100616189048,
+        0.068592581126841135
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101979029296547,
+      "rate_mrad_s": [
+        -0.81091093926056579,
+        -0.39105483176121625
+      ],
+      "error_mrad_s": [
+        -0.51091093926056574,
+        -0.091054831761216259
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103734940856977,
+      "rate_mrad_s": [
+        -0.12670633639246984,
+        -0.21637985319906206
+      ],
+      "error_mrad_s": [
+        -0.12670633639246984,
+        -0.21637985319906206
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103703437645116,
+      "rate_mrad_s": [
+        -0.25457341082233859,
+        -0.30689861774107358
+      ],
+      "error_mrad_s": [
+        -0.25457341082233859,
+        -0.30689861774107358
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101062589189423,
+      "rate_mrad_s": [
+        0.060827014118402849,
+        0.15372735554134973
+      ],
+      "error_mrad_s": [
+        -0.23917298588159713,
+        -0.14627264445865026
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101005765762559,
+      "rate_mrad_s": [
+        0.040440343834470212,
+        0.0485044589290618
+      ],
+      "error_mrad_s": [
+        -0.25955965616552978,
+        -0.25149554107093819
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090995993723371,
+      "rate_mrad_s": [
+        -0.801112268740691,
+        -0.24112000778322529
+      ],
+      "error_mrad_s": [
+        -0.501112268740691,
+        0.0588799922167747
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090762360626891,
+      "rate_mrad_s": [
+        -0.77078036068445344,
+        -0.19691238245070689
+      ],
+      "error_mrad_s": [
+        -0.47078036068445345,
+        0.1030876175492931
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087027795820556,
+      "rate_mrad_s": [
+        -0.239110467216257,
+        -0.0054053167272524018
+      ],
+      "error_mrad_s": [
+        -0.239110467216257,
+        -0.0054053167272524018
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086795304706507,
+      "rate_mrad_s": [
+        -0.11482596541243618,
+        0.028523959058469266
+      ],
+      "error_mrad_s": [
+        -0.11482596541243618,
+        0.028523959058469266
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33089145784519813,
+      "rate_mrad_s": [
+        -0.21529171763007598,
+        0.4407169083945901
+      ],
+      "error_mrad_s": [
+        -0.515291717630076,
+        0.14071690839459011
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1538804405779589E-8,
+        -1.1567573972368362E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33088862591618295,
+      "rate_mrad_s": [
+        -0.15576364986984767,
+        0.54223229525400729
+      ],
+      "error_mrad_s": [
+        -0.45576364986984763,
+        0.2422322952540073
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33100794590024629,
+      "rate_mrad_s": [
+        -1.8518044861601495,
+        -1.3970316751833631
+      ],
+      "error_mrad_s": [
+        -1.5518044861601494,
+        -1.0970316751833631
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33103372599286807,
+      "rate_mrad_s": [
+        -0.751073999356913,
+        -0.29789360576410095
+      ],
+      "error_mrad_s": [
+        -0.451073999356913,
+        0.002106394235899034
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33101599341409615,
+      "rate_mrad_s": [
+        -0.70346845588532214,
+        -1.3342349440638228
+      ],
+      "error_mrad_s": [
+        -0.70346845588532214,
+        -1.3342349440638228
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.331028500135246,
+      "rate_mrad_s": [
+        0.077840728883295629,
+        -0.21865721788835055
+      ],
+      "error_mrad_s": [
+        0.077840728883295629,
+        -0.21865721788835055
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.331014091541045,
+      "rate_mrad_s": [
+        -1.1430707864623137,
+        -0.9653924383425555
+      ],
+      "error_mrad_s": [
+        -1.4430707864623138,
+        -1.2653924383425554
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33102491631415465,
+      "rate_mrad_s": [
+        0.0054297401460859738,
+        0.0860731648144031
+      ],
+      "error_mrad_s": [
+        -0.294570259853914,
+        -0.21392683518559691
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33093246502814155,
+      "rate_mrad_s": [
+        -0.55630161652060739,
+        -0.75821674345675982
+      ],
+      "error_mrad_s": [
+        -0.2563016165206074,
+        -0.45821674345675983
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33090525426255513,
+      "rate_mrad_s": [
+        -0.49647132651947706,
+        -0.30219583959826607
+      ],
+      "error_mrad_s": [
+        -0.19647132651947707,
+        -0.0021958395982660806
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33089972476986418,
+      "rate_mrad_s": [
+        -0.16059863852368239,
+        -0.62716316049793608
+      ],
+      "error_mrad_s": [
+        -0.16059863852368239,
+        -0.62716316049793608
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33087943667499109,
+      "rate_mrad_s": [
+        -0.11004387527799275,
+        0.072770273582360809
+      ],
+      "error_mrad_s": [
+        -0.11004387527799275,
+        0.072770273582360809
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33089176075465077,
+      "rate_mrad_s": [
+        -0.96073420919981722,
+        -0.095077860185115493
+      ],
+      "error_mrad_s": [
+        -1.2607342091998173,
+        -0.39507786018511548
+      ]
+    },
+    {
+      "bits": 12,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.865237549583342E-11,
+        9.19258639883758E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.33086393629174615,
+      "rate_mrad_s": [
+        -0.1361684281337997,
+        0.54078764886665387
+      ],
+      "error_mrad_s": [
+        -0.43616842813379969,
+        0.24078764886665388
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512162815369151,
+      "rate_mrad_s": [
+        -0.59506924912303027,
+        -0.34818292497444242
+      ],
+      "error_mrad_s": [
+        -0.29506924912303029,
+        -0.048182924974442431
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512162303436355,
+      "rate_mrad_s": [
+        -0.59596102195749989,
+        -0.34736118878727834
+      ],
+      "error_mrad_s": [
+        -0.2959610219574999,
+        -0.047361188787278352
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511487432585064,
+      "rate_mrad_s": [
+        -0.33302557439290109,
+        -0.12562209650713391
+      ],
+      "error_mrad_s": [
+        -0.33302557439290109,
+        -0.12562209650713391
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511488074412111,
+      "rate_mrad_s": [
+        -0.33177853900267545,
+        -0.126219423495934
+      ],
+      "error_mrad_s": [
+        -0.33177853900267545,
+        -0.126219423495934
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510863348436604,
+      "rate_mrad_s": [
+        0.091149673330984948,
+        0.28278813201557806
+      ],
+      "error_mrad_s": [
+        -0.20885032666901504,
+        -0.017211867984421925
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465108636565574,
+      "rate_mrad_s": [
+        0.092857283485342848,
+        0.28275809866480633
+      ],
+      "error_mrad_s": [
+        -0.20714271651465715,
+        -0.017241901335193655
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501831586707854,
+      "rate_mrad_s": [
+        -0.566948800554686,
+        -0.32340913023478751
+      ],
+      "error_mrad_s": [
+        -0.266948800554686,
+        -0.023409130234787523
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501834617705728,
+      "rate_mrad_s": [
+        -0.5639797263371652,
+        -0.3239487972130477
+      ],
+      "error_mrad_s": [
+        -0.26397972633716521,
+        -0.023948797213047712
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500625308457144,
+      "rate_mrad_s": [
+        -0.39253110834580052,
+        0.00040886094888702135
+      ],
+      "error_mrad_s": [
+        -0.39253110834580052,
+        0.00040886094888702135
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465006242931047,
+      "rate_mrad_s": [
+        -0.39387212130462856,
+        -0.0007738459414650588
+      ],
+      "error_mrad_s": [
+        -0.39387212130462856,
+        -0.0007738459414650588
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4649989805784257,
+      "rate_mrad_s": [
+        -0.14445822537937222,
+        0.36236652425134919
+      ],
+      "error_mrad_s": [
+        -0.44445822537937218,
+        0.0623665242513492
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499897518633471,
+      "rate_mrad_s": [
+        -0.14494034800919925,
+        0.36195275120355891
+      ],
+      "error_mrad_s": [
+        -0.44494034800919924,
+        0.06195275120355892
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512051003657917,
+      "rate_mrad_s": [
+        -0.7073565735082773,
+        -0.4730846283286898
+      ],
+      "error_mrad_s": [
+        -0.40735657350827731,
+        -0.17308462832868982
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4651206375722321,
+      "rate_mrad_s": [
+        -0.5926365277331278,
+        -0.34868210463609361
+      ],
+      "error_mrad_s": [
+        -0.29263652773312782,
+        -0.048682104636093626
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511513583419561,
+      "rate_mrad_s": [
+        -0.41479203740157411,
+        -0.24463477041109583
+      ],
+      "error_mrad_s": [
+        -0.41479203740157411,
+        -0.24463477041109583
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465115909011084,
+      "rate_mrad_s": [
+        -0.3274747642708779,
+        -0.12101502865602852
+      ],
+      "error_mrad_s": [
+        -0.3274747642708779,
+        -0.12101502865602852
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510870350996414,
+      "rate_mrad_s": [
+        -0.02824660996091468,
+        0.15726547309352717
+      ],
+      "error_mrad_s": [
+        -0.32824660996091465,
+        -0.14273452690647281
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510969477236019,
+      "rate_mrad_s": [
+        0.091608562122502873,
+        0.27747997725201679
+      ],
+      "error_mrad_s": [
+        -0.20839143787749712,
+        -0.022520022747983204
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46502086438764789,
+      "rate_mrad_s": [
+        -0.574497886781077,
+        -0.39758397658562816
+      ],
+      "error_mrad_s": [
+        -0.27449788678107706,
+        -0.097583976585628174
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501829064876765,
+      "rate_mrad_s": [
+        -0.53771510160404179,
+        -0.323087142696473
+      ],
+      "error_mrad_s": [
+        -0.2377151016040418,
+        -0.023087142696472995
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500986778647724,
+      "rate_mrad_s": [
+        -0.41891763124384579,
+        -0.070595590629652247
+      ],
+      "error_mrad_s": [
+        -0.41891763124384579,
+        -0.070595590629652247
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500773742621948,
+      "rate_mrad_s": [
+        -0.40328698804028329,
+        0.0059077659269213883
+      ],
+      "error_mrad_s": [
+        -0.40328698804028329,
+        0.0059077659269213883
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500254134223507,
+      "rate_mrad_s": [
+        -0.16427438461466612,
+        0.29319831789231043
+      ],
+      "error_mrad_s": [
+        -0.46427438461466608,
+        -0.0068016821076895551
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499996617585404,
+      "rate_mrad_s": [
+        -0.136047455338822,
+        0.35320765396015447
+      ],
+      "error_mrad_s": [
+        -0.436047455338822,
+        0.053207653960154477
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512294237294904,
+      "rate_mrad_s": [
+        -0.50315404802856256,
+        -0.19986224670037381
+      ],
+      "error_mrad_s": [
+        -0.20315404802856257,
+        0.10013775329962618
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512244228269584,
+      "rate_mrad_s": [
+        -0.59689266026607313,
+        -0.35022202140948183
+      ],
+      "error_mrad_s": [
+        -0.29689266026607314,
+        -0.050222021409481843
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465114808255379,
+      "rate_mrad_s": [
+        -0.18530136655632481,
+        0.018560644028326218
+      ],
+      "error_mrad_s": [
+        -0.18530136655632481,
+        0.018560644028326218
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511409005163484,
+      "rate_mrad_s": [
+        -0.33785297222346916,
+        -0.12123495900218884
+      ],
+      "error_mrad_s": [
+        -0.33785297222346916,
+        -0.12123495900218884
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510852809923553,
+      "rate_mrad_s": [
+        0.16346537129078229,
+        0.41416337107505075
+      ],
+      "error_mrad_s": [
+        -0.1365346287092177,
+        0.11416337107505076
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510781991284067,
+      "rate_mrad_s": [
+        0.1010325745133082,
+        0.2823890987531627
+      ],
+      "error_mrad_s": [
+        -0.19896742548669177,
+        -0.017610901246837285
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501419772587926,
+      "rate_mrad_s": [
+        -0.51552502585308169,
+        -0.24096973162654717
+      ],
+      "error_mrad_s": [
+        -0.2155250258530817,
+        0.059030268373452821
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501670863601341,
+      "rate_mrad_s": [
+        -0.55311663109437015,
+        -0.32486272206392108
+      ],
+      "error_mrad_s": [
+        -0.25311663109437016,
+        -0.024862722063921094
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500229630639045,
+      "rate_mrad_s": [
+        -0.36493781634510264,
+        0.068632994818366821
+      ],
+      "error_mrad_s": [
+        -0.36493781634510264,
+        0.068632994818366821
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500478684473479,
+      "rate_mrad_s": [
+        -0.39233714454715507,
+        0.0026745103490136424
+      ],
+      "error_mrad_s": [
+        -0.39233714454715507,
+        0.0026745103490136424
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499498431716246,
+      "rate_mrad_s": [
+        -0.098261139234102332,
+        0.43025339741755469
+      ],
+      "error_mrad_s": [
+        -0.39826113923410233,
+        0.13025339741755471
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499744626565842,
+      "rate_mrad_s": [
+        -0.14313805009567382,
+        0.3620753262291353
+      ],
+      "error_mrad_s": [
+        -0.44313805009567381,
+        0.062075326229135308
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512153199841844,
+      "rate_mrad_s": [
+        -0.57455571844140985,
+        -0.3419633465580284
+      ],
+      "error_mrad_s": [
+        -0.27455571844140986,
+        -0.041963346558028414
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512165295976993,
+      "rate_mrad_s": [
+        -0.58420629449683648,
+        -0.34494446930860556
+      ],
+      "error_mrad_s": [
+        -0.28420629449683649,
+        -0.044944469308605572
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511532768464992,
+      "rate_mrad_s": [
+        -0.29765384314668447,
+        -0.11911666835894306
+      ],
+      "error_mrad_s": [
+        -0.29765384314668447,
+        -0.11911666835894306
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511494247708485,
+      "rate_mrad_s": [
+        -0.32836013187648339,
+        -0.12254854068253482
+      ],
+      "error_mrad_s": [
+        -0.32836013187648339,
+        -0.12254854068253482
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510897962590247,
+      "rate_mrad_s": [
+        0.090912602949468388,
+        0.276162515755864
+      ],
+      "error_mrad_s": [
+        -0.20908739705053159,
+        -0.023837484244136009
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510860780897967,
+      "rate_mrad_s": [
+        0.090654638823372227,
+        0.27649887222375658
+      ],
+      "error_mrad_s": [
+        -0.20934536117662778,
+        -0.023501127776243413
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501316616156363,
+      "rate_mrad_s": [
+        -0.442537297483558,
+        -0.19542651980357928
+      ],
+      "error_mrad_s": [
+        -0.14253729748355803,
+        0.10457348019642071
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501831104827429,
+      "rate_mrad_s": [
+        -0.57038197368176613,
+        -0.32301690375307918
+      ],
+      "error_mrad_s": [
+        -0.27038197368176614,
+        -0.023016903753079188
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500190315460321,
+      "rate_mrad_s": [
+        -0.33303421475780348,
+        0.13975209842888656
+      ],
+      "error_mrad_s": [
+        -0.33303421475780348,
+        0.13975209842888656
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500619500876217,
+      "rate_mrad_s": [
+        -0.42052619667541224,
+        -0.00042514574513491225
+      ],
+      "error_mrad_s": [
+        -0.42052619667541224,
+        -0.00042514574513491225
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499470931993192,
+      "rate_mrad_s": [
+        -0.057581952718420273,
+        0.48488520866275714
+      ],
+      "error_mrad_s": [
+        -0.35758195271842025,
+        0.18488520866275715
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499897475815244,
+      "rate_mrad_s": [
+        -0.14253540495565331,
+        0.36543922254437339
+      ],
+      "error_mrad_s": [
+        -0.4425354049556533,
+        0.0654392225443734
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512190527089636,
+      "rate_mrad_s": [
+        -0.60906650326326062,
+        -0.34737250594917674
+      ],
+      "error_mrad_s": [
+        -0.30906650326326063,
+        -0.047372505949176746
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512165711335873,
+      "rate_mrad_s": [
+        -0.59466524092309381,
+        -0.33984931517097811
+      ],
+      "error_mrad_s": [
+        -0.29466524092309382,
+        -0.039849315170978117
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511475999396779,
+      "rate_mrad_s": [
+        -0.31874106578330358,
+        -0.11985845325315035
+      ],
+      "error_mrad_s": [
+        -0.31874106578330358,
+        -0.11985845325315035
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511497359181408,
+      "rate_mrad_s": [
+        -0.3045478411178103,
+        -0.1263455430737617
+      ],
+      "error_mrad_s": [
+        -0.3045478411178103,
+        -0.1263455430737617
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510841687622684,
+      "rate_mrad_s": [
+        0.043578962491667622,
+        0.28063862120576671
+      ],
+      "error_mrad_s": [
+        -0.25642103750833234,
+        -0.019361378794233275
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510863398544766,
+      "rate_mrad_s": [
+        0.0648315052353679,
+        0.27825289375998519
+      ],
+      "error_mrad_s": [
+        -0.23516849476463209,
+        -0.021747106240014802
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46502282947783591,
+      "rate_mrad_s": [
+        -0.63366157217419072,
+        -0.45238894007013397
+      ],
+      "error_mrad_s": [
+        -0.33366157217419073,
+        -0.15238894007013398
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501836180731948,
+      "rate_mrad_s": [
+        -0.56890685001273655,
+        -0.32229452347381204
+      ],
+      "error_mrad_s": [
+        -0.26890685001273656,
+        -0.022294523473812056
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501047046213329,
+      "rate_mrad_s": [
+        -0.49218677167417424,
+        -0.13124029797979025
+      ],
+      "error_mrad_s": [
+        -0.49218677167417424,
+        -0.13124029797979025
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465006221095161,
+      "rate_mrad_s": [
+        -0.40244713717661668,
+        0.000653669909858049
+      ],
+      "error_mrad_s": [
+        -0.40244713717661668,
+        0.000653669909858049
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500308264796375,
+      "rate_mrad_s": [
+        -0.22413460524605766,
+        0.23219818618314036
+      ],
+      "error_mrad_s": [
+        -0.52413460524605759,
+        -0.067801813816859624
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        0
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        1.6759165978789022E-12
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499892701533352,
+      "rate_mrad_s": [
+        -0.13024957391607214,
+        0.356094557890302
+      ],
+      "error_mrad_s": [
+        -0.4302495739160721,
+        0.056094557890301988
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465120309056841,
+      "rate_mrad_s": [
+        -0.69561709642104408,
+        -0.45859228891946185
+      ],
+      "error_mrad_s": [
+        -0.39561709642104409,
+        -0.15859228891946187
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512065773802436,
+      "rate_mrad_s": [
+        -0.57928683658671332,
+        -0.34746969056989824
+      ],
+      "error_mrad_s": [
+        -0.27928683658671333,
+        -0.047469690569898249
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4651155426772382,
+      "rate_mrad_s": [
+        -0.39373923165023317,
+        -0.236916241620476
+      ],
+      "error_mrad_s": [
+        -0.39373923165023317,
+        -0.236916241620476
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511596998775584,
+      "rate_mrad_s": [
+        -0.32536768406932776,
+        -0.11890667262350976
+      ],
+      "error_mrad_s": [
+        -0.32536768406932776,
+        -0.11890667262350976
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510915211991732,
+      "rate_mrad_s": [
+        -0.00024928256042767668,
+        0.14800986184476669
+      ],
+      "error_mrad_s": [
+        -0.30024928256042765,
+        -0.1519901381552333
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4651096959542893,
+      "rate_mrad_s": [
+        0.088534388401106764,
+        0.27215412284633478
+      ],
+      "error_mrad_s": [
+        -0.21146561159889321,
+        -0.027845877153665211
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465015742875889,
+      "rate_mrad_s": [
+        -0.52412974486639219,
+        -0.26447551162158972
+      ],
+      "error_mrad_s": [
+        -0.2241297448663922,
+        0.035524488378410268
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501828656967337,
+      "rate_mrad_s": [
+        -0.54375922665534548,
+        -0.32213532843134057
+      ],
+      "error_mrad_s": [
+        -0.2437592266553455,
+        -0.022135328431340584
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465005759973937,
+      "rate_mrad_s": [
+        -0.36983847440346085,
+        0.05725813265359004
+      ],
+      "error_mrad_s": [
+        -0.36983847440346085,
+        0.05725813265359004
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500773960132458,
+      "rate_mrad_s": [
+        -0.43200042520183413,
+        0.0042116120441034648
+      ],
+      "error_mrad_s": [
+        -0.43200042520183413,
+        0.0042116120441034648
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499740410999513,
+      "rate_mrad_s": [
+        -0.1066521403846354,
+        0.42302800813301028
+      ],
+      "error_mrad_s": [
+        -0.40665214038463537,
+        0.12302800813301029
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        1,
+        1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        1.1471765060936428E-8,
+        1.1498513310927484E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499988158222016,
+      "rate_mrad_s": [
+        -0.13895866613144761,
+        0.35775506884662084
+      ],
+      "error_mrad_s": [
+        -0.43895866613144763,
+        0.057755068846620849
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4651231837742138,
+      "rate_mrad_s": [
+        -0.51003553384732259,
+        -0.20462609054374373
+      ],
+      "error_mrad_s": [
+        -0.2100355338473226,
+        0.095373909456256262
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512247420490838,
+      "rate_mrad_s": [
+        -0.599445118697868,
+        -0.34242500430272721
+      ],
+      "error_mrad_s": [
+        -0.299445118697868,
+        -0.042425004302727221
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511461378508023,
+      "rate_mrad_s": [
+        -0.21431679388480113,
+        0.015749332364809347
+      ],
+      "error_mrad_s": [
+        -0.21431679388480113,
+        0.015749332364809347
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511417147269341,
+      "rate_mrad_s": [
+        -0.31157006467065834,
+        -0.12294948713024763
+      ],
+      "error_mrad_s": [
+        -0.31157006467065834,
+        -0.12294948713024763
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510832205440944,
+      "rate_mrad_s": [
+        0.15314209506848,
+        0.41392767422300492
+      ],
+      "error_mrad_s": [
+        -0.14685790493151998,
+        0.11392767422300493
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510780038851274,
+      "rate_mrad_s": [
+        0.072827674007560322,
+        0.278463315391766
+      ],
+      "error_mrad_s": [
+        -0.22717232599243967,
+        -0.021536684608233991
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4650187542112274,
+      "rate_mrad_s": [
+        -0.5754964039734014,
+        -0.37587118338480929
+      ],
+      "error_mrad_s": [
+        -0.27549640397340142,
+        -0.0758711833848093
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4650167902425798,
+      "rate_mrad_s": [
+        -0.55852957296599626,
+        -0.324045442437313
+      ],
+      "error_mrad_s": [
+        -0.25852957296599627,
+        -0.024045442437312992
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500680702179975,
+      "rate_mrad_s": [
+        -0.44535139946206287,
+        -0.058789971422990348
+      ],
+      "error_mrad_s": [
+        -0.44535139946206287,
+        -0.058789971422990348
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500478726825489,
+      "rate_mrad_s": [
+        -0.40205042789488027,
+        0.0031888514268925056
+      ],
+      "error_mrad_s": [
+        -0.40205042789488027,
+        0.0031888514268925056
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46499934221682671,
+      "rate_mrad_s": [
+        -0.15529235930132576,
+        0.30116446100766603
+      ],
+      "error_mrad_s": [
+        -0.45529235930132572,
+        0.00116446100766604
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        -1,
+        -1
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.1498284304421786E-8,
+        -1.1484004421905129E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4649973904793111,
+      "rate_mrad_s": [
+        -0.12683852473913179,
+        0.35654003701311654
+      ],
+      "error_mrad_s": [
+        -0.42683852473913175,
+        0.056540037013116551
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510277031443004,
+      "rate_mrad_s": [
+        -1.4527689256479963,
+        -1.4123156485693806
+      ],
+      "error_mrad_s": [
+        -1.1527689256479963,
+        -1.1123156485693806
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.465117509192451,
+      "rate_mrad_s": [
+        -0.59827815667219919,
+        -0.34737346349134862
+      ],
+      "error_mrad_s": [
+        -0.2982781566721992,
+        -0.047373463491348633
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4651078924364046,
+      "rate_mrad_s": [
+        -1.1582094793850861,
+        -1.1731060760258389
+      ],
+      "error_mrad_s": [
+        -1.1582094793850861,
+        -1.1731060760258389
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46512462261600684,
+      "rate_mrad_s": [
+        -0.32359575865136969,
+        -0.11744446177373694
+      ],
+      "error_mrad_s": [
+        -0.32359575865136969,
+        -0.11744446177373694
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46510731634158231,
+      "rate_mrad_s": [
+        -0.78705206911929615,
+        -0.78781374346787347
+      ],
+      "error_mrad_s": [
+        -1.0870520691192962,
+        -1.0878137434678734
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 28.125,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46511570852062167,
+      "rate_mrad_s": [
+        0.099626452870881274,
+        0.28306982889983234
+      ],
+      "error_mrad_s": [
+        -0.2003735471291187,
+        -0.016930171100167646
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46503363385111618,
+      "rate_mrad_s": [
+        -0.8016262044111746,
+        -0.88884667439695642
+      ],
+      "error_mrad_s": [
+        -0.50162620441117456,
+        -0.58884667439695648
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": -0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 78071,
+      "dither_seeds": [
+        1.297371E+6,
+        1.708713E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501166568700014,
+      "rate_mrad_s": [
+        -0.554579513721282,
+        -0.32819960649973856
+      ],
+      "error_mrad_s": [
+        -0.254579513721282,
+        -0.028199606499738572
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46502763322310992,
+      "rate_mrad_s": [
+        -0.6807443960209163,
+        -0.56763634723218637
+      ],
+      "error_mrad_s": [
+        -0.6807443960209163,
+        -0.56763634723218637
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 91081,
+      "dither_seeds": [
+        2.099971E+6,
+        3.108807E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46500995634750708,
+      "rate_mrad_s": [
+        -0.39198138090558732,
+        0.0069427825705485786
+      ],
+      "error_mrad_s": [
+        -0.39198138090558732,
+        0.0069427825705485786
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": false,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.46501959839073659,
+      "rate_mrad_s": [
+        -0.39444807820380962,
+        -0.20870959347557844
+      ],
+      "error_mrad_s": [
+        -0.6944480782038096,
+        -0.50870959347557843
+      ]
+    },
+    {
+      "bits": 16,
+      "beta_deg": 61.875,
+      "offset_16": [
+        0,
+        8
+      ],
+      "truth_mrad_s": 0.3,
+      "calibrated": true,
+      "ref_ok": true,
+      "ref_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "noise_seed": 123091,
+      "dither_seeds": [
+        3.719991E+6,
+        4.933011E+6
+      ],
+      "frames": 408,
+      "valid_frames": 408,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "min_margin_V": 0.4649988414744608,
+      "rate_mrad_s": [
+        -0.13287361891555846,
+        0.35632377461893527
+      ],
+      "error_mrad_s": [
+        -0.43287361891555842,
+        0.056323774618935285
+      ]
+    }
+  ]
+}

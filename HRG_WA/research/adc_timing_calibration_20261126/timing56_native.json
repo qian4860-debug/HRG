@@ -1,0 +1,281 @@
+{
+  "runs": [
+    {
+      "arm": "uncorrected",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": 0.3,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "candidate_frames": 10,
+      "published_frames": 10,
+      "adc_scalar_trace_slots": 65282,
+      "dac_scalar_trace_slots": 65282,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        2.4424906541753444E-15,
+        4.4408920985006262E-16
+      ],
+      "body_delta_rad": 4.0081429657484041E-16,
+      "rate_mrad_s": [
+        null,
+        null
+      ],
+      "rate_delta_mrad_s": null
+    },
+    {
+      "arm": "corrected",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": 0.3,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "candidate_frames": 10,
+      "published_frames": 10,
+      "adc_scalar_trace_slots": 65282,
+      "dac_scalar_trace_slots": 65282,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        1.3322676295501878E-15,
+        6.6613381477509392E-16
+      ],
+      "body_delta_rad": 6.0122398596110238E-16,
+      "rate_mrad_s": [
+        null,
+        null
+      ],
+      "rate_delta_mrad_s": null
+    },
+    {
+      "arm": "unlocked",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": 0.3,
+      "ref_ok": false,
+      "reference_reason": "reference_unlocked",
+      "estimated_delay_s": [
+        null,
+        null
+      ],
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "candidate_frames": 10,
+      "published_frames": 0,
+      "adc_scalar_trace_slots": 65282,
+      "dac_scalar_trace_slots": 65282,
+      "code_mismatch": null,
+      "events_compared": false,
+      "events_match": false,
+      "angle_delta_rad": [
+        null,
+        null,
+        null
+      ],
+      "body_delta_rad": null,
+      "rate_mrad_s": [
+        null,
+        null
+      ],
+      "rate_delta_mrad_s": null
+    },
+    {
+      "arm": "corrected",
+      "bits": 12,
+      "offset_sixteenths": [
+        -1,
+        0
+      ],
+      "input_mrad_s": -0.3,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.1538804405779589E-8,
+        7.392967469567769E-11
+      ],
+      "seconds": 0.006,
+      "trace_decimation": 1,
+      "candidate_frames": 10,
+      "published_frames": 10,
+      "adc_scalar_trace_slots": 65282,
+      "dac_scalar_trace_slots": 65282,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        2.4424906541753444E-15,
+        4.4408920985006262E-16
+      ],
+      "body_delta_rad": 4.0081937877252394E-16,
+      "rate_mrad_s": [
+        null,
+        null
+      ],
+      "rate_delta_mrad_s": null
+    },
+    {
+      "arm": "corrected",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": -0.3,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "candidate_frames": 408,
+      "published_frames": 408,
+      "adc_scalar_trace_slots": 40802,
+      "dac_scalar_trace_slots": 40802,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        2.886579864025407E-15,
+        6.6613381477509392E-16
+      ],
+      "body_delta_rad": 6.0123076222468042E-16,
+      "rate_mrad_s": [
+        -0.59827815664463535,
+        -0.3474490505429686
+      ],
+      "rate_delta_mrad_s": 1.6645573808204972E-12
+    },
+    {
+      "arm": "corrected",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": 0,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "candidate_frames": 408,
+      "published_frames": 408,
+      "adc_scalar_trace_slots": 40802,
+      "dac_scalar_trace_slots": 40802,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        3.7747582837255322E-15,
+        6.6613381477509392E-16
+      ],
+      "body_delta_rad": 6.0154247034927E-16,
+      "rate_mrad_s": [
+        -0.3235957586404512,
+        -0.11744446177538036
+      ],
+      "rate_delta_mrad_s": 3.9143133179209144E-12
+    },
+    {
+      "arm": "corrected",
+      "bits": 16,
+      "offset_sixteenths": [
+        0,
+        8
+      ],
+      "input_mrad_s": 0.3,
+      "ref_ok": true,
+      "reference_reason": "valid",
+      "estimated_delay_s": [
+        -1.3552486288626848E-11,
+        9.1916685198103454E-8
+      ],
+      "seconds": 0.24,
+      "trace_decimation": 64,
+      "candidate_frames": 408,
+      "published_frames": 408,
+      "adc_scalar_trace_slots": 40802,
+      "dac_scalar_trace_slots": 40802,
+      "code_mismatch": 0,
+      "events_compared": true,
+      "events_match": true,
+      "angle_delta_rad": [
+        0,
+        3.7747582837255322E-15,
+        6.6613381477509392E-16
+      ],
+      "body_delta_rad": 6.0122398596110238E-16,
+      "rate_mrad_s": [
+        0.09962645288135609,
+        0.28306982889512111
+      ],
+      "rate_delta_mrad_s": 2.5743296383495817E-12
+    }
+  ],
+  "pair_16b_corrected": {
+    "gain": [
+      1.1631743492099857,
+      1.050864799063483
+    ],
+    "directions_pass": [
+      true,
+      true
+    ],
+    "both_absolute_pass": [
+      false,
+      true
+    ],
+    "pair_pass": [
+      false,
+      false
+    ],
+    "zero_pass": [
+      false,
+      true
+    ]
+  },
+  "windows_s": [
+    [
+      0.02,
+      0.06
+    ],
+    [
+      0.16,
+      0.24
+    ]
+  ]
+}

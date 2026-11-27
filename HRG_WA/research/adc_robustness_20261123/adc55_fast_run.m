@@ -7,6 +7,9 @@ N=round(c.duration/c.Ts)+1;
 nf=max(0,floor((N-1-c.validEnd-c.adcLatency)/c.frame)+1);
 assert(c.validEnd+c.adcLatency<c.frame && c.validStart>=c.senseStart);
 dither=c.p.adc_dither_lsb_rms*c.adcStep; noise=c.p.adc_noise_rms;
+% 仅量化后的解调可切换到已冻结的 ADC 相位校准，干净 C/V 仍保留物理孔径诊断。
+adcDetect=c.detect;
+if isfield(K,'adcDetect'),adcDetect=K.adcDetect;end
 if noise~=0 || dither~=0, assert(size(stream,1)>=N && size(stream,2)==4);end
 obs=zeros(nf,10);codes=struct(); if capture
     codes.adc=zeros(nf*c.n,2);codes.dac=zeros(nf*c.n,2);
@@ -31,7 +34,7 @@ for j=1:nf
     if capture
         ix=(j-1)*c.n+(1:c.n); codes.dac(ix,:)=u/c.dacStep;codes.adc(ix,:)=a/c.adcStep;
     end
-    iq=c.detect*(2/c.n)*reshape(a'*K.sense,[],1);
+    iq=adcDetect*(2/c.n)*reshape(a'*K.sense,[],1);
     cleanIQ=c.detect*(2/c.n)*reshape(clean(valid,:)'*K.sense,[],1);
     [az,usable,energy]=azimuth(iq,c);usable=usable&&~any(clip);
     [maz,mok]=azimuth(K.motion*s,c);[caz,cok]=azimuth(cleanIQ,c);
