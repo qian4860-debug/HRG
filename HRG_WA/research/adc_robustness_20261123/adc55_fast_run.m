@@ -1,15 +1,19 @@
-function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture)
+function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture,kernelIndex)
 % 帧内保持命令，分块计算每个物理采样后闭合原模型的AGC、正交控制及导航环。
 % stream 四列依次为 X/Y 单位 RMS 电压噪声、X/Y 单位 RMS 抖动。无扰动可传 []。
 % codes 使用 ADC 有效窗物理时序和 DAC 驱动窗时序，均为有符号码；仅对拍时分配。
+% 可选 kernelIndex 为每帧使用的机电矩阵编号。帧界切换外加角速率时保留物理、控制和导航状态。
 if nargin<4,capture=false;end
 N=round(c.duration/c.Ts)+1;
 nf=max(0,floor((N-1-c.validEnd-c.adcLatency)/c.frame)+1);
 assert(c.validEnd+c.adcLatency<c.frame && c.validStart>=c.senseStart);
 dither=c.p.adc_dither_lsb_rms*c.adcStep; noise=c.p.adc_noise_rms;
-% 仅量化后的解调可切换到已冻结的 ADC 相位校准，干净 C/V 仍保留物理孔径诊断。
-adcDetect=c.detect;
-if isfield(K,'adcDetect'),adcDetect=K.adcDetect;end
+bank=K;
+if nargin<5
+    assert(isscalar(bank)); kernelIndex=ones(nf,1);
+else
+    assert(numel(kernelIndex)==nf && all(ismember(kernelIndex(:),1:numel(bank))));
+end
 if noise~=0 || dither~=0, assert(size(stream,1)>=N && size(stream,2)==4);end
 obs=zeros(nf,10);codes=struct(); if capture
     codes.adc=zeros(nf*c.n,2);codes.dac=zeros(nf*c.n,2);
@@ -17,8 +21,14 @@ end
 adcClips=0;dacClips=0; maxv=0;minv=Inf;maxPos=-Inf;
 connected=c.senseStart+(0:c.validEnd-c.senseStart-1);
 valid=(c.validStart-c.senseStart+1):(c.validEnd-c.senseStart);
-x=c.x0;cmd=c.startCommand; seen=false; lost=false; ang=0; last=0;
+x=c.x0;cmd=c.startCommand; seen=false; lost=false; ang=0; last=0; lastIndex=0;
 for j=1:nf
+    if kernelIndex(j)~=lastIndex
+        lastIndex=kernelIndex(j); K=bank(lastIndex);
+        % 相位校准只作用于量化链。干净 C/V 使用原增益，换速时不重置噪声序列或累积角。
+        adcDetect=c.detect;
+        if isfield(K,'adcDetect'),adcDetect=K.adcDetect;end
+    end
     % 原模型本帧的采样延迟不穿越下次驱动窗，按来源采样时钟可消去空拍 FIFO。
     first=(j-1)*c.frame; raw=K.drive*reshape(cmd,2,2)';
     dacClips=dacClips+nnz(any(raw<c.dacMin | raw>c.dacMax,2));

@@ -1,0 +1,3136 @@
+{
+  "n_trajectories": 16,
+  "frames_per_trajectory": 3264,
+  "frames_per_plateau": 816,
+  "first_frame_time_ms": 0.515625,
+  "dt_ms": 0.5882352941176471,
+  "dwell_frames": 68,
+  "absolute_limit_mrad_s": 0.25,
+  "summary": {
+    "initial_zero": {
+      "80": {
+        "first_correct_direction_ms": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 104.633272,
+          "min": 91.10386,
+          "max": 128.162684
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 144.045037,
+          "min": 130.515625,
+          "max": 167.574449
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 104.633272,
+          "min": 91.10386,
+          "max": 128.162684
+        },
+        "frames": 13056,
+        "issued": 10896,
+        "withheld": 2160,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 723,
+        "failed_issued": 723,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.047452493880092046
+      },
+      "240": {
+        "first_correct_direction_ms": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 239.92739,
+          "min": 239.92739,
+          "max": 239.92739
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 279.339154,
+          "min": 279.339154,
+          "max": 279.339154
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 239.92739,
+          "min": 239.92739,
+          "max": 239.92739
+        },
+        "frames": 13056,
+        "issued": 6544,
+        "withheld": 6512,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 0,
+        "failed_issued": 0,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.04327553390940138
+      }
+    },
+    "start": {
+      "80": {
+        "first_correct_direction_ms": {
+          "n": 16,
+          "median": 4.92739,
+          "min": 0.515625,
+          "max": 10.515625
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 13.456801,
+          "min": 6.397978,
+          "max": 19.339154
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 56.692096,
+          "min": 45.809743,
+          "max": 67.574449
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 17.280331,
+          "min": 6.397978,
+          "max": 28.162684
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": 146,
+        "out_of_tolerance_issued": 426,
+        "failed_issued": 426,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.04069467993898948
+      },
+      "240": {
+        "first_correct_direction_ms": {
+          "n": 16,
+          "median": 14.633272,
+          "min": 0.515625,
+          "max": 39.339154
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 64.633272,
+          "min": 54.633272,
+          "max": 78.750919
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 104.045037,
+          "min": 94.045037,
+          "max": 118.162684
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 64.633272,
+          "min": 54.633272,
+          "max": 78.750919
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": 425,
+        "out_of_tolerance_issued": 1787,
+        "failed_issued": 1787,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.008381511968208473
+      }
+    },
+    "reverse": {
+      "80": {
+        "first_correct_direction_ms": {
+          "n": 16,
+          "median": 39.92739,
+          "min": 34.045037,
+          "max": 45.221507
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 43.456801,
+          "min": 42.280331,
+          "max": 48.162684
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 84.339154,
+          "min": 81.692096,
+          "max": 87.574449
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 44.92739,
+          "min": 42.280331,
+          "max": 48.162684
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": 1074,
+        "out_of_tolerance_issued": 1188,
+        "failed_issued": 1188,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.049902234365150094
+      },
+      "240": {
+        "first_correct_direction_ms": {
+          "n": 16,
+          "median": 119.633272,
+          "min": 115.809743,
+          "max": 125.221507
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 132.868566,
+          "min": 128.750919,
+          "max": 138.162684
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 172.28033,
+          "min": 168.162684,
+          "max": 177.574449
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 132.868566,
+          "min": 128.750919,
+          "max": 138.162684
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": 3257,
+        "out_of_tolerance_issued": 3614,
+        "failed_issued": 3614,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.012258001695148358
+      }
+    },
+    "stop": {
+      "80": {
+        "first_correct_direction_ms": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 17.574449,
+          "min": 0.515625,
+          "max": 34.045037
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 67.574449,
+          "min": 56.397978,
+          "max": 79.339154
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 28.162683,
+          "min": 16.986213,
+          "max": 39.92739
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 544,
+        "failed_issued": 544,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.040328990789618435
+      },
+      "240": {
+        "first_correct_direction_ms": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "first_pass_ms": {
+          "n": 16,
+          "median": 65.221507,
+          "min": 51.10386,
+          "max": 79.92739
+        },
+        "first_dwell_confirm_ms": {
+          "n": 16,
+          "median": 104.633272,
+          "min": 91.692096,
+          "max": 119.339154
+        },
+        "final_sustained_entry_ms": {
+          "n": 16,
+          "median": 65.221507,
+          "min": 52.280331,
+          "max": 79.92739
+        },
+        "frames": 13056,
+        "issued": 13056,
+        "withheld": 0,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 1758,
+        "failed_issued": 1758,
+        "last240ms_failed": 0,
+        "last240ms_issued": 6528,
+        "failed_after_first_confirm": 0,
+        "trajectories": 16,
+        "last240ms_pooled_error_rms_mrad_s": 0.008639770525173595
+      }
+    }
+  },
+  "median_is_over_trajectories_with_measurement": true,
+  "pooled_input_valid_frames": 52224,
+  "adc_clip_ticks": 0,
+  "dac_clip_ticks": 0,
+  "fast_min_adc_margin_V": 0.36855265313263197,
+  "independent_fit_max_delta_mrad_s": 4.718447854656915e-15,
+  "native_quality_gate_test": {
+    "fixture_frames": 2600,
+    "withdrawn_columns": [
+      7,
+      8,
+      10
+    ],
+    "invalid_frame_indices": [
+      500,
+      1020,
+      1540
+    ],
+    "timestamp_gap_index": 2060,
+    "window_frames": [
+      136,
+      408
+    ],
+    "initial_ready_indices": [
+      136,
+      408
+    ],
+    "invalid_recovery_frame_indices": [
+      [
+        636,
+        908
+      ],
+      [
+        1156,
+        1428
+      ],
+      [
+        1676,
+        1948
+      ]
+    ],
+    "gap_recovery_frame_indices": [
+      2195,
+      2467
+    ],
+    "reference_rate_mrad_s": 0.3,
+    "native_matlab_max_delta_mrad_s": 7.271960811294775e-15
+  },
+  "ideal_positive_first": {
+    "initial_zero": {
+      "80": {
+        "frames": 816,
+        "issued": 681,
+        "withheld": 135,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 0,
+        "failed_issued": 0,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 0.0,
+        "first_correct_direction_ms": null,
+        "first_pass_ms": 79.92739,
+        "first_dwell_confirm_ms": 119.339154,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 79.92739
+      },
+      "240": {
+        "frames": 816,
+        "issued": 409,
+        "withheld": 407,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 0,
+        "failed_issued": 0,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 0.0,
+        "first_correct_direction_ms": null,
+        "first_pass_ms": 239.92739,
+        "first_dwell_confirm_ms": 279.339154,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 239.92739
+      }
+    },
+    "start": {
+      "80": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": 0,
+        "out_of_tolerance_issued": 34,
+        "failed_issued": 34,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 3.465689751430822e-16,
+        "first_correct_direction_ms": 0.515625,
+        "first_pass_ms": 20.515625,
+        "first_dwell_confirm_ms": 59.92739,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 20.515625
+      },
+      "240": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": 0,
+        "out_of_tolerance_issued": 105,
+        "failed_issued": 105,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 1.3038808295142512e-16,
+        "first_correct_direction_ms": 0.515625,
+        "first_pass_ms": 62.280331,
+        "first_dwell_confirm_ms": 101.692096,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 62.280331
+      }
+    },
+    "reverse": {
+      "80": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": 67,
+        "out_of_tolerance_issued": 75,
+        "failed_issued": 75,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 2.442509207297136e-16,
+        "first_correct_direction_ms": 39.92739,
+        "first_pass_ms": 44.633272,
+        "first_dwell_confirm_ms": 84.045037,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 44.633272
+      },
+      "240": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": 203,
+        "out_of_tolerance_issued": 226,
+        "failed_issued": 226,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 2.165513933901536e-16,
+        "first_correct_direction_ms": 119.92739,
+        "first_pass_ms": 133.456801,
+        "first_dwell_confirm_ms": 172.868566,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 133.456801
+      }
+    },
+    "stop": {
+      "80": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 34,
+        "failed_issued": 34,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 9.874981430394534e-17,
+        "first_correct_direction_ms": null,
+        "first_pass_ms": 20.515625,
+        "first_dwell_confirm_ms": 59.92739,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 20.515625
+      },
+      "240": {
+        "frames": 816,
+        "issued": 816,
+        "withheld": 0,
+        "wrong_sign_issued": null,
+        "out_of_tolerance_issued": 105,
+        "failed_issued": 105,
+        "last240ms_failed": 0,
+        "last240ms_issued": 408,
+        "last240ms_error_rms_mrad_s": 3.893879379347567e-17,
+        "first_correct_direction_ms": null,
+        "first_pass_ms": 62.280331,
+        "first_dwell_confirm_ms": 101.692096,
+        "failed_after_first_confirm": 0,
+        "final_sustained_entry_ms": 62.280331
+      }
+    }
+  },
+  "native": {
+    "score": {
+      "initial_zero": {
+        "80": {
+          "frames": 816,
+          "issued": 681,
+          "withheld": 135,
+          "wrong_sign_issued": null,
+          "out_of_tolerance_issued": 41,
+          "failed_issued": 41,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.04636888068895354,
+          "first_correct_direction_ms": null,
+          "first_pass_ms": 104.045037,
+          "first_dwell_confirm_ms": 143.456801,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 104.045037
+        },
+        "240": {
+          "frames": 816,
+          "issued": 409,
+          "withheld": 407,
+          "wrong_sign_issued": null,
+          "out_of_tolerance_issued": 0,
+          "failed_issued": 0,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.04549862049978027,
+          "first_correct_direction_ms": null,
+          "first_pass_ms": 239.92739,
+          "first_dwell_confirm_ms": 279.339154,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 239.92739
+        }
+      },
+      "start": {
+        "80": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": 16,
+          "out_of_tolerance_issued": 22,
+          "failed_issued": 22,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.056641584658970096,
+          "first_correct_direction_ms": 9.92739,
+          "first_pass_ms": 13.456801,
+          "first_dwell_confirm_ms": 52.868566,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 13.456801
+        },
+        "240": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": 42,
+          "out_of_tolerance_issued": 108,
+          "failed_issued": 108,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.007886331478050953,
+          "first_correct_direction_ms": 25.221507,
+          "first_pass_ms": 64.045037,
+          "first_dwell_confirm_ms": 103.456801,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 64.045037
+        }
+      },
+      "reverse": {
+        "80": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": 76,
+          "out_of_tolerance_issued": 81,
+          "failed_issued": 81,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.052011910333739156,
+          "first_correct_direction_ms": 45.221507,
+          "first_pass_ms": 48.162684,
+          "first_dwell_confirm_ms": 87.574449,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 48.162684
+        },
+        "240": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": 206,
+          "out_of_tolerance_issued": 229,
+          "failed_issued": 229,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.010922450796527178,
+          "first_correct_direction_ms": 121.692096,
+          "first_pass_ms": 135.221507,
+          "first_dwell_confirm_ms": 174.633272,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 135.221507
+        }
+      },
+      "stop": {
+        "80": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": null,
+          "out_of_tolerance_issued": 28,
+          "failed_issued": 28,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.042417827579403475,
+          "first_correct_direction_ms": null,
+          "first_pass_ms": 16.986213,
+          "first_dwell_confirm_ms": 56.397978,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 16.986213
+        },
+        "240": {
+          "frames": 816,
+          "issued": 816,
+          "withheld": 0,
+          "wrong_sign_issued": null,
+          "out_of_tolerance_issued": 102,
+          "failed_issued": 102,
+          "last240ms_failed": 0,
+          "last240ms_issued": 408,
+          "last240ms_error_rms_mrad_s": 0.009989208261883284,
+          "first_correct_direction_ms": null,
+          "first_pass_ms": 60.515625,
+          "first_dwell_confirm_ms": 99.92739,
+          "failed_after_first_confirm": 0,
+          "final_sustained_entry_ms": 60.515625
+        }
+      }
+    },
+    "fast_decisions_equal": true,
+    "actual_switches_s": [
+      0.48000000000000004,
+      0.9600000000000001,
+      1.4400000000000002
+    ],
+    "physical_ticks": 10444801.0,
+    "fast_angle_max_delta_rad": 1.212138028838794e-15,
+    "fast_rate_max_delta_mrad_s": [
+      8.325978795298283e-12,
+      1.734584698098729e-12
+    ],
+    "independent_fit_delta_mrad_s": 4.496403249731884e-15
+  },
+  "trajectories": [
+    {
+      "rep": 1,
+      "polarity": 1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        876127,
+        1307059.0,
+        2871271.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 41,
+            "failed_issued": 41,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04554790371281157,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 104.045037,
+            "first_dwell_confirm_ms": 143.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 104.045037
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04520656145135499,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 16,
+            "out_of_tolerance_issued": 22,
+            "failed_issued": 22,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05719880965790863,
+            "first_correct_direction_ms": 9.92739,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 52.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 13.456801
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 42,
+            "out_of_tolerance_issued": 107,
+            "failed_issued": 107,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008323354503659392,
+            "first_correct_direction_ms": 25.221507,
+            "first_pass_ms": 63.456801,
+            "first_dwell_confirm_ms": 102.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 63.456801
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 76,
+            "out_of_tolerance_issued": 81,
+            "failed_issued": 81,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05265836097172449,
+            "first_correct_direction_ms": 45.221507,
+            "first_pass_ms": 48.162684,
+            "first_dwell_confirm_ms": 87.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 48.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 207,
+            "out_of_tolerance_issued": 229,
+            "failed_issued": 229,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.011173817388379245,
+            "first_correct_direction_ms": 122.280331,
+            "first_pass_ms": 135.221507,
+            "first_dwell_confirm_ms": 174.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 135.221507
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 28,
+            "failed_issued": 28,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04189223802150638,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 16.986213,
+            "first_dwell_confirm_ms": 56.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 16.986213
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 102,
+            "failed_issued": 102,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.009922955690287241,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 60.515625,
+            "first_dwell_confirm_ms": 99.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 60.515625
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": 1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        876127,
+        1307059.0,
+        2871271.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 41,
+            "failed_issued": 41,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0463688806895461,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 104.045037,
+            "first_dwell_confirm_ms": 143.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 104.045037
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0454986204998667,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 16,
+            "out_of_tolerance_issued": 22,
+            "failed_issued": 22,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.056641584659893884,
+            "first_correct_direction_ms": 9.92739,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 52.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 13.456801
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 42,
+            "out_of_tolerance_issued": 108,
+            "failed_issued": 108,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007886331478014853,
+            "first_correct_direction_ms": 25.221507,
+            "first_pass_ms": 64.045037,
+            "first_dwell_confirm_ms": 103.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 64.045037
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 76,
+            "out_of_tolerance_issued": 81,
+            "failed_issued": 81,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05201191033353099,
+            "first_correct_direction_ms": 45.221507,
+            "first_pass_ms": 48.162684,
+            "first_dwell_confirm_ms": 87.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 48.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 206,
+            "out_of_tolerance_issued": 229,
+            "failed_issued": 229,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.010922450796553265,
+            "first_correct_direction_ms": 121.692096,
+            "first_pass_ms": 135.221507,
+            "first_dwell_confirm_ms": 174.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 135.221507
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 28,
+            "failed_issued": 28,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04241782757931575,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 16.986213,
+            "first_dwell_confirm_ms": 56.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 16.986213
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 102,
+            "failed_issued": 102,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.00998920826191221,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 60.515625,
+            "first_dwell_confirm_ms": 99.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 60.515625
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": 1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        876127,
+        1307059.0,
+        2871271.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 32,
+            "failed_issued": 32,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04869244404195859,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 98.750919,
+            "first_dwell_confirm_ms": 138.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 98.750919
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04543303707656782,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 17,
+            "out_of_tolerance_issued": 26,
+            "failed_issued": 26,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.052709198208914294,
+            "first_correct_direction_ms": 10.515625,
+            "first_pass_ms": 15.809743,
+            "first_dwell_confirm_ms": 55.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 15.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 26,
+            "out_of_tolerance_issued": 102,
+            "failed_issued": 102,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0040781841508154395,
+            "first_correct_direction_ms": 15.809743,
+            "first_pass_ms": 60.515625,
+            "first_dwell_confirm_ms": 99.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 60.515625
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 74,
+            "out_of_tolerance_issued": 77,
+            "failed_issued": 77,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04453166308910389,
+            "first_correct_direction_ms": 44.045037,
+            "first_pass_ms": 45.809743,
+            "first_dwell_confirm_ms": 85.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 45.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 196,
+            "out_of_tolerance_issued": 218,
+            "failed_issued": 218,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.009880101559069947,
+            "first_correct_direction_ms": 115.809743,
+            "first_pass_ms": 128.750919,
+            "first_dwell_confirm_ms": 168.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 128.750919
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 29,
+            "failed_issued": 29,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03927118388408695,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 17.574449,
+            "first_dwell_confirm_ms": 56.986213,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 17.574449
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 117,
+            "failed_issued": 117,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.006964310997075793,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 69.339154,
+            "first_dwell_confirm_ms": 108.750919,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 69.339154
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": 1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        876127,
+        1307059.0,
+        2871271.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 32,
+            "failed_issued": 32,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04909818344644445,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 98.750919,
+            "first_dwell_confirm_ms": 138.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 98.750919
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04547869760518254,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 17,
+            "out_of_tolerance_issued": 25,
+            "failed_issued": 25,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.052904881134608374,
+            "first_correct_direction_ms": 10.515625,
+            "first_pass_ms": 14.633272,
+            "first_dwell_confirm_ms": 55.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 15.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 22,
+            "out_of_tolerance_issued": 102,
+            "failed_issued": 102,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.004058759907669077,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 60.515625,
+            "first_dwell_confirm_ms": 99.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 60.515625
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 73,
+            "out_of_tolerance_issued": 77,
+            "failed_issued": 77,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.045203721227673715,
+            "first_correct_direction_ms": 43.456801,
+            "first_pass_ms": 45.809743,
+            "first_dwell_confirm_ms": 85.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 45.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 196,
+            "out_of_tolerance_issued": 218,
+            "failed_issued": 218,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.010294191305190907,
+            "first_correct_direction_ms": 115.809743,
+            "first_pass_ms": 128.750919,
+            "first_dwell_confirm_ms": 168.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 128.750919
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 29,
+            "failed_issued": 29,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.039613255426581194,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 17.574449,
+            "first_dwell_confirm_ms": 56.986213,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 17.574449
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 118,
+            "failed_issued": 118,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007063186154163704,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 69.339154,
+            "first_dwell_confirm_ms": 109.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 70.515625
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": -1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        923179,
+        1521731.0,
+        3373913.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 82,
+            "failed_issued": 82,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.06850822840711547,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 128.162684,
+            "first_dwell_confirm_ms": 167.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 128.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0498452051143627,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 5,
+            "out_of_tolerance_issued": 33,
+            "failed_issued": 33,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03383005003173387,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 67.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 28.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 0,
+            "out_of_tolerance_issued": 110,
+            "failed_issued": 110,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007273745042610467,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 65.221507,
+            "first_dwell_confirm_ms": 104.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 65.221507
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.043758723360136226,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 199,
+            "out_of_tolerance_issued": 222,
+            "failed_issued": 222,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01748389450943639,
+            "first_correct_direction_ms": 117.574449,
+            "first_pass_ms": 131.10386,
+            "first_dwell_confirm_ms": 170.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.10386
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 15,
+            "failed_issued": 15,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.036775134688939726,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 0.515625,
+            "first_dwell_confirm_ms": 79.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 39.92739
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 103,
+            "failed_issued": 103,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008074891240252189,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 61.10386,
+            "first_dwell_confirm_ms": 100.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 61.10386
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": -1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        923179,
+        1521731.0,
+        3373913.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 82,
+            "failed_issued": 82,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.06713819438748271,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 128.162684,
+            "first_dwell_confirm_ms": 167.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 128.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05000393081150183,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 5,
+            "out_of_tolerance_issued": 33,
+            "failed_issued": 33,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.034074459543796815,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 67.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 28.162684
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 0,
+            "out_of_tolerance_issued": 110,
+            "failed_issued": 110,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007555432187988844,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 65.221507,
+            "first_dwell_confirm_ms": 104.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 65.221507
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04283442622129347,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 199,
+            "out_of_tolerance_issued": 222,
+            "failed_issued": 222,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01712335602910989,
+            "first_correct_direction_ms": 117.574449,
+            "first_pass_ms": 131.10386,
+            "first_dwell_confirm_ms": 170.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.10386
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 13,
+            "failed_issued": 13,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03756220628226655,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 0.515625,
+            "first_dwell_confirm_ms": 79.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 39.92739
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 102,
+            "failed_issued": 102,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008345242607625298,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 60.515625,
+            "first_dwell_confirm_ms": 99.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 60.515625
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": -1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        923179,
+        1521731.0,
+        3373913.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 73,
+            "failed_issued": 73,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.06889355532652683,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 122.868566,
+            "first_dwell_confirm_ms": 162.280331,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 122.868566
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04480301392169708,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 8,
+            "out_of_tolerance_issued": 22,
+            "failed_issued": 22,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03486308969157775,
+            "first_correct_direction_ms": 4.633272,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 52.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 13.456801
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 26,
+            "out_of_tolerance_issued": 130,
+            "failed_issued": 130,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01096664670963689,
+            "first_correct_direction_ms": 14.633272,
+            "first_pass_ms": 76.986213,
+            "first_dwell_confirm_ms": 116.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 76.986213
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.041838929071588586,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 212,
+            "out_of_tolerance_issued": 232,
+            "failed_issued": 232,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007174579258146059,
+            "first_correct_direction_ms": 125.221507,
+            "first_pass_ms": 136.986213,
+            "first_dwell_confirm_ms": 176.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 136.986213
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 17,
+            "failed_issued": 17,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.038280073533786686,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 0.515625,
+            "first_dwell_confirm_ms": 79.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 39.92739
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 87,
+            "failed_issued": 87,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.012462529958062504,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 51.10386,
+            "first_dwell_confirm_ms": 91.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 52.280331
+          }
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "polarity": -1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        923179,
+        1521731.0,
+        3373913.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 73,
+            "failed_issued": 73,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.06895688224507103,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 122.868566,
+            "first_dwell_confirm_ms": 162.280331,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 122.868566
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0451883579388653,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 8,
+            "out_of_tolerance_issued": 22,
+            "failed_issued": 22,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03451632467533392,
+            "first_correct_direction_ms": 4.633272,
+            "first_pass_ms": 13.456801,
+            "first_dwell_confirm_ms": 52.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 13.456801
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 26,
+            "out_of_tolerance_issued": 130,
+            "failed_issued": 130,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.010790634077132048,
+            "first_correct_direction_ms": 14.633272,
+            "first_pass_ms": 76.986213,
+            "first_dwell_confirm_ms": 116.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 76.986213
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04177314407171686,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 212,
+            "out_of_tolerance_issued": 232,
+            "failed_issued": 232,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007187871768724394,
+            "first_correct_direction_ms": 125.221507,
+            "first_pass_ms": 136.986213,
+            "first_dwell_confirm_ms": 176.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 136.986213
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 14,
+            "failed_issued": 14,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03760776318214171,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 0.515625,
+            "first_dwell_confirm_ms": 79.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 39.92739
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 87,
+            "failed_issued": 87,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01186383747809188,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 51.10386,
+            "first_dwell_confirm_ms": 91.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 52.280331
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": 1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        1146221.0,
+        1744819.0,
+        4157317.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 45,
+            "failed_issued": 45,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.036286012386964245,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 106.397978,
+            "first_dwell_confirm_ms": 145.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 106.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04675858659325705,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 7,
+            "out_of_tolerance_issued": 37,
+            "failed_issued": 37,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.036412349875972666,
+            "first_correct_direction_ms": 4.633272,
+            "first_pass_ms": 8.162684,
+            "first_dwell_confirm_ms": 66.986213,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 27.574449
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 49,
+            "out_of_tolerance_issued": 105,
+            "failed_issued": 105,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007480457433105811,
+            "first_correct_direction_ms": 23.456801,
+            "first_pass_ms": 62.280331,
+            "first_dwell_confirm_ms": 101.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 62.280331
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 73,
+            "failed_issued": 73,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.062369362872244295,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 43.456801,
+            "first_dwell_confirm_ms": 82.868566,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 43.456801
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 205,
+            "out_of_tolerance_issued": 227,
+            "failed_issued": 227,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01303223578379824,
+            "first_correct_direction_ms": 121.10386,
+            "first_pass_ms": 134.045037,
+            "first_dwell_confirm_ms": 173.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 134.045037
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 58,
+            "failed_issued": 58,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03870095720402758,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 34.045037,
+            "first_dwell_confirm_ms": 74.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 35.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 118,
+            "failed_issued": 118,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.006849031981684557,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 69.92739,
+            "first_dwell_confirm_ms": 109.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 69.92739
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": 1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        1146221.0,
+        1744819.0,
+        4157317.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 45,
+            "failed_issued": 45,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03666412307059299,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 106.397978,
+            "first_dwell_confirm_ms": 145.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 106.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04636884939287122,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 7,
+            "out_of_tolerance_issued": 38,
+            "failed_issued": 38,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0357503267143355,
+            "first_correct_direction_ms": 4.633272,
+            "first_pass_ms": 9.92739,
+            "first_dwell_confirm_ms": 66.986213,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 27.574449
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 49,
+            "out_of_tolerance_issued": 104,
+            "failed_issued": 104,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007982816003664524,
+            "first_correct_direction_ms": 23.456801,
+            "first_pass_ms": 61.692096,
+            "first_dwell_confirm_ms": 101.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 61.692096
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 74,
+            "failed_issued": 74,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.06267353822951169,
+            "first_correct_direction_ms": 39.92739,
+            "first_pass_ms": 44.045037,
+            "first_dwell_confirm_ms": 83.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 44.045037
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 204,
+            "out_of_tolerance_issued": 227,
+            "failed_issued": 227,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.012969023027858476,
+            "first_correct_direction_ms": 120.515625,
+            "first_pass_ms": 134.045037,
+            "first_dwell_confirm_ms": 173.456801,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 134.045037
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 58,
+            "failed_issued": 58,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03788918550842533,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 34.045037,
+            "first_dwell_confirm_ms": 74.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 35.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 118,
+            "failed_issued": 118,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007211754559983746,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 69.92739,
+            "first_dwell_confirm_ms": 109.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 69.92739
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": 1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        1146221.0,
+        1744819.0,
+        4157317.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 43,
+            "failed_issued": 43,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03291105138008813,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 105.221507,
+            "first_dwell_confirm_ms": 144.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 105.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.040715578371650414,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 1,
+            "out_of_tolerance_issued": 10,
+            "failed_issued": 10,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04202111860150438,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 6.397978,
+            "first_dwell_confirm_ms": 45.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 6.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 0,
+            "out_of_tolerance_issued": 92,
+            "failed_issued": 92,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.006868733713804814,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 54.633272,
+            "first_dwell_confirm_ms": 94.045037,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 54.633272
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 61,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05108616341877082,
+            "first_correct_direction_ms": 34.045037,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 201,
+            "out_of_tolerance_issued": 222,
+            "failed_issued": 222,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.007311052787697691,
+            "first_correct_direction_ms": 118.750919,
+            "first_pass_ms": 131.10386,
+            "first_dwell_confirm_ms": 170.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.10386
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 58,
+            "failed_issued": 58,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.031878140806613164,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 34.045037,
+            "first_dwell_confirm_ms": 74.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 35.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 135,
+            "failed_issued": 135,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.00676744730583271,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 79.92739,
+            "first_dwell_confirm_ms": 119.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 79.92739
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": 1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        1146221.0,
+        1744819.0,
+        4157317.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 43,
+            "failed_issued": 43,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.032696620934842234,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 105.221507,
+            "first_dwell_confirm_ms": 144.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 105.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04051432776405571,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 2,
+            "out_of_tolerance_issued": 10,
+            "failed_issued": 10,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.041579966283109775,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 6.397978,
+            "first_dwell_confirm_ms": 45.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 6.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 0,
+            "out_of_tolerance_issued": 92,
+            "failed_issued": 92,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.006818587354324986,
+            "first_correct_direction_ms": 0.515625,
+            "first_pass_ms": 54.633272,
+            "first_dwell_confirm_ms": 94.045037,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 54.633272
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 63,
+            "out_of_tolerance_issued": 71,
+            "failed_issued": 71,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0510646291502033,
+            "first_correct_direction_ms": 37.574449,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 81.692096,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 42.280331
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 201,
+            "out_of_tolerance_issued": 222,
+            "failed_issued": 222,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.006828924621327179,
+            "first_correct_direction_ms": 118.750919,
+            "first_pass_ms": 131.10386,
+            "first_dwell_confirm_ms": 170.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.10386
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 58,
+            "failed_issued": 58,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03232321748927191,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 34.045037,
+            "first_dwell_confirm_ms": 74.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 35.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 135,
+            "failed_issued": 135,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.0067975886414768875,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 79.92739,
+            "first_dwell_confirm_ms": 119.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 79.92739
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": -1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        1371353.0,
+        2011967.0,
+        4501783.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 26,
+            "failed_issued": 26,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.028609167310338773,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 95.221507,
+            "first_dwell_confirm_ms": 134.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 95.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03800632217528213,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 8,
+            "out_of_tolerance_issued": 32,
+            "failed_issued": 32,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.027503478505757316,
+            "first_correct_direction_ms": 5.221507,
+            "first_pass_ms": 15.221507,
+            "first_dwell_confirm_ms": 59.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 20.515625
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 4,
+            "out_of_tolerance_issued": 116,
+            "failed_issued": 116,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.010981789359270473,
+            "first_correct_direction_ms": 1.10386,
+            "first_pass_ms": 68.750919,
+            "first_dwell_confirm_ms": 108.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 68.750919
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 61,
+            "out_of_tolerance_issued": 76,
+            "failed_issued": 76,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05096650007196043,
+            "first_correct_direction_ms": 34.633272,
+            "first_pass_ms": 43.456801,
+            "first_dwell_confirm_ms": 85.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 46.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 201,
+            "out_of_tolerance_issued": 223,
+            "failed_issued": 223,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.013622995319492586,
+            "first_correct_direction_ms": 118.750919,
+            "first_pass_ms": 131.692096,
+            "first_dwell_confirm_ms": 171.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.692096
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 35,
+            "failed_issued": 35,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04580817535393282,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 21.10386,
+            "first_dwell_confirm_ms": 60.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 21.10386
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 121,
+            "failed_issued": 121,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008473053863115665,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 71.692096,
+            "first_dwell_confirm_ms": 111.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 71.692096
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": -1,
+      "beta_deg": 39.375,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        1371353.0,
+        2011967.0,
+        4501783.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 26,
+            "failed_issued": 26,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.02769693638843611,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 95.221507,
+            "first_dwell_confirm_ms": 134.633272,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 95.221507
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.037727208061385666,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 8,
+            "out_of_tolerance_issued": 33,
+            "failed_issued": 33,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.027154166906043758,
+            "first_correct_direction_ms": 5.221507,
+            "first_pass_ms": 19.339154,
+            "first_dwell_confirm_ms": 59.92739,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 20.515625
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 4,
+            "out_of_tolerance_issued": 115,
+            "failed_issued": 115,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.01118646707668358,
+            "first_correct_direction_ms": 1.10386,
+            "first_pass_ms": 68.162684,
+            "first_dwell_confirm_ms": 107.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 68.162684
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 61,
+            "out_of_tolerance_issued": 76,
+            "failed_issued": 76,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.05182086220914974,
+            "first_correct_direction_ms": 34.633272,
+            "first_pass_ms": 43.456801,
+            "first_dwell_confirm_ms": 85.809743,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 46.397978
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 200,
+            "out_of_tolerance_issued": 223,
+            "failed_issued": 223,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.013546241680372568,
+            "first_correct_direction_ms": 118.162684,
+            "first_pass_ms": 131.692096,
+            "first_dwell_confirm_ms": 171.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 131.692096
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 35,
+            "failed_issued": 35,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04600440159085029,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 21.10386,
+            "first_dwell_confirm_ms": 60.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 21.10386
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 121,
+            "failed_issued": 121,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.00835402901055749,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 71.692096,
+            "first_dwell_confirm_ms": 111.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 71.692096
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": -1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        0
+      ],
+      "seeds": [
+        1371353.0,
+        2011967.0,
+        4501783.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 19,
+            "failed_issued": 19,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.031016322826219033,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 91.10386,
+            "first_dwell_confirm_ms": 130.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 91.10386
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.033091088700936,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 11,
+            "out_of_tolerance_issued": 31,
+            "failed_issued": 31,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03252895097231765,
+            "first_correct_direction_ms": 5.809743,
+            "first_pass_ms": 18.750919,
+            "first_dwell_confirm_ms": 58.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 18.750919
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 68,
+            "out_of_tolerance_issued": 133,
+            "failed_issued": 133,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008596698337984196,
+            "first_correct_direction_ms": 39.339154,
+            "first_pass_ms": 78.750919,
+            "first_dwell_confirm_ms": 118.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 78.750919
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 64,
+            "out_of_tolerance_issued": 74,
+            "failed_issued": 74,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04898428437175243,
+            "first_correct_direction_ms": 35.221507,
+            "first_pass_ms": 43.456801,
+            "first_dwell_confirm_ms": 85.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 45.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 209,
+            "out_of_tolerance_issued": 234,
+            "failed_issued": 234,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.014919564917962237,
+            "first_correct_direction_ms": 123.456801,
+            "first_pass_ms": 138.162684,
+            "first_dwell_confirm_ms": 177.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 138.162684
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 35,
+            "failed_issued": 35,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04718361982299478,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 21.10386,
+            "first_dwell_confirm_ms": 60.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 21.10386
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 96,
+            "failed_issued": 96,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008073863549973703,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 56.986213,
+            "first_dwell_confirm_ms": 96.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 56.986213
+          }
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "polarity": -1,
+      "beta_deg": 50.625,
+      "offset_16": [
+        0,
+        8
+      ],
+      "seeds": [
+        1371353.0,
+        2011967.0,
+        4501783.0
+      ],
+      "input_valid_frames": 3264,
+      "adc_clip_ticks": 0,
+      "dac_clip_ticks": 0,
+      "score": {
+        "initial_zero": {
+          "80": {
+            "frames": 816,
+            "issued": 681,
+            "withheld": 135,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 20,
+            "failed_issued": 20,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03095985164319752,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 91.692096,
+            "first_dwell_confirm_ms": 131.10386,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 91.692096
+          },
+          "240": {
+            "frames": 816,
+            "issued": 409,
+            "withheld": 407,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 0,
+            "failed_issued": 0,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.03294595556780081,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 239.92739,
+            "first_dwell_confirm_ms": 279.339154,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 239.92739
+          }
+        },
+        "start": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 10,
+            "out_of_tolerance_issued": 30,
+            "failed_issued": 30,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.032815606384863874,
+            "first_correct_direction_ms": 5.809743,
+            "first_pass_ms": 15.809743,
+            "first_dwell_confirm_ms": 58.162684,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 18.750919
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 67,
+            "out_of_tolerance_issued": 131,
+            "failed_issued": 131,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008928945666091696,
+            "first_correct_direction_ms": 39.339154,
+            "first_pass_ms": 76.986213,
+            "first_dwell_confirm_ms": 117.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 78.162684
+          }
+        },
+        "reverse": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 63,
+            "out_of_tolerance_issued": 73,
+            "failed_issued": 73,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.048747173541312604,
+            "first_correct_direction_ms": 35.221507,
+            "first_pass_ms": 42.280331,
+            "first_dwell_confirm_ms": 85.221507,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 45.809743
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": 209,
+            "out_of_tolerance_issued": 234,
+            "failed_issued": 234,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.014985335811846492,
+            "first_correct_direction_ms": 123.456801,
+            "first_pass_ms": 138.162684,
+            "first_dwell_confirm_ms": 177.574449,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 138.162684
+          }
+        },
+        "stop": {
+          "80": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 34,
+            "failed_issued": 34,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.04773558455037061,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 12.868566,
+            "first_dwell_confirm_ms": 60.515625,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 21.10386
+          },
+          "240": {
+            "frames": 816,
+            "issued": 816,
+            "withheld": 0,
+            "wrong_sign_issued": null,
+            "out_of_tolerance_issued": 96,
+            "failed_issued": 96,
+            "last240ms_failed": 0,
+            "last240ms_issued": 408,
+            "last240ms_error_rms_mrad_s": 0.008311705614317317,
+            "first_correct_direction_ms": null,
+            "first_pass_ms": 56.986213,
+            "first_dwell_confirm_ms": 96.397978,
+            "failed_after_first_confirm": 0,
+            "final_sustained_entry_ms": 56.986213
+          }
+        }
+      }
+    }
+  ]
+}
