@@ -1,0 +1,24 @@
+{
+  "revision": "2026-11-29.1",
+  "source_commit_59": "430e5f00339f3f117f6e12970fa3bde5851a087a",
+  "rate_amplitude_mrad_s": 0.3, "low_amplitude_mrad_s": 0.03,
+  "speed_increment_mrad_s": 0.006, "rate_grid_radius": 50,
+  "frame_rate_Hz": 1700, "frames": 2880, "window_frames": [136,408],
+  "neutral_mrad_s": 0.05, "absolute_limit_mrad_s": 0.25, "dwell_frames": 68,
+  "angles_deg": [36.5625,53.4375], "offset_16": [[0,0],[0,8]], "repeats": 2,
+  "families": ["step","ramp","low_step","zero"],
+  "seeds_base": [6100577,7108759,8103541], "seeds_stride": [7243,9787,13127],
+  "event_base_frames_0": [630,1380,2130], "event_stride_frames": [37,71,53],
+  "event_modulus_frames": [139,163,157], "reverse_horizon_frames": 408, "plateau_settle_frames": 408,
+  "zero_only_skip_frames": 816, "coverage_screen": 0.95,
+  "policies": ["short80","long240","agree","agree_or_quiet"],
+  "definitions": {
+    "design": "two repeats of step+/-, ramp+/-, low_step+/-, zero; k=1..14 in this order. Angles and offsets reuse matched histories; four combinations per k.",
+    "clock": "event starts are zero-based physical frame indices, base + (k*stride modulo modulus). Rate is held within each frame. A ramp moves one grid step toward target per frame, starting at the event.",
+    "policy": "agree emits unaltered long rate when both windows are ready and have equal sign, including two exact zeros. agree_or_quiet additionally permits both magnitudes <= neutral; neither gate forces a zero or holds stale data.",
+    "truth_isolation": "gates receive two causal rate estimates and their ready flags only. Labels, physical event schedule and truth enter offline scorer separately.",
+    "reversal": "Each of the first 408 frames starting at the first physically opposite-sign grid level is an opportunity. Report wrong issued, abstained, covered and correct among all opportunities. Recovery requires 68 consecutive direction-correct, error-limited published frames before stopping.",
+    "retention": "Score each settled nonzero plateau after 408 frames at the final physical level. Compare correct-sign issued per opportunity. In static zero use all frames after frame 815. Also count otherwise in-tolerance long outputs withheld.",
+    "screen": "A candidate must reduce wrong-direction issues versus fixed 240 ms on both large reversal families, publish >=95% of static-zero opportunities and retain >=95% correctly signed outputs on settled +/-0.03 mrad/s. Engineering screens for this experiment only."
+  }
+}
