@@ -1,0 +1,37 @@
+{
+  "blind_id": 34,
+  "first_rate_delta_above_1e_8_frame0": 1634,
+  "prefix_frames": 1635,
+  "scalar_codes_per_converter": 2.616E+6,
+  "converters": [
+    {
+      "name": "ADC",
+      "mismatched_scalar_codes": 1,
+      "first_tick0": 5.231418E+6,
+      "first_frame0": 1634,
+      "channel": 2,
+      "fast_code": -18460,
+      "native_code": -18459,
+      "fast_input_V": -0.56333923340306669,
+      "native_input_V": -0.56333923337978054,
+      "fast_minus_threshold_LSB": -1.5168916434049606E-7,
+      "native_minus_threshold_LSB": 6.1135142459534109E-7
+    },
+    {
+      "name": "DAC",
+      "mismatched_scalar_codes": 0,
+      "first_tick0": null,
+      "first_frame0": null,
+      "channel": null,
+      "fast_code": null,
+      "native_code": null,
+      "fast_input_V": null,
+      "native_input_V": null,
+      "fast_minus_threshold_LSB": null,
+      "native_minus_threshold_LSB": null
+    }
+  ],
+  "earliest_converter": "ADC",
+  "earliest_tick0": 5.231418E+6,
+  "earliest_time_s": 0.9616577205882354
+}

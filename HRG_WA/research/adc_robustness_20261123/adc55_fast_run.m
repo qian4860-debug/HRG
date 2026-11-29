@@ -1,9 +1,12 @@
-function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture,kernelIndex)
+function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture,kernelIndex,captureInputs)
 % 帧内保持命令，分块计算每个物理采样后闭合原模型的AGC、正交控制及导航环。
 % stream 四列依次为 X/Y 单位 RMS 电压噪声、X/Y 单位 RMS 抖动。无扰动可传 []。
 % codes 使用 ADC 有效窗物理时序和 DAC 驱动窗时序，均为有符号码；仅对拍时分配。
 % 可选 kernelIndex 为每帧使用的机电矩阵编号。帧界切换外加角速率时保留物理、控制和导航状态。
 if nargin<4,capture=false;end
+% 逐码定位时可同时记录量化前电压。常规扫描及原有码流接口不分配这些额外数组。
+if nargin<6,captureInputs=false;end
+assert(~captureInputs || capture);
 N=round(c.duration/c.Ts)+1;
 nf=max(0,floor((N-1-c.validEnd-c.adcLatency)/c.frame)+1);
 assert(c.validEnd+c.adcLatency<c.frame && c.validStart>=c.senseStart);
@@ -17,6 +20,9 @@ end
 if noise~=0 || dither~=0, assert(size(stream,1)>=N && size(stream,2)==4);end
 obs=zeros(nf,10);codes=struct(); if capture
     codes.adc=zeros(nf*c.n,2);codes.dac=zeros(nf*c.n,2);
+    if captureInputs
+        codes.adc_input_V=zeros(nf*c.n,2);codes.dac_input_V=zeros(nf*c.n,2);
+    end
 end
 adcClips=0;dacClips=0; maxv=0;minv=Inf;maxPos=-Inf;
 connected=c.senseStart+(0:c.validEnd-c.senseStart-1);
@@ -43,6 +49,9 @@ for j=1:nf
     a=min(c.adcMax,max(c.adcMin,round(input/c.adcStep)*c.adcStep));
     if capture
         ix=(j-1)*c.n+(1:c.n); codes.dac(ix,:)=u/c.dacStep;codes.adc(ix,:)=a/c.adcStep;
+        if captureInputs
+            codes.adc_input_V(ix,:)=input;codes.dac_input_V(ix,:)=raw;
+        end
     end
     iq=adcDetect*(2/c.n)*reshape(a'*K.sense,[],1);
     cleanIQ=c.detect*(2/c.n)*reshape(clean(valid,:)'*K.sense,[],1);

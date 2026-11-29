@@ -1,4 +1,4 @@
-function [c,nominalPickoff]=timing56_config(root,bits,beta,speed,offset_16)
+function [c,nominalPickoff]=timing56_config(root,bits,beta,speed,offset_16,runSeeds)
 % 构建含物理采样偏移的五电极闭环。offset_16 为 X/Y 的十六分之一拍数，正值表示晚采。
 % 在有效检测窗内提前采样仍落在同一连接时隙。提前组首个守护拍另按接通瞬间记余量。
 arguments
@@ -7,10 +7,17 @@ arguments
     beta (1,1) double
     speed (1,1) double
     offset_16 (1,2) double {mustBeInteger}
+    runSeeds (1,:) double {mustBeFinite,mustBeInteger,mustBeNonnegative}=[]
 end
 assert(all(abs(offset_16)<16),'偏移不得跨过一个完整采样周期。');
 addpath(fullfile(root,'research','adc_robustness_20261123'),'-end');
-c=adc55_config(bits,beta,speed,"both",1,root);seeds=timing56_seed(speed);
+c=adc55_config(bits,beta,speed,"both",1,root);
+% 历史恒速试验使用冻结的三速率种子表。整轨动态试验显式传入自己的三个种子，物理速率可独立变化。
+if isempty(runSeeds)
+    seeds=timing56_seed(speed);
+else
+    assert(numel(runSeeds)==3 && all(runSeeds<2^32) && runSeeds(1)<2^32-1);seeds=runSeeds;
+end
 c.p.noise_seed=seeds(1);c.p.adc_dither_seeds=seeds(2:3)';
 nominalPickoff=c.pickoff;
 if ~any(offset_16),return;end
