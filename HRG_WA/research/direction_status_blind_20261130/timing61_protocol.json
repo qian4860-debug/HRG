@@ -1,0 +1,27 @@
+{
+  "revision": "2026-11-30.1",
+  "source_commit": "ac7463742875bb08fe8f5a8da73e4c62146c5f5d",
+  "frame_rate_Hz": 1700,
+  "offset_16": [[0,0],[0,8]],
+  "calibration": {
+    "angles_deg": [23.90625,66.09375], "repetitions": 3, "frames": 2400, "skip_frames": 816,
+    "seeds_base": [16113277,24120481,32132713], "seed_stride": [3929,5821,7591],
+    "quantile": 0.95, "method": "empirical nearest rank, pooled across retained stationary frames",
+    "D": "q95(abs(short-long)) mrad/s", "Z": "q95(abs(long)) mrad/s"
+  },
+  "holdout": {
+    "angles_deg": [32.8125,57.1875], "repetitions": 2, "frames": 2816,
+    "seeds_base": [21211127,31222673,41233991], "seed_stride": [8017,10037,12437],
+    "event_base0": [575,1310,2075], "event_stride": [41,73,59], "event_modulus": [131,147,133],
+    "families": ["step300","ramp300","step10","step30","step60","zero"],
+    "amplitudes_urad_s": [300,300,10,30,60,0], "ramp_increment_urad_s": 15, "ramp_hold_frames": 2
+  },
+  "scoring": {
+    "transition_frames": 408, "settle_frames": 408, "zero_skip_frames": 816, "dwell_frames": 68,
+    "abs_error_mrad_s": 0.25, "min_coverage": 0.95, "max_stationary_false_direction": 0.05
+  },
+  "interface": "Long-valid reports the unmodified long rate. Direction is confirmed only when both windows are valid, abs(long)>Z and abs(short-long)<=D. Otherwise direction is pending. Hard and tagged use exactly this same predicate. Unavailable rate is NaN, unconfirmed direction is 0; numeric validity distinguishes pending from unavailable.",
+  "comparators": ["fixed_long","legacy_quiet","calibrated_hard","calibrated_tag"],
+  "legacy": "Use frozen stage 60 sign-agreement or both abs<=0.05. Decode implicit direction on bare numeric outputs via sign for comparison only.",
+  "decision": "Report numeric coverage, signed numeric errors, actually confirmed direction and correct confirmations per all opportunities separately. Screen for fewer confirmed wrong directions on both large reversals than fixed long, static numeric coverage >=95%, static false direction <=5%, and >=95% correct confirmed coverage at each of 10/30/60 urad/s. No cutoff refit on holdout."
+}
