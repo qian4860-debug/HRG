@@ -1,0 +1,19 @@
+{
+  "revision":"2026-11-30.2",
+  "stage61_commit":"01659629055b167281daf6c893e3d7e1c3ee22ef",
+  "frame_rate_Hz":1700, "windows_s":[0.08,0.24,0.48], "offset_16":[[0,0],[0,8]],
+  "calibration":{"angles_deg":[21.09375,68.90625],"repetitions":4,"frames":4200,"skip_frames":1700,
+    "seeds_base":[50115911,53138891,56091349],"seed_stride":[6469,7753,9743],
+    "difference_quantile":0.95,"joint_false_budgets":[0.05,0.025]},
+  "holdout":{"angles_deg":[34.21875,55.78125],"repetitions":2,"frames":5120,
+    "seeds_base":[61025437,64189781,67279937],"seed_stride":[10313,12007,14717],
+    "event_base0":[1110,2520,3930],"event_stride":[43,89,67],"event_modulus":[179,193,197],
+    "families":["step300","ramp300","step10","step30","step60","zero"],
+    "amplitudes_urad_s":[300,300,10,30,60,0],"ramp_increment_urad_s":15,"ramp_hold_frames":2},
+  "scoring":{"transition_frames":408,"settle_frames":816,"zero_skip_frames":1700,"dwell_frames":68,
+    "abs_error_mrad_s":0.25,"static_false_ceiling":0.05,"max_realized_rate_gap":0.01},
+  "policies":["w240_p5","w480_p5","w240_p25","w480_p25"],
+  "fit":"All arms publish exactly the original 240 ms numeric rate on every eligible frame. Direction uses the 80 ms reference and the chosen 240 or 480 ms trailing slope. No sign agreement with the numerical port is imposed; count contradictions.",
+  "thresholds":"Use the same retained stationary frames for both direction windows. D is nearest-rank q95 of abs(short-direction). For budget alpha, take Z as the (floor(alpha*N)+1)-th largest abs(direction) among the frames passing D, so strict abs(direction)>Z meets the joint training budget. A tie can lower the count. Freeze both operating points before using holdout.",
+  "assessment":"Primary target 5%, prespecified sensitivity target 2.5%. Report each empirical stationary false rate. For comparisons labelled similar realized risk require both rates <=5% and absolute gap <=1 percentage point; never retune on holdout. Report correct direction per all steady weak opportunities, wrong declarations, pending, numerical sign conflicts and paired dwell latency differences with censoring. New steady regions give both regression windows at least 816 frames at the target."
+}
