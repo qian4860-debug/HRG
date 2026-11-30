@@ -1,0 +1,1013 @@
+{
+  "models": [
+    {
+      "name": "2255_target14",
+      "outputBits": 14,
+      "stageBits": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levels": [
+        16,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "observed": [
+        16,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "trainTotal": 131072,
+      "trainValid": 131062,
+      "bench": [
+        {
+          "caseName": "static_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 17.121507239039,
+            "cleanRmseLsb": 17.121507239039,
+            "sndrDb": 50.357853736015471,
+            "sfdrDbc": 56.486193749016984,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49836895900564654,
+            "cleanRmseLsb": 0.49836895900564654,
+            "sndrDb": 80.881233138302974,
+            "sfdrDbc": 103.20284822105238,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49942518811212405,
+            "cleanRmseLsb": 0.49942518811212405,
+            "sndrDb": 80.865714265157948,
+            "sfdrDbc": 104.08029876679007,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "static_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 17.122704721170262,
+            "cleanRmseLsb": 17.122704721170262,
+            "sndrDb": 50.357677343169762,
+            "sfdrDbc": 56.487048206559685,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49322146757350316,
+            "cleanRmseLsb": 0.49322146757350316,
+            "sndrDb": 80.970479298099534,
+            "sfdrDbc": 104.13493432381962,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49343389674911625,
+            "cleanRmseLsb": 0.49343389674911625,
+            "sndrDb": 80.972179869769974,
+            "sfdrDbc": 104.74777167498098,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "dynamic_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 17.099327996697756,
+            "cleanRmseLsb": 17.099327996697756,
+            "sndrDb": 50.367821125048309,
+            "sfdrDbc": 56.4742080329676,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.54763355157401328,
+            "cleanRmseLsb": 0.54763355157401328,
+            "sndrDb": 80.202333172498314,
+            "sfdrDbc": 98.431998741835,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.54837727672269876,
+            "cleanRmseLsb": 0.54837727672269876,
+            "sndrDb": 80.183252705331654,
+            "sfdrDbc": 98.340929586056532,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "dynamic_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 18.054478186131242,
+            "cleanRmseLsb": 18.054478186131242,
+            "sndrDb": 50.320596357397264,
+            "sfdrDbc": 56.48418795541027,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 4.64537309580291,
+            "cleanRmseLsb": 4.64537309580291,
+            "sndrDb": 73.579103036563,
+            "sfdrDbc": 78.74522635218004,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 4.6425382983461585,
+            "cleanRmseLsb": 4.6425382983461585,
+            "sndrDb": 73.579439941250385,
+            "sfdrDbc": 78.753442766521516,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        }
+      ],
+      "tdm": {
+        "highHistoryLsb": [
+          0.39651663405095339,
+          0.28105675146778314,
+          0.15385518591005318,
+          0.075577299412988616
+        ],
+        "lowHistoryLsb": [
+          0.38673189823882032,
+          0.37499021526426063,
+          0.22039138943255809,
+          0.081448140900268459
+        ],
+        "overload": 0,
+        "rows": 5110
+      },
+      "fractionBits": 20,
+      "romDataBits": 840,
+      "coverageBits": 56,
+      "accumulatorBits": 22,
+      "treeDepth": 3,
+      "adders": 6,
+      "errorBoundLsb": 0.0546875,
+      "excitation": {
+        "observedRank": 41,
+        "expectedRank": 41,
+        "extraNullity": 0,
+        "gaugeModes": 6,
+        "gramTolerance": 2.7357600629329681E-9
+      }
+    },
+    {
+      "name": "2217_target16",
+      "outputBits": 16,
+      "stageBits": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "levels": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "observed": [
+        16,
+        10,
+        10,
+        10,
+        10
+      ],
+      "trainTotal": 131072,
+      "trainValid": 131063,
+      "bench": [
+        {
+          "caseName": "static_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 77.0497977666437,
+            "cleanRmseLsb": 77.0497977666437,
+            "sndrDb": 50.34345805606695,
+            "sfdrDbc": 58.1616142342411,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49060094808386157,
+            "cleanRmseLsb": 0.49060094808386157,
+            "sndrDb": 93.057042843020312,
+            "sfdrDbc": 119.47013848403721,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.49096095955225877,
+            "cleanRmseLsb": 0.49096095955225877,
+            "sndrDb": 93.051006546564167,
+            "sfdrDbc": 119.7394964744767,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "static_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 77.0403351922149,
+            "cleanRmseLsb": 77.0403351922149,
+            "sndrDb": 50.344523330745673,
+            "sfdrDbc": 58.161751895245892,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.48841627939748711,
+            "cleanRmseLsb": 0.48841627939748711,
+            "sndrDb": 93.096977143749683,
+            "sfdrDbc": 119.35310598805602,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.48920625621487035,
+            "cleanRmseLsb": 0.48920625621487035,
+            "sndrDb": 93.083789885353539,
+            "sfdrDbc": 119.92252196217467,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "dynamic_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 77.030567741829287,
+            "cleanRmseLsb": 77.030567741829287,
+            "sndrDb": 50.347088489625435,
+            "sfdrDbc": 58.132796030485636,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 1.0273620757770729,
+            "cleanRmseLsb": 1.0273620757770729,
+            "sndrDb": 87.214857618178371,
+            "sfdrDbc": 98.525995216292444,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 1.0282701310959768,
+            "cleanRmseLsb": 1.0282701310959768,
+            "sndrDb": 87.197885184346575,
+            "sfdrDbc": 98.506100695320171,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        },
+        {
+          "caseName": "dynamic_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 77.472520758831664,
+            "cleanRmseLsb": 77.472520758831664,
+            "sndrDb": 50.388770859924946,
+            "sfdrDbc": 58.174909883909677,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 18.446480632677929,
+            "cleanRmseLsb": 18.446480632677929,
+            "sndrDb": 74.403913461646425,
+            "sfdrDbc": 78.680141502020916,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 18.447135173564128,
+            "cleanRmseLsb": 18.447135173564128,
+            "sndrDb": 74.401462570596536,
+            "sfdrDbc": 78.6790090242184,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 1
+        }
+      ],
+      "tdm": {
+        "highHistoryLsb": [
+          1.4578864970648704,
+          0.94908023483395054,
+          0.27980430528404837,
+          0.068454011741974019
+        ],
+        "lowHistoryLsb": [
+          1.8590606653623263,
+          1.5674755381607608,
+          0.73772994129187619,
+          0.2289236790609564
+        ],
+        "overload": 0,
+        "rows": 5110
+      },
+      "fractionBits": 22,
+      "romDataBits": 1280,
+      "coverageBits": 80,
+      "accumulatorBits": 24,
+      "treeDepth": 3,
+      "adders": 5,
+      "errorBoundLsb": 0.046875,
+      "excitation": {
+        "observedRank": 52,
+        "expectedRank": 52,
+        "extraNullity": 0,
+        "gaugeModes": 5,
+        "gramTolerance": 1.6589183360338211E-9
+      }
+    },
+    {
+      "name": "2255_two_stage_trial6",
+      "outputBits": 6,
+      "stageBits": [
+        4,
+        3
+      ],
+      "levels": [
+        16,
+        8
+      ],
+      "observed": [
+        16,
+        6
+      ],
+      "trainTotal": 131072,
+      "trainValid": 130626,
+      "bench": [
+        {
+          "caseName": "static_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40333787397798238,
+            "cleanRmseLsb": 0.40333787397798238,
+            "sndrDb": 34.55973879143788,
+            "sfdrDbc": 58.220747606932946,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40345629647417863,
+            "cleanRmseLsb": 0.40345629647417863,
+            "sndrDb": 34.556234805003008,
+            "sfdrDbc": 58.123863195258643,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40345629647417863,
+            "cleanRmseLsb": 0.40345629647417863,
+            "sndrDb": 34.556234805003008,
+            "sfdrDbc": 58.123863195258643,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 0
+        },
+        {
+          "caseName": "static_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40558300223382726,
+            "cleanRmseLsb": 0.40558300223382726,
+            "sndrDb": 34.515239425904007,
+            "sfdrDbc": 56.164354417472538,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.405580775437941,
+            "cleanRmseLsb": 0.405580775437941,
+            "sndrDb": 34.513351275389155,
+            "sfdrDbc": 56.511984406630077,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.405580775437941,
+            "cleanRmseLsb": 0.405580775437941,
+            "sndrDb": 34.513351275389155,
+            "sfdrDbc": 56.511984406630077,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 0
+        },
+        {
+          "caseName": "dynamic_low",
+          "finHz": 105590.8203125,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40420827564668427,
+            "cleanRmseLsb": 0.40420827564668427,
+            "sndrDb": 34.541748400407727,
+            "sfdrDbc": 58.574994980122746,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40455451906743017,
+            "cleanRmseLsb": 0.40455451906743017,
+            "sndrDb": 34.533201514369608,
+            "sfdrDbc": 58.432994016845043,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40455451906743017,
+            "cleanRmseLsb": 0.40455451906743017,
+            "sndrDb": 34.533201514369608,
+            "sfdrDbc": 58.432994016845043,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 0
+        },
+        {
+          "caseName": "dynamic_high",
+          "finHz": 4.1278076171875E+6,
+          "before": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40539976735842703,
+            "cleanRmseLsb": 0.40539976735842703,
+            "sndrDb": 34.529549060856795,
+            "sfdrDbc": 56.321817533124033,
+            "spectrumValid": true
+          },
+          "after": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40541171624508804,
+            "cleanRmseLsb": 0.40541171624508804,
+            "sndrDb": 34.528114720186295,
+            "sfdrDbc": 56.806063610425014,
+            "spectrumValid": true
+          },
+          "fixed": {
+            "rows": 16384,
+            "invalid": 0,
+            "overload": 0,
+            "usable": 16384,
+            "missingIds": 0,
+            "fallback": 0,
+            "fallbackPerStage": [
+              0,
+              0
+            ],
+            "coverage": 1,
+            "saturated": 0,
+            "rmseLsb": 0.40541171624508804,
+            "cleanRmseLsb": 0.40541171624508804,
+            "sndrDb": 34.528114720186295,
+            "sfdrDbc": 56.806063610425014,
+            "spectrumValid": true
+          },
+          "maxCodeGap": 0
+        }
+      ],
+      "tdm": {
+        "highHistoryLsb": [
+          0.033307240704501265,
+          0.029393346379648033,
+          0.017651663405088346,
+          0.033307240704501265
+        ],
+        "lowHistoryLsb": [
+          -0.013659491193737485,
+          3.9138943248816508E-5,
+          0.037221135029354493,
+          0.017651663405088346
+        ],
+        "overload": 0,
+        "rows": 5110
+      },
+      "fractionBits": 12,
+      "romDataBits": 264,
+      "coverageBits": 24,
+      "accumulatorBits": 14,
+      "treeDepth": 2,
+      "adders": 2,
+      "errorBoundLsb": 0.0234375,
+      "excitation": {
+        "observedRank": 21,
+        "expectedRank": 21,
+        "extraNullity": 0,
+        "gaugeModes": 2,
+        "gramTolerance": 6.6938810050487518E-10
+      }
+    }
+  ],
+  "matlab": "25.1.0.2943329 (R2025a)",
+  "source": "synthetic, normalized differential FS, 10 MS/s",
+  "stress": {
+    "compNoiseLsb": 0.012,
+    "jitterS": 5E-12,
+    "droopFs": 0.0012,
+    "refMemory": 0.53526142851899028,
+    "memory": 0.00052760122709369676
+  },
+  "tests": "PASS: native table/CSV, measured thresholds, rank loss, nonbinary book, rare fallback, invalid/gap, profile, rails, legacy decode, MAT/CSV, fixed vs float, ideal exhaustive"
+}
