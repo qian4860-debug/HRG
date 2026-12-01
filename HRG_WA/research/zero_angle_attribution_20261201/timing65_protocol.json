@@ -1,0 +1,15 @@
+{
+  "revision":"2026-12-01.1","baseline":"65b485ca316e7524bb4541430309cc71e702eb94",
+  "frame_rate_Hz":1700,"frames":6800,"windows_s":[0.08,0.24,0.48],"offset_16":[0,8],
+  "angles_deg":[21.09375,27.65625,34.21875,45,55.78125,62.34375,68.90625],
+  "physical_splits_Hz":[0,0.05],"readout_tables":["off","0mHz","50mHz"],"arms":["clean","noise","dither","both"],
+  "paired_seeds":[[74013871,76993841,79121747],[74534333,77452939,79623817],[75127709,78200131,80215801]],
+  "epoch_starts_frame0":[816,1700,3400,5100],"epoch_stops_frame0_exclusive":[1700,3400,5100,6800],
+  "holdout_angles_deg":[30.9375,59.0625],"holdout_speeds_mrad_s":[0,0.01,-0.01],
+  "holdout_seeds":[[83431627,85682417,87154949],[84023819,86104037,87934697]],
+  "training":"Seven zero-input noise-off/dither-off physical 50 mHz runs. On frames 5100..6799 take mean existing matched 480 ms rate for each knot. Knot coordinate is mean observed fourfold phase unwrapped about the circular mean of the middle training run over that epoch. Sort knots. Freeze table before holdout.",
+  "candidate":"Linearly interpolate the residual by current measured fourfold phase inside the training domain. Subtract the same mrad/s residual from the three rates only in the direction branch. Outside domain all new directions pending. Keep the original 240 ms numeric and frozen stage 62 gates. No truth or nominal start angle is supplied to this rule.",
+  "assessment":"Four matched epochs, 7 stationary angles, physical split 0 or 50 mHz, all four noise/dither arms. Clean is deterministic and run once per angle/split, other arms have three paired new seeds. Re-evaluate off, 0 and 50 mHz calibration on identical observations. Report signed means, mirror contrast and per-angle effects, late angle-RMS of paired nuisance effects. Physical attribution uses the 2x2 split/table contrasts. No significance claim from overlapping frames.",
+  "holdout":"Two unseen angles, two unseen seed triplets, 0 and mirrored +/-0.01 mrad/s constant speed, both disturbances, physical 50 mHz. Primary last second, secondary 1 to 4 seconds. Report true-zero false declarations (screen <=5% for each window), signed weak correctness/pending/wrong and paired rate gain. No retuning. Sensors and correction gates stay unchanged.",
+  "native":"Run original standard Simulink blocks augmented with raw/removed/compensated slope observation and the same phase lookup. Verify two full quiet physical cases 34.21875 at 50 mHz and 55.78125 at 0 mHz, both disturbed with paired seed 1. Check lookup boundaries and out-of-support decisions; compare hardware-free model implementations."
+}
