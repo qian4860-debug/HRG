@@ -134,7 +134,8 @@
 | 115 | 2026-12-02 | 继续 | 仿真与验证 | 固定命令交叉回放与原生波形核验 | `aa32ce2` |
 | 116 | 2026-12-02 | 继续这一步 | 仿真与验证 | 原生模型重开与独立闭环归档 | `aa32ce2` |
 | 117 | 2026-12-02 | 全栈科研盘点、路线研判与博士创新规划 | 战略审计 + 架构规划 | `google_md/01` 全栈盘点与博士创新路线报告 | `8f78369` |
-| 118 | 2026-12-02 | 建立与 `DSH_md`、`codex_md` 并列的 `google_md` 目录记录沟通 | 目录架构 + 流程规则 | 创建 `google_md/` 与 `HRG_WA_google.md` 并更新 `AGENTS.md` | `b775357`、本次 |
+| 118 | 2026-12-02 | 建立与 `DSH_md`、`codex_md` 并列的 `google_md` 目录记录沟通 | 目录架构 + 流程规则 | 创建 `google_md/` 与 `HRG_WA_google.md` 并更新 `AGENTS.md` | `b775357`、`41789f5` |
+| 119 | 2026-12-03 | 先不写论文，把实验做完善，给出下一步计划的 md | 实验执行规划 | 产出 `google_md/02_下一步实验完善执行计划_20261203.md` 四大战线与 8 周门禁排期 | 本次 |
 
 ---
 
@@ -1868,5 +1869,11 @@ AD9215 三种码制、1/2 Vpp、0/5/7 拍共 18 组通过，4 类异常拒绝；
 
 > 最后你也要生成你的google_md文件夹，与dsh_md和codex_md文件夹并列，以后把我们的沟通记录成md文件放入google_md中
 
-建立与 `DSH_md/`、`codex_md/` 并列的 [`google_md/`](../google_md/README.md) 目录，新建 [`HRG_WA_google.md`](../google_md/HRG_WA_google.md) 持续记录沟通原文与落地结果，通过 `git mv` 将首篇报告归位至 [`google_md/01_全栈科研盘点_路线研判与博士创新规划_20261202.md`](../google_md/01_全栈科研盘点_路线研判与博士创新规划_20261202.md)，同步更新 [`AGENTS.md`](../AGENTS.md) 与 [`tools/build_codex_md.py`](../tools/build_codex_md.py)（代码提交 `b775357`）。
+建立与 `DSH_md/`、`codex_md/` 并列的 [`google_md/`](../google_md/README.md) 目录，新建 [`HRG_WA_google.md`](../google_md/HRG_WA_google.md) 持续记录沟通原文与落地结果，通过 `git mv` 将首篇报告归位至 [`google_md/01_全栈科研盘点_路线研判与博士创新规划_20261202.md`](../google_md/01_全栈科研盘点_路线研判与博士创新规划_20261202.md)，同步更新 [`AGENTS.md`](../AGENTS.md) 与 [`tools/build_codex_md.py`](../tools/build_codex_md.py)（代码提交 `b775357`，文档提交 `41789f5`、`ccbb037`）。
+
+### 提问 119 · 暂不写论文，制定下一步实验完善执行计划
+
+> 先不写论文，把实验做完善，给出下一步计划的md
+
+全面聚焦实验闭环，产出 [`google_md/02_下一步实验完善执行计划_20261203.md`](../google_md/02_下一步实验完善执行计划_20261203.md)，规划四大并行实验主战线（A 算法/原生/RTL `E1–E4`、B 假负载/FPGA/表头 L3 `H1–H4`、C 180 nm `mypipe2255` `C1–C4`、D 数字核微架构与 180 nm PPA `D1–D2`）、硬性验收门禁与 8 周滚动排期，并同步记录于 [`google_md/HRG_WA_google.md`](../google_md/HRG_WA_google.md)。
 
