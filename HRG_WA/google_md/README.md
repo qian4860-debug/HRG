@@ -1,0 +1,22 @@
+# google_md · Google Antigravity 生成文档与沟通索引
+
+本目录与 [`DSH_md/`](../DSH_md/README.md)、[`codex_md/`](../codex_md/README.md) 并列存放 **Google Antigravity** 会话在本项目中产出的全部专题分析、架构设计、评审推导与博士路线规划 Markdown，以及完整沟通记录 [`HRG_WA_google.md`](HRG_WA_google.md)。专题文档按 `NN_主题_日期.md` 连续编号。
+
+## 专题文档与沟通档案索引
+
+| # | 文件 | 内容 | 首次提交 |
+|---:|---|---|---|
+| 01 | [全栈科研盘点·路线研判与博士创新规划](01_全栈科研盘点_路线研判与博士创新规划_20261202.md) | 双仓与学习资料全量审计（至 `36a25f6`）、L0–L4 完成度矩阵、5 项已确证发现、三大脱节风险、6 大芯片—系统协同创新（BP-EF-NSD 等）与博士三篇论文排产 | `8f78369`（迁移归位：本次） |
+| — | [HRG_WA_google（沟通与落地记录）](HRG_WA_google.md) | 用户在 Google Antigravity 会话中的全部提问/指令原文 + 执行动作 + 核心结论 + 产出文件 + 提交哈希 | 本次 |
+
+## 并列维护的兄弟入口
+
+- [`DSH_md/README.md`](../DSH_md/README.md) —— DSH 会话文档索引及 [`HRG_WA_DSH.md`](../DSH_md/HRG_WA_DSH.md) 提问记录
+- [`codex_md/README.md`](../codex_md/README.md) —— Codex 会话文档统一入口及 [`00_用户提问记录.md`](../codex_md/00_用户提问记录.md)
+- [`AGENTS.md`](../AGENTS.md) —— 本工程持续要求与统一维护规范
+
+## 维护规则
+
+1. **专题文档归位**：新增 Google Antigravity 调研、审计、电路/系统设计与论文规划文档一律写入本目录，按 `NN_主题_日期.md` 续编号，并在上表追加一行；研究脚本、JSON、波形与日志证据仍归入 `research/`。
+2. **沟通全程留痕**：每次与用户进行新的沟通回合，均在 [`HRG_WA_google.md`](HRG_WA_google.md) 的“索引”表与“沟通条目”中追加原文、执行内容、关键结论、产出路径与 Git 提交哈希，不删改历史条目。
+3. **编码与同步纪律**：严格采用 UTF-8 无 BOM（`newline="\n"`）写入并回读核验，完成后本地提交并经代理推送至 GitHub 远端仓库。
