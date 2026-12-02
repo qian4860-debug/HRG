@@ -178,8 +178,9 @@ def build(snapshot_date=None):
     for name in sorted(tracked):
         if name.startswith('codex_md/'):
             continue
-        if name == 'AGENTS.md' or name.startswith(('DSH_md/', 'Gyro/', 'hrg_wa_dsh/')):
-            excluded.append({'path': name, 'reason': '活动规则、DSH独立文档或外部参考，保留原入口'})
+        # DSH_md/ 与 google_md/ 为并列独立维护的智能体文档目录，不归入 codex_md/历史文档/ 副本
+        if name == 'AGENTS.md' or name.startswith(('DSH_md/', 'google_md/', 'Gyro/', 'hrg_wa_dsh/')):
+            excluded.append({'path': name, 'reason': '活动规则、DSH/Google独立文档或外部参考，保留原入口'})
             continue
         # Preserve a committed, accepted source snapshot when someone else's
         # unreviewed working changes are present. Only our raw question append is allowed.
@@ -258,8 +259,9 @@ def build(snapshot_date=None):
         index += '\n'
     index += '## 独立维护的入口\n\n'
     index += '- '+mdlink('DSH 文档索引', '../DSH_md/README.md')+'\n'
+    index += '- '+mdlink('Google 文档索引', '../google_md/README.md')+'\n'
     index += '- '+mdlink('活动项目规则 AGENTS', '../AGENTS.md')+'\n\n'
-    index += '上述规则/DSH 文档和其兼容指向不重复伪装为 Codex 产出，详见 manifest.json 的 excluded。\n'
+    index += '上述规则、DSH/Google 文档和其兼容指向不重复伪装为 Codex 产出，详见 manifest.json 的 excluded。\n'
     write('00_文档索引.md', index)
 
     readme = '# codex_md · Codex 项目文档统一入口\n\n'
@@ -270,7 +272,7 @@ def build(snapshot_date=None):
         readme += '- '+mdlink(document.stem, document.name)+'\n'
     readme += '- [全部文档索引](00_文档索引.md)：总书、推导、文献、模型、RTL、配置和历史版本逐项列出。\n'
     readme += '- [用户提问记录](00_用户提问记录.md)：可见原文与交互回执的清理视图。\n'
-    readme += '- [DSH 对 V2 的复核](../DSH_md/06_对V2修订意见的可行性复核_20261102.md)及 [DSH 全部文档](../DSH_md/README.md)。\n\n'
+    readme += '- [DSH 对 V2 的复核](../DSH_md/06_对V2修订意见的可行性复核_20261102.md)、[DSH 全部文档](../DSH_md/README.md)及 [Google 全部文档](../google_md/README.md)。\n\n'
     readme += f'本次归档 {len(entries)} 份既有 Markdown；提问清理视图 {history["kept"]} 条。来源、字节哈希、链接修复与排除原因见 [manifest.json](manifest.json)。\n\n'
     readme += ('## 使用和版本边界\n\n'
                '历史归档副本添加了原位置/提交/哈希，修复可识别的本地 Markdown 链接，必要时脱敏；'
@@ -278,7 +280,7 @@ def build(snapshot_date=None):
                '外部磁盘绝对路径保持原样，离开本机可能不可访问。\n\n'
                '为保持已验收模型及报告的依赖哈希，原工程文件保留原位；这次集中的是管理和阅读入口。'
                '他人未审的工作区修改不混入归档，相关文档用已提交版本并在索引注明。'
-               'DSH 文档继续在 DSH_md 独立维护；活动 AGENTS 仍留项目根目录。\n\n'
+               'DSH 文档继续在 DSH_md 独立维护，Google 文档在 google_md 独立维护；活动 AGENTS 仍留项目根目录。\n\n'
                '原提问档案曾混入自动审批/工具上下文，本目录只提供清理视图，过滤原因见 history_filter_audit.json；'
                '原始记录及 Git 历史保持可追溯。不声称恢复未保存的会话或全部助手回答。\n\n'
                '## 更新和核对\n\n'
