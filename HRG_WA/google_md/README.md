@@ -16,6 +16,11 @@
 - [`codex_md/README.md`](../codex_md/README.md) —— Codex 会话文档统一入口及 [`00_用户提问记录.md`](../codex_md/00_用户提问记录.md)
 - [`AGENTS.md`](../AGENTS.md) —— 本工程持续要求与统一维护规范
 
+## 项目核心参考目录（后续工作不得遗漏）
+
+- **活跃代码与文档主仓**：`G:\学习资料\HRG\HRG_WA`（历史独立工作区镜像：`G:\HRG_WA`）
+- **全量电路、文献与硬件参考库**：`G:\学习资料`（含 `HRG_PCB_Review`、`ic-reference-library`、`techrevzwb`、`资料/{全角陀螺,半球PCB,ADI文件,电路学习,设计规范}`、`cadence使用` 等）
+
 ## 维护规则
 
 1. **专题文档归位**：新增 Google Antigravity 调研、审计、电路/系统设计与论文规划文档一律写入本目录，按 `NN_主题_日期.md` 续编号，并在上表追加一行；研究脚本、JSON、波形与日志证据仍归入 `research/`。

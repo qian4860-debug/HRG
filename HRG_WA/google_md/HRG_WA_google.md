@@ -17,7 +17,8 @@
 | 1 | 2026-12-02 | 你是什么模型 | 会话确认 | 明确身份（Google DeepMind 设计的 Antigravity 智能体助手）并待命接入课题 | — |
 | 2 | 2026-12-02 | 通读学习资料和 HRG_WA 全部文件，研判已完成工作、已探索创新点、路线正确性、下一步计划并提出更多创新点与可行路线 | 全栈审计 + 芯片与博士路线规划 | 完成四阶段 L0–L4 全量盘点、5 项确证创新、三大脱节风险预警、6 大芯片—系统协同创新（BP-EF-NSD 等）与三篇博士论文排产，产出 [`01_全栈科研盘点_路线研判与博士创新规划_20261202.md`](01_全栈科研盘点_路线研判与博士创新规划_20261202.md) | `8f78369`、`e335847` |
 | 3 | 2026-12-02 21:20 | 生成与 `DSH_md`、`codex_md` 并列的 `google_md` 文件夹，后续将沟通记录成 md 放入 `google_md` | 目录架构 + 持续规则 | 建立 [`google_md/`](README.md)（含索引、本沟通记录与 `01` 号报告迁移归位），更新 [`AGENTS.md`](../AGENTS.md) 与 [`tools/build_codex_md.py`](../tools/build_codex_md.py) 排除规则并同步双工作区与 GitHub | `b775357`、`41789f5`、`ccbb037` |
-| 4 | 2026-12-03 00:37 | 先不写论文，把实验做完善，给出下一步计划的 md | 实验执行规划 | 制定四大实验主战线（A 算法/原生/RTL `E1–E4`、B 假负载与表头 `H1–H4`、C 180 nm `mypipe2255` `C1–C4`、D 数字核 PPA `D1–D2`）、硬性验收门禁与 8 周排期，产出 [`02_下一步实验完善执行计划_20261203.md`](02_下一步实验完善执行计划_20261203.md) | 本次 |
+| 4 | 2026-12-03 00:37 | 先不写论文，把实验做完善，给出下一步计划的 md | 实验执行规划 | 制定四大实验主战线（A 算法/原生/RTL `E1–E4`、B 假负载与表头 `H1–H4`、C 180 nm `mypipe2255` `C1–C4`、D 数字核 PPA `D1–D2`）、硬性验收门禁与 8 周排期，产出 [`02_下一步实验完善执行计划_20261203.md`](02_下一步实验完善执行计划_20261203.md) | `c5993f6`、`aedca12` |
+| 5 | 2026-12-03 05:39 | 项目参考文件夹不仅有 `HRG_WA`，还要加入 `学习资料` 文件夹，以后也不要忘记 | 持续规则更新 | 在主仓与工作区 [`AGENTS.md`](../AGENTS.md) 及 [`google_md/README.md`](README.md) 中固化 `G:\学习资料` 为项目常驻参考目录并登记全部子库路径 | 本次 |
 
 ---
 
@@ -106,5 +107,24 @@
 **产出文件与提交**
 
 - [`google_md/02_下一步实验完善执行计划_20261203.md`](02_下一步实验完善执行计划_20261203.md)
-- [`google_md/README.md`](README.md) 与 [`google_md/HRG_WA_google.md`](HRG_WA_google.md)（同步镜像至 `G:\HRG_WA\google_md\` 并推送至 GitHub）
+- [`google_md/README.md`](README.md) 与 [`google_md/HRG_WA_google.md`](HRG_WA_google.md)（提交 `c5993f6`、`aedca12`）
+
+---
+
+### 沟通 5 · 将 `G:\学习资料` 固化为项目常驻参考文件夹（2026-12-03 05:39）
+
+**用户原文**
+
+> 在这个项目的参考文件夹中，不只有HRG_WA，还有学习资料文件夹，加入进去，以后也不要忘记
+
+**做了什么**
+
+1. **写入工程级持久化规则**：在活跃主仓 [`AGENTS.md`](../AGENTS.md) 与当前 IDE 工作区 `G:\HRG_WA\AGENTS.md` 中新增 `## 项目参考文件夹范围（2026-12-03）`，将 `G:\学习资料`（含 `HRG_PCB_Review`、`ic-reference-library`、`techrevzwb`、`资料/{全角陀螺,半球PCB,ADI文件,电路学习,设计规范}`、`cadence使用` 及陀螺接口 ASIC 博士论文范本）与 `HRG_WA` 并列登记为常驻必查参考根目录，确保后续每一轮对话自动加载、绝不遗漏。
+2. **同步目录入口与沟通档案**：更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)、[`DSH_md/HRG_WA_DSH.md`](../DSH_md/HRG_WA_DSH.md) 与 [`全角陀螺/HRG_WA_codex.md`](../全角陀螺/HRG_WA_codex.md)，同步镜像至 `G:\HRG_WA\google_md\` 并推送至 GitHub。
+
+**产出文件与提交**
+
+- [`AGENTS.md`](../AGENTS.md)、`G:\HRG_WA\AGENTS.md`
+- [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（本次提交并推送）
+
 

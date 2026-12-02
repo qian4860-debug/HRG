@@ -51,3 +51,13 @@
 1. Google Antigravity 会话产出的全部调研、审计、推导、架构设计与路线规划 Markdown 统一归入 `google_md/`，按 `NN_主题_日期.md` 连续编号，统一入口与目录索引维护在 `google_md/README.md`。
 2. 与用户的历次沟通记录集中维护在 `google_md/HRG_WA_google.md`（含索引表与逐轮沟通条目：用户提问原文、执行动作、核心结论要点、产出文件与提交哈希），每轮收到新消息时追加记录，不得删除或改写历史原文。
 3. `google_md/` 与 `DSH_md/`、`codex_md/` 平行独立维护，不混入 `codex_md/历史文档/` 副本（已在 `tools/build_codex_md.py` 排除列表中登记）；编码、提交流程与代理同步规则沿用本文件既有要求。
+
+## 项目参考文件夹范围（2026-12-03）
+
+用户明确要求：本项目的参考文件夹**不仅包含 `HRG_WA`（活跃主仓 `G:\学习资料\HRG\HRG_WA` 及历史工作区 `G:\HRG_WA`），还必须始终包含 `G:\学习资料` 文件夹**，后续任何检索、电路设计、仿真、台架与论文/规划工作均不得遗漏 `G:\学习资料` 内的参考资料：
+- `G:\学习资料\HRG_PCB_Review`：双模四通道板（R0–R3）原理图/PCB 审查与表头兼容性分析；
+- `G:\学习资料\ic-reference-library`：标准模拟/混合信号单元参考库；
+- `G:\学习资料\techrevzwb`：`LTC2217a`、`LTC2255_pipeline`、`Pipelined_ADC` 晶体管级 OA 工程及芯片手册；
+- `G:\学习资料\资料`：`全角陀螺`、`半球PCB`、`ADI文件`、`电路学习`、`设计规范`；
+- `G:\学习资料\cadence使用`：Cadence Virtuoso/Spectre 使用指南与工程增补；
+- `G:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf`：陀螺接口 ASIC 博士论文参考范本。
