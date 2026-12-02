@@ -1,0 +1,19 @@
+{
+  "parent_commit": "36a25f61cf7ca7c1edf510a599b8a4d13459310f",
+  "selection": "Retrospective: longest same-sign static error in each over-budget 16-bit case from stage 66. No thresholds are fitted on these intervals.",
+  "frame_rate_Hz": 1700,
+  "lookback_frames": 816,
+  "cases": [
+    {"beta_deg": 57.421875, "seeds":[90172651,92815657,94923709], "event_frame0":[5601,5700]},
+    {"beta_deg": 32.578125, "seeds":[100770631,101208769,102519413], "event_frame0":[6750,6800]}
+  ],
+  "truth_mrad_s": [0,0.01,-0.01],
+  "physical_split_Hz": 0.05,
+  "adc_bits": 16,
+  "replay_dac_bits": 16,
+  "branch_sources_dac_bits": [14,16],
+  "branch_definition": "Amplitude-axis drive includes the sustaining gamma term and AGC amplitude correction. Quadrature-axis drive uses the original quadrature feedback. Project both into the original drive coordinates; a measured IQ frame provides the following frame's command.",
+  "replay": "Begin from the 16-bit history, intervene from event_start minus 816 frames to event_stop (exclusive). Exchange each of the two recorded command components independently between the matched 14- and 16-bit closed-loop source histories. Apply a common 16-bit quantizer to the sum. Keep the truth, noise, voltage rails and original 5-percent 480-ms direction gate fixed. These are command-history interventions.",
+  "readout_control": "On the unmodified 16/16 trajectory independently evaluate mechanics, clean CV and digital phase as observations using identical frequency-split correction from the digital reference. Compare the 80- and 480-ms slopes and the frozen gate over each target event. Internal diagnostic only.",
+  "interpretation": "Report all six angle/rate conditions, signed and pending counts, both feedback components and their interaction. Preserve first-frame timing resolution and phase tolerance. A diagnosis for these selected intervals cannot establish an operating-angle-wide failure probability or a deployable correction."
+}
