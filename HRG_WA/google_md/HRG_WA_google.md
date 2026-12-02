@@ -18,7 +18,8 @@
 | 2 | 2026-12-02 | 通读学习资料和 HRG_WA 全部文件，研判已完成工作、已探索创新点、路线正确性、下一步计划并提出更多创新点与可行路线 | 全栈审计 + 芯片与博士路线规划 | 完成四阶段 L0–L4 全量盘点、5 项确证创新、三大脱节风险预警、6 大芯片—系统协同创新（BP-EF-NSD 等）与三篇博士论文排产，产出 [`01_全栈科研盘点_路线研判与博士创新规划_20261202.md`](01_全栈科研盘点_路线研判与博士创新规划_20261202.md) | `8f78369`、`e335847` |
 | 3 | 2026-12-02 21:20 | 生成与 `DSH_md`、`codex_md` 并列的 `google_md` 文件夹，后续将沟通记录成 md 放入 `google_md` | 目录架构 + 持续规则 | 建立 [`google_md/`](README.md)（含索引、本沟通记录与 `01` 号报告迁移归位），更新 [`AGENTS.md`](../AGENTS.md) 与 [`tools/build_codex_md.py`](../tools/build_codex_md.py) 排除规则并同步双工作区与 GitHub | `b775357`、`41789f5`、`ccbb037` |
 | 4 | 2026-12-03 00:37 | 先不写论文，把实验做完善，给出下一步计划的 md | 实验执行规划 | 制定四大实验主战线（A 算法/原生/RTL `E1–E4`、B 假负载与表头 `H1–H4`、C 180 nm `mypipe2255` `C1–C4`、D 数字核 PPA `D1–D2`）、硬性验收门禁与 8 周排期，产出 [`02_下一步实验完善执行计划_20261203.md`](02_下一步实验完善执行计划_20261203.md) | `c5993f6`、`aedca12` |
-| 5 | 2026-12-03 05:39 | 项目参考文件夹不仅有 `HRG_WA`，还要加入 `学习资料` 文件夹，以后也不要忘记 | 持续规则更新 | 在主仓与工作区 [`AGENTS.md`](../AGENTS.md) 及 [`google_md/README.md`](README.md) 中固化 `G:\学习资料` 为项目常驻参考目录并登记全部子库路径 | 本次 |
+| 5 | 2026-12-03 05:39 | 项目参考文件夹不仅有 `HRG_WA`，还要加入 `学习资料` 文件夹，以后也不要忘记 | 持续规则更新 | 在主仓与工作区 [`AGENTS.md`](../AGENTS.md) 及 [`google_md/README.md`](README.md) 中固化 `G:\学习资料` 为项目常驻参考目录并登记全部子库路径 | `0195b3f` |
+| 6 | 2026-12-03 05:37 | 根据学习资料和 HRG_WA 中有关 pipeline ADC 的内容，研判路线、结合较新文献探索新创新点，给出下一步 Virtuoso 仿真计划、详细公式推导及每个管子的参数选取 | 晶体管级架构设计 + 公式推导 + Virtuoso 计划 | 完成五套 ADC 工程与 SMIC 180 nm BSIM4/MIM2 模型审计与 3 项纠偏；定案 Track I (`mypipe2255`) + Track II (`HRG-PipeSAR-14`: 5b+10b, G=16, 方案 A GBFC / 方案 B C-FIA+CLS) 双轨路线；结合 ISSCC 2024–2026 / VLSI 2025 / JSSC 2023–2025 提出 P1–P5 五大创新；完成全公式推导、MATLAB 数值核验、8 张全管尺寸表及 G0–G6 Virtuoso 仿真计划，产出 [`03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md) | 本次 |
 
 ---
 
@@ -126,5 +127,31 @@
 
 - [`AGENTS.md`](../AGENTS.md)、`G:\HRG_WA\AGENTS.md`
 - [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（本次提交并推送）
+
+---
+
+### 沟通 6 · Pipeline / Pipelined-SAR ADC 路线研判、前沿创新、全管公式推导与 Virtuoso 仿真计划（2026-12-03 05:37）
+
+**用户原文**
+
+> 根据学习资料和HRG_WA中有关pipeline ADC的内容，研判我们现在的路线，根据较新的文献探索新创新点，根据其中的电路资料和你从全世界搜集到的电路资料，给出下一步virtuoso仿真计划、详细公式推导以及仿真电路中每个管子的参数选取
+
+**做了什么**
+
+1. **全量晶体管级工程与实测 PDK 模型深度审计**：穿透审查 `G:\学习资料\techrevzwb` 五套 ADC 工程（`LTC2217a`、`LTC2255_pipeline`、`pipeline/Pipelined_ADC`、`pipesar/Pipe_SAR`、`SAR50M`）、`G:\HRG_WA\mypipe` 迁移库、`research/mypipe_calibration_20261130/`（`M1+M2` 校准与基准 JSON）及 `ms018_enhanced_v1p11_spe.mdl/.lib` 真实 SMIC 0.18 µm BSIM4/MIM2/Pelgrom 模型卡，直接查验原原理图截图并完成 3 项关键纠偏（纠正 `DSH_md/37` 对 `OTA_high_gain` 拓扑误读为 PMOS 输入增益提升折叠共源共栅；揭示 1.8 V 自举开关 `VGB = 2.695 V` SOA 陷阱与 DNW/5 V 厚氧双解法；提取真实 `n18/p18/n33/mim2` 物理常数）。
+2. **2023–2026 前沿文献综述与双轨路线定案**：对标 ISSCC 2024–2026 / VLSI 2025（Wang 180 nm 6 MS/s 88.8 dB 1.15 mW）/ JSSC 2023–2025（Tang Cascoded FIA、Park CC-FIA、Jiang AB-FIA、Huang 180 nm $kT/C$ 抵消）/ TCAS-II 2025（Basak 共享 RA 记忆效应），确立 **Track I（`mypipe2255` Phase 1 `G0→G3` 快速闭环，停损 `2217` Top DC）+ Track II（自主原创 `HRG-PipeSAR-14`：180 nm 14-bit `5.44/10.88 MS/s` 无 SHA `5b+10b` $G=16$ 两级 Pipelined-SAR，并行给出稳健方案 A `ota_gbfc_180` 与前沿低功耗方案 B `ra_cfia_cls_180`）** 双轨并进路线，提炼 P1–P5 五大芯片—系统协同创新。
+3. **完整物理公式推导、MATLAB 数值自洽核验与全管 sizing 表**：编写并运行 [`verify_pipeline_adc_sizing.m`](../research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m)（生成 [`sizing_audit.json`](../research/pipeline_sizing_20261203/sizing_audit.json)），完成从系统噪声/失配/角误差传播到 6 大核心模块（自举开关+保护槽清零、PMOS 输入 GBFC OTA+双辅助运放+偏置+SC-CMFB、C-FIA+Averaging-CLS、低回踢双尾动态比较器、5b+10b MDAC/CDAC+静默槽注入、双轨 Class-AB FVF 参考缓冲）的全部解析推导与逐管 `(W, L, nf, m, I_D, V_ov, g_m, r_o)` 参数表，并给出无缝衔接既有 Phase 1 的 G0–G6 全流程 Virtuoso 仿真计划与故障排雷卡。
+
+**核心结论要点**
+
+- **架构与指标突破**：方案 B（180 nm 闭环 C-FIA + Averaging-CLS，$C_{\text{RES}}=32\text{ pF}, C_{\text{CLS}}=2.0\text{ pF}$）将单级 `64.5 dB` 提升至 **`100.0 dB`** 等效增益，输入折算热噪声仅 `17.4 µVrms`，RA 动态功耗仅 **`0.282 mW @ 10.88 MS/s`**（`0.141 mW @ 5.44 MS/s`），核心总功耗 **`0.902 mW`**（相比方案 A 静态 GBFC `6.11 mW` 降耗 6.8 倍），`1.0 Vpp` 档达 **`SNR=77.6 dB (ENOB=12.60), FoMw=13.4 fJ/step, FoMs=175.4 dB`**，`1.6 Vpp` 高动态档达 **`SNR=80.8 dB (ENOB=13.13), FoMw=9.2 fJ/step, FoMs=178.6 dB`**；经 800 点陀螺解调角噪声仅 **`0.0023 mrad`**。
+- **物理零记忆 + 零开销自校准闭环**：保护槽硬清零 + $C_{\text{RES}}/C_{\text{CLS}}$ 同步刷新将跨窗首拍记忆由 `23.89 LSB` 压至 `< 0.05 LSB14`；静默槽双极性确定性注入配合 `M1+M2` 校准彻底消除 SMIC MIM2 未校准 `1.49 LSB14`（$3\sigma = 4.48\text{ LSB}_{14}$）失配与温漂。
+
+**产出文件与提交**
+
+- 专题报告：[`google_md/03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md)
+- 数值验证代码与结果：[`research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m`](../research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m)、[`research/pipeline_sizing_20261203/sizing_audit.json`](../research/pipeline_sizing_20261203/sizing_audit.json)
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md) 并镜像至 `G:\HRG_WA\google_md\`，经代理推送至 GitHub。
+
 
 
