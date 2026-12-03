@@ -1,8 +1,10 @@
-function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture,kernelIndex,captureInputs)
+function [obs,stats,codes]=adc55_fast_run(c,K,stream,capture,kernelIndex,captureInputs,driveQuantizer)
 % 帧内保持命令，分块计算每个物理采样后闭合原模型的AGC、正交控制及导航环。
 % stream 四列依次为 X/Y 单位 RMS 电压噪声、X/Y 单位 RMS 抖动。无扰动可传 []。
 % codes 使用 ADC 有效窗物理时序和 DAC 驱动窗时序，均为有符号码；仅对拍时分配。
 % 可选 kernelIndex 为每帧使用的机电矩阵编号。帧界切换外加角速率时保留物理、控制和导航状态。
+% 可选 driveQuantizer(raw,state) 只在物理驱动窗推进 DAC 量化器；其余时隙持有状态。
+customDrive=nargin>=7 && ~isempty(driveQuantizer);driveState=[];
 if nargin<4,capture=false;end
 % 逐码定位时可同时记录量化前电压。常规扫描及原有码流接口不分配这些额外数组。
 if nargin<6,captureInputs=false;end
@@ -38,7 +40,11 @@ for j=1:nf
     % 原模型本帧的采样延迟不穿越下次驱动窗，按来源采样时钟可消去空拍 FIFO。
     first=(j-1)*c.frame; raw=K.drive*reshape(cmd,2,2)';
     dacClips=dacClips+nnz(any(raw<c.dacMin | raw>c.dacMax,2));
-    u=min(c.dacMax,max(c.dacMin,round(raw/c.dacStep)*c.dacStep));
+    if customDrive
+        [u,driveState]=driveQuantizer(raw,driveState);
+    else
+        u=min(c.dacMax,max(c.dacMin,round(raw/c.dacStep)*c.dacStep));
+    end
     s=K.base*x+K.input*reshape(u',[],1); clean=reshape(K.cv*s,2,[])';
     analog=clean;
     if noise~=0,analog=analog+noise*stream(first+connected+1,1:2);end
@@ -74,6 +80,7 @@ for j=1:nf
 end
 stats=struct('adc_clip_ticks',adcClips,'dac_clip_ticks',dacClips,'peak_V',maxv, ...
     'min_margin_V',min(c.adcMax-maxPos,minv-c.adcMin),'scored_frames',nf);
+if customDrive,stats.drive_quantizer=driveState;end
 end
 
 function [az,valid,energy]=azimuth(iq,c)

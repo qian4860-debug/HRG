@@ -1,0 +1,10 @@
+{
+  "carrier_Hz":6800,"physical_clock_Hz":5440000,"frame_ticks":3200,"drive_ticks":800,"frames":6800,
+  "truth_mrad_s":[0,0.01,-0.01],"split_Hz":0.05,"adc_bits":16,
+  "archived_angles_deg":[32.578125,57.421875],"extra_angles_deg":[26.71875,63.28125],
+  "seed_rows":[[90172651,92815657,94923709],[96125217,97190933,98334407],[100770631,101208769,102519413],[104305119,105440779,106579363]],
+  "arms":["static14","static16","static12","ef12_exact","ef12_shift","static12_dither","ef12_shift_dither"],
+  "tests":"First three seed rows at the archived angles; last seed row at both unused angles. All seven arms at every truth. Common ADC disturbance, 1 V nominal DAC span, signed rails, same plant and direction gates. No range change. Track full-epoch 1-4 s, last second, direction counts, overrange, carrier projection and broadband drive error separately.",
+  "error_state":"e=(u+a*e1-e2)-Q(u+a*e1-e2+d). Freeze across 2400 off-clock ticks; deterministic two-phase PRBS d=+/-0.5 LSB where enabled. Report the quantizer input overload count and output half-LSB endpoint.",
+  "frozen_decision":"Original stage62 5-percent gate. Also show google02 goals of <1.5% false declarations in every static run, >88% correct in each positive/negative weak run and zero wrong-sign frames, separately from archived 5-percent budget. A small angle/seed panel cannot certify the eight-angle target."
+}
