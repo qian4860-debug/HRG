@@ -1,0 +1,431 @@
+{
+  "cob_outline_mm": {
+    "width": 81.763,
+    "height": 89.535,
+    "vertices": [
+      [
+        7.29,
+        0.0
+      ],
+      [
+        0.0,
+        7.29
+      ],
+      [
+        0.0,
+        83.85
+      ],
+      [
+        5.69,
+        89.54
+      ],
+      [
+        36.35,
+        89.54
+      ],
+      [
+        42.01,
+        83.87
+      ],
+      [
+        75.06,
+        83.87
+      ],
+      [
+        81.76,
+        77.17
+      ],
+      [
+        81.76,
+        6.78
+      ],
+      [
+        74.98,
+        0.0
+      ]
+    ]
+  },
+  "photo1_geometry": {
+    "cube_sides_mm": [
+      66.6,
+      71.9,
+      72.1,
+      72.4
+    ],
+    "flange_screw_radii_mm": [
+      19.85,
+      20.41,
+      19.2
+    ],
+    "four_black_seals_center_offset_mm": [
+      -0.51,
+      -0.29
+    ],
+    "four_black_seals_radii_mm": [
+      8.47,
+      7.8,
+      8.49,
+      7.94
+    ],
+    "four_black_seals_mean_diam_mm": 16.35,
+    "four_black_seals_angles_deg": [
+      103.4,
+      15.6,
+      -75.7,
+      -164.6
+    ],
+    "gold_pin_rel_m3_mm": [
+      -6.27,
+      -10.78
+    ],
+    "gold_pin_radius_c4_mm": 11.96,
+    "gold_pin_angle_c4_deg": -118.8,
+    "cad_rigid_fits": {
+      "COB": {
+        "rms_mm": 6.09,
+        "max_mm": 8.01,
+        "mirror": false,
+        "rot_deg": 90,
+        "per_pin_mm": [
+          7.61,
+          6.67,
+          2.02,
+          3.87,
+          8.01
+        ]
+      },
+      "R_resin": {
+        "rms_mm": 6.37,
+        "max_mm": 8.44,
+        "mirror": false,
+        "rot_deg": 90,
+        "per_pin_mm": [
+          7.79,
+          7.05,
+          2.35,
+          4.0,
+          8.44
+        ]
+      },
+      "T_resin": {
+        "rms_mm": 7.78,
+        "max_mm": 10.19,
+        "mirror": false,
+        "rot_deg": 90,
+        "per_pin_mm": [
+          9.12,
+          8.85,
+          4.11,
+          4.53,
+          10.19
+        ]
+      },
+      "4.HRG_v4": {
+        "rms_mm": 4.11,
+        "max_mm": 5.95,
+        "mirror": false,
+        "rot_deg": 90,
+        "per_pin_mm": [
+          4.24,
+          2.15,
+          4.27,
+          5.95,
+          2.87
+        ]
+      }
+    }
+  },
+  "r4_floorplan_feasible_spots": 277,
+  "r4_floorplan_recommended": {
+    "A1_center_mm": [
+      22.0,
+      52.0
+    ],
+    "A201_center_mm": [
+      64.0,
+      52.0
+    ],
+    "symmetry_axis_x_mm": 42.98,
+    "symmetry_error_mm": 0.02,
+    "A1_inside_cob_poly": true,
+    "A201_inside_cob_poly": true,
+    "A1_min_m3_center_to_edge_mm": 12.49,
+    "A201_min_m3_center_to_edge_mm": 12.53,
+    "A1_min_hex_standoff_gap_mm": 9.31,
+    "A201_min_hex_standoff_gap_mm": 9.35,
+    "A1_gap_to_J250_mm": 5.3,
+    "A201_gap_to_right_edge_mm": 8.86,
+    "A1_center_to_head_centroid_mm": 24.3,
+    "A201_center_to_head_centroid_mm": 24.33,
+    "A1_inner_edge_to_head_centroid_x_mm": 12.08,
+    "A201_inner_edge_to_head_centroid_x_mm": 12.12
+  },
+  "r4_floorplan_top_pairs": [
+    {
+      "score": 35.46,
+      "min_m3_edge_mm": 14.43,
+      "A1": [
+        20.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.43,
+        26.05
+      ],
+      "A201": [
+        66.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.47,
+        26.08
+      ]
+    },
+    {
+      "score": 34.52,
+      "min_m3_edge_mm": 14.03,
+      "A1": [
+        20.0,
+        50.0,
+        19.8,
+        17.8,
+        0,
+        14.03,
+        25.17
+      ],
+      "A201": [
+        66.0,
+        50.0,
+        19.8,
+        17.8,
+        0,
+        14.03,
+        25.2
+      ]
+    },
+    {
+      "score": 34.3,
+      "min_m3_edge_mm": 14.43,
+      "A1": [
+        20.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.43,
+        26.05
+      ],
+      "A201": [
+        68.0,
+        52.0,
+        19.8,
+        17.8,
+        0,
+        15.68,
+        27.86
+      ]
+    },
+    {
+      "score": 34.3,
+      "min_m3_edge_mm": 14.43,
+      "A1": [
+        20.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.43,
+        26.05
+      ],
+      "A201": [
+        68.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        15.03,
+        27.86
+      ]
+    },
+    {
+      "score": 34.25,
+      "min_m3_edge_mm": 14.13,
+      "A1": [
+        20.0,
+        54.0,
+        17.8,
+        19.8,
+        90,
+        14.13,
+        27.04
+      ],
+      "A201": [
+        66.0,
+        54.0,
+        17.8,
+        19.8,
+        90,
+        14.17,
+        27.08
+      ]
+    },
+    {
+      "score": 34.03,
+      "min_m3_edge_mm": 14.17,
+      "A1": [
+        20.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.43,
+        26.05
+      ],
+      "A201": [
+        66.0,
+        54.0,
+        17.8,
+        19.8,
+        90,
+        14.17,
+        27.08
+      ]
+    },
+    {
+      "score": 33.98,
+      "min_m3_edge_mm": 14.03,
+      "A1": [
+        20.0,
+        54.0,
+        17.8,
+        19.8,
+        90,
+        14.13,
+        27.04
+      ],
+      "A201": [
+        68.0,
+        50.0,
+        19.8,
+        17.8,
+        0,
+        14.03,
+        27.04
+      ]
+    },
+    {
+      "score": 33.98,
+      "min_m3_edge_mm": 14.03,
+      "A1": [
+        20.0,
+        52.0,
+        17.8,
+        19.8,
+        90,
+        14.43,
+        26.05
+      ],
+      "A201": [
+        66.0,
+        50.0,
+        19.8,
+        17.8,
+        0,
+        14.03,
+        25.2
+      ]
+    }
+  ],
+  "piezo_6800hz_electrical": {
+    "f0_Hz": 6800.0,
+    "Cs_pF": 600,
+    "Zc_kOhm": 39.01,
+    "Ipk_uA_per_Vpk": 25.64,
+    "R2_100k_cutoff_Hz": 2652.6,
+    "R2_100k_atten_at_6800Hz": 0.363,
+    "cv_options": [
+      {
+        "Cf_pF": 47,
+        "Rf_MOhm": 100,
+        "f_hp_Hz": 33.86,
+        "phase_lead_deg": 0.285,
+        "gain_mV_per_pC": 21.28,
+        "linear_q_max_pC": 84.6
+      },
+      {
+        "Cf_pF": 100,
+        "Rf_MOhm": 100,
+        "f_hp_Hz": 15.92,
+        "phase_lead_deg": 0.134,
+        "gain_mV_per_pC": 10.0,
+        "linear_q_max_pC": 180.0
+      },
+      {
+        "Cf_pF": 220,
+        "Rf_MOhm": 100,
+        "f_hp_Hz": 7.23,
+        "phase_lead_deg": 0.061,
+        "gain_mV_per_pC": 4.55,
+        "linear_q_max_pC": 396.0
+      },
+      {
+        "Cf_pF": 470,
+        "Rf_MOhm": 100,
+        "f_hp_Hz": 3.39,
+        "phase_lead_deg": 0.029,
+        "gain_mV_per_pC": 2.13,
+        "linear_q_max_pC": 846.0
+      }
+    ]
+  },
+  "r3_tp_gap_reference": {
+    "right_board_tp_count": 71,
+    "j50_signal_count": 38,
+    "covered_source_tps_A_count": 11,
+    "covered_source_tps_A": [
+      "A_CSN",
+      "A_DACCLK",
+      "A_DACCSN",
+      "A_DFD0",
+      "A_DMDData",
+      "A_GPIO7",
+      "A_MDDataCLK",
+      "A_MDataSeg",
+      "A_NRST",
+      "A_SMDData",
+      "A_VDDIO"
+    ],
+    "missing_source_tps_A_count": 27,
+    "missing_source_tps_A": [
+      "A_DFD1",
+      "A_DFD2",
+      "A_DFD3",
+      "A_EX_Clk",
+      "A_GPIO10",
+      "A_GPIO8",
+      "A_MISO",
+      "A_MOSI",
+      "A_PLLCLK",
+      "A_PLLFB",
+      "A_PLLREF",
+      "A_QFD0",
+      "A_QFD1",
+      "A_QFD2",
+      "A_QFD3",
+      "A_SCLK",
+      "A_SFD0",
+      "A_SFD1",
+      "A_SFD2",
+      "A_SFD3",
+      "A_TDC0",
+      "A_TDC1",
+      "A_TDC2",
+      "A_TDC3",
+      "A_TDC4",
+      "A_TMDData",
+      "A_VCOCTL_DATA"
+    ]
+  }
+}
