@@ -1,0 +1,596 @@
+{
+  "target_project": "G:\\HRG_WA\\HRG_WA_Altium_DualBoard_R3",
+  "analog_board": {
+    "outline_mm": [
+      81.7626,
+      89.535
+    ],
+    "component_count": 323,
+    "top_components": 323,
+    "bottom_components": 0,
+    "signal_copper_tracks": 0,
+    "vias_bytes": 0,
+    "polygons_bytes": 0,
+    "fiducial_count": 0,
+    "stackup": {
+      "copper_layer_count": 2,
+      "copper_layers": [
+        "Top Layer",
+        "Bottom Layer"
+      ],
+      "total_thickness_mil": 16.156,
+      "total_thickness_mm": 0.4104,
+      "stack_layers": [
+        {
+          "index": 0,
+          "name": "Top Paste",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 1,
+          "name": "Top Overlay",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 2,
+          "name": "Top Solder",
+          "copper_thick": "",
+          "diel_height": "0.4mil",
+          "diel_material": "Solder Resist"
+        },
+        {
+          "index": 3,
+          "name": "Top Layer",
+          "copper_thick": "1.378mil",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 4,
+          "name": "Dielectric 1",
+          "copper_thick": "",
+          "diel_height": "12.6mil",
+          "diel_material": "FR-4"
+        },
+        {
+          "index": 5,
+          "name": "Bottom Layer",
+          "copper_thick": "1.378mil",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 6,
+          "name": "Bottom Solder",
+          "copper_thick": "",
+          "diel_height": "0.4mil",
+          "diel_material": "Solder Resist"
+        },
+        {
+          "index": 7,
+          "name": "Bottom Overlay",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 8,
+          "name": "Bottom Paste",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        }
+      ]
+    },
+    "placeholder_cv_caps_F": [
+      "C203",
+      "C204",
+      "C205",
+      "C206",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "cv_cap_dielectric_param": {
+      "C203": "X7R",
+      "C204": "X7R",
+      "C205": "X7R",
+      "C206": "X7R",
+      "C3": "X7R",
+      "C4": "X7R",
+      "C5": "X7R",
+      "C6": "X7R"
+    },
+    "placeholder_resistors_R": [
+      "R10",
+      "R17",
+      "R18",
+      "R20",
+      "R209",
+      "R21",
+      "R210",
+      "R217",
+      "R218",
+      "R220",
+      "R221",
+      "R248",
+      "R48",
+      "R9"
+    ],
+    "dnp_head_matrix_links": [
+      "R401",
+      "R402",
+      "R403",
+      "R404",
+      "R405",
+      "R406",
+      "R407",
+      "R408",
+      "R409",
+      "R410"
+    ],
+    "decap_total": 52,
+    "decap_gt_5mm_count": 21,
+    "decap_gt_10mm_count": 4,
+    "top_15_worst_decaps": [
+      {
+        "cap": "C17",
+        "value": "106",
+        "net": "A_DVDD",
+        "nearest_ic": "U20",
+        "r3_pkg_edge_dist_mm": 50.1,
+        "r3_center_dist_mm": 51.6,
+        "gat_r0_pkg_edge_dist_mm": 40.13
+      },
+      {
+        "cap": "C13",
+        "value": "106",
+        "net": "A_AVDD",
+        "nearest_ic": "U19",
+        "r3_pkg_edge_dist_mm": 45.16,
+        "r3_center_dist_mm": 47.66,
+        "gat_r0_pkg_edge_dist_mm": 56.09
+      },
+      {
+        "cap": "C217",
+        "value": "106",
+        "net": "B_DVDD",
+        "nearest_ic": "X201",
+        "r3_pkg_edge_dist_mm": 25.92,
+        "r3_center_dist_mm": 28.42,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C213",
+        "value": "106",
+        "net": "B_AVDD",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 15.81,
+        "r3_center_dist_mm": 24.31,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C21",
+        "value": "106",
+        "net": "A_TUNE_HV",
+        "nearest_ic": "A1",
+        "r3_pkg_edge_dist_mm": 9.06,
+        "r3_center_dist_mm": 17.56,
+        "gat_r0_pkg_edge_dist_mm": 0.0
+      },
+      {
+        "cap": "C18",
+        "value": "104",
+        "net": "NetA1_32",
+        "nearest_ic": "A1",
+        "r3_pkg_edge_dist_mm": 8.55,
+        "r3_center_dist_mm": 17.05,
+        "gat_r0_pkg_edge_dist_mm": 0.0
+      },
+      {
+        "cap": "C211",
+        "value": "104",
+        "net": "B_VREFP",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 8.15,
+        "r3_center_dist_mm": 16.65,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C11",
+        "value": "104",
+        "net": "A_VREFP",
+        "nearest_ic": "A1",
+        "r3_pkg_edge_dist_mm": 8.02,
+        "r3_center_dist_mm": 16.52,
+        "gat_r0_pkg_edge_dist_mm": 6.63
+      },
+      {
+        "cap": "C220",
+        "value": "106",
+        "net": "B_A_QFV",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 7.81,
+        "r3_center_dist_mm": 16.31,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C222",
+        "value": "106",
+        "net": "B_MASS_HV",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 7.66,
+        "r3_center_dist_mm": 16.16,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C22",
+        "value": "106",
+        "net": "A_MASS_HV",
+        "nearest_ic": "A1",
+        "r3_pkg_edge_dist_mm": 7.3,
+        "r3_center_dist_mm": 15.8,
+        "gat_r0_pkg_edge_dist_mm": 0.0
+      },
+      {
+        "cap": "C37",
+        "value": "106",
+        "net": "A_ASIC3V3",
+        "nearest_ic": "A1",
+        "r3_pkg_edge_dist_mm": 6.95,
+        "r3_center_dist_mm": 15.45,
+        "gat_r0_pkg_edge_dist_mm": 2.1
+      },
+      {
+        "cap": "C238",
+        "value": "106",
+        "net": "B_ASIC1V8",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 6.62,
+        "r3_center_dist_mm": 15.12,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C237",
+        "value": "106",
+        "net": "B_ASIC3V3",
+        "nearest_ic": "A201",
+        "r3_pkg_edge_dist_mm": 6.51,
+        "r3_center_dist_mm": 15.01,
+        "gat_r0_pkg_edge_dist_mm": null
+      },
+      {
+        "cap": "C228",
+        "value": "104",
+        "net": "B_AVDD",
+        "nearest_ic": "U219",
+        "r3_pkg_edge_dist_mm": 6.36,
+        "r3_center_dist_mm": 8.86,
+        "gat_r0_pkg_edge_dist_mm": null
+      }
+    ],
+    "digital_ratsnest_crossing_head_count": 62,
+    "top_15_crossing_nets": [
+      {
+        "net": "A_DVDD",
+        "span_x_mm": 76.8,
+        "x_min_mm": 3.78,
+        "x_max_mm": 80.58,
+        "endpoints": [
+          "A1.4",
+          "JP2.17",
+          "U2.3",
+          "C9.2",
+          "C10.2",
+          "X1.4",
+          "C25.2",
+          "R32.1",
+          "U18.5",
+          "C34.2",
+          "U4.14",
+          "C33.2",
+          "U5.1",
+          "C36.2",
+          "U13.5",
+          "C35.2",
+          "TP502.1",
+          "U3.14",
+          "U6.14",
+          "U20.5",
+          "R15.2",
+          "C17.2"
+        ]
+      },
+      {
+        "net": "A_DFD1",
+        "span_x_mm": 72.75,
+        "x_min_mm": 6.65,
+        "x_max_mm": 79.4,
+        "endpoints": [
+          "J50.13",
+          "U3.7"
+        ]
+      },
+      {
+        "net": "A_VDDIO",
+        "span_x_mm": 72.39,
+        "x_min_mm": 6.65,
+        "x_max_mm": 79.04,
+        "endpoints": [
+          "J50.50",
+          "A1.5",
+          "C24.2",
+          "TP503.1",
+          "R11.1",
+          "R15.1",
+          "R49.1",
+          "R50.1"
+        ]
+      },
+      {
+        "net": "B_DFD1",
+        "span_x_mm": 72.35,
+        "x_min_mm": 6.65,
+        "x_max_mm": 79.0,
+        "endpoints": [
+          "J250.13",
+          "U203.7"
+        ]
+      },
+      {
+        "net": "A_GPIO7",
+        "span_x_mm": 72.0,
+        "x_min_mm": 5.6,
+        "x_max_mm": 77.6,
+        "endpoints": [
+          "J50.38",
+          "A1.10",
+          "TP517.1",
+          "JP17.9"
+        ]
+      },
+      {
+        "net": "A_SFD2",
+        "span_x_mm": 72.0,
+        "x_min_mm": 6.65,
+        "x_max_mm": 78.65,
+        "endpoints": [
+          "J50.19",
+          "U5.9"
+        ]
+      },
+      {
+        "net": "A_SFD3",
+        "span_x_mm": 72.0,
+        "x_min_mm": 6.65,
+        "x_max_mm": 78.65,
+        "endpoints": [
+          "J50.20",
+          "U5.8"
+        ]
+      },
+      {
+        "net": "B_SFD2",
+        "span_x_mm": 71.6,
+        "x_min_mm": 6.65,
+        "x_max_mm": 78.25,
+        "endpoints": [
+          "J250.19",
+          "U205.9"
+        ]
+      },
+      {
+        "net": "B_SFD3",
+        "span_x_mm": 71.6,
+        "x_min_mm": 6.65,
+        "x_max_mm": 78.25,
+        "endpoints": [
+          "J250.20",
+          "U205.8"
+        ]
+      },
+      {
+        "net": "A_DFD2",
+        "span_x_mm": 71.4,
+        "x_min_mm": 6.65,
+        "x_max_mm": 78.05,
+        "endpoints": [
+          "J50.14",
+          "U3.3"
+        ]
+      },
+      {
+        "net": "B_DFD2",
+        "span_x_mm": 71.0,
+        "x_min_mm": 6.65,
+        "x_max_mm": 77.65,
+        "endpoints": [
+          "J250.14",
+          "U203.3"
+        ]
+      },
+      {
+        "net": "A_QFD3",
+        "span_x_mm": 70.9,
+        "x_min_mm": 6.65,
+        "x_max_mm": 77.55,
+        "endpoints": [
+          "J50.25",
+          "U3.11"
+        ]
+      },
+      {
+        "net": "B_GPIO7",
+        "span_x_mm": 70.6,
+        "x_min_mm": 5.6,
+        "x_max_mm": 76.2,
+        "endpoints": [
+          "J250.38",
+          "A201.10",
+          "TP617.1",
+          "JP217.9"
+        ]
+      },
+      {
+        "net": "B_QFD3",
+        "span_x_mm": 70.5,
+        "x_min_mm": 6.65,
+        "x_max_mm": 77.15,
+        "endpoints": [
+          "J250.25",
+          "U203.11"
+        ]
+      },
+      {
+        "net": "B_TDC2",
+        "span_x_mm": 70.35,
+        "x_min_mm": 6.65,
+        "x_max_mm": 77.0,
+        "endpoints": [
+          "J250.46",
+          "U206.7"
+        ]
+      }
+    ],
+    "components_in_3pillar_triangle_count": 44,
+    "components_in_3pillar_triangle": [
+      "HEAD1",
+      "A1",
+      "TP701",
+      "TP702",
+      "TP703",
+      "TP704",
+      "R17",
+      "C3",
+      "R20",
+      "C5",
+      "R18",
+      "R21",
+      "R221",
+      "C206",
+      "R401",
+      "R404",
+      "R405",
+      "R406",
+      "C237",
+      "C212",
+      "C211",
+      "C219",
+      "C218",
+      "C220",
+      "R47",
+      "X1",
+      "C25",
+      "TP506",
+      "TP507",
+      "TP510",
+      "TP511",
+      "TP530",
+      "TP608",
+      "TP612",
+      "TP613",
+      "U6",
+      "JP10",
+      "JP13",
+      "JP213",
+      "JP11",
+      "JP5",
+      "JP8",
+      "U20",
+      "R12"
+    ],
+    "components_in_50p7mm_bolt_circle_count": 105
+  },
+  "digital_board": {
+    "outline_mm": [
+      99.06,
+      99.06
+    ],
+    "component_count": 43,
+    "top_components": 43,
+    "bottom_components": 0,
+    "signal_copper_tracks": 0,
+    "vias_bytes": 0,
+    "polygons_bytes": 0,
+    "fiducial_count": 0,
+    "stackup": {
+      "copper_layer_count": 2,
+      "copper_layers": [
+        "Top Layer",
+        "Bottom Layer"
+      ],
+      "total_thickness_mil": 16.2,
+      "total_thickness_mm": 0.4115,
+      "stack_layers": [
+        {
+          "index": 0,
+          "name": "Top Paste",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 1,
+          "name": "Top Overlay",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 2,
+          "name": "Top Solder",
+          "copper_thick": "",
+          "diel_height": "0.4mil",
+          "diel_material": "Solder Resist"
+        },
+        {
+          "index": 3,
+          "name": "Top Layer",
+          "copper_thick": "1.4mil",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 4,
+          "name": "Dielectric 1",
+          "copper_thick": "",
+          "diel_height": "12.6mil",
+          "diel_material": "FR-4"
+        },
+        {
+          "index": 5,
+          "name": "Bottom Layer",
+          "copper_thick": "1.4mil",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 6,
+          "name": "Bottom Solder",
+          "copper_thick": "",
+          "diel_height": "0.4mil",
+          "diel_material": "Solder Resist"
+        },
+        {
+          "index": 7,
+          "name": "Bottom Overlay",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        },
+        {
+          "index": 8,
+          "name": "Bottom Paste",
+          "copper_thick": "",
+          "diel_height": "",
+          "diel_material": ""
+        }
+      ]
+    }
+  }
+}
