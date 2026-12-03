@@ -19,7 +19,8 @@
 | 3 | 2026-12-02 21:20 | 生成与 `DSH_md`、`codex_md` 并列的 `google_md` 文件夹，后续将沟通记录成 md 放入 `google_md` | 目录架构 + 持续规则 | 建立 [`google_md/`](README.md)（含索引、本沟通记录与 `01` 号报告迁移归位），更新 [`AGENTS.md`](../AGENTS.md) 与 [`tools/build_codex_md.py`](../tools/build_codex_md.py) 排除规则并同步双工作区与 GitHub | `b775357`、`41789f5`、`ccbb037` |
 | 4 | 2026-12-03 00:37 | 先不写论文，把实验做完善，给出下一步计划的 md | 实验执行规划 | 制定四大实验主战线（A 算法/原生/RTL `E1–E4`、B 假负载与表头 `H1–H4`、C 180 nm `mypipe2255` `C1–C4`、D 数字核 PPA `D1–D2`）、硬性验收门禁与 8 周排期，产出 [`02_下一步实验完善执行计划_20261203.md`](02_下一步实验完善执行计划_20261203.md) | `c5993f6`、`aedca12` |
 | 5 | 2026-12-03 05:39 | 项目参考文件夹不仅有 `HRG_WA`，还要加入 `学习资料` 文件夹，以后也不要忘记 | 持续规则更新 | 在主仓与工作区 [`AGENTS.md`](../AGENTS.md) 及 [`google_md/README.md`](README.md) 中固化 `G:\学习资料` 为项目常驻参考目录并登记全部子库路径 | `0195b3f` |
-| 6 | 2026-12-03 05:37 | 根据学习资料和 HRG_WA 中有关 pipeline ADC 的内容，研判路线、结合较新文献探索新创新点，给出下一步 Virtuoso 仿真计划、详细公式推导及每个管子的参数选取 | 晶体管级架构设计 + 公式推导 + Virtuoso 计划 | 完成五套 ADC 工程与 SMIC 180 nm BSIM4/MIM2 模型审计与 3 项纠偏；定案 Track I (`mypipe2255`) + Track II (`HRG-PipeSAR-14`: 5b+10b, G=16, 方案 A GBFC / 方案 B C-FIA+CLS) 双轨路线；结合 ISSCC 2024–2026 / VLSI 2025 / JSSC 2023–2025 提出 P1–P5 五大创新；完成全公式推导、MATLAB 数值核验、8 张全管尺寸表及 G0–G6 Virtuoso 仿真计划，产出 [`03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md) | 本次 |
+| 6 | 2026-12-03 05:37 | 根据学习资料和 HRG_WA 中有关 pipeline ADC 的内容，研判路线、结合较新文献探索新创新点，给出下一步 Virtuoso 仿真计划、详细公式推导及每个管子的参数选取 | 晶体管级架构设计 + 公式推导 + Virtuoso 计划 | 完成五套 ADC 工程与 SMIC 180 nm BSIM4/MIM2 模型审计与 3 项纠偏；定案 Track I (`mypipe2255`) + Track II (`HRG-PipeSAR-14`: 5b+10b, G=16, 方案 A GBFC / 方案 B C-FIA+CLS) 双轨路线；结合 ISSCC 2024–2026 / VLSI 2025 / JSSC 2023–2025 提出 P1–P5 五大创新；完成全公式推导、MATLAB 数值核验、8 张全管尺寸表及 G0–G6 Virtuoso 仿真计划，产出 [`03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md) | `7c16ea9`、`da6677f` |
+| 7 | 2026-12-03 13:06 | 根据 `codex_md` 和 `dsh_md` 中的全部 PCB 绘制要求，检视最新版本可选全角/力平衡模式的 PCB 绘制是否正确 | 双模 PCB 底层二进制与电路级全面检视 | 全盘核定最新双模版为 `HRG_WA_Altium_DualBoard_R3`；提取 `codex_md` 与 `DSH_md` 共 7 类 28 项硬性要求逐条对标；编写 [`audit_dualboard_r3.py`](../research/pcb_r3_audit_20261203/audit_dualboard_r3.py) 解剖 `.PcbDoc/.SchDoc` 流，查出 6 项 P0 致命错误（含首次揭示的 2 层 `0.41 mm` 叠层退化、C/V 电容 `"_F"` 悬空且误标 `X7R`、`HEAD_COM` 虚地互短与驱动回流灌入悖论、62 条数字飞线横跨表头区、40.4% 去耦推远）与 6 项 P1 失配，产出 [`04_双模全角力平衡PCB_R3全面检视报告_20261203.md`](04_双模全角力平衡PCB_R3全面检视报告_20261203.md) | `5b8d20e`、本次 |
 
 ---
 
@@ -150,8 +151,39 @@
 **产出文件与提交**
 
 - 专题报告：[`google_md/03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md)
-- 数值验证代码与结果：[`research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m`](../research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m)、[`research/pipeline_sizing_20261203/sizing_audit.json`](../research/pipeline_sizing_20261203/sizing_audit.json)
-- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md) 并镜像至 `G:\HRG_WA\google_md\`，经代理推送至 GitHub。
+- 数值验证代码与结果：[`research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m`](../research/pipeline_sizing_20261203/verify_pipeline_adc_sizing.m)、[`research/pipeline_sizing_20261203/sizing_audit.json`](../research/pipeline_sizing_20261203/sizing_audit.json)（提交 `7c16ea9`）
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md) 并镜像至 `G:\HRG_WA\google_md\`，经代理推送至 GitHub（提交 `da6677f`）。
+
+---
+
+### 沟通 7 · 对照 `codex_md` 与 `DSH_md` 全部要求检视最新版本双模 PCB（DualBoard R3）（2026-12-03 13:06）
+
+**用户原文**
+
+> 根据codex_md和dsh_md中的全部PCB绘制要求，检视最新版本可选全角/力平衡模式的PCB绘制是否正确
+
+**做了什么**
+
+1. **全盘版本锁定与 28 项需求基线重构**：全盘扫描 `C:–G:` 全部 `.PcbDoc/.PrjPcb` 工程，确认可选全角/力平衡双模 PCB 演进链为 `R0 → R1 → R2 → R3`，最新版本为 `G:\HRG_WA\HRG_WA_Altium_DualBoard_R3`（无 `R4`）；从 `codex_md/`（`#01–#66` 及五版总书/教材）、`DSH_md/`（`#01–#44`）、`AGENTS.md` 与 `HRG_PCB_Review` 系统梳理出 7 大维度共 **28 项硬性绘制要求**。
+2. **原生二进制流解剖与真实压电参考板交叉比对**：编写并运行可复现审计脚本 [`audit_dualboard_r3.py`](../research/pcb_r3_audit_20261203/audit_dualboard_r3.py)（输出 [`r3_audit_summary.json`](../research/pcb_r3_audit_20261203/r3_audit_summary.json)），直接解析 `HRG_Analog_R3`（11 页原理图、323 器件、1,161 焊盘）与 `HRG_Digital_R3`（7 页原理图、43 器件、401 焊盘）的 `Board6 / Rules6 / Pads6 / Tracks6 / Vias6 / Polygons6 / FileHeader` 流，并与 `G:\学习资料\资料\半球PCB` 三套真实压电半球板（`COB`、`HRG_R_resin`、`4.HRG_v4`）及 `GAT AF1G_V110` 逐项比对。
+3. **撰写全面检视报告与双路线纠偏指南**：产出 [`04_双模全角力平衡PCB_R3全面检视报告_20261203.md`](04_双模全角力平衡PCB_R3全面检视报告_20261203.md)，明确给出总判定、28 条逐项符合性矩阵、5 项首次披露的底层致命缺陷剖析以及 R4 修正路线 / 主线对齐评估板双方案。
+
+**核心结论要点**
+
+- **总判定：❌ 不正确（严禁按当前 R3 直接发厂打板或加电）**。R3 仅在双套 `AF1G` 引脚镜像一致性（119 公共器件 0 差异）、双 50P FFC `n ↔ 51-n` 针序及 2D 板框/孔位复制上正确，但存在 **6 项 P0 致命阻断项、6 项 P1 严重架构/电路失配与 5 项 P2 DFM 缺陷**：
+  1. **P0-1 零铜互连**：两块 PCB 信号铜走线 = `0`、过孔 = `0`、铺铜 = `0`，204 个测点物理断路；
+  2. **P0-2 叠层与板厚灾难（首次发现）**：两板 `Board6` 均误设为 **2 层双面板（无内电/地平面）+ 总厚仅 `0.41 mm`（`16.16 mil`）**，323 个全顶面器件物理不可布通且极易挠曲诱发压电微音噪声；
+  3. **P0-3 C/V 核心阻容悬空与介质错误（首次发现）**：8 颗电荷积分电容 `C3–C6 / C203–C206` 容值为占位符 **`"_F"`** 且属性误标高非线性/高介质吸收的 **`X7R`**（必须改 `C0G/NP0`），`R17–R21` 等 14 颗关键电阻为 **`"_R"`**；
+  4. **P0-4 五电极 `HEAD_COM` 回流悖论（首次发现）**：`R407 / R408` 将 `HEAD_COM` 接至差分 C/V 高阻虚地求和端 `A_DS- / B_DS-`——不装 `R410` 则两片虚地硬短接且 1.2 nF 驱动电流 100% 灌入检测虚地致饱和；同装 `R410` 则外部低阻源钳死求和端致直流噪声增益发散；
+  5. **P0-5/6 信号流向 180° 反折与去耦退化（首次发现）**：左缘 FFC（`X=4.8 mm`）、中央表头（`X=29–49 mm`）、右缘高速数字 IC（`X=65–79 mm`）反向排布导致 **62 条数字/控制飞线（跨度达 `76.8 mm`）横穿表头敏感区**；全板 **0 保护环**；**21/52 颗去耦电容距芯片边缘 `> 5 mm`**（`C12` 退化 10 倍至 `6.0 mm`），且 44 个器件落入三柱支撑三角区内；
+  6. **P1 核心失配**：静电 $\Delta\Sigma$ `AF1G` 与 `AGENTS.md` 压电快 Nyquist ADC/DAC + 分时共享电极（`3.333 kΩ` 配阻泄放）+ `hrg_five_digital.v` 主线脱节；`SW401` 仅送单线逻辑请求（无上拉/消抖/电源与继电器硬件切换，且 `SW401` 焊盘间距 `0.00–1.81 mil` 违反 `6 mil` DRC）；双片缺同源扇出时钟缓冲；右板存在 4 处跨地电阻形成 `58.8 mm` 地环隐患且 `0` 颗光学定位点（Fiducial）。
+
+**产出文件与提交**
+
+- 量化审计代码与证据：[`research/pcb_r3_audit_20261203/audit_dualboard_r3.py`](../research/pcb_r3_audit_20261203/audit_dualboard_r3.py)、[`research/pcb_r3_audit_20261203/r3_audit_summary.json`](../research/pcb_r3_audit_20261203/r3_audit_summary.json)（提交 `5b8d20e`）
+- 专题检视报告：[`google_md/04_双模全角力平衡PCB_R3全面检视报告_20261203.md`](04_双模全角力平衡PCB_R3全面检视报告_20261203.md)
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
+
 
 
 
