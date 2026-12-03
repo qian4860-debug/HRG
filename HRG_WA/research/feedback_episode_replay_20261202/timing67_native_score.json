@@ -1,0 +1,47 @@
+{
+  "beta_deg": 57.421875,
+  "physical_split_Hz": 0.05,
+  "test_truth_mrad_s": 0,
+  "lookback_and_episode_frames": 915,
+  "native_capture_tick0": 2804,
+  "branch_closure_all_frames_V": 1.3877787807814457e-17,
+  "held_delay_all_frames_V": 0,
+  "prefix_drive_ticks": 6400,
+  "prefix_quantized_drive_error_V": 0,
+  "native_rate_vs_existing_recomputed_max_mrad_s": 1.356640494387662e-14,
+  "drive_lookback_window": [
+    4785,
+    5700
+  ],
+  "episode_native_counts_neg_wait_pos": [
+    0,
+    1,
+    98
+  ],
+  "episode_fast_counts_neg_wait_pos": [
+    0,
+    0,
+    99
+  ],
+  "episode_native_fast_state_disagreements": 1,
+  "branch_voltages": {
+    "amplitude": {
+      "native_peak_abs_V": 0.04364643113186317,
+      "fast_peak_abs_V": 0.04364643113186233,
+      "native_minus_fast_rms_V": 6.508261704663684e-08,
+      "native_minus_fast_max_abs_V": 6.492093342705396e-07
+    },
+    "quadrature": {
+      "native_peak_abs_V": 0.0011959349344022635,
+      "fast_peak_abs_V": 0.0011959349344021705,
+      "native_minus_fast_rms_V": 2.222704421945846e-08,
+      "native_minus_fast_max_abs_V": 1.751802383312493e-07
+    },
+    "total": {
+      "native_peak_abs_V": 0.04396058278946957,
+      "fast_peak_abs_V": 0.043960582789468614,
+      "native_minus_fast_rms_V": 6.87735390326606e-08,
+      "native_minus_fast_max_abs_V": 6.395472386747092e-07
+    }
+  }
+}
