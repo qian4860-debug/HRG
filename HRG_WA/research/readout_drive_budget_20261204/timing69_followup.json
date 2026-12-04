@@ -1,0 +1,9 @@
+{
+  "reason": "Group 4 failed on six weak-rate tracks at the 40 uV setting. Retain those failures. This second experiment uses the next lower tested noise and a disjoint angle and seed panel.",
+  "angles_deg": [2.8125,14.0625,25.3125,36.5625,53.4375,64.6875,75.9375,87.1875],
+  "seeds": [[121173293,122617339,123854537],[124639627,125438599,126647963],[128118373,129382793,130795817]],
+  "noise_uV": 20,
+  "dither": 0,
+  "settings_dac_adc_span_gain_inl": [[16,16,2,1,0],[12,16,2,1,0],[12,14,1.6,1,0],[12,14,1,0.8,0],[12,16,2,1,0.25]],
+  "rule": "Use the same 0 and +/-0.01 mrad/s full trajectories, frozen thresholds, 480 ms gate, primary last second, supplementary seconds 1-4, and individual pass conditions. No reselection. Different panels cannot establish a paired difference due solely to changing noise."
+}
