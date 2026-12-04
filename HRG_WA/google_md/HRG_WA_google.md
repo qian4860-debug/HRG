@@ -21,7 +21,8 @@
 | 5 | 2026-12-03 05:39 | 项目参考文件夹不仅有 `HRG_WA`，还要加入 `学习资料` 文件夹，以后也不要忘记 | 持续规则更新 | 在主仓与工作区 [`AGENTS.md`](../AGENTS.md) 及 [`google_md/README.md`](README.md) 中固化 `G:\学习资料` 为项目常驻参考目录并登记全部子库路径 | `0195b3f` |
 | 6 | 2026-12-03 05:37 | 根据学习资料和 HRG_WA 中有关 pipeline ADC 的内容，研判路线、结合较新文献探索新创新点，给出下一步 Virtuoso 仿真计划、详细公式推导及每个管子的参数选取 | 晶体管级架构设计 + 公式推导 + Virtuoso 计划 | 完成五套 ADC 工程与 SMIC 180 nm BSIM4/MIM2 模型审计与 3 项纠偏；定案 Track I (`mypipe2255`) + Track II (`HRG-PipeSAR-14`: 5b+10b, G=16, 方案 A GBFC / 方案 B C-FIA+CLS) 双轨路线；结合 ISSCC 2024–2026 / VLSI 2025 / JSSC 2023–2025 提出 P1–P5 五大创新；完成全公式推导、MATLAB 数值核验、8 张全管尺寸表及 G0–G6 Virtuoso 仿真计划，产出 [`03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md) | `7c16ea9`、`da6677f` |
 | 7 | 2026-12-03 13:06 | 根据 `codex_md` 和 `dsh_md` 中的全部 PCB 绘制要求，检视最新版本可选全角/力平衡模式的 PCB 绘制是否正确 | 双模 PCB 底层二进制与电路级全面检视 | 全盘核定最新双模版为 `HRG_WA_Altium_DualBoard_R3`；提取 `codex_md` 与 `DSH_md` 共 7 类 28 项硬性要求逐条对标；编写 [`audit_dualboard_r3.py`](../research/pcb_r3_audit_20261203/audit_dualboard_r3.py) 解剖 `.PcbDoc/.SchDoc` 流，查出 6 项 P0 致命错误（含首次揭示的 2 层 `0.41 mm` 叠层退化、C/V 电容 `"_F"` 悬空且误标 `X7R`、`HEAD_COM` 虚地互短与驱动回流灌入悖论、62 条数字飞线横跨表头区、40.4% 去耦推远）与 6 项 P1 失配，产出 [`04_双模全角力平衡PCB_R3全面检视报告_20261203.md`](04_双模全角力平衡PCB_R3全面检视报告_20261203.md) | `5b8d20e`、`83d7e40` |
-| 8 | 2026-12-03 14:00 | 结合实拍三张硬件/草图照片，将现有 `GAT2026` 左侧三层板（电源/FPGA/数字）与两套 `AF1G` ASIC 移植适配至右侧实心金属盒五引线半球表头，正反面测点按模块输入输出排布并契合全角/力平衡原理及 MATLAB/Simulink 仿真 | 实物反演 + 双 `AF1G` R4 架构与全模块测点蓝图 | 量化反演照片表头（实拍 `Ø16.35 mm` 对称 4 玻璃烧结针 + `r=11.96 mm` 金针 + 细飞线，证伪 `COB` 刚体匹配，误差 `6.09 mm` RMS）；还原实拍 `CONN_D1G_XC7S` / `DB1G_V103_TB` `DC3-WG-2X10P` 三层叠装总线；设计通过多边形净空校验的 6 层镜像对称 R4 右板布局（`A1(22,52)/A201(64,52)`，M3 六角柱净空 `9.31/9.35 mm`）、6 项压电与 Simulink/RTL 桥接适配及 M0–M7 全模块 100% 正面示波器测点体系与 8 步 Bring-up SOP，产出 [`05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md`](05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md) | `2123a10`、本次 |
+| 8 | 2026-12-03 14:00 | 结合实拍三张硬件/草图照片，将现有 `GAT2026` 左侧三层板（电源/FPGA/数字）与两套 `AF1G` ASIC 移植适配至右侧实心金属盒五引线半球表头，正反面测点按模块输入输出排布并契合全角/力平衡原理及 MATLAB/Simulink 仿真 | 实物反演 + 双 `AF1G` R4 架构与全模块测点蓝图 | 量化反演照片表头（实拍 `Ø16.35 mm` 对称 4 玻璃烧结针 + `r=11.96 mm` 金针 + 细飞线，证伪 `COB` 刚体匹配，误差 `6.09 mm` RMS）；还原实拍 `CONN_D1G_XC7S` / `DB1G_V103_TB` `DC3-WG-2X10P` 三层叠装总线；设计通过多边形净空校验的 6 层镜像对称 R4 右板布局（`A1(22,52)/A201(64,52)`，M3 六角柱净空 `9.31/9.35 mm`）、6 项压电与 Simulink/RTL 桥接适配及 M0–M7 全模块 100% 正面示波器测点体系与 8 步 Bring-up SOP，产出 [`05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md`](05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md) | `2123a10`、`5bdae60` |
+| 9 | 2026-12-04 14:27 | 基于已替换为自有工艺库（`1830an18ba`）的 `my2217`、`my2255` 工程，结合 `codex_md`、`DSH_md`、`学习资料` 与 `HRG_WA`，研判路线、探索较新文献创新点，并给出基于 `2217`/`2255` 的 Virtuoso 仿真计划、详细公式推导与逐管参数选取 | 实装迁移工程排雷 + 微创创新 + 全管重定标 + Virtuoso 计划 | 穿透审计 `oa_module_audit.csv` 774 视图与两库原理图截图，首次查明 5 大换库失效陷阱（含 9 对跨氧层父子混用、`res_pp1_hsr_1k` 20× 暴涨、`pipcap s=` 面积语义与 `AMP4→AMP5` 无密勒自激），纠正 `my2255/SHA` 拓扑误判；定案 `my2255-Hybrid`（`1.8 V` 统一核 + 11b SAR，`7.73 mW`, `71.52 dB`）与 `my2217` 方案 B1/B2（`3.3 V` 5 V 器件前端 + 电荷域缩放 $g_1=2.909$, `81.08 dB`）；提出 M1–M6 微创前沿创新、MATLAB 全核验脚本、10 张真实实例名逐管参数表及 Step 0 SKILL 体检至 Step 5 顶层收敛/FFT/PEX 计划，产出 [`06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md`](06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md) | `7ee6d2e`、本次 |
 
 ---
 
@@ -211,6 +212,34 @@
 
 - 量化几何与电学核验代码与证据：[`research/pcb_dual_af1g_r4_blueprint_20261203/verify_dual_af1g_r4.py`](../research/pcb_dual_af1g_r4_blueprint_20261203/verify_dual_af1g_r4.py)、[`research/pcb_dual_af1g_r4_blueprint_20261203/dual_af1g_r4_verification.json`](../research/pcb_dual_af1g_r4_blueprint_20261203/dual_af1g_r4_verification.json)（提交 `2123a10`）
 - 专题设计方案报告：[`google_md/05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md`](05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md)
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub（提交 `5bdae60`）。
+
+---
+
+### 沟通 9 · 基于已换库 `my2217` 与 `my2255` 的路线研判、微创前沿创新、全管公式推导与 Virtuoso 仿真计划（2026-12-04 14:27）
+
+**用户原文**
+
+> 我现在已经基于techrevzwb中的LTC2217、2255整个工程，更换为我自己工艺库的元器件，形成my2217、my2255工程，根据codex_md和dsh_md中的相关md文件，根据学习资料和HRG_WA中有关pipeline ADC的内容，研判我们现在的路线，根据较新的文献探索新创新点，根据其中的电路资料和你从全世界搜集到的电路资料，给出下一步基于2217、2255的virtuoso仿真计划、详细公式推导以及仿真电路中每个管子的参数选取
+
+**做了什么**
+
+1. **穿透核查已换库 `my2217` / `my2255` 原理图与 774 视图审计表**：结合 [`oa_module_audit.csv`](../research/mypipe_calibration_20261130/oa_module_audit.csv)、[`codex_md/52`](../codex_md/52_LTC2217全工程工作原理与SH_AMP逐图复核_20261119.md)、[`codex_md/64`](../codex_md/64_mypipe审计复核与校准验证_20261130.md)、[`2217_2255_Virtuoso_Phase1电学仿真执行计划_20261202.md`](../codex_md/2217_2255_Virtuoso_Phase1电学仿真执行计划_20261202.md)、[`DSH_md/44`](../DSH_md/44_Phase0结构收口与Phase1电学仿真准入_20261202.md) 及 `.tmp_ltc2255/`、`.tmp_shamp/`、`.tmp_shamp2/` 全部实拍原理图，精确定位了 `1830an18ba`（`nch/pch_svt_iso_1p8v`, `nch/pch_svt_iso_5p0v`, `cap_mim_m3m4_1f`, `res_pp1_hsr_1k`）换库后的 **5 大致命物理陷阱**，并完成 2 项原理图级关键纠偏（纠正 `my2255/SHA` 实为单级电阻退化顶折增益提升 OTA，核清 `INPUT_SH` 真实实例名 `M450/M188/M421/M189/M119/M120/C12/C80..C83`）。
+2. **提出 6 大“微创植入”2023–2026 前沿创新（M1–M6）并完成 MATLAB 全管数值自洽核验**：编写并执行 [`verify_my2217_2255_sizing.m`](../research/my2217_2255_sizing_20261204/verify_my2217_2255_sizing.m)（产出 [`my2217_2255_sizing_audit.json`](../research/my2217_2255_sizing_20261204/my2217_2255_sizing_audit.json)），对标 *IEEE JSSC 2023*（Jiang H-RRM/AB-FIA）、*TCAS-I 2024*（Hassan GDI 校准）、*TCAS-II 2025*（Basak 记忆效应）与 *VLSI/ISSCC 2024–2025*，在不推翻用户既有原理图的前提下直接复用现有实例节点设计 M1–M6 六项创新，并完成全解析公式推导与 10 张逐管重定标参数表。
+3. **制定无缝衔接 Phase 1 的 Step 0–Step 5 Virtuoso 全流程排雷与仿真计划**：提供可直接于 CIW 运行的 `auditMyPipeTraps` 只读 SKILL 体检脚本、主/辅三环 `STB` 与 `R219` 扫参验稳、65 点残差直喂 `mypipe_residue_cal.m`、攻克 `DSH_md/44` Top DC 超时/零对角的 5 步收敛秘籍、8 条高频排雷速查卡及 6 周里程碑，产出 [`06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md`](06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md)。
+
+**核心结论要点**
+
+- **首次查明五大换库物理陷阱（解释 `DSH_md/44` DC 崩溃根因）**：① **跨氧层父子混用悖论**（`my2255` 4 对 + `my2217` 5 对 5 V 父单元直连 1.8 V 子单元共挂一轨：3.0 V 下子管 `1.52×` 超 SOA，1.8 V 下 `my2255/SHA` `M277` 尾压 `0.00 V`、`my2217/SH_CMFB` 输出 `0.05 V` 直接死机）；② **`res_pp1_hsr_1k`（`1 kΩ/sq`）阻值暴涨 20×**（`my2217/AMP4` `R219` 飙至 `593.1 Ω`，8 mA 下压降 `4.75 V`）；③ **`pipcap s=` 面积语义误映**（`s=6601.81u` 为面积 `7.26 pF`）；④ **无密勒 `AMP4→AMP5` 次极点自激 + 105 MS/s 巨量功耗冗余**；⑤ **`my2255` 顶层仅 2 级无残差脚（约 6-bit 残缺链）**。
+- **双工程协同定案与量化指标**：
+  - **近期首选主线 `my2255-Hybrid`（14-bit, `1.0 Vpp`, 统一 `1.8 V` 核 + 5 V 自举开关 + 11b 异步 SAR 后端）**：`SHA` 重定标为 `1.8 V` 管 + `R70/R90=50 Ω`（`NF=2.12, A0=94.7 dB`，`AMP4/AMP3` $f_u=1.09/1.16\text{ GHz}$ 严锁 Bult–Geelen 窗），10.88 MS/s 陀螺档总功耗仅 **`7.73 mW`（较原厂 395 mW 降耗 51×）**，**`SNR = 71.52 dB`（超原厂 1 Vpp `70.6 dB`），`FoMs = 160.0 dB`，800 点解调角噪声 `0.0133 mrad`**；
+  - **旗舰高动态线 `my2217`（方案 B1 快速通核 `1.8 V/1.2 Vpp, SNR=73.37 dB, PM=76.3°` → 方案 B2 旗舰 `3.3 V` 5 V 器件统一前端 `2.75 Vpp` + 创新 M5 电荷域缩放 $g_1=2.909$ 无缝进 `1.8 V` 后 4 级）**：$\beta_1$ 由 `0.1176` 倍增 **`2.05×`** 至 **`0.2412`**，`AMP4→AMP5` 达 **`PM=80.5°, A0=113.4 dB`**，整机 **`SNR = 81.08 dB (ENOB=13.18)`**（追平原厂 `81.3 dBFS` 且 **0 SOA 违规**），`SH_AMP` 陀螺档仅 **`21.8 mW`**（降耗 54×）。
+- **六大微创创新（M1–M6）**：M1 劫持 `M1211/M189` 实现保护槽双级硬清零（$\tau_{\text{rst}}=0.120/0.236\text{ ns}$ 抹除 `23.89 LSB` 跨窗记忆）；M2 复用 `SH_CALIBRATION2`（单步 `1.73 mV=41.2 LSB16`）/`C80..C83`（单步 `4.50 mV=73.7 LSB14`）在静默槽做零中断双极性自标定直喂 `mypipe_residue_cal.m` 消除 `11.7 LSB14` MIM 失配；M3 原生 `BIAS1/IBIAS_ADJ` 双模 `1/6×–1/4×` 自适应偏置；M4 片上 H-RRM 参考纹波中和（100 pF 片上去耦压降由 `15 mV` 压至 `4.15 µV`）；M5 `5 V→1.8 V` 电荷域缩放 MDAC（$g_1=2.909$）；M6 `my2255-Hybrid` 11b SAR 后端补全。
+
+**产出文件与提交**
+
+- 数值核验代码与证据：[`research/my2217_2255_sizing_20261204/verify_my2217_2255_sizing.m`](../research/my2217_2255_sizing_20261204/verify_my2217_2255_sizing.m)、[`research/my2217_2255_sizing_20261204/my2217_2255_sizing_audit.json`](../research/my2217_2255_sizing_20261204/my2217_2255_sizing_audit.json)（提交 `7ee6d2e`）
+- 专题报告：[`google_md/06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md`](06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md)
 - 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
 
 
