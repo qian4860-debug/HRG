@@ -1,0 +1,15 @@
+{
+  "parent": "57dbdbdd8226e638a2db5f06133ffd00e14b3931",
+  "frames": 6800, "frame_Hz": 1700, "split_Hz": 0.05,
+  "truth_mrad_s": [0, 0.01, -0.01],
+  "drive": ["static16", "ef12_shift"],
+  "noise_uV": [0, 20, 40, 60, 80],
+  "dither_rms_lsb": [0, 0.5],
+  "archived_angles_deg": [32.578125, 57.421875],
+  "archived_seeds": [[90172651,92815657,94923709],[96125217,97190933,98334407],[100770631,101208769,102519413]],
+  "validation_angles_deg": [5.625,16.875,28.125,39.375,50.625,61.875,73.125,84.375],
+  "validation_seeds": [[107827291,109153453,110934827],[112650859,113993621,115370321],[116895043,118612357,119937493]],
+  "validation_rule": "Using only the two archived angles, take the largest positive tested 16-bit ADC pin noise satisfying all preceding positive levels with the same dither on both drives. Prefer zero dither in a tie. If none, test 20 uV without dither as an explicitly failed candidate. Keep candidate fixed on the eight-angle validation.",
+  "gate": "Stage 62 original 480 ms 5 percent direction thresholds, every trajectory scored over [5100,6800) and [1700,6800). Primary last second. Strict target per trajectory: false <1.5%, correct >88%, wrong=0. Any invalid frame or clipping disqualifies the trajectory.",
+  "stress": "Cross both archived angles and three seeds at the selected ADC pin noise and dither. Baseline 16-bit 2 Vpp. Test 14-bit 1.6 Vpp unity, 14-bit 1 Vpp x0.8, 14-bit 1 Vpp unity overload control, and 16-bit 1.2 Vpp unity. Separately test 12-bit shaped DAC with opposite-signed sinusoidal INL on X/Y at 0.25 and 1 LSB, 64-code period, with 16-bit 2 Vpp ADC. ADC voltage noise is referred to its pin after common gain. No settling model or measured INL."
+}
