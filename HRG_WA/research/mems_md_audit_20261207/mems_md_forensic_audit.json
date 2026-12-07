@@ -1,0 +1,1189 @@
+{
+    "generated_at":  "2026-12-07 10:51:38",
+    "netlist_2255":  {
+                         "tag":  "mypipe2255",
+                         "subckts_total":  87,
+                         "mos_subckts_total":  75,
+                         "global_lines":  [
+                                              "global 0 VDD2! GND1! VDD1! P! G!"
+                                          ],
+                         "mos_subckts_missing_vdd":  13,
+                         "mos_subckts_missing_vdd_pct":  17.3,
+                         "mos_subckts_missing_gnd":  9,
+                         "mos_subckts_missing_gnd_pct":  12,
+                         "mos_subckts_missing_both_vdd_gnd":  9,
+                         "mos_subckts_missing_both_pct":  12,
+                         "dlib_subckts_total":  37,
+                         "dlib_subckts_100pct_default_10u_180n":  37,
+                         "dlib_mos_total":  102,
+                         "dlib_mos_default_10u_180n":  102,
+                         "mos_stale_default_ad_as_4p8p":  732,
+                         "mos_stale_default_ad_as_pct":  100,
+                         "mos_total":  732,
+                         "n18":  320,
+                         "p18":  223,
+                         "n50":  121,
+                         "p50":  68,
+                         "v50_L_lt_0p5um":  160,
+                         "v50_L_lt_0p5um_pct":  84.7,
+                         "v50_L_lt_0p5um_subckts":  13,
+                         "v50_L_lt_0p5um_top":  [
+                                                    "BOOTSTRAP1=42",
+                                                    "INPUT_SH=40",
+                                                    "BOOTSTRAP=24",
+                                                    "DIFF_AMP=15",
+                                                    "SHA=12",
+                                                    "BANDGAP=8",
+                                                    "PAD_AIN_N=4",
+                                                    "RANGE_SELECT=4",
+                                                    "PAD_AIN_P=4",
+                                                    "FLEXIBLE_REFERENCE=2",
+                                                    "VCMFB1=2",
+                                                    "BG_AMP=2"
+                                                ],
+                         "mos_with_auto_net_on_B_ISO_SUB":  732,
+                         "true_degree1_floating_auto_nets":  1970,
+                         "true_degree1_floating_subckts":  77,
+                         "true_degree1_floating_top":  [
+                                                           "ENC1_2ND=177",
+                                                           "BIAS2=127",
+                                                           "BOOTSTRAP1=116",
+                                                           "ENC2_2ND=114",
+                                                           "INPUT_SH=113",
+                                                           "DAC1=102",
+                                                           "COMPARATOR=92",
+                                                           "BOOTSTRAP=65",
+                                                           "AMPLIFIER1=59",
+                                                           "DIFF_AMP=57"
+                                                       ],
+                         "nmos_ISO_shorted_to_SUB":  0,
+                         "nmos_ISO_shorted_to_S":  0,
+                         "mos_SUB_not_tied_to_GND":  732,
+                         "mos_SUB_tied_to_swinging_S":  0,
+                         "cap_total":  109,
+                         "cap_wiped_to_exact_1pF_31p8029u":  75,
+                         "cap_wiped_1pF_pct":  68.8,
+                         "cap_m_gt_1_affected_by_1pF_div_m":  34,
+                         "cap_1pF_top_subckts":  [
+                                                     "DAC1=32",
+                                                     "INPUT_SH=12",
+                                                     "CMFB=6",
+                                                     "BOOTSTRAP1=6",
+                                                     "COMPARATOR=4",
+                                                     "VCMFB1=4",
+                                                     "BOOTSTRAP=4",
+                                                     "AMP4=2",
+                                                     "BG_AMP=1",
+                                                     "BYPASS=1",
+                                                     "BIAS2=1",
+                                                     "DIFF_AMP=1"
+                                                 ],
+                         "res_total":  210,
+                         "key_subckt_rails":  {
+                                                  "AMP1|1p8v":  "GND1!,VDD2!",
+                                                  "AMP2|1p8v":  "GND1!,VDD2!",
+                                                  "AMP3|1p8v":  "GND1!",
+                                                  "AMP4|1p8v":  "GND1!,VDD2!",
+                                                  "AMP5|1p8v":  "GND1!,VDD2!",
+                                                  "AMP6|1p8v":  "",
+                                                  "AMPLIFIER1|1p8v":  "GND1!,VDD2!",
+                                                  "BANDGAP|5p0v":  "GND1!,VDD2!",
+                                                  "BIAS1|1p8v":  "GND1!,VDD2!",
+                                                  "BIAS2|1p8v":  "GND1!,VDD2!",
+                                                  "BOOTSTRAP|5p0v":  "GND1!,VDD2!",
+                                                  "BOOTSTRAP1|5p0v":  "GND1!,VDD2!",
+                                                  "CMFB|1p8v":  "GND1!,VDD2!",
+                                                  "DAC1|1p8v":  "",
+                                                  "DIFF_AMP|5p0v":  "GND1!,VDD2!",
+                                                  "FLEXIBLE_REFERENCE|5p0v":  "",
+                                                  "INPUT_SH|5p0v":  "GND1!,VDD2!",
+                                                  "RANGE_SELECT|5p0v":  "GND1!,VDD2!",
+                                                  "REF_BUF|5p0v":  "GND1!,VDD2!",
+                                                  "SHA|5p0v":  "GND1!",
+                                                  "VCMFB1|5p0v":  ""
+                                              },
+                         "sample_netlist_snippets":  {
+                                                         "inv_s1_1":  [
+                                                                          "M1 (ZN I G! net3 net4 net5) nch_svt_iso_1p8v length=180n width=(10u)  multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7  trise=0",
+                                                                          "M2 (ZN I P! net7 net6) pch_svt_iso_1p8v length=180n width=(10u)  multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7  trise=0"
+                                                                      ],
+                                                         "PIPELINED_ADC_STAGE1":  [
+                                                                                      "M133 (VCM GND1! GND1! net1 net2 net3) nch_svt_iso_1p8v length=0.35u  width=(10.40u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                                      "M732 (VCM CLK V_P net4 net5 net6) nch_svt_iso_1p8v length=0.35u  width=(10.40u) multi=1 m=13 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                                      "M729 (VCM CLK V_N net7 net8 net9) nch_svt_iso_1p8v length=0.35u  width=(10.40u) multi=1 m=13 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0"
+                                                                                  ],
+                                                         "AMP4":  [
+                                                                      "M187 (VO_P M182_S M185_D net1 net2 net3) nch_svt_iso_1p8v length=0.35u  width=(10.20u) multi=1 m=12 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                      "M186 (VDD2! V M185_D net4 net5 net6) nch_svt_iso_1p8v length=0.35u  width=(10.20u) multi=1 m=6 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                      "M185 (M185_D VBN1 GND1! net7 net8 net9) nch_svt_iso_1p8v length=0.70u  width=(10.20u) multi=1 m=30 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0"
+                                                                  ],
+                                                         "SHA":  [
+                                                                     "M171 (M170_S VI_P M171_S net1 net2 net3) nch_svt_iso_5p0v length=0.35u  width=(15.40u) multi=1 m=60 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                     "M181 (VO_P U2_VO_P M180_D net4 net5 net6) nch_svt_iso_5p0v  length=0.35u width=(10.20u) multi=1 m=60 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0",
+                                                                     "M180 (M180_D VCMFB M180_S net7 net8 net9) nch_svt_iso_5p0v  length=0.35u width=(15.40u) multi=1 m=72 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0"
+                                                                 ]
+                                                     }
+                     },
+    "netlist_2217":  {
+                         "tag":  "mypipe2217",
+                         "subckts_total":  282,
+                         "mos_subckts_total":  230,
+                         "global_lines":  [
+                                              "global 0 G!"
+                                          ],
+                         "mos_subckts_missing_vdd":  211,
+                         "mos_subckts_missing_vdd_pct":  91.7,
+                         "mos_subckts_missing_gnd":  119,
+                         "mos_subckts_missing_gnd_pct":  51.7,
+                         "mos_subckts_missing_both_vdd_gnd":  109,
+                         "mos_subckts_missing_both_pct":  47.4,
+                         "dlib_subckts_total":  48,
+                         "dlib_subckts_100pct_default_10u_180n":  48,
+                         "dlib_mos_total":  148,
+                         "dlib_mos_default_10u_180n":  148,
+                         "mos_stale_default_ad_as_4p8p":  5541,
+                         "mos_stale_default_ad_as_pct":  100,
+                         "mos_total":  5541,
+                         "n18":  2222,
+                         "p18":  2860,
+                         "n50":  309,
+                         "p50":  150,
+                         "v50_L_lt_0p5um":  370,
+                         "v50_L_lt_0p5um_pct":  80.6,
+                         "v50_L_lt_0p5um_subckts":  24,
+                         "v50_L_lt_0p5um_top":  [
+                                                    "SH_CALIBRATION2=38",
+                                                    "SH_BIAS=38",
+                                                    "SCK_BOOTSTRAP=34",
+                                                    "VCM_GEN4=25",
+                                                    "VCM_GEN1=25",
+                                                    "BOOTSTRAP1=24",
+                                                    "HCK_BOOTSTRAP=24",
+                                                    "BOOTSTRAP2=22",
+                                                    "HCK_BOOTSTRAP_1=22",
+                                                    "VCM_GEN3=18",
+                                                    "VCM_GEN2=18",
+                                                    "EQCK_BOOTSTRAP=17"
+                                                ],
+                         "mos_with_auto_net_on_B_ISO_SUB":  5541,
+                         "true_degree1_floating_auto_nets":  15833,
+                         "true_degree1_floating_subckts":  248,
+                         "true_degree1_floating_top":  [
+                                                           "ENCODE1_2ND=840",
+                                                           "RESIDUE_CALCULUS1=549",
+                                                           "CURRENT_SOURCE_2=384",
+                                                           "RESIDUE_CALCULUS2=372",
+                                                           "ENCODE4_2ND_2=240",
+                                                           "ENCODE3_2ND_2=240",
+                                                           "ENCODE2_2ND_2=240",
+                                                           "DEC_2_DUMMY=240",
+                                                           "RC_NET=204",
+                                                           "CLK_BUF=202"
+                                                       ],
+                         "nmos_ISO_shorted_to_SUB":  0,
+                         "nmos_ISO_shorted_to_S":  0,
+                         "mos_SUB_not_tied_to_GND":  5541,
+                         "mos_SUB_tied_to_swinging_S":  0,
+                         "cap_total":  432,
+                         "cap_wiped_to_exact_1pF_31p8029u":  265,
+                         "cap_wiped_1pF_pct":  61.3,
+                         "cap_m_gt_1_affected_by_1pF_div_m":  167,
+                         "cap_1pF_top_subckts":  [
+                                                     "RESIDUE_CALCULUS1=66",
+                                                     "ERROR_CORRECT_2=30",
+                                                     "RESIDUE_CALCULUS3=20",
+                                                     "RESIDUE_CALCULUS4=20",
+                                                     "SH_AMP=12",
+                                                     "CHARGE_PUMP_2=9",
+                                                     "CMFB=6",
+                                                     "COMP_CELL2=4",
+                                                     "COMP_DUMMY4=4",
+                                                     "CMFB4=4",
+                                                     "COMP_DUMMY2=4",
+                                                     "RC=4"
+                                                 ],
+                         "res_total":  906,
+                         "key_subckt_rails":  {
+                                                  "AMP18|1p8v":  "",
+                                                  "AMP19|1p8v":  "",
+                                                  "AMP2|1p8v":  "",
+                                                  "AMP3|1p8v":  "",
+                                                  "AMP4|1p8v":  "",
+                                                  "AMP5|1p8v":  "",
+                                                  "AMP6|1p8v":  "",
+                                                  "AMP7|1p8v":  "",
+                                                  "BANDGAP|5p0v":  "",
+                                                  "BOOTSTRAP1|5p0v":  "",
+                                                  "CHARGE_PUMP_2|1p8v":  "LVDD2,LVDD3",
+                                                  "CMFB|1p8v":  "",
+                                                  "COMP_4|1p8v":  "",
+                                                  "FIRST_PIPELINED_ADC_STAGE|5p0v":  "",
+                                                  "HCK_BOOTSTRAP|5p0v":  "",
+                                                  "RANGE_SELECT|5p0v":  "",
+                                                  "REFERENCE_CIRCUIT|5p0v":  "",
+                                                  "RESIDUE_CALCULUS1|1p8v":  "",
+                                                  "SCK_BOOTSTRAP|5p0v":  "",
+                                                  "SECOND_PIPELINED_ADC_STAGE|1p8v":  "",
+                                                  "SH_AMP|5p0v":  "",
+                                                  "SH_BIAS|5p0v":  "",
+                                                  "SH_CMFB|5p0v":  "",
+                                                  "STAND_BY_CIRCUIT|1p8v":  "LVDD3,VDD",
+                                                  "VBIAS_8|1p8v":  "",
+                                                  "VBIAS_CELL|1p8v":  "G!"
+                                              },
+                         "sample_netlist_snippets":  {
+                                                         "inv_s1_1":  [
+                                                                          "M2 (ZN I net4 net08 net07) pch_svt_iso_1p8v length=180n width=(10u)  multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7  trise=0",
+                                                                          "M1 (ZN I G! net09 net010 net011) nch_svt_iso_1p8v length=180n  width=(10u) multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0"
+                                                                      ],
+                                                         "inv_s0_1":  [
+                                                                          "M2 (ZN I G! net07 net08 net09) nch_svt_iso_1p8v length=180n  width=(10u) multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                          "M1 (ZN I net7 net011 net010) pch_svt_iso_1p8v length=180n width=(10u)  multi=1 m=1 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7  trise=0"
+                                                                      ],
+                                                         "SH_BIAS":  [
+                                                                         "M1 (net92 net92 net61 net093 net092) pch_svt_iso_5p0v length=1.50u  width=(24.85u) multi=1 m=24 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                         "M702 (net191 VBPO1 net58 net095 net094) pch_svt_iso_5p0v length=0.35u  width=(0.70u) multi=1 m=17 ad=4.8p as=4.8p pd=20.96u ps=20.96u  option_vop=7.7 trise=0",
+                                                                         "M1446 (_BIAS_EN BIAS_EN net55 net097 net096) pch_svt_iso_5p0v  length=0.35u width=(0.90u) multi=1 m=1 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0"
+                                                                     ],
+                                                         "AMP4":  [
+                                                                      "M688 (VO_P _EN VO_N net026 net027 net028) nch_svt_iso_1p8v  length=0.35u width=(8.85u) multi=1 m=4 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0",
+                                                                      "M1404 (net024 IBNI net11 net029 net030 net031) nch_svt_iso_1p8v  length=0.35u width=(24.55u) multi=1 m=64 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0",
+                                                                      "M20 (net017 net017 net9 net032 net033 net034) nch_svt_iso_1p8v  length=0.35u width=(19.60u) multi=1 m=1 ad=4.8p as=4.8p pd=20.96u  ps=20.96u option_vop=7.7 trise=0"
+                                                                  ]
+                                                     }
+                     },
+    "recursive_2255":  {
+                           "tag":  "mypipe2255",
+                           "missed_zero_mos_wrappers_mixing_oxides":  [
+                                                                          "Top -\u003e [PIPELINED_ADC_STAGE2(1.8V), PAD_AIN_N(5V), PIPELINED_ADC_STAGE1(MIX), INPUT_SH(MIX), FLEXIBLE_REFERENCE(MIX), PAD_AIN_P(5V), BYPASS(1.8V)]"
+                                                                      ],
+                           "missed_indirect_parent_to_wrapper_conflicts":  [
+
+                                                                           ],
+                           "mim_audit":  {
+                                             "total_mim_instances":  109,
+                                             "exact_31p8029u_m1_count":  75,
+                                             "m_gt_1_count":  34,
+                                             "C_tot_in_0p95_to_1p15_pF_count":  109,
+                                             "C_tot_in_1pF_band_pct":  100,
+                                             "min_C_tot_pF":  1.0074,
+                                             "max_C_tot_pF":  1.1332,
+                                             "top_cells_real_vs_report_bug":  [
+                                                                                  {
+                                                                                      "cell":  "DAC1",
+                                                                                      "C_tot_real_pF":  35.41,
+                                                                                      "C_tot_report_bug_no_m_pF":  32.36
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "BYPASS",
+                                                                                      "C_tot_real_pF":  24.06,
+                                                                                      "C_tot_report_bug_no_m_pF":  2.59
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "INPUT_SH",
+                                                                                      "C_tot_real_pF":  12.09,
+                                                                                      "C_tot_report_bug_no_m_pF":  12.09
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "BOOTSTRAP1",
+                                                                                      "C_tot_real_pF":  7.08,
+                                                                                      "C_tot_report_bug_no_m_pF":  6.1
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "CMFB",
+                                                                                      "C_tot_real_pF":  7.06,
+                                                                                      "C_tot_report_bug_no_m_pF":  6.21
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "BOOTSTRAP",
+                                                                                      "C_tot_real_pF":  4.03,
+                                                                                      "C_tot_report_bug_no_m_pF":  4.03
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "VCMFB1",
+                                                                                      "C_tot_real_pF":  4.03,
+                                                                                      "C_tot_report_bug_no_m_pF":  4.03
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "COMPARATOR",
+                                                                                      "C_tot_real_pF":  4.03,
+                                                                                      "C_tot_report_bug_no_m_pF":  4.03
+                                                                                  }
+                                                                              ]
+                                         },
+                           "core_analog_res_count":  87,
+                           "core_analog_res_sample":  [
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R72",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  7923.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R277",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  7923.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R124",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  7923.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R123",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  7923.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R125",
+                                                              "w":  "0.60u",
+                                                              "l":  "10.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  17666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R81",
+                                                              "w":  "0.60u",
+                                                              "l":  "10.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  17666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R126",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  3,
+                                                              "R_tot_ohm":  2641
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R79",
+                                                              "w":  "1.30u",
+                                                              "l":  "10.30u",
+                                                              "m":  3,
+                                                              "R_tot_ohm":  2641
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R129",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  3,
+                                                              "R_tot_ohm":  4888.9
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R83",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  3,
+                                                              "R_tot_ohm":  4888.9
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R128",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R82",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R136",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R133",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R135",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R134",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R89",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R88",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R87",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R86",
+                                                              "w":  "0.60u",
+                                                              "l":  "8.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  14666.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP6",
+                                                              "inst":  "R233",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  2,
+                                                              "R_tot_ohm":  6083.3
+                                                          },
+                                                          {
+                                                              "cell":  "AMP6",
+                                                              "inst":  "R221",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  2,
+                                                              "R_tot_ohm":  6083.3
+                                                          },
+                                                          {
+                                                              "cell":  "AMP6",
+                                                              "inst":  "R239",
+                                                              "w":  "0.40u",
+                                                              "l":  "19.60u",
+                                                              "m":  5,
+                                                              "R_tot_ohm":  9800
+                                                          },
+                                                          {
+                                                              "cell":  "AMP6",
+                                                              "inst":  "R227",
+                                                              "w":  "0.40u",
+                                                              "l":  "19.60u",
+                                                              "m":  5,
+                                                              "R_tot_ohm":  9800
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R236",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  14,
+                                                              "R_tot_ohm":  869
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R226",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  14,
+                                                              "R_tot_ohm":  869
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R244",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  1520.8
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R245",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  1520.8
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R246",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  1520.8
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R247",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  1520.8
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R237",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R235",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R234",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R223",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R220",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R225",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R224",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMPLIFIER1",
+                                                              "inst":  "R232",
+                                                              "w":  "0.60u",
+                                                              "l":  "7.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  12166.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R35",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.80u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  325
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R37",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.30u",
+                                                              "m":  4,
+                                                              "R_tot_ohm":  608.3
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R42",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.00u",
+                                                              "m":  2,
+                                                              "R_tot_ohm":  1166.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R51",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.00u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2333.3
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R46",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.00u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2333.3
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R49",
+                                                              "w":  "3.00u",
+                                                              "l":  "7.00u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2333.3
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R53",
+                                                              "w":  "2.20u",
+                                                              "l":  "21.90u",
+                                                              "m":  4,
+                                                              "R_tot_ohm":  2488.6
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R40",
+                                                              "w":  "3.00u",
+                                                              "l":  "8.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2866.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R33",
+                                                              "w":  "3.00u",
+                                                              "l":  "8.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2866.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R34",
+                                                              "w":  "3.00u",
+                                                              "l":  "8.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2866.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R60",
+                                                              "w":  "2.20u",
+                                                              "l":  "14.80u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6727.3
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R57",
+                                                              "w":  "2.20u",
+                                                              "l":  "26.10u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  11863.6
+                                                          }
+                                                      ]
+                       },
+    "recursive_2217":  {
+                           "tag":  "mypipe2217",
+                           "missed_zero_mos_wrappers_mixing_oxides":  [
+                                                                          "Top -\u003e [TRIMMING_CTRL(1.8V), THIRD_PIPELINED_ADC_STAGE(MIX), CLK_BUF_3(1.8V), FIFTH_PIPELINED_ADC_STAGE(1.8V), CLOCK_DRIVER(MIX), FOURTH_PIPELINED_ADC_STAGE(MIX), SH_AMP(MIX), CURRENT_SOURCE_2(1.8V), FIRST_PIPELINED_ADC_STAGE(MIX), REFERENCE_CIRCUIT(MIX), SECOND_PIPELINED_ADC_STAGE(MIX)]",
+                                                                          "S_H_AMP -\u003e [CMFB(1.8V), AMP4(1.8V), SH_CMFB(5V), AMP5(1.8V)]",
+                                                                          "IBIAS_ADJ -\u003e [IBIAS_3(1.8V), VBIAS_6(1.8V), REGULATOR(MIX), ADJUSTABLE_CURRENT_SOURCE(1.8V), ADJUSTABLE_CURRENT_SINK(1.8V)]",
+                                                                          "SH_CLK_GEN -\u003e [HCK_BOOTSTRAP(5V), EQCK_BOOTSTRAP(5V), RC_DELAY(1.8V), SCK_BOOTSTRAP(5V)]"
+                                                                      ],
+                           "missed_indirect_parent_to_wrapper_conflicts":  [
+                                                                               "FIRST_PIPELINED_ADC_STAGE(5V) -\u003e FIRST_STAGE_CALIBRATION(wrapper w/ 1.8V)",
+                                                                               "FIRST_PIPELINED_ADC_STAGE(5V) -\u003e FLASH_ADC1(wrapper w/ 1.8V)",
+                                                                               "FIRST_PIPELINED_ADC_STAGE(5V) -\u003e ENCODE1(wrapper w/ 1.8V)",
+                                                                               "REFERENCE_CIRCUIT(5V) -\u003e IBIAS_ADJ(wrapper w/ 1.8V)",
+                                                                               "SH_AMP(5V) -\u003e SH_CLK_GEN(wrapper w/ 1.8V)",
+                                                                               "SH_AMP(5V) -\u003e S_H_AMP(wrapper w/ 1.8V)"
+                                                                           ],
+                           "mim_audit":  {
+                                             "total_mim_instances":  432,
+                                             "exact_31p8029u_m1_count":  265,
+                                             "m_gt_1_count":  167,
+                                             "C_tot_in_0p95_to_1p15_pF_count":  432,
+                                             "C_tot_in_1pF_band_pct":  100,
+                                             "min_C_tot_pF":  1.0074,
+                                             "max_C_tot_pF":  1.136,
+                                             "top_cells_real_vs_report_bug":  [
+                                                                                  {
+                                                                                      "cell":  "RESIDUE_CALCULUS1",
+                                                                                      "C_tot_real_pF":  72.72,
+                                                                                      "C_tot_report_bug_no_m_pF":  67.35
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "ERROR_CORRECT_1",
+                                                                                      "C_tot_real_pF":  48.5,
+                                                                                      "C_tot_report_bug_no_m_pF":  24.25
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "RESIDUE_CALCULUS2",
+                                                                                      "C_tot_real_pF":  47.73,
+                                                                                      "C_tot_report_bug_no_m_pF":  21.99
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "ERROR_CORRECT_2",
+                                                                                      "C_tot_real_pF":  31.34,
+                                                                                      "C_tot_report_bug_no_m_pF":  30.23
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "RESIDUE_CALCULUS3",
+                                                                                      "C_tot_real_pF":  24.24,
+                                                                                      "C_tot_report_bug_no_m_pF":  20.66
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "RESIDUE_CALCULUS4",
+                                                                                      "C_tot_real_pF":  24.24,
+                                                                                      "C_tot_report_bug_no_m_pF":  20.66
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "SH_CALIBRATION2",
+                                                                                      "C_tot_real_pF":  17.33,
+                                                                                      "C_tot_report_bug_no_m_pF":  6.54
+                                                                                  },
+                                                                                  {
+                                                                                      "cell":  "SH_AMP",
+                                                                                      "C_tot_real_pF":  12.09,
+                                                                                      "C_tot_report_bug_no_m_pF":  12.09
+                                                                                  }
+                                                                              ]
+                                         },
+                           "core_analog_res_count":  76,
+                           "core_analog_res_sample":  [
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R694",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R449",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R453",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R452",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R448",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R696",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R695",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R450",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R697",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R657",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R698",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R451",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R677",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R692",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R455",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R454",
+                                                              "w":  "2.85u",
+                                                              "l":  "3.45u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  1210.5
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R542",
+                                                              "w":  "1.45u",
+                                                              "l":  "38.50u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  26551.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP18",
+                                                              "inst":  "R541",
+                                                              "w":  "1.45u",
+                                                              "l":  "38.50u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  26551.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R99",
+                                                              "w":  "3.00u",
+                                                              "l":  "8.90u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2966.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP3",
+                                                              "inst":  "R775",
+                                                              "w":  "3.00u",
+                                                              "l":  "8.90u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  2966.7
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R219",
+                                                              "w":  "0.60u",
+                                                              "l":  "6.05u",
+                                                              "m":  17,
+                                                              "R_tot_ohm":  593.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R771",
+                                                              "w":  "0.60u",
+                                                              "l":  "6.05u",
+                                                              "m":  17,
+                                                              "R_tot_ohm":  593.1
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R3",
+                                                              "w":  "0.60u",
+                                                              "l":  "39.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  65500
+                                                          },
+                                                          {
+                                                              "cell":  "AMP4",
+                                                              "inst":  "R1",
+                                                              "w":  "0.60u",
+                                                              "l":  "39.30u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  65500
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R196",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  8,
+                                                              "R_tot_ohm":  54.7
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R187",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R188",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R190",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R189",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R186",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R185",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R205",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R191",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R193",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R192",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R200",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R204",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R203",
+                                                              "w":  "2.40u",
+                                                              "l":  "1.05u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  437.5
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R157",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R181",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R180",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R182",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R184",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R183",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R158",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R174",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R175",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R177",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R176",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          },
+                                                          {
+                                                              "cell":  "BANDGAP",
+                                                              "inst":  "R173",
+                                                              "w":  "2.10u",
+                                                              "l":  "13.60u",
+                                                              "m":  1,
+                                                              "R_tot_ohm":  6476.2
+                                                          }
+                                                      ]
+                       }
+}
