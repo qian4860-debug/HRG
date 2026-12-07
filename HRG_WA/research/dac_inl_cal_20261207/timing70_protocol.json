@@ -1,0 +1,134 @@
+{
+  "experiment": "timing70_dac_inl_calibration_and_residuals",
+  "date": "2026-12-07",
+  "parent_commit": "97e7acb",
+  "reference_report": "codex_md/69_整形驱动与读出噪声闭环预算_20261206.md",
+  "operating_point": {
+    "frames": 6800,
+    "frame_Hz": 1700,
+    "clock_Hz": 5440000,
+    "drive_ticks": 800,
+    "split_Hz": 0.05,
+    "dac_bits": 12,
+    "dac_span_Vpp": 1.0,
+    "dac_shape": true,
+    "dac_dither": false,
+    "dac_ef_coeff_expr": "2 - 2^-14 - 2^-20",
+    "adc_bits": 16,
+    "adc_span_Vpp": 2.0,
+    "adc_gain": 1.0,
+    "adc_noise_uV": 20.0,
+    "adc_dither_lsb": 0.0
+  },
+  "panel": {
+    "angles_deg": [2.8125, 14.0625, 25.3125, 36.5625, 53.4375, 64.6875, 75.9375, 87.1875],
+    "truth_mrad_s": [0, 0.01, -0.01],
+    "seeds": [
+      [121173293, 122617339, 123854537],
+      [124639627, 125438599, 126647963],
+      [128118373, 129382793, 130795817]
+    ]
+  },
+  "gate": {
+    "source": "research/matched_direction_windows_20261130/timing62_calibration.json",
+    "window_s": [0.08, 0.24, 0.48],
+    "primary_epoch_frame0": [5100, 6800],
+    "extended_epoch_frame0": [1700, 6800],
+    "static_false_pct_strict_lt": 1.5,
+    "weak_correct_pct_strict_gt": 88.0,
+    "weak_wrong_eq": 0,
+    "require_zero_clips_and_full_valid": true
+  },
+  "independent_calibration_bench": {
+    "rule": "Strictly open-loop offline voltage measurement of DAC codes c in [-2048, 2047]. Zero gyro states, zero angle/rate/direction truth ever accessed.",
+    "bench_seed": 20261207,
+    "single_reading_noise_uV_rms": 25.0,
+    "averages_per_probe": 16,
+    "effective_probe_noise_uV_rms": 6.25,
+    "dense_range_codes": [-512, 512],
+    "sparse_stride_in_window": 4,
+    "sparse_outer_stride": 32,
+    "sparse_include_carry_boundaries": true,
+    "sparse_carry_steps": [16, 64, 256],
+    "unseen_code_fraction_in_window_pct": 75.0
+  },
+  "dac_error_profiles": {
+    "P1_opp_sin64_0p25": {
+      "description": "Exact timing69 failure profile: opposite-sign sinusoidal INL, period 64, amplitude 0.25 LSB",
+      "type": "sinusoid",
+      "period": [64, 64],
+      "phase_rad": [0.0, 0.0],
+      "amplitude_lsb": [0.25, -0.25]
+    },
+    "P2_opp_sin48_phase_0p50": {
+      "description": "Changed period 48, asymmetric phases, larger opposite-sign amplitude 0.50 LSB",
+      "type": "sinusoid",
+      "period": [48, 48],
+      "phase_rad": [0.73, -1.18],
+      "amplitude_lsb": [0.50, -0.50]
+    },
+    "P3_same_sin96_0p50": {
+      "description": "Same-sign polarity across X/Y, period 96, asymmetric phase/amplitude",
+      "type": "sinusoid",
+      "period": [96, 96],
+      "phase_rad": [0.6283185307179586, -0.4487989505128276],
+      "amplitude_lsb": [0.50, 0.42]
+    },
+    "P4_unseen_segmented_1p0": {
+      "description": "Non-sinusoidal segmented current-steering/R-2R DAC: smooth bow + 16/64/256 carry bit-weight jumps + deterministic per-code DNL, ~1.0 LSB peak",
+      "type": "segmented_msb_poly_dnl",
+      "poly_c2_lsb": [0.35, -0.28],
+      "poly_c3_lsb": [0.45, -0.42],
+      "seg256_jump_lsb": [0.42, -0.38],
+      "seg64_jump_lsb": [0.26, -0.24],
+      "seg16_jump_lsb": [0.10, -0.09],
+      "dnl_hash_amp_lsb": 0.06,
+      "dnl_seed": 7001207
+    }
+  },
+  "physical_and_fixed_point_stress": {
+    "fixed_point_frac_bits_tested": [16, 12, 10],
+    "settling_asym": {
+      "tau_rise_ns": [18.0, 24.0],
+      "tau_fall_ns": [22.0, 16.0],
+      "major_carry_glitch_uV_per_step64": [35.0, -30.0]
+    },
+    "off_leakage": {
+      "dc_pedestal_offset_uV": [15.0, -15.0],
+      "prev_frame_bleed_ratio": [0.0005, -0.0004]
+    }
+  },
+  "arms": [
+    "ideal",
+    "P1_uncal",
+    "P1_cal_sparse",
+    "P1_wrong_sign",
+    "P2_uncal",
+    "P2_cal_sparse",
+    "P3_uncal",
+    "P3_cal_sparse",
+    "P4_uncal",
+    "P4_cal_sparse",
+    "P4_cal_dense",
+    "P4_wrong_stale",
+    "P4_cal_fxp_Q16",
+    "P4_cal_fxp_Q12",
+    "P4_cal_fxp_Q10",
+    "P4_cal_settle",
+    "P4_cal_leakage",
+    "P4_cal_combined",
+    "same_span_adc14_1p6",
+    "same_span_adc16_1p6"
+  ],
+  "counterexample_dissection": {
+    "cases": [
+      {"name": "G10_25p3125_neg", "seed_index": 1, "beta_deg": 25.3125, "truth_mrad_s": -0.01, "ref_dac": 12},
+      {"name": "G11_87p1875_pos", "seed_index": 2, "beta_deg": 87.1875, "truth_mrad_s": 0.01, "ref_dac": 16}
+    ],
+    "factors": {
+      "noise_uV": [20.0, 0.0],
+      "drive_mode": ["ef12_shift", "static16", "ideal_continuous"],
+      "split_Hz": [0.05, 0.0]
+    }
+  }
+}
