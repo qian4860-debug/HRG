@@ -28,7 +28,8 @@
 | 12 | 2026-12-07 14:01 | 跟进进度后，我们后面应该做什么 | 全栈进度对齐 + 下一阶段执行排序 | 通盘对齐 12-03 至 12-07 三条主线全部最新提交（至 `0df1897`）：系统侧 `#68/#69`、硬件侧 `R4` 报告 `07`、芯片侧 `MEMS_md` 报告 `08`；明确当前三大阻断点并给出按最高杠杆排序的下一步三线并行行动清单 | `97e7acb` |
 | 13 | 2026-12-07 14:04 | B（推进 `#69 §5` DAC 非线性独立标定与预失真校正闭环实验） | 闭环仿真 + 原生 Simulink + Python 独立复算 | 搭建 `research/dac_inl_cal_20261207/`，完成 33 臂 × 72（2,376 轨迹 / 1,615 万帧）+ 24 条反例因子拆解 + 零脚本原生整机 `hrg_dac_cal70_native.slx`（未校 `1700/1700` 误报 → 标定 `0/1700`、6,400 拍 0 码差）+ Python 独立复算全过；定量确立 `≤0.25 µV` 离线标定门槛、`Q12` 真定点零损、`rc_only 36.60 µV` 头号动态杀手与 `1.6 Vpp` 16b ADC `72/72` 满通，产出 [`09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md) | `2916528`、`b76b244` |
 | 14 | 2026-12-07 14:42 | `mems_md` 中有最新执行情况，评审并给出下一步行动计划，不用以时间划分 | 第二轮执行结果取证评审 + 无时间轴门禁驱动行动计划 | 独立穿透审计 `REPORT_A1_execution_20261207.md`、`deck_dc.scs`、`dc.log`、`soa.csv`、13 组 `gate0` JSON 及全部新增脚本，编写 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1) 固化证据：肯定原库零改动、克隆库与 `732/732` `ad/as` 真修复；首次证伪“首个 Spectre DC 绿灯”（`tb_deck.py` 将 `global` 置第 1 行被当注释忽略，`Only one connection: VDD2!/VDD1!/P!/GND1!/G!`，`I(V_VDD2:p) = 0 A`）；查明 `--fix-power` 误短 `2217` 内部 `2,787` 个多端节点、`tb_fix_cap_from_s.il` 误指 `SRC_LIB=mypipe2255` 且 `tbSI(m)` 失灵、`tb_fix_s3.il` 漏括号仅修 `BOOTSTRAP1` 42 管即崩、新查出 `INPUT_SH/M119` 宽长倒置（`W=350n, L=10.1u`），并破案 `schCheck` 擦除无图形桩 `it~>net` 连线之谜；制定不以时间划分的 `Stage P → Gate G-Real → Stage M → Stage H / Stage K / Stage O` 行动计划，产出 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) | `293e460`、`adcffa0` |
-| 15 | 2026-12-07 15:09 | 写好放入 `mems_ctrl` 文件夹中，以后对 `2217`、`2255` 以及提出的其他需要对服务器中修改的地方，每一步在 `mems_ctrl` 中新建文件夹放入 | 服务器端分步交付规范建立 + Step 01 全套可执行脚本交付 | 建立 `mems_ctrl/` 总目录与持续规范（同步固化至双工作区 [`AGENTS.md`](../AGENTS.md)），新建首步目录 [`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)，交付经静态语法/括号平衡/`bash -n`/纯 LF 核验的 7 个服务器执行脚本（`tb_deck.py` v2、`tb_netlist_audit.py` v2、`tb_check_dc.py`、`tb_fix_cap_from_s.il` v2、`tb_fix_s3.il` v2、`tb_export_2217_power_map.il`、`run_step01_gate_greal.sh`）并双仓镜像与 GitHub 推送 | `a5fbcac`、本次 |
+| 15 | 2026-12-07 15:09 | 写好放入 `mems_ctrl` 文件夹中，以后对 `2217`、`2255` 以及提出的其他需要对服务器中修改的地方，每一步在 `mems_ctrl` 中新建文件夹放入 | 服务器端分步交付规范建立 + Step 01 全套可执行脚本交付 | 建立 `mems_ctrl/` 总目录与持续规范（同步固化至双工作区 [`AGENTS.md`](../AGENTS.md)），新建首步目录 [`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)，交付经静态语法/括号平衡/`bash -n`/纯 LF 核验的 7 个服务器执行脚本（`tb_deck.py` v2、`tb_netlist_audit.py` v2、`tb_check_dc.py`、`tb_fix_cap_from_s.il` v2、`tb_fix_s3.il` v2、`tb_export_2217_power_map.il`、`run_step01_gate_greal.sh`）并双仓镜像与 GitHub 推送 | `a5fbcac`、`8d2dae2` |
+| 16 | 2026-12-07 14:49 | 在本对话中只进行 matlab、原生 simulink 和 RTL 算法级验证，继续下一步，A 和 C 由其他对话完成 | 纯整数 Q12 动态感知 D-EF12 + 12 s 多阶跃/温漂 + Vivado RTL / 原生 Simulink 三方零差验证 | 攻克第 70 号暴露的 `36.60 µV` 非对称 RC 动态建立杀手：提出与 `hrg_five_digital.v` 原生 `Q24 Volts` 1:1 零缩放对齐的纯整数 `Q12` `D-EF12`，10 臂 × 72（720 条 4 s 闭环）压低 `111.2×` 至 `0.329 µV`（`70/72`、静止 `24/24`、`0` 反向，`±3%` 容差仍保静止 `24/24`）；完成 48 条 12 s 多阶跃与 `+5 mHz` 热频差恢复；可综合 [`hrg_dac_def12_q12.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v) 经 Vivado 2025.1 `xsim` 160,000 时钟校验 `0` 码差/`0` 状态差/`0` 关断违规；零脚本原生整机 [`hrg_def12_71_native.slx`](../research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx) 实测 `1700/1700 → 0/1700`（6,400 拍 `0` 码差）；定出 `>86 dB` 跨帧隔离硬指标与 `E3` 刚需，产出 [`11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md`](11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md) | `fafe282`、`7117b68`、本次 |
 
 ---
 
@@ -352,7 +353,7 @@
 **产出文件与提交**
 
 - 代码与实验证据：[`research/dac_inl_cal_20261207/`](../research/dac_inl_cal_20261207/)（`timing70_protocol.json`、`dac70_build_profiles_and_cal.m`、`dac70_quantize.m`、`timing70_sweep.m`、`timing70_precision_sweep.m`、`timing70_native.m`、`plot_timing70.m`、`check_timing70.py`、`hrg_dac_cal70_native.slx`、`timing70_score.json`、`timing70_scoreboard.png`）
-- 专题报告：[`google_md/09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md)
+- 专题报告：[`google_md/09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md)（测试提交 `2916528`，文档提交 `b76b244`）
 
 ---
 
@@ -411,11 +412,31 @@
 **产出文件与提交**
 
 - 服务器交付脚本包：[`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)（提交 `a5fbcac`）
-- 持续规则与日志更新：[`AGENTS.md`](../AGENTS.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双工作区镜像一致并经代理推送至 GitHub。
+- 持续规则与日志更新：[`AGENTS.md`](../AGENTS.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双工作区镜像一致并经代理推送至 GitHub（文档提交 `8d2dae2`）。
 
+---
 
+### 沟通 16 · 第 71 号实验：纯整数 Q12 动态感知 D-EF12、多阶跃恢复与 Vivado RTL / 原生 Simulink 三方验证（2026-12-07 14:49）
 
+**用户原文**
 
+> 在本对话中只进行matlab、原生simulink和RTL算法级验证，继续下一步，A和C由其他对话完成
 
+**做了什么**
 
+1. **锁定本对话专注边界并攻克 `#70` 暴露的 `36.60 µV` 非对称 RC 建立杀手**：提出纯整数 `Q12` 动态感知误差反馈调制器（`D-EF12`），利用 12 位 `1 Vpp` DAC 的 `Q12-LSB12` 与 `hrg_five_digital.v` 原生 `Q24 Volts` 1:1 对齐红利，将独立开环 4 次阶跃标定的上升/下降动态系数与 `0.25 µV` 静态 INL 查表一并嵌入跨窗冻结误差反馈环。
+2. **完成 MATLAB 10 臂（720 条 4 s 闭环）+ 12 s 多阶跃与 `+5 mHz` 热漂移恢复（48 条 20,400 帧轨迹）**：量化证明 `D-EF12 (Q12)` 将非对称 RC 建立载波误差压低 **111.2×**（`36.60 → 0.329 µV`，恢复 `70/72`、静止 `24/24`、反向 `0` 帧），并在 `±3%` 阶跃误差下仍保静止 `24/24`、反向 `0` 帧；同时如实定位全物理叠加残余源自 `0.05%` 未补偿跨帧泄漏（`0.946 µV`）及 `+5 mHz` 未建模热频差对回零段的影响。
+3. **完成 Vivado 2025.1 `xsim` 可综合 Verilog RTL 回归与零脚本原生 Simulink 三方零差验证**：编写可综合 [`hrg_dac_def12_q12.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v) 与 [`tb_hrg_dac_def12_q12.sv`](../research/dac_dyn_rtl_20261207/tb_hrg_dac_def12_q12.sv)，经 Vivado `xsim` 校验 50 帧（`80,000` 活跃双轴样本 + `120,000` 强干扰关断拍）取得 `0` 码差、`0` 状态差、`0` 关断违规；构建零脚本原生整机 [`hrg_def12_71_native.slx`](../research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx)（无动态补偿 `1,700/1,700` 误报 → `D-EF12 Q12` `0/1,700` 误报，6,400 拍 0 码差）；经 [`check_timing71.py`](../research/dac_dyn_rtl_20261207/check_timing71.py) 独立复算全绿。
+
+**核心结论要点**
+
+- **动态建立 111.2× 抑制与 `±3%` 工程容差**：`P4_rc_uncomp`（`36.600 µV`, `24/72`, 反向 `40,800`）经 `D-EF12 Q12` 压至 `0.329 µV`（**`70/72`、静止 `24/24`、`0` 反向**）；`±3%` 容差仍保静止 `24/24`、`0` 反向（`63/72`）；仅对称线性补偿遗留 `1.190 µV`（`49/72`），错换对照暴露 `3,904` 帧反向。
+- **三方逐比特一致**：MATLAB `Q12` $\equiv$ Vivado 2025.1 `xsim` Verilog RTL（`80,000` 活跃样本 + `120,000` 关断拍 = `0` 差）$\equiv$ 零脚本原生 Simulink（6,400 拍 `0` 码差，`1700/1700 → 0/1700` 误报清零）。
+- **两项硬件/算法硬边界暴露**：全物理臂 `0.946 µV` 精确锁死在未补偿 `0.05%` 跨帧泄漏，定出关断隔离度硬门槛 **`> 86 dB`（`< 0.005%`）**；12 s 多阶跃证实 `+5 mHz` 未建模热频差致回零失败（`0/12`），凸显 **免停驱在线频差跟踪（`E3`）** 为下一最高优先级。
+
+**产出文件与提交**
+
+- 可综合 RTL：[`HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v)（提交 `fafe282`）
+- 实验代码与验证证据：[`research/dac_dyn_rtl_20261207/`](../research/dac_dyn_rtl_20261207/)（`timing71_protocol.json`、`dac71_def12_q12.m`、`timing71_sweep.m`、`timing71_transient.m`、`timing71_native.m`、`tb_hrg_dac_def12_q12.sv`、`run_timing71_rtl.py`、`check_timing71.py`、`hrg_def12_71_native.slx`、`timing71_score.json`、`timing71_scoreboard.png`，提交 `7117b68`）
+- 专题报告：[`google_md/11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md`](11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md)
 
