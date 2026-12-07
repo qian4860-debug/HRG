@@ -26,7 +26,8 @@
 | 10 | 2026-12-06 10:35 | R4 PCB修改是否正确 | 双模 PCB R4 独立二进制与模拟稳定性全面检视 | 独立穿透解析 `HRG_WA_Altium_DualBoard_R4` 与 `GAT_11.PcbLib`，确认 R4 确已修对 10 项 R3 缺陷（6/4 层 `1.6000 mm` 双栈叠层、0 占位/0 X7R、`HEAD_COM` 解耦、4 颗 TI IC 引脚、`11.05 mm` M3 净空、0 法兰侵入、0 漏测正面 FFC TP、0 `<6 mil` 焊盘 DRC），但首次查明 3 项新增 P0 致命缺陷（`J411/J412 DC3-ZM` 与 `JP2/JP202 DC3-WG` 3D 手性反向致直插 `FC-20P` 排线 `±15 V` 反接炸板、`U402 OPA2192` `30 kΩ` 无补偿 `624.1 kHz` 反馈极点自激、`U401 OPA192` 直驱 `3.6–4.8 nF` 超限且 0 去耦）+ P0-4 零布线/零铺铜与 6 项 P1/5 项 P2 隐患，给出 R4.1 布线前必改清单，产出 [`07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md`](07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md) | `6372512`、`f7ace84` |
 | 11 | 2026-12-07 10:29 | `MEMS_md` 中有本次修改的执行结果，评审并计划下一步操作 Virtuoso 策略 | Virtuoso 执行结果深度网表评审 + 排雷手术与 V1 仿真策略 | 穿透核查 `MEMS_md` 全套 `tb_pipe180` 台架脚本、Step-0 审计包与两份真实 Spectre 顶层网表（`netlist_2217_top.scs` 1.28 MB / `netlist_2255_top.scs` 206 KB），编写 [`audit_mems_md.ps1`](../research/mems_md_audit_20261207/audit_mems_md.ps1) 生成机读证据：肯定 headless 基础设施（A-）与只读纪律，但首次查出 4 项 P0 阻断缺陷（`mypipe2217` `91.7%` 断电/`51.7%` 断地直接判死 `tb_2217_shbias`、两库 `100%` 541 颗 MIM 电容清零至 `1 pF`、`100%` 6,273 只 MOS `B/ISO/SUB` 全悬空共 `17,803` 浮空节点且 `fix_2255_float_terminals.il` 物理错短 `ISO/SUB→S`、`84.7%/80.6%` 5 V 管非法 $L=0.35\text{ µm}$）+ 4 项 P1 隐蔽缺陷（`100%` `ad/as` 冻结 `4.8p`、`100%` DLIB 卡死 `10u/180n`、`tb_audit_report.py` 盲区与 `tb_util.il` 3 处 Bug）；拍板 D1–D5，制定安全克隆 + 五把手术刀清零 + 放弃先跑 `2217/SH_BIAS` 改由 `mypipe2255_v1` 抢跑首通的 14 天实战路线，产出 [`08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md`](08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md) | `6b609fd`、`0df1897` |
 | 12 | 2026-12-07 14:01 | 跟进进度后，我们后面应该做什么 | 全栈进度对齐 + 下一阶段执行排序 | 通盘对齐 12-03 至 12-07 三条主线全部最新提交（至 `0df1897`）：系统侧 `#68/#69`、硬件侧 `R4` 报告 `07`、芯片侧 `MEMS_md` 报告 `08`；明确当前三大阻断点并给出按最高杠杆排序的下一步三线并行行动清单 | `97e7acb` |
-| 13 | 2026-12-07 14:04 | B（推进 `#69 §5` DAC 非线性独立标定与预失真校正闭环实验） | 闭环仿真 + 原生 Simulink + Python 独立复算 | 搭建 `research/dac_inl_cal_20261207/`，完成 33 臂 × 72（2,376 轨迹 / 1,615 万帧）+ 24 条反例因子拆解 + 零脚本原生整机 `hrg_dac_cal70_native.slx`（未校 `1700/1700` 误报 → 标定 `0/1700`、6,400 拍 0 码差）+ Python 独立复算全过；定量确立 `≤0.25 µV` 离线标定门槛、`Q12` 真定点零损、`rc_only 36.60 µV` 头号动态杀手与 `1.6 Vpp` 16b ADC `72/72` 满通，产出 [`09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md) | 本次 |
+| 13 | 2026-12-07 14:04 | B（推进 `#69 §5` DAC 非线性独立标定与预失真校正闭环实验） | 闭环仿真 + 原生 Simulink + Python 独立复算 | 搭建 `research/dac_inl_cal_20261207/`，完成 33 臂 × 72（2,376 轨迹 / 1,615 万帧）+ 24 条反例因子拆解 + 零脚本原生整机 `hrg_dac_cal70_native.slx`（未校 `1700/1700` 误报 → 标定 `0/1700`、6,400 拍 0 码差）+ Python 独立复算全过；定量确立 `≤0.25 µV` 离线标定门槛、`Q12` 真定点零损、`rc_only 36.60 µV` 头号动态杀手与 `1.6 Vpp` 16b ADC `72/72` 满通，产出 [`09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md) | `2916528`、`b76b244` |
+| 14 | 2026-12-07 14:42 | `mems_md` 中有最新执行情况，评审并给出下一步行动计划，不用以时间划分 | 第二轮执行结果取证评审 + 无时间轴门禁驱动行动计划 | 独立穿透审计 `REPORT_A1_execution_20261207.md`、`deck_dc.scs`、`dc.log`、`soa.csv`、13 组 `gate0` JSON 及全部新增脚本，编写 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1) 固化证据：肯定原库零改动、克隆库与 `732/732` `ad/as` 真修复；首次证伪“首个 Spectre DC 绿灯”（`tb_deck.py` 将 `global` 置第 1 行被当注释忽略，`Only one connection: VDD2!/VDD1!/P!/GND1!/G!`，`I(V_VDD2:p) = 0 A`）；查明 `--fix-power` 误短 `2217` 内部 `2,787` 个多端节点、`tb_fix_cap_from_s.il` 误指 `SRC_LIB=mypipe2255` 且 `tbSI(m)` 失灵、`tb_fix_s3.il` 漏括号仅修 `BOOTSTRAP1` 42 管即崩、新查出 `INPUT_SH/M119` 宽长倒置（`W=350n, L=10.1u`），并破案 `schCheck` 擦除无图形桩 `it~>net` 连线之谜；制定不以时间划分的 `Stage P → Gate G-Real → Stage M → Stage H / Stage K / Stage O` 行动计划，产出 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) | `293e460`、本次 |
 
 ---
 
@@ -351,6 +352,39 @@
 
 - 代码与实验证据：[`research/dac_inl_cal_20261207/`](../research/dac_inl_cal_20261207/)（`timing70_protocol.json`、`dac70_build_profiles_and_cal.m`、`dac70_quantize.m`、`timing70_sweep.m`、`timing70_precision_sweep.m`、`timing70_native.m`、`plot_timing70.m`、`check_timing70.py`、`hrg_dac_cal70_native.slx`、`timing70_score.json`、`timing70_scoreboard.png`）
 - 专题报告：[`google_md/09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md)
+
+---
+
+### 沟通 14 · `MEMS_md` 最新执行情况（A0/A1 与 DC 试跑）深度评审与无时间轴行动计划（2026-12-07 14:42）
+
+**用户原文**
+
+> mems_md中有最新执行情况，评审并给出下一步行动计划，不用以时间划分
+
+**做了什么**
+
+1. **第二轮全量真机产物与源码穿透审计**：通读 `G:\HRG_WA\MEMS_md\document\tb\` 本轮新增的 `REPORT_A1_execution_20261207.md`、真实 Spectre 试跑网表 `deck_dc.scs`、日志 `dc.log`、`soa.csv`、全部 13 组 `gate0_*.json/csv` 以及 `tb_deck.py`、`tb_netlist_audit.py`、`tb_clone_lib.il`、`tb_fix_body_iso_sub.il`、`tb_fix_cap_from_s.il`、`tb_fix_s3.il`、`tb_util.il`、`tb_audit_report.py`；编写并执行 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1)，将全部量化证据固化至 [`mems_md_r2_forensic_audit.json`](../research/mems_md_audit_20261207_r2/mems_md_r2_forensic_audit.json)（代码提交 `293e460`）。
+2. **精准区分“真落盘成果”与“假绿灯/隐蔽破坏”**：核实原库零改动、`mypipe2255_v1` 克隆库与 `732/732` `ad/as` 扩散寄生修复确实落盘，同时用代码与日志铁证揭露 7 项核心缺陷，并彻底破案 `REPORT_A1 §4.3–4.4` 困扰多轮的 OA 连线落盘悬案。
+3. **制定不按时间划分的门禁驱动行动计划**：撰写 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md)，完全按依赖关系与退出门禁（`Stage P → Gate G-Real → Stage M1–M5 → Stage H / Stage K1–K3 / Stage O`）规划下一步操作，并追加红线 5、红线 6 防呆铁律。
+
+**核心结论要点**
+
+- **已验证的 6 项真进展**：原库零污染 + SHA256 冻结；`mypipe2255_v1(+_DLIB)` 克隆成功（173 视图 / 443 重指）；`732/732` MOS `ad/as/pd/ps` 全部按 `0.48u × W` 真正修复（非 10u 冻结数为 `0`）；`tb_util.il` / `tb_audit_report.py` 6 处旧伤已修；主动发现 DBH CDF 浮点参数坑；Spectre + `_SOA.scs` + `ahdlcmi` 环境打通。
+- **7 项核心缺陷与现场铁证**：
+  1. **证伪“首个 Spectre DC 绿灯”（P0）**：`tb_deck.py` 把 `global 0 G! GND1! P! VDD1! VDD2!` 插在了 `deck_dc.scs` **第 1 行**（`simulator lang=spectre` 在第 7 行），被 Spectre 当作标题注释忽略，致使 5 颗电源全员单端悬空（`dc.log`：`Only one connection to the following 7 nodes: VDD2!, VDD1!, P!, GND1!, G!`）、**芯片供电电流 `I(V_VDD2:p) = 0 A`**！2 次迭代收敛与 0 SOA 违规来自一颗完全没通电的死芯片；
+  2. **`--fix-power` 严重误杀 `2217` 内部节点（P0）**：`tb_deck.py` 对所有匹配 `^net\d+$` 的源极无视节点度一律硬短电源/地，实测在 `2217` 中误短了 `174` 个子电路里 **`2,787` 个度 $\ge 2$ 真实内部电路节点**（如 `SH_BIAS` 5 度节点 `net93`、`CURRENT_SOURCE_2` 192 管、`RESIDUE_CALCULUS1` 137 管）；须改由只读 SKILL 导出 `ALIB` 电源符号精确连网 JSON `power_map_2217.json` 查表修复；
+  3. **`tb_fix_cap_from_s.il` 源库误指与 `tbSI(m)` 失灵（P0 高危）**：命令传入 `SRC_LIB=mypipe2255`（非 `LTC2255`）且 `tbSI` 不认数字型 `m`，高度疑似将 109 颗电容砸为默认 `~17.57 fF × m`，恰好仅 `BYPASS/C106 (m=67 → 1.177 pF)` 落入 `[0.95, 1.20] pF` 造出 `G6=1` 假象，须立刻校验网表并用 `SRC_LIB=LTC2255` 重跑；
+  4. **`tb_fix_s3.il` 漏括号崩溃 + Trap-1/2 未修 + 新查出 `INPUT_SH/M119` 宽长倒置（P0）**：`when(equal cname "SHA")` 漏括号致 `tb_fix_s3.il` 仅修 `BOOTSTRAP1` 42 管即崩；`1.8 V` 内核 189 只 `5p0v` 管与 `SHA R70=495 Ω` / `AMPLIFIER1 R236=869 Ω` 仍未修；且新查出保持相开关 **`INPUT_SH/M119` 宽长写反（`W=350n, L=10.1u`，`Ron` 暴涨 `833×`）**；
+  5. **破案 OA 连线悬案**：`tb_fix_body_iso_sub.il` 第 164 行调用 **`schCheck(cv)`**，原理图提取器按图形导线重建连通性并擦除了无图形短桩的逻辑 `it~>net = net` 绑定；现阶段走纠偏后 `tb_deck.py` 最优，流片前用 `schCreateWire` + `schCreateWireLabel` 补图形短桩即可永久落盘；
+  6. **`WHITELIST` 跨单元误伤 + `2217` 电源轨分裂（P1）**：`AMPLIFIER1/M188`、`DAC1/M421` 被误绑 `B=S`；`deck2217` 出现 `VDD` 与 `VDD!` 分裂；
+  7. **`tb_netlist_audit.py` 3 处度量漏洞（P1）**：G2 全文件计数且忽略端口/子电路调用行（**严禁把 G2 报出的 62 条正常控制信号网乱接电源/地！**）；G5/G6 漏匹配科学计数法 `4.8e-12` / `4e-06`。
+- **无时间轴门禁驱动路线**：**Stage P（P1–P4 底座与参数清零） → Gate G-Real（新 9 道门禁全 0 + 真通电 `|I_VDD2| > 10 µA` + 0 SOA） → Stage M1–M5（`ref → bias → sha → ish → stage1` 模块闭环） → Stage H（`tb_sim.sh` + 纯 Python `tb_fft.py` + 替换 `U8` 为 11b SAR + PVT/MC 回注） & 并行 Stage K1–K3（`2217` 精确 `power_map` 复电 → `b1` → `b2` 81 dB） → 可选 Stage O（OA 图形短桩回写）**。
+
+**产出文件与提交**
+
+- 第二轮审计代码与证据：[`research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1)、[`research/mems_md_audit_20261207_r2/mems_md_r2_forensic_audit.json`](../research/mems_md_audit_20261207_r2/mems_md_r2_forensic_audit.json)（提交 `293e460`）
+- 专题评审与行动计划报告：[`google_md/10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md)
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
 
 
 
