@@ -13,7 +13,7 @@
 //   4. 独立开环静态 + 动态标定：内置双轴 4096x16-bit 静态 INL 查表（由外部独立台架写入）
 //      与 4 个 Q12 动态建立寄存器（上升/下降 gamma 与预加重 ginv），在每帧驱动窗首拍自动
 //      复位动态历史 y_prev/q_prev/seg_prev = 0（对应模拟 DAC 从 0 V 关断态切入）。
-//   5. 吞吐与延迟：组合预测 + 1 拍输出寄存，单周期 5.44 MHz（183.8 ns）轻松收敛。
+//   5. 吞吐与延迟：组合预测 + 1 拍输出寄存，目标周期183.8 ns，实际时序需布局布线后核验。
 // =============================================================================
 module hrg_dac_def12_q12 (
     input  wire               clk,
@@ -50,7 +50,7 @@ module hrg_dac_def12_q12 (
     output wire signed [31:0] dbg_z1_x,
     output wire signed [31:0] dbg_z1_y
 );
-    // 静态 INL 查表存储器（4096 x 16-bit / 轴，仅占 2 块 36Kb BRAM）
+    // 静态 INL 查表存储器（4096 x 16-bit / 轴，双轴原始容量共16 KiB，实际资源由综合报告确定）
     reg signed [15:0] lut_x [0:4095];
     reg signed [15:0] lut_y [0:4095];
 
@@ -154,6 +154,14 @@ module hrg_dac_def12_q12 (
     wire signed [31:0] z1_next_y  = w_y - u_eff_y;
 
     // ==================== 时序逻辑（LUT 写入 + 驱动门控状态推进） ====================
+    // 标定表独立于复位状态寄存器。整机在复位期间同步装载，单模块仍可在空闲期写入。
+    always @(posedge clk) begin
+        if (lut_we) begin
+            if (!lut_ch) lut_x[lut_addr] <= lut_wdata;
+            else lut_y[lut_addr] <= lut_wdata;
+        end
+    end
+
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             drive_on_d <= 1'b0;
@@ -171,14 +179,6 @@ module hrg_dac_def12_q12 (
             dac_y      <= 12'sd0;
             dac_clip   <= 1'b0;
         end else begin
-            // 离线标定 LUT 同步写口
-            if (lut_we) begin
-                if (!lut_ch)
-                    lut_x[lut_addr] <= lut_wdata;
-                else
-                    lut_y[lut_addr] <= lut_wdata;
-            end
-
             drive_on_d <= drive_on;
 
             if (drive_on) begin

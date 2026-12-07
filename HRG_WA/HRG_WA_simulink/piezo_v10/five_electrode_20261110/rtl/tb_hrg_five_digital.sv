@@ -27,7 +27,7 @@ module tb_hrg_five_digital #(
     wire signed [DAC_BITS-1:0] dac_x, dac_y;
     wire dac_clip, published, angle_valid, tracking_lost;
     wire signed [63:0] angle, ix, iy, qx, qy;
-    hrg_five_digital #(.TDM(TDM),.DAC_DIVISOR(DAC_DIVISOR)) dut (.*);
+    hrg_five_digital #(.TDM(TDM),.DAC_DIVISOR(DAC_DIVISOR)) dut (.def12_config(191'd0),.*); // 回归旧静态驱动，禁用标定写口
 
     string vector_dir, case_name, cfg_path, vec_path;
     integer cfg, vec, fields, tick, slot, i, frame_count, lost_count, dac_clip_count;

@@ -7,7 +7,8 @@ module hrg_five_digital #(
     parameter ADC_BITS = TDM ? 10 : 16,
     parameter DAC_BITS = TDM ? 14 : 16,
     parameter ADC_LATENCY = TDM ? 5 : 1,
-    parameter DAC_DIVISOR = 1
+    parameter DAC_DIVISOR = 1,
+    parameter USE_DEF12 = 0  // 仅分时、12位、每物理拍更新时允许启用
 ) (
     input clk,
     input reset_n,
@@ -28,9 +29,9 @@ module hrg_five_digital #(
     output drive_on,
     output sense_on,
     output sample_valid,
-    output reg signed [DAC_BITS-1:0] dac_x,
-    output reg signed [DAC_BITS-1:0] dac_y,
-    output reg dac_clip,
+    output wire signed [DAC_BITS-1:0] dac_x,
+    output wire signed [DAC_BITS-1:0] dac_y,
+    output wire dac_clip,
     output reg published,
     output reg angle_valid,
     output reg tracking_lost,
@@ -38,7 +39,9 @@ module hrg_five_digital #(
     output reg signed [63:0] ix,
     output reg signed [63:0] iy,
     output reg signed [63:0] qx,
-    output reg signed [63:0] qy
+    output reg signed [63:0] qy,
+    // 可选整形通路。低160位为十个Q12系数，高31位为复位期间的标定写口。
+    input [190:0] def12_config
 );
     localparam SAMPLES = TDM ? 800 : 160;
     localparam STRIDE = TDM ? 1 : 5;
@@ -105,6 +108,24 @@ module hrg_five_digital #(
     wire signed [63:0] code_x = dac_quantize(raw_x);
     wire signed [63:0] code_y = dac_quantize(raw_y);
 
+    // 两条路径各自只寄存一次。采样沿前的drive_on与同一沿后的DAC码对应。
+    reg signed [DAC_BITS-1:0] legacy_x,legacy_y;
+    reg legacy_clip;
+    generate
+        if (USE_DEF12 == 0) begin : g_static
+            assign dac_x=legacy_x;
+            assign dac_y=legacy_y;
+            assign dac_clip=legacy_clip;
+        end else if (TDM==1 && DAC_BITS==12 && DAC_DIVISOR==1) begin : g_def12
+            hrg_def12_drive drive (.clk(clk),.reset_n(reset_n),.drive_on(drive_on),
+                .slot(slot),.raw_x(raw_x),.raw_y(raw_y),.cfg(def12_config),
+                .dac_x(dac_x),.dac_y(dac_y),.clip(dac_clip));
+        end else begin : g_invalid
+            // 故意令非法组合在展开期失败，避免发生静默截位或误用连续模式。
+            DEF12_REQUIRES_TDM_12BIT_DIV1 invalid_configuration();
+        end
+    endgenerate
+
     // 混频采用采集时刻的相位。窗首清除上帧累加和，窗末包含当拍样本。
     wire signed [63:0] ai0 = (source_slot == 0 ? 64'sd0 : accum[0])+mulq(received_x,source_cos);
     wire signed [63:0] ai1 = (source_slot == 0 ? 64'sd0 : accum[1])+mulq(received_y,source_cos);
@@ -121,7 +142,7 @@ module hrg_five_digital #(
         if (!reset_n) begin
             slot <= 0; phase <= 0; warm <= 0; dac_div_count <= 0;
             seed_left <= 0; first_tick <= 1;
-            held_dac_x <= 0; held_dac_y <= 0; dac_x <= 0; dac_y <= 0; dac_clip <= 0;
+            held_dac_x <= 0; held_dac_y <= 0; legacy_x <= 0; legacy_y <= 0; legacy_clip <= 0;
             angle <= 0; angle_hold <= 0; previous_azimuth <= 0;
             seen <= 0; lost <= 0; clipped <= 0; publish_next <= 0;
             published <= 0; angle_valid <= 0; tracking_lost <= 0;
@@ -150,9 +171,9 @@ module hrg_five_digital #(
             if (dac_div_count == 0) begin
                 held_dac_x <= code_x[DAC_BITS-1:0]; held_dac_y <= code_y[DAC_BITS-1:0];
             end
-            dac_x <= !drive_on ? {DAC_BITS{1'b0}} : dac_div_count == 0 ? code_x[DAC_BITS-1:0] : held_dac_x;
-            dac_y <= !drive_on ? {DAC_BITS{1'b0}} : dac_div_count == 0 ? code_y[DAC_BITS-1:0] : held_dac_y;
-            dac_clip <= drive_on && (raw_x < DAC_MIN_Q || raw_x > DAC_MAX_Q ||
+            legacy_x <= !drive_on ? {DAC_BITS{1'b0}} : dac_div_count == 0 ? code_x[DAC_BITS-1:0] : held_dac_x;
+            legacy_y <= !drive_on ? {DAC_BITS{1'b0}} : dac_div_count == 0 ? code_y[DAC_BITS-1:0] : held_dac_y;
+            legacy_clip <= drive_on && (raw_x < DAC_MIN_Q || raw_x > DAC_MAX_Q ||
                                     raw_y < DAC_MIN_Q || raw_y > DAC_MAX_Q);
             // 与行为模型的逐拍 trace 对齐，发布脉冲和状态对应本拍入口。
             published <= publish_next;
