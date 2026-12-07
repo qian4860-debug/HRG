@@ -22,8 +22,9 @@
 | 6 | 2026-12-03 05:37 | 根据学习资料和 HRG_WA 中有关 pipeline ADC 的内容，研判路线、结合较新文献探索新创新点，给出下一步 Virtuoso 仿真计划、详细公式推导及每个管子的参数选取 | 晶体管级架构设计 + 公式推导 + Virtuoso 计划 | 完成五套 ADC 工程与 SMIC 180 nm BSIM4/MIM2 模型审计与 3 项纠偏；定案 Track I (`mypipe2255`) + Track II (`HRG-PipeSAR-14`: 5b+10b, G=16, 方案 A GBFC / 方案 B C-FIA+CLS) 双轨路线；结合 ISSCC 2024–2026 / VLSI 2025 / JSSC 2023–2025 提出 P1–P5 五大创新；完成全公式推导、MATLAB 数值核验、8 张全管尺寸表及 G0–G6 Virtuoso 仿真计划，产出 [`03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md`](03_Pipeline_ADC路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261203.md) | `7c16ea9`、`da6677f` |
 | 7 | 2026-12-03 13:06 | 根据 `codex_md` 和 `dsh_md` 中的全部 PCB 绘制要求，检视最新版本可选全角/力平衡模式的 PCB 绘制是否正确 | 双模 PCB 底层二进制与电路级全面检视 | 全盘核定最新双模版为 `HRG_WA_Altium_DualBoard_R3`；提取 `codex_md` 与 `DSH_md` 共 7 类 28 项硬性要求逐条对标；编写 [`audit_dualboard_r3.py`](../research/pcb_r3_audit_20261203/audit_dualboard_r3.py) 解剖 `.PcbDoc/.SchDoc` 流，查出 6 项 P0 致命错误（含首次揭示的 2 层 `0.41 mm` 叠层退化、C/V 电容 `"_F"` 悬空且误标 `X7R`、`HEAD_COM` 虚地互短与驱动回流灌入悖论、62 条数字飞线横跨表头区、40.4% 去耦推远）与 6 项 P1 失配，产出 [`04_双模全角力平衡PCB_R3全面检视报告_20261203.md`](04_双模全角力平衡PCB_R3全面检视报告_20261203.md) | `5b8d20e`、`83d7e40` |
 | 8 | 2026-12-03 14:00 | 结合实拍三张硬件/草图照片，将现有 `GAT2026` 左侧三层板（电源/FPGA/数字）与两套 `AF1G` ASIC 移植适配至右侧实心金属盒五引线半球表头，正反面测点按模块输入输出排布并契合全角/力平衡原理及 MATLAB/Simulink 仿真 | 实物反演 + 双 `AF1G` R4 架构与全模块测点蓝图 | 量化反演照片表头（实拍 `Ø16.35 mm` 对称 4 玻璃烧结针 + `r=11.96 mm` 金针 + 细飞线，证伪 `COB` 刚体匹配，误差 `6.09 mm` RMS）；还原实拍 `CONN_D1G_XC7S` / `DB1G_V103_TB` `DC3-WG-2X10P` 三层叠装总线；设计通过多边形净空校验的 6 层镜像对称 R4 右板布局（`A1(22,52)/A201(64,52)`，M3 六角柱净空 `9.31/9.35 mm`）、6 项压电与 Simulink/RTL 桥接适配及 M0–M7 全模块 100% 正面示波器测点体系与 8 步 Bring-up SOP，产出 [`05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md`](05_双AF1G全角力平衡双模PCB_实物适配与R4架构测点设计方案_20261203.md) | `2123a10`、`5bdae60` |
-| 9 | 2026-12-04 14:27 | 基于已替换为自有工艺库（`1830an18ba`）的 `my2217`、`my2255` 工程，结合 `codex_md`、`DSH_md`、`学习资料` 与 `HRG_WA`，研判路线、探索较新文献创新点，并给出基于 `2217`/`2255` 的 Virtuoso 仿真计划、详细公式推导与逐管参数选取 | 实装迁移工程排雷 + 微创创新 + 全管重定标 + Virtuoso 计划 | 穿透审计 `oa_module_audit.csv` 774 视图与两库原理图截图，首次查明 5 大换库失效陷阱（含 9 对跨氧层父子混用、`res_pp1_hsr_1k` 20× 暴涨、`pipcap s=` 面积语义与 `AMP4→AMP5` 无密勒自激），纠正 `my2255/SHA` 拓扑误判；定案 `my2255-Hybrid`（`1.8 V` 统一核 + 11b SAR，`7.73 mW`, `71.52 dB`）与 `my2217` 方案 B1/B2（`3.3 V` 5 V 器件前端 + 电荷域缩放 $g_1=2.909$, `81.08 dB`）；提出 M1–M6 微创前沿创新、MATLAB 全核验脚本、10 张真实实例名逐管参数表及 Step 0 SKILL 体检至 Step 5 顶层收敛/FFT/PEX 计划，产出 [`06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md`](06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md) | `7ee6d2e`、本次 |
-| 10 | 2026-12-06 10:35 | R4 PCB修改是否正确 | 双模 PCB R4 独立二进制与模拟稳定性全面检视 | 独立穿透解析 `HRG_WA_Altium_DualBoard_R4` 与 `GAT_11.PcbLib`，确认 R4 确已修对 10 项 R3 缺陷（6/4 层 `1.6000 mm` 双栈叠层、0 占位/0 X7R、`HEAD_COM` 解耦、4 颗 TI IC 引脚、`11.05 mm` M3 净空、0 法兰侵入、0 漏测正面 FFC TP、0 `<6 mil` 焊盘 DRC），但首次查明 3 项新增 P0 致命缺陷（`J411/J412 DC3-ZM` 与 `JP2/JP202 DC3-WG` 3D 手性反向致直插 `FC-20P` 排线 `±15 V` 反接炸板、`U402 OPA2192` `30 kΩ` 无补偿 `624.1 kHz` 反馈极点自激、`U401 OPA192` 直驱 `3.6–4.8 nF` 超限且 0 去耦）+ P0-4 零布线/零铺铜与 6 项 P1/5 项 P2 隐患，给出 R4.1 布线前必改清单，产出 [`07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md`](07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md) | `6372512`、本次 |
+| 9 | 2026-12-04 14:27 | 基于已替换为自有工艺库（`1830an18ba`）的 `my2217`、`my2255` 工程，结合 `codex_md`、`DSH_md`、`学习资料` 与 `HRG_WA`，研判路线、探索较新文献创新点，并给出基于 `2217`/`2255` 的 Virtuoso 仿真计划、详细公式推导与逐管参数选取 | 实装迁移工程排雷 + 微创创新 + 全管重定标 + Virtuoso 计划 | 穿透审计 `oa_module_audit.csv` 774 视图与两库原理图截图，首次查明 5 大换库失效陷阱（含 9 对跨氧层父子混用、`res_pp1_hsr_1k` 20× 暴涨、`pipcap s=` 面积语义与 `AMP4→AMP5` 无密勒自激），纠正 `my2255/SHA` 拓扑误判；定案 `my2255-Hybrid`（`1.8 V` 统一核 + 11b SAR，`7.73 mW`, `71.52 dB`）与 `my2217` 方案 B1/B2（`3.3 V` 5 V 器件前端 + 电荷域缩放 $g_1=2.909$, `81.08 dB`）；提出 M1–M6 微创前沿创新、MATLAB 全核验脚本、10 张真实实例名逐管参数表及 Step 0 SKILL 体检至 Step 5 顶层收敛/FFT/PEX 计划，产出 [`06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md`](06_基于my2217与my2255的路线研判_前沿创新_全管公式推导与Virtuoso仿真计划_20261204.md) | `7ee6d2e`、`d362a0d` |
+| 10 | 2026-12-06 10:35 | R4 PCB修改是否正确 | 双模 PCB R4 独立二进制与模拟稳定性全面检视 | 独立穿透解析 `HRG_WA_Altium_DualBoard_R4` 与 `GAT_11.PcbLib`，确认 R4 确已修对 10 项 R3 缺陷（6/4 层 `1.6000 mm` 双栈叠层、0 占位/0 X7R、`HEAD_COM` 解耦、4 颗 TI IC 引脚、`11.05 mm` M3 净空、0 法兰侵入、0 漏测正面 FFC TP、0 `<6 mil` 焊盘 DRC），但首次查明 3 项新增 P0 致命缺陷（`J411/J412 DC3-ZM` 与 `JP2/JP202 DC3-WG` 3D 手性反向致直插 `FC-20P` 排线 `±15 V` 反接炸板、`U402 OPA2192` `30 kΩ` 无补偿 `624.1 kHz` 反馈极点自激、`U401 OPA192` 直驱 `3.6–4.8 nF` 超限且 0 去耦）+ P0-4 零布线/零铺铜与 6 项 P1/5 项 P2 隐患，给出 R4.1 布线前必改清单，产出 [`07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md`](07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md) | `6372512`、`f7ace84` |
+| 11 | 2026-12-07 10:29 | `MEMS_md` 中有本次修改的执行结果，评审并计划下一步操作 Virtuoso 策略 | Virtuoso 执行结果深度网表评审 + 排雷手术与 V1 仿真策略 | 穿透核查 `MEMS_md` 全套 `tb_pipe180` 台架脚本、Step-0 审计包与两份真实 Spectre 顶层网表（`netlist_2217_top.scs` 1.28 MB / `netlist_2255_top.scs` 206 KB），编写 [`audit_mems_md.ps1`](../research/mems_md_audit_20261207/audit_mems_md.ps1) 生成机读证据：肯定 headless 基础设施（A-）与只读纪律，但首次查出 4 项 P0 阻断缺陷（`mypipe2217` `91.7%` 断电/`51.7%` 断地直接判死 `tb_2217_shbias`、两库 `100%` 541 颗 MIM 电容清零至 `1 pF`、`100%` 6,273 只 MOS `B/ISO/SUB` 全悬空共 `17,803` 浮空节点且 `fix_2255_float_terminals.il` 物理错短 `ISO/SUB→S`、`84.7%/80.6%` 5 V 管非法 $L=0.35\text{ µm}$）+ 4 项 P1 隐蔽缺陷（`100%` `ad/as` 冻结 `4.8p`、`100%` DLIB 卡死 `10u/180n`、`tb_audit_report.py` 盲区与 `tb_util.il` 3 处 Bug）；拍板 D1–D5，制定安全克隆 + 五把手术刀清零 + 放弃先跑 `2217/SH_BIAS` 改由 `mypipe2255_v1` 抢跑首通的 14 天实战路线，产出 [`08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md`](08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md) | `6b609fd`、本次 |
 
 ---
 
@@ -272,6 +273,37 @@
 
 - 量化审计代码与证据：[`research/pcb_r4_audit_20261206/audit_dualboard_r4.py`](../research/pcb_r4_audit_20261206/audit_dualboard_r4.py)、[`research/pcb_r4_audit_20261206/r4_audit_summary.json`](../research/pcb_r4_audit_20261206/r4_audit_summary.json)（提交 `6372512`）
 - 专题检视报告：[`google_md/07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md`](07_双模全角力平衡PCB_R4修改全面检视报告_20261206.md)
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
+
+---
+
+### 沟通 11 · `MEMS_md` 执行结果全面评审与下一步 Virtuoso 操作策略（2026-12-07）
+
+**用户原文**
+
+> MEMS_md中有本次修改的执行结果，评审并计划下一步操作virtuoso策略
+
+**做了什么**
+
+1. **全量脚本与真实 Spectre 顶层网表独立穿透取证**：逐一审读 `G:\HRG_WA\MEMS_md\document\tb\` 全部 8 份台架脚本、Step-0 审计报告与 CSV、`mypipe2217_project/document/` 与 `mypipe2255_project/document/` 全部 Phase 0 迁移/修补脚本及两份真实 Spectre 顶层网表（`netlist_2217_top.scs` 1.28 MB、`netlist_2255_top.scs` 206 KB）；编写并运行可复现审计脚本 [`audit_mems_md.ps1`](../research/mems_md_audit_20261207/audit_mems_md.ps1)，产出完整机读证据 [`mems_md_forensic_audit.json`](../research/mems_md_audit_20261207/mems_md_forensic_audit.json)（代码提交 `6b609fd`）。
+2. **揭示 8 项 `REPORT.md` 未察觉的致命/高危隐患并明确拍板 D1–D5**：在充分肯定 headless Virtuoso 底座（A-）与只读零污染的前提下，逐行用真实网表与 SKILL 代码铁证定位 4 项 P0 阻断缺陷与 4 项 P1 严重失真/工具 Bug，立即叫停按原 `README.md §6` 先建 `tb_2217_shbias` 的做法，并对 `REPORT.md §0.4` 的 D1–D5 下达明确工程决议。
+3. **制定“安全克隆 → 五把手术刀清零 → `2255` 抢跑首通 → `2217` 复电点亮”的 14 天实战路线**：撰写 [`08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md`](08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md)，给出 Gate-0 机读准入门禁、DNW 合规接体与 `ad/as` 同步刷新代码、基于 `s=` 面积公式重建 541 颗 MIM 电容方法、修复 `2217` 断电方案与 V1.1–V1.6 递进仿真门禁表。
+
+**核心结论要点**
+
+- **总判定**：**台架工程底座 `A-`（扎实可用，修 3 处小 Bug 即可量产）；Step-0 审计 `B-`（表层阻值精准，但未穿透 `.scs` 真实网表漏检重雷）；当前 DUT 电学仿真就绪度 `❌ 阻塞`（严禁直接跑 `README.md §6` 的 `tb_2217_shbias`）**。
+- **4 项 P0 必死阻断缺陷**：
+  1. **P0-1（`mypipe2217` 全片断电断地）**：`fix_global_nlaction.il` 屏蔽 `ALIB` 电源符号直接切断了未命名电源线，导致 `netlist_2217_top.scs` 仅有 `global 0 G!`，**`211/230`（`91.7%`）MOS 子块无 VDD/P、`119/230`（`51.7%`）无 GND/G!**，`SH_BIAS` 全部 PMOS 源极断成孤立的 `net61/net58/net55...`；
+  2. **P0-2（100% MIM 电容被清空重置为 `~1.00 pF`）**：`restore_cap_params_all.il` 漏读原厂 `pipcap` 的 `s` 面积属性，导致 **`109/109`（`2255`）与 `432/432`（`2217`）共 541 颗电容 100.0% 归零至 `1.0074–1.1360 pF`**（且周长系数错写 `2*cf*s`）；
+  3. **P0-3（100% MOS `B/ISO/SUB` 悬空 + 短接脚本违反物理）**：两库 **`732/732` + `5,541/5,541` MOS 100.0% 浮空，累计 `17,803` 个度-1 真浮空节点**（直接诱发 `48.8 fs` Jacobian 零对角崩溃），且 `fix_2255_float_terminals.il` 将 `ISO/SUB` 短接至 `S` 违反 DNW 隔离物理（`ISO` 必须接本域 `VDD`，`SUB` 永远死接 `GND`）；
+  4. **P0-4（超 80% 5 V 管非法 $L=0.35\text{ µm} < L_{\min}$）**：`mypipe2255` `160/189`（`84.7%`）、`mypipe2217` `370/459`（`80.6%`）超出厚氧 BSIM4 合法 bin。
+- **4 项 P1 高危失真与代码隐患**：两库 **100.0%（`6,273/6,273`）MOS 扩散区寄生冻结在 `ad=4.8p as=4.8p pd=20.96u ps=20.96u`**；两库 **100.0% `DLIB` 数字单元（`37+48` 子块、`250` 只 MOS）卡死在 `width=10u / L=180n`**；`tb_audit_report.py` 漏扫 0-MOS 包装层（`S_H_AMP / IBIAS_ADJ / SH_CLK_GEN`）且汇总 MIM 漏乘 `* m`（并实锤 `2255` 1.8 V/5 V 共挂同一 `VDD2!` 轨）；`tb_util.il` 存在 `tbSet` 返回 `nil`、`tbVdc/...` 提前连线丢失、`tbIpulse` `val0/val1` 属性名错 3 处 Bug。
+- **下一步核心策略**：原库冻结只读 → 克隆 **`mypipe2255_v1`**（主战）与 **`mypipe2217_b1/b2`** → 先落五把手术刀脚本并通过 Gate-0 全零门禁 → 放弃 `tb_2217_shbias` 首发，改以 **`tb_2255_ref → tb_2255_bias1 → tb_2255_sha（三环 STB）→ tb_2255_ish（SOA + M1 清零）→ tb_2255_stage1（65 点残差 + M2 校准）`** 快速夺取首批真实 Spectre 绿灯，再回头复电点亮 `mypipe2217_b1/b2`！
+
+**产出文件与提交**
+
+- 量化审计代码与证据：[`research/mems_md_audit_20261207/audit_mems_md.ps1`](../research/mems_md_audit_20261207/audit_mems_md.ps1)、[`research/mems_md_audit_20261207/mems_md_forensic_audit.json`](../research/mems_md_audit_20261207/mems_md_forensic_audit.json)（提交 `6b609fd`）
+- 专题评审与策略报告：[`google_md/08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md`](08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md)
 - 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
 
 
