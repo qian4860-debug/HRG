@@ -1,0 +1,13 @@
+{
+  "parent": "244b2a3", "date": "2026-12-07",
+  "source": "dac_dyn_rtl_20261207/timing71_protocol.json",
+  "design": "P4, static table and asymmetric RC compensation fixed. Each bit in mask 0..7 enables 1=physical carry glitch together with its existing compensation, 2=physical DC pedestal, 4=physical prior-frame memory. The thermal step is a change of physical split only. Same 4 initial angles x 3 seeds x 20400 frames as report 11.",
+  "arms": ["m7","m7_heat","m0","m1","m2","m3","m4","m5","m6","m3_heat","m7_fix","m7_fix_heat","m7_reverse","m7_fix_perturb"],
+  "holdout_angles_deg": [9.375, 68.4375],
+  "holdout_seed": [130463711,131228303,132999761],
+  "holdout_arms": ["m7","m3","m7_fix","m7_fix_heat","m7_reverse"],
+  "estimator": "Independent synthetic open-loop averages at previous voltages +/-0.1 V, 0.25 uV RMS observation noise, 32 repeats. Estimate signed per-tick response by bipolar subtraction; fit each channel over ticks 0..127 by log slope. No gyro data. Round response to Q24; subtract round(previous signed code * 4096 * response / 2^24) from Q24 input. Reverse swaps correction sign. Perturbation multiplies amplitudes by [1.1,0.9] and time constants by [0.9,1.1].",
+  "bench_seed": 721207,
+  "metrics": "Retain first-run-200, then no subsequent wrong direction (zero target: no subsequent declarations). In parallel require a real transition: previous 200 frames contain >=180 previous target, last sample differs from new target, segment is valid, no clips. Report confirmation at last sample of the first 200 and count all misses. Report each segment last 1700 frames under original strict limits. Do not retune gates. Ignore startup for transitions.",
+  "decision": "Do not promote correction that produces reverse claims or fails either return-to-zero in the fixed panels. No inference of measured recovery, PVT or hardware equivalence."
+}
