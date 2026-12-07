@@ -27,7 +27,8 @@
 | 11 | 2026-12-07 10:29 | `MEMS_md` 中有本次修改的执行结果，评审并计划下一步操作 Virtuoso 策略 | Virtuoso 执行结果深度网表评审 + 排雷手术与 V1 仿真策略 | 穿透核查 `MEMS_md` 全套 `tb_pipe180` 台架脚本、Step-0 审计包与两份真实 Spectre 顶层网表（`netlist_2217_top.scs` 1.28 MB / `netlist_2255_top.scs` 206 KB），编写 [`audit_mems_md.ps1`](../research/mems_md_audit_20261207/audit_mems_md.ps1) 生成机读证据：肯定 headless 基础设施（A-）与只读纪律，但首次查出 4 项 P0 阻断缺陷（`mypipe2217` `91.7%` 断电/`51.7%` 断地直接判死 `tb_2217_shbias`、两库 `100%` 541 颗 MIM 电容清零至 `1 pF`、`100%` 6,273 只 MOS `B/ISO/SUB` 全悬空共 `17,803` 浮空节点且 `fix_2255_float_terminals.il` 物理错短 `ISO/SUB→S`、`84.7%/80.6%` 5 V 管非法 $L=0.35\text{ µm}$）+ 4 项 P1 隐蔽缺陷（`100%` `ad/as` 冻结 `4.8p`、`100%` DLIB 卡死 `10u/180n`、`tb_audit_report.py` 盲区与 `tb_util.il` 3 处 Bug）；拍板 D1–D5，制定安全克隆 + 五把手术刀清零 + 放弃先跑 `2217/SH_BIAS` 改由 `mypipe2255_v1` 抢跑首通的 14 天实战路线，产出 [`08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md`](08_MEMS_md执行结果全面评审与下一步Virtuoso操作策略_20261207.md) | `6b609fd`、`0df1897` |
 | 12 | 2026-12-07 14:01 | 跟进进度后，我们后面应该做什么 | 全栈进度对齐 + 下一阶段执行排序 | 通盘对齐 12-03 至 12-07 三条主线全部最新提交（至 `0df1897`）：系统侧 `#68/#69`、硬件侧 `R4` 报告 `07`、芯片侧 `MEMS_md` 报告 `08`；明确当前三大阻断点并给出按最高杠杆排序的下一步三线并行行动清单 | `97e7acb` |
 | 13 | 2026-12-07 14:04 | B（推进 `#69 §5` DAC 非线性独立标定与预失真校正闭环实验） | 闭环仿真 + 原生 Simulink + Python 独立复算 | 搭建 `research/dac_inl_cal_20261207/`，完成 33 臂 × 72（2,376 轨迹 / 1,615 万帧）+ 24 条反例因子拆解 + 零脚本原生整机 `hrg_dac_cal70_native.slx`（未校 `1700/1700` 误报 → 标定 `0/1700`、6,400 拍 0 码差）+ Python 独立复算全过；定量确立 `≤0.25 µV` 离线标定门槛、`Q12` 真定点零损、`rc_only 36.60 µV` 头号动态杀手与 `1.6 Vpp` 16b ADC `72/72` 满通，产出 [`09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md`](09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md) | `2916528`、`b76b244` |
-| 14 | 2026-12-07 14:42 | `mems_md` 中有最新执行情况，评审并给出下一步行动计划，不用以时间划分 | 第二轮执行结果取证评审 + 无时间轴门禁驱动行动计划 | 独立穿透审计 `REPORT_A1_execution_20261207.md`、`deck_dc.scs`、`dc.log`、`soa.csv`、13 组 `gate0` JSON 及全部新增脚本，编写 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1) 固化证据：肯定原库零改动、克隆库与 `732/732` `ad/as` 真修复；首次证伪“首个 Spectre DC 绿灯”（`tb_deck.py` 将 `global` 置第 1 行被当注释忽略，`Only one connection: VDD2!/VDD1!/P!/GND1!/G!`，`I(V_VDD2:p) = 0 A`）；查明 `--fix-power` 误短 `2217` 内部 `2,787` 个多端节点、`tb_fix_cap_from_s.il` 误指 `SRC_LIB=mypipe2255` 且 `tbSI(m)` 失灵、`tb_fix_s3.il` 漏括号仅修 `BOOTSTRAP1` 42 管即崩、新查出 `INPUT_SH/M119` 宽长倒置（`W=350n, L=10.1u`），并破案 `schCheck` 擦除无图形桩 `it~>net` 连线之谜；制定不以时间划分的 `Stage P → Gate G-Real → Stage M → Stage H / Stage K / Stage O` 行动计划，产出 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) | `293e460`、本次 |
+| 14 | 2026-12-07 14:42 | `mems_md` 中有最新执行情况，评审并给出下一步行动计划，不用以时间划分 | 第二轮执行结果取证评审 + 无时间轴门禁驱动行动计划 | 独立穿透审计 `REPORT_A1_execution_20261207.md`、`deck_dc.scs`、`dc.log`、`soa.csv`、13 组 `gate0` JSON 及全部新增脚本，编写 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1) 固化证据：肯定原库零改动、克隆库与 `732/732` `ad/as` 真修复；首次证伪“首个 Spectre DC 绿灯”（`tb_deck.py` 将 `global` 置第 1 行被当注释忽略，`Only one connection: VDD2!/VDD1!/P!/GND1!/G!`，`I(V_VDD2:p) = 0 A`）；查明 `--fix-power` 误短 `2217` 内部 `2,787` 个多端节点、`tb_fix_cap_from_s.il` 误指 `SRC_LIB=mypipe2255` 且 `tbSI(m)` 失灵、`tb_fix_s3.il` 漏括号仅修 `BOOTSTRAP1` 42 管即崩、新查出 `INPUT_SH/M119` 宽长倒置（`W=350n, L=10.1u`），并破案 `schCheck` 擦除无图形桩 `it~>net` 连线之谜；制定不以时间划分的 `Stage P → Gate G-Real → Stage M → Stage H / Stage K / Stage O` 行动计划，产出 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) | `293e460`、`adcffa0` |
+| 15 | 2026-12-07 15:09 | 写好放入 `mems_ctrl` 文件夹中，以后对 `2217`、`2255` 以及提出的其他需要对服务器中修改的地方，每一步在 `mems_ctrl` 中新建文件夹放入 | 服务器端分步交付规范建立 + Step 01 全套可执行脚本交付 | 建立 `mems_ctrl/` 总目录与持续规范（同步固化至双工作区 [`AGENTS.md`](../AGENTS.md)），新建首步目录 [`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)，交付经静态语法/括号平衡/`bash -n`/纯 LF 核验的 7 个服务器执行脚本（`tb_deck.py` v2、`tb_netlist_audit.py` v2、`tb_check_dc.py`、`tb_fix_cap_from_s.il` v2、`tb_fix_s3.il` v2、`tb_export_2217_power_map.il`、`run_step01_gate_greal.sh`）并双仓镜像与 GitHub 推送 | `a5fbcac`、本次 |
 
 ---
 
@@ -385,6 +386,32 @@
 - 第二轮审计代码与证据：[`research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1)、[`research/mems_md_audit_20261207_r2/mems_md_r2_forensic_audit.json`](../research/mems_md_audit_20261207_r2/mems_md_r2_forensic_audit.json)（提交 `293e460`）
 - 专题评审与行动计划报告：[`google_md/10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md)
 - 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
+
+---
+
+### 沟通 15 · 建立 `mems_ctrl` 分步交付机制并交付 Step 01（Stage P → Gate G-Real）全套服务器脚本（2026-12-07 15:09）
+
+**用户原文**
+
+> 写好放入mems_ctrl文件夹中，以后对2217、2255以及我提出的其他需要对服务器中修改的地方，每一步在mems_ctrl中新建文件夹放入
+
+**做了什么**
+
+1. **建立并固化 `mems_ctrl/` 分步交付目录规范**：在活跃主仓 `G:\学习资料\HRG\HRG_WA\mems_ctrl\` 与工作区 `G:\HRG_WA\mems_ctrl\` 同步建立 [`mems_ctrl/README.md`](../mems_ctrl/README.md)，并将“今后凡涉及对 Linux 服务器中 `2217`、`2255` 及其他任务修改，每一步均在 `mems_ctrl/` 下新建独立编号子文件夹交付”写入双工作区 [`AGENTS.md`](../AGENTS.md) 持续规则。
+2. **核查真实网表细节并编写 Step 01 全套自包含脚本**：在 [`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md) 中交付 7 个可执行脚本 + 操作手册（代码提交 `a5fbcac`）：
+   - [`tb_deck.py`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_deck.py)（v2）：显式写第 1 行标题并将 `global 0 ...` 置于 `simulator lang=spectre` 正下方；废除正则 `--fix-power` 改为 `--power-map <json>` 查表；精确 `(cell, inst)` 悬浮阱白名单（补齐 `INPUT_SH/M113`、`BOOTSTRAP/{M157,M463}`、`BOOTSTRAP1/{M518,M566}`、`SH_AMP/{M3263,M3265}`，消除对 `AMPLIFIER1/M188`、`DAC1/M421` 误伤）；新增 `--unify-1p8v`、`--fix-lmin`、`--fix-res`、`--fix-wl`（修 `INPUT_SH/M119`）、`--fix-dlib`、`--tie-top-dc` 并去重 `saveOptions`。
+   - [`tb_netlist_audit.py`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_netlist_audit.py)（v2）：`G0–G8` 全量升级（第 1 行 `global` 检测、逐 `subckt` 真度-1 浮空网、自举 PMOS 钳位检测、全浮点解析 `4.8e-12`/`4e-06` 及宽长倒置/核心电阻/1.8 V 氧层检查）。
+   - [`tb_check_dc.py`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_check_dc.py)（Gate G9）：解析 `dc.log` + `soa.csv`，强制验证 `0 errors`、DC 收敛、`Only one connection` 零电源/地轨、主电流 `|I| ≥ 10 µA`（永久封杀 `0 A` 假绿灯）与 `0 SOA`。
+   - [`tb_fix_cap_from_s.il`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_fix_cap_from_s.il)（v2）：强制护栏拒绝 `SRC_LIB=mypipe*`，`tbSI2` 兼容数字与字符串，优先读 `ALIB/pipcap` 面积 `s` 按 $C_a s^2 + 4 C_f s = C_{\text{one}}$ 重建并输出 109 颗全量 `cap_audit_*.csv`。
+   - [`tb_fix_s3.il`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_fix_s3.il)（v2）：修补全部 9 处缺括号语法，整合 `5p0v Lmin` 钳位、D2 退化电阻（含 `2217 AMP4` B1/B2）与 `INPUT_SH/M119` 宽长倒置修复。
+   - [`tb_export_2217_power_map.il`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/tb_export_2217_power_map.il)：严格只读 `"r"` 导出 `mypipe2217(+_DLIB)` 全部 `*_ALIB/{P,VDD,GND,G}` 真实连网 JSON，实现 `0 / 2,787` 零误杀复电。
+   - [`run_step01_gate_greal.sh`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/run_step01_gate_greal.sh)：一键部署、静态检查、`DRY_RUN=1` 预演 / `DRY_RUN=0` 落盘与 `G0–G9` + `Stage K1` 全流程脚本。
+3. **完成本地静态核验与双工作区同步**：3 份 `.il` 全过 `tb_lint.py` 等效检查（修掉 `tb_export_2217_power_map.il` 1 处漏闭合括号），`run_step01_gate_greal.sh` 过 `bash -n`（退出码 `0`），3 份 `.py` 逐行复核修掉 `tb_netlist_audit.py` 2 处正则分组错位，全部 9 文件验证 UTF-8 无 BOM + 纯 LF 并同步镜像至 `G:\HRG_WA\mems_ctrl\`。
+
+**产出文件与提交**
+
+- 服务器交付脚本包：[`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)（提交 `a5fbcac`）
+- 持续规则与日志更新：[`AGENTS.md`](../AGENTS.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双工作区镜像一致并经代理推送至 GitHub。
 
 
 
