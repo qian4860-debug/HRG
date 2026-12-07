@@ -1,0 +1,111 @@
+{
+    "generated_at":  "2026-12-07 14:48:44",
+    "finding1_fake_dc_green_light":  {
+                                         "deck_line1":  "global 0 G! GND1! P! VDD1! VDD2!",
+                                         "simulator_lang_line":  7,
+                                         "global_on_line1_treated_as_title_comment":  true,
+                                         "dc_log_only_one_conn_nodes":  7,
+                                         "dc_log_max_supply_current":  "I(V_VDD2:p) = 0 A",
+                                         "dc_log_iterations":  2,
+                                         "dc_log_dd1_floating_warnings_printed":  6,
+                                         "deck_mos_total":  732,
+                                         "deck_mos_5p0v_total":  189,
+                                         "deck_mos_5p0v_L_lt_0p5um":  160,
+                                         "deck_ad_matches_0p48u_formula":  732,
+                                         "deck_ad_stale_4p8p_on_non10u":  0,
+                                         "deck_caps_total":  109,
+                                         "deck_caps_still_1pF":  109,
+                                         "deck_key_degen_resistors_unfixed":  [
+                                                                                  "AMPLIFIER1/R236=869ohm(m=14)",
+                                                                                  "AMPLIFIER1/R226=869ohm(m=14)",
+                                                                                  "AMPLIFIER1/R247=1520.8ohm(m=8)",
+                                                                                  "AMPLIFIER1/R246=1520.8ohm(m=8)",
+                                                                                  "AMPLIFIER1/R245=1520.8ohm(m=8)",
+                                                                                  "AMPLIFIER1/R244=1520.8ohm(m=8)",
+                                                                                  "SHA/R137=440.2ohm(m=18)",
+                                                                                  "SHA/R90=440.2ohm(m=18)",
+                                                                                  "SHA/R71=495.2ohm(m=16)",
+                                                                                  "SHA/R70=495.2ohm(m=16)",
+                                                                                  "SHA/R67=440.2ohm(m=18)"
+                                                                              ],
+                                         "deck_whitelist_hits_2255":  [
+                                                                          "AMPLIFIER1/M188 (B=M188_S, S=M188_S)",
+                                                                          "DAC1/M421 (B=C55_MINUS, S=C55_MINUS)",
+                                                                          "INPUT_SH/M450 (B=C12_MINUS, S=C12_MINUS)"
+                                                                      ],
+                                         "deck_wl_swapped_mos":  [
+                                                                     "INPUT_SH/M119 (W=350.00n, L=10.1u)"
+                                                                 ]
+                                     },
+    "finding2_fix_power_2217_internal_node_shorting":  {
+                                                           "netlist_2217_auto_net_sources_deg1_true_dangling":  1898,
+                                                           "netlist_2217_auto_net_sources_deg_ge2_INTERNAL_NODES_SHORTED":  2787,
+                                                           "affected_subckts_count":  174,
+                                                           "top_corrupted_subckts":  [
+                                                                                         "CURRENT_SOURCE_2=192",
+                                                                                         "RESIDUE_CALCULUS1=137",
+                                                                                         "RESIDUE_CALCULUS2=86",
+                                                                                         "ADJUSTABLE_CURRENT_SOURCE=46",
+                                                                                         "RESIDUE_CALCULUS3=45",
+                                                                                         "CURRENT_SOURCE_10=45",
+                                                                                         "CURRENT_SOURCE_8=45",
+                                                                                         "CURRENT_SOURCE_4=45",
+                                                                                         "CURRENT_SOURCE_7=45",
+                                                                                         "CURRENT_SOURCE_5=45",
+                                                                                         "CURRENT_SOURCE_6=45",
+                                                                                         "CURRENT_SOURCE_19=36",
+                                                                                         "CURRENT_SOURCE_24=36",
+                                                                                         "CURRENT_SOURCE_30=36",
+                                                                                         "CURRENT_SOURCE_33=36"
+                                                                                     ],
+                                                           "examples":  [
+                                                                            "SH_BIAS/M72 (pch_svt_iso_5p0v): S=net46 (deg=2) SHORTED to VDD!",
+                                                                            "SH_BIAS/M49 (pch_svt_iso_5p0v): S=net087 (deg=2) SHORTED to VDD!",
+                                                                            "SH_BIAS/M2842 (pch_svt_iso_5p0v): S=net34 (deg=2) SHORTED to VDD!",
+                                                                            "SH_BIAS/M883 (nch_svt_iso_5p0v): S=net134 (deg=3) SHORTED to G!",
+                                                                            "SH_BIAS/M887 (nch_svt_iso_5p0v): S=net142 (deg=2) SHORTED to G!",
+                                                                            "SH_BIAS/M891 (nch_svt_iso_5p0v): S=net050 (deg=3) SHORTED to G!",
+                                                                            "SH_BIAS/M1779 (nch_svt_iso_5p0v): S=net93 (deg=5) SHORTED to G!",
+                                                                            "SH_BIAS/M47 (nch_svt_iso_5p0v): S=net115 (deg=3) SHORTED to G!",
+                                                                            "SH_BIAS/M48 (nch_svt_iso_5p0v): S=net93 (deg=5) SHORTED to G!",
+                                                                            "SH_BIAS/M29 (nch_svt_iso_5p0v): S=net176 (deg=2) SHORTED to G!",
+                                                                            "SH_BIAS/M31 (nch_svt_iso_5p0v): S=net170 (deg=2) SHORTED to G!",
+                                                                            "SH_BIAS/M32 (nch_svt_iso_5p0v): S=net089 (deg=2) SHORTED to G!",
+                                                                            "SH_BIAS/M272 (nch_svt_iso_5p0v): S=net95 (deg=2) SHORTED to G!",
+                                                                            "SH_BIAS/M242 (nch_svt_iso_5p0v): S=net93 (deg=5) SHORTED to G!",
+                                                                            "SH_BIAS/M3328 (nch_svt_iso_5p0v): S=net77 (deg=3) SHORTED to G!"
+                                                                        ],
+                                                           "whitelist_hits_2217":  [
+                                                                                       "TRIMMING_CTRL/M421",
+                                                                                       "AMP14/M189",
+                                                                                       "SH_AMP/M1211",
+                                                                                       "SH_AMP/M1288",
+                                                                                       "SH_AMP/M1149",
+                                                                                       "FUSE_SEL_2/M450",
+                                                                                       "FUSE_SEL/M450",
+                                                                                       "COMP_CELL1/M189",
+                                                                                       "COMP_CELL2/M189",
+                                                                                       "COMP_CELL3/M189"
+                                                                                   ]
+                                                       },
+    "finding3_cap_from_s_109_m_distribution_and_17p57fF_test":  {
+                                                                    "total_2255_mims":  109,
+                                                                    "pdk_default_4u_cap_fF":  17.573,
+                                                                    "caps_falling_in_0p95_1p20pF_if_default_17p57fF_not_div_m":  [
+                                                                                                                                     "BYPASS/C106 (m=67 -\u003e Ctot=1.177 pF)"
+                                                                                                                                 ],
+                                                                    "m_gt_50_caps":  [
+                                                                                         "BYPASS/C112 m=228",
+                                                                                         "BYPASS/C106 m=67",
+                                                                                         "BYPASS/C127 m=148",
+                                                                                         "BYPASS/C124 m=367",
+                                                                                         "BYPASS/C120 m=177",
+                                                                                         "BYPASS/C21 m=183",
+                                                                                         "DAC1/C278 m=102",
+                                                                                         "DAC1/C27 m=102"
+                                                                                     ]
+                                                                },
+    "finding4_tb_clone_subckt_m_gt_1_check":  {
+                                                  "subckt_insts_with_m_gt_1_in_2217":  0
+                                              }
+}
