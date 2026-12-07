@@ -1,0 +1,89 @@
+{
+  "experiment": "timing71_dynamic_def12_q12_rtl_and_transient",
+  "date": "2026-12-07",
+  "parent_commit": "b76b244",
+  "reference_reports": [
+    "google_md/09_DAC非线性独立标定_物理残差解耦与弱速反例闭环验证_20261207.md",
+    "codex_md/69_整形驱动与读出噪声闭环预算_20261206.md"
+  ],
+  "operating_point": {
+    "frames": 6800,
+    "frame_Hz": 1700,
+    "clock_Hz": 5440000,
+    "drive_ticks": 800,
+    "split_Hz": 0.05,
+    "dac_bits": 12,
+    "dac_span_Vpp": 1.0,
+    "q_frac_bits": 12,
+    "dac_ef_coeff_expr": "2 - 2^-14 - 2^-20",
+    "adc_bits": 16,
+    "adc_span_Vpp_baseline": 2.0,
+    "adc_span_Vpp_opt": 1.6,
+    "adc_noise_uV": 20.0,
+    "adc_dither_lsb": 0.0
+  },
+  "panel": {
+    "angles_deg": [2.8125, 14.0625, 25.3125, 36.5625, 53.4375, 64.6875, 75.9375, 87.1875],
+    "truth_mrad_s": [0, 0.01, -0.01],
+    "seeds": [
+      [121173293, 122617339, 123854537],
+      [124639627, 125438599, 126647963],
+      [128118373, 129382793, 130795817]
+    ]
+  },
+  "physical_dac_model": {
+    "static_profile": "P4_unseen_segmented_1p0",
+    "static_bench_noise_uV": 0.25,
+    "static_bench_seed": 202612079,
+    "tau_rise_ns": [18.0, 24.0],
+    "tau_fall_ns": [22.0, 16.0],
+    "major_carry_glitch_uV_per_step64": [35.0, -30.0],
+    "dc_pedestal_offset_uV": [15.0, -15.0],
+    "prev_frame_bleed_ratio": [0.0005, -0.0004]
+  },
+  "dynamic_bench_calibration": {
+    "rule": "Strictly open-loop 4-step response measurement (+256/-256 code steps on X and Y) outside gyro loop. Zero gyro truth accessed.",
+    "step_cal_errors_pct": {
+      "nominal": [0.5, -0.4, -0.5, 0.4],
+      "tolerance_3pct": [3.0, -2.8, -3.1, 2.9],
+      "stress_10pct": [10.0, -9.5, -10.2, 9.8]
+    },
+    "glitch_cal_error_pct": [2.0, -2.0]
+  },
+  "arms": [
+    "P4_rc_uncomp",
+    "P4_rc_sym_only",
+    "P4_rc_def12_0p5pct",
+    "P4_rc_def12_3pct",
+    "P4_rc_def12_10pct",
+    "P4_rc_def12_wrong_swap",
+    "P4_all_phys_uncomp",
+    "P4_all_phys_def12",
+    "P4_all_phys_def12_1p6Vpp",
+    "P4_all_phys_def12_3pct_1p6Vpp"
+  ],
+  "transient_recovery": {
+    "duration_s": 12.0,
+    "frames": 20400,
+    "angles_deg": [25.3125, 36.5625, 53.4375, 87.1875],
+    "segments": [
+      {"name": "init_zero", "start_s": 0.0, "end_s": 2.5, "truth_mrad_s": 0.0, "expected_dir": 0},
+      {"name": "step_pos", "start_s": 2.5, "end_s": 5.0, "truth_mrad_s": 0.01, "expected_dir": 1},
+      {"name": "ret_zero_1", "start_s": 5.0, "end_s": 7.5, "truth_mrad_s": 0.0, "expected_dir": 0},
+      {"name": "step_neg", "start_s": 7.5, "end_s": 10.0, "truth_mrad_s": -0.01, "expected_dir": -1},
+      {"name": "ret_zero_2", "start_s": 10.0, "end_s": 12.0, "truth_mrad_s": 0.0, "expected_dir": 0}
+    ],
+    "hold_consecutive_frames": 200,
+    "thermal_split_step_mHz": 5.0,
+    "thermal_step_time_s": 5.0
+  },
+  "rtl_three_way_verification": {
+    "module": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v",
+    "testbench": "research/dac_dyn_rtl_20261207/tb_hrg_dac_def12_q12.sv",
+    "simulator": "Vivado 2025.1 xsim",
+    "replay_frames": 50,
+    "active_ticks": 40000,
+    "off_ticks": 120000,
+    "required_bit_mismatches": 0
+  }
+}
