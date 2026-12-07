@@ -1,0 +1,22 @@
+{
+  "parent": "6ad5c1b236e579b7c6afdea1d11b5dce8837aa4e",
+  "frame_Hz": 1700, "frames": 20400, "split_step_s": 5,
+  "split_before_mHz": 50, "split_after_mHz": [45,50,55], "polarities": [1,-1,0],
+  "profile": "timing71_transient multiplied by polarity. 0,+0.01,0,-0.01,0 mrad/s at 0,2.5,5,7.5,10 s. Same physical ADC noise per seed. Use only m7_fix from 72. Any lock loss or clip fails the record.",
+  "calibration": {
+    "split_mHz": [44,50,56], "frames": 10200, "start": 6800,
+    "angles_deg": [3.75,11.25,18.75,26.25,33.75,41.25,48.75,56.25,63.75,71.25,78.75,86.25],
+    "seed": [135002719,136112803,137245151],
+    "fit": "At each knot regress static 2 s raw body slope (rad/s) and mean signed S3 on the mean of [1 cos(a) sin(a) cos(2a) sin(2a)], a=fourfold measured angle. Interpolate bias quadratically on split. No trajectory truth in tracking."
+  },
+  "panels": [
+    {"name":"replay","angles_deg":[25.3125,36.5625,53.4375,87.1875],"seeds":[[121173293,122617339,123854537],[124639627,125438599,126647963],[128118373,129382793,130795817]]},
+    {"name":"counter","angles_deg":[9.375,68.4375],"seeds":[[130463711,131228303,132999761]]},
+    {"name":"new","angles_deg":[19.125,79.875],"seeds":[[140583673,141624067,142726583],[143835697,144948959,145163719]]}
+  ],
+  "methods":["legacy50","new50","reference","iq","oracle"],
+  "reference": "Synthetic independent differential phase samples every 425 frames starting at frame 212. Each sample has 30 microrad differential Gaussian noise from PCG64 seed 730007+panel*100+seed_index (one-based). Estimate interval frequency from the last two endpoints, hold until refresh, start from nominal 50. No mechanical or command truth input. Drop one sample and test an invalid jump separately.",
+  "iq": "Use only measured normalized S3=2*(Ix*Qy-Iy*Qx)/energy and fourfold phase. Estimate delta via ratio of trailing 408-frame sums of S3 minus nominal fit and slope fit, central derivative at 50. Reject if mean absolute signed sensitivity below 10 percent of peak or estimate outside [44,56].",
+  "guard": "Hold last trusted split for bias integration only. Require current and previous 815 estimates valid to publish; retain all blocked frames as pending and invalidate any scored epoch with incomplete availability. First 408 frames of IQ are warm-up with nominal 50. No legacy extrapolation. Oracle uses exact split only as a diagnostic comparison.",
+  "score": "Frozen 62 thresholds. Report both returns using 72 transition checks, precondition and first 200 target frames with no later errors. Summarize each last 1700 frames: zero false <1.5%, motion correct >88%, no wrong frames, 100% eligible. Mirror odd gain and even residual use the last second of speed segments, require gain 0.9..1.1 per pair, report sign errors and availability. Static controls have no motion recovery credit. Retain failures. No retuning on any panel."
+}
