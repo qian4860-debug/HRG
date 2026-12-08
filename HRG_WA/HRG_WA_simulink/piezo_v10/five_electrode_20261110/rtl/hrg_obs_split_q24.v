@@ -1,21 +1,22 @@
 `timescale 1ns/1ps
-// 第74号可综合定点观测与互补融合模块 (hrg_obs_split_q24.v, v2 资源极简架构)。
+// 第74/75号可综合定点观测与互补融合模块 (hrg_obs_split_q24.v, v3 兼容零斜坡滞后线性趋势模式)。
 // 功能：
 //   1. 纯整数实现 9 项物理最小 (4θ, 2φ) 二维交叉基与三结点霍纳静止偏置率 (Q32 rad/s)；
-//   2. 408 帧同步 BRAM 循环缓冲 I/Q(S3) 因果滑窗频差估计 (Q16 mHz 相对 50 mHz 偏移)；
+//   2. 双 204 帧同步 BRAM 环缓支持两种 I/Q(S3) 频差估计模式（通过 cfg_addr=42 配置，复位默认 0 完全兼容第74号）：
+//        - lin_trend_en=0: 408 帧零阶滑窗均值 (num_H2+num_H1)/(den_H2+den_H1)
+//        - lin_trend_en=1: 第75号零斜坡滞后一阶线性趋势端点估计 (3*num_H2-num_H1)/(3*den_H2-den_H1)
 //   3. 基于局部 Fisher 信息软锥加权与双源新息故障剔除的盲角互补融合；
 //   4. 816 位完整性保护环缓门控（异常仅保持积分、连续 816 帧可信才恢复发布）。
-// 硬件优化：
-//   - 全模块显式共享 1 个有符号 34x34 乘法器 + 1 个 64 位串行恢复除法器（零浮点、零组合除法）；
-//   - 408x64 滑窗缓冲采用独立同步读写块（无异步复位）以自动推断 1 块 BRAM，消除 26k 触发器膨胀；
-//   - 1700 Hz 帧率下每帧仅耗 ~190 拍（占 5.44 MHz 3200 拍预算的 5.9%）。
+// 硬件优化：全模块显式共享 1 个有符号 34x34 乘法器 + 1 个 64 位串行恢复除法器，单帧峰值 ~185 拍。
 module hrg_obs_split_q24 #(
     parameter integer IQ_WIDTH    = 408,
     parameter integer GUARD_WIDTH = 816
 ) (
     input  wire               clk,
     input  wire               reset_n,
-    // 复位期间 (reset_n==0) 标定参数写口 (共 42 个 32 位寄存器)
+    // 复位期间 (reset_n==0) 标定参数写口：
+    //   0..41 : 同第74号完全一致（40: c_iq_ratio_q16 在 lin_trend_en=1 时按 1/5 先验写入）
+    //   42    : lin_trend_en (bit 0, 复位默认 0 保持第74号箱式均值完全逐比特兼容)
     input  wire               cfg_we,
     input  wire        [5:0]  cfg_addr,
     input  wire signed [31:0] cfg_wdata,
@@ -38,11 +39,12 @@ module hrg_obs_split_q24 #(
     output reg                iq_valid_dbg,
     output reg                ref_use_dbg
 );
+    localparam integer HALF_W             = IQ_WIDTH / 2; // 204
     localparam signed [31:0] UNITY_Q24    = 32'sd16777216;
     localparam signed [31:0] DF_BOUND_Q16 = 32'sd393216;   // 6.0 mHz in Q16
-    localparam [31:0]        J_REF_Q16    = 32'd65536;     // 归一化参考 Fisher 权重
+    localparam [31:0]        J_REF_Q16    = 32'd65536;
 
-    // 标定参数寄存器组（仅复位期写入）
+    // 标定参数寄存器组（仅复位期写入；lin_trend_en 异步复位为 0 保证向后兼容）
     reg signed [31:0] w_s3_50    [0:4];
     reg signed [31:0] w_s3_slope [0:4];
     reg signed [31:0] w_b0       [0:8];
@@ -53,6 +55,7 @@ module hrg_obs_split_q24 #(
     reg        [31:0] inv_peak_den_q40;
     reg        [31:0] c_iq_ratio_q16;
     reg        [31:0] gate_q16;
+    reg               lin_trend_en = 1'b0;
 
     always @(posedge clk) begin
         if (!reset_n && cfg_we) begin
@@ -66,19 +69,25 @@ module hrg_obs_split_q24 #(
             else if (cfg_addr == 6'd39) inv_peak_den_q40             <= cfg_wdata[31:0];
             else if (cfg_addr == 6'd40) c_iq_ratio_q16               <= cfg_wdata[31:0];
             else if (cfg_addr == 6'd41) gate_q16                     <= cfg_wdata[31:0];
+            else if (cfg_addr == 6'd42) lin_trend_en                 <= cfg_wdata[0];
         end
     end
 
-    // ========== 同步读写循环缓冲存储器（自动推断 BRAM / LUTRAM，无异步复位） ==========
-    (* ram_style = "block" *) reg [63:0] ring408_mem [0:IQ_WIDTH-1];
-    reg [63:0] ring408_dout;
-    reg        ring408_we;
-    reg [63:0] ring408_din;
-    reg [8:0]  ptr408;
+    // ========== 双半窗 (204x64) 同步读写环缓（自动推断 1~2 块 BRAM，共享指针 ptr204） ==========
+    (* ram_style = "block" *) reg [63:0] ring_h2_mem [0:HALF_W-1];
+    (* ram_style = "block" *) reg [63:0] ring_h1_mem [0:HALF_W-1];
+    reg [63:0] ring_h2_dout, ring_h1_dout;
+    reg        ring_we;
+    reg [63:0] ring_h2_din, ring_h1_din;
+    reg [7:0]  ptr204;
 
     always @(posedge clk) begin
-        if (ring408_we) ring408_mem[ptr408] <= ring408_din;
-        ring408_dout <= ring408_mem[ptr408];
+        if (ring_we) begin
+            ring_h2_mem[ptr204] <= ring_h2_din;
+            ring_h1_mem[ptr204] <= ring_h1_din;
+        end
+        ring_h2_dout <= ring_h2_mem[ptr204];
+        ring_h1_dout <= ring_h1_mem[ptr204];
     end
 
     (* ram_style = "distributed" *) reg val_ring_mem [0:GUARD_WIDTH-1];
@@ -92,12 +101,12 @@ module hrg_obs_split_q24 #(
         val_ring_dout <= val_ring_mem[ptr816];
     end
 
-    // 滑窗计数与累加状态
+    // 双半窗滑窗累加状态
     reg        [9:0]  cnt408;
     reg        [10:0] cnt816;
     reg        [10:0] good_cnt816;
-    reg signed [47:0] num_sum;
-    reg signed [47:0] den_sum;
+    reg signed [47:0] num_h2, den_h2;
+    reg signed [47:0] num_h1, den_h1;
 
     // 帧内锁存与中间状态
     reg signed [31:0] xv [0:8];
@@ -122,7 +131,6 @@ module hrg_obs_split_q24 #(
     reg               div_neg;
     reg               div_for_fusion;
 
-    // FSM 状态编码
     localparam [4:0]
         S_IDLE     = 5'd0,
         S_BASIS    = 5'd1,
@@ -149,7 +157,7 @@ module hrg_obs_split_q24 #(
     reg [4:0] state;
     reg [3:0] step_idx;
 
-    // ========== 全模块唯一显式共享有符号 34x34 -> 68 位乘法器 ==========
+    // 全模块唯一显式共享有符号 34x34 -> 68 位乘法器
     reg  signed [33:0] mul_a;
     reg  signed [33:0] mul_b;
     wire signed [67:0] mul_p = mul_a * mul_b;
@@ -225,8 +233,9 @@ module hrg_obs_split_q24 #(
         endcase
     end
 
-    // 组合临时信号
-    reg signed [31:0] res_c, slope_c, old_res_c, old_slope_c;
+    // 组合临时变量
+    reg signed [31:0] res_c, slope_c, mid_res_c, mid_slope_c, old_res_c, old_slope_c;
+    reg signed [47:0] eff_num_c, eff_den_c;
     reg        [47:0] abs_num_c, abs_den_c;
     reg        [63:0] next_rem_c, quot_final_c;
     reg signed [31:0] div_q_c, diff_in_c, abs_in_c;
@@ -241,15 +250,18 @@ module hrg_obs_split_q24 #(
         if (!reset_n) begin
             state          <= S_IDLE;
             step_idx       <= 4'd0;
-            ptr408         <= 9'd0;
+            ptr204         <= 8'd0;
             cnt408         <= 10'd0;
             ptr816         <= 10'd0;
             cnt816         <= 11'd0;
             good_cnt816    <= 11'd0;
-            num_sum        <= 48'sd0;
-            den_sum        <= 48'sd0;
-            ring408_we     <= 1'b0;
-            ring408_din    <= 64'd0;
+            num_h2         <= 48'sd0;
+            den_h2         <= 48'sd0;
+            num_h1         <= 48'sd0;
+            den_h1         <= 48'sd0;
+            ring_we        <= 1'b0;
+            ring_h2_din    <= 64'd0;
+            ring_h1_din    <= 64'd0;
             val_ring_we    <= 1'b0;
             val_ring_din   <= 1'b0;
             out_valid      <= 1'b0;
@@ -269,7 +281,7 @@ module hrg_obs_split_q24 #(
             abs_den_r      <= 48'd0;
         end else begin
             out_valid   <= 1'b0;
-            ring408_we  <= 1'b0;
+            ring_we     <= 1'b0;
             val_ring_we <= 1'b0;
             case (state)
                 S_IDLE: begin
@@ -289,7 +301,6 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // 4 拍共享乘法计算 ca*cp, ca*sp, sa*cp, sa*sp (此时 ring408_dout 已在后台完成 ptr408 同步读!)
                 S_BASIS: begin
                     xv[5 + step_idx] <= (mul_p + 68'sd8388608) >>> 24;
                     if (step_idx == 4'd3) begin
@@ -301,7 +312,6 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // 5 拍计算 nom_s3 (Q30)
                 S_S3_NOM: begin
                     acc0 <= acc0 + ((mul_p + 68'sd8388608) >>> 24);
                     if (step_idx == 4'd4) begin
@@ -313,33 +323,44 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // 5 拍计算 slope_s3 (Q30/mHz)
                 S_S3_SLP: begin
                     acc1 <= acc1 + ((mul_p + 68'sd8388608) >>> 24);
                     if (step_idx == 4'd4) state <= S_RING;
                     else step_idx <= step_idx + 4'd1;
                 end
 
-                // 更新 408 帧同步 BRAM 环缓与因果滑窗和（ring408_dout 已提前稳定就绪）
+                // 更新双 204 帧同步 BRAM 环缓与 H2/H1 半窗累加和
                 S_RING: begin
                     res_c       = s3_lat - acc0[31:0];
                     slope_c     = acc1[31:0];
-                    old_res_c   = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring408_dout[31:0];
-                    old_slope_c = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring408_dout[63:32];
-                    ring408_we  <= 1'b1;
-                    ring408_din <= {slope_c, res_c};
-                    num_sum     <= num_sum + {{16{res_c[31]}}, res_c} - {{16{old_res_c[31]}}, old_res_c};
-                    den_sum     <= den_sum + {{16{slope_c[31]}}, slope_c} - {{16{old_slope_c[31]}}, old_slope_c};
+                    mid_res_c   = (cnt408 < HALF_W)   ? 32'sd0 : ring_h2_dout[31:0];
+                    mid_slope_c = (cnt408 < HALF_W)   ? 32'sd0 : ring_h2_dout[63:32];
+                    old_res_c   = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring_h1_dout[31:0];
+                    old_slope_c = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring_h1_dout[63:32];
+                    ring_we     <= 1'b1;
+                    ring_h2_din <= {slope_c, res_c};
+                    ring_h1_din <= {mid_slope_c, mid_res_c};
+                    num_h2      <= num_h2 + {{16{res_c[31]}}, res_c}     - {{16{mid_res_c[31]}}, mid_res_c};
+                    den_h2      <= den_h2 + {{16{slope_c[31]}}, slope_c} - {{16{mid_slope_c[31]}}, mid_slope_c};
+                    num_h1      <= num_h1 + {{16{mid_res_c[31]}}, mid_res_c}     - {{16{old_res_c[31]}}, old_res_c};
+                    den_h1      <= den_h1 + {{16{mid_slope_c[31]}}, mid_slope_c} - {{16{old_slope_c[31]}}, old_slope_c};
                     if (cnt408 < IQ_WIDTH) cnt408 <= cnt408 + 10'd1;
                     state <= S_DIV1_ST;
                 end
 
-                // 推进 ptr408（让下帧同步读自动对准新地址）并启动除法 1
+                // 推进 ptr204 并按 lin_trend_en 选择箱式(H2+H1)或零斜坡滞后线性趋势(3*H2-H1)
                 S_DIV1_ST: begin
-                    if (ptr408 == IQ_WIDTH - 1) ptr408 <= 9'd0;
-                    else ptr408 <= ptr408 + 9'd1;
-                    abs_num_c = num_sum[47] ? (-num_sum) : num_sum;
-                    abs_den_c = den_sum[47] ? (-den_sum) : den_sum;
+                    if (ptr204 == HALF_W - 1) ptr204 <= 8'd0;
+                    else ptr204 <= ptr204 + 8'd1;
+                    if (lin_trend_en) begin
+                        eff_num_c = (num_h2 <<< 1) + num_h2 - num_h1;
+                        eff_den_c = (den_h2 <<< 1) + den_h2 - den_h1;
+                    end else begin
+                        eff_num_c = num_h2 + num_h1;
+                        eff_den_c = den_h2 + den_h1;
+                    end
+                    abs_num_c = eff_num_c[47] ? (-eff_num_c) : eff_num_c;
+                    abs_den_c = eff_den_c[47] ? (-eff_den_c) : eff_den_c;
                     abs_den_r <= abs_den_c;
                     if ((cnt408 == IQ_WIDTH) && (abs_den_c >= {16'd0, thr_lo})) begin
                         div_dividend   <= {abs_num_c, 16'd0};
@@ -347,7 +368,7 @@ module hrg_obs_split_q24 #(
                         div_rem        <= 64'd0;
                         div_quot       <= 64'd0;
                         div_cnt        <= 7'd64;
-                        div_neg        <= num_sum[47] ^ den_sum[47];
+                        div_neg        <= eff_num_c[47] ^ eff_den_c[47];
                         div_for_fusion <= 1'b0;
                         state          <= S_DIV_RUN;
                     end else begin
@@ -357,7 +378,6 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // 64 拍串行恢复除法器（Div1 与 Div2 共用）
                 S_DIV_RUN: begin
                     next_rem_c = {div_rem[62:0], div_dividend[63]};
                     if (next_rem_c >= div_divisor) begin
@@ -385,7 +405,6 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // Fisher 软锥与归一化权重顺序共享 1 乘法器 (5 拍)
                 S_F_ALPHA: begin
                     if (!iq_valid_r || (abs_den_r <= {16'd0, thr_lo})) begin
                         alpha_q12 <= 16'd0;
@@ -409,12 +428,12 @@ module hrg_obs_split_q24 #(
                 end
 
                 S_F_SQ: begin
-                    fish_tmp_q12 <= mul_p[27:12]; // (snorm^2) >> 12
+                    fish_tmp_q12 <= mul_p[27:12];
                     state        <= S_F_ASQ;
                 end
 
                 S_F_ASQ: begin
-                    fish_tmp_q12 <= mul_p[27:12]; // (alpha * snorm^2) >> 24
+                    fish_tmp_q12 <= mul_p[27:12];
                     state        <= S_F_JIQ;
                 end
 
@@ -452,7 +471,6 @@ module hrg_obs_split_q24 #(
                     end
                 end
 
-                // 816 帧完整性保护环缓更新（val_ring_dout 已提前同步读就绪）
                 S_GUARD: begin
                     trusted_c = (j_tot_r > 32'd0) && (df_fused_q16 >= -DF_BOUND_Q16) && (df_fused_q16 <= DF_BOUND_Q16);
                     if (trusted_c) held_df_q16 <= df_fused_q16[23:0];
@@ -472,7 +490,6 @@ module hrg_obs_split_q24 #(
                     state        <= S_B0DOT;
                 end
 
-                // 27 拍顺序共享乘法完成 9 项 2D 偏置向量点积 (首拍顺带推进 ptr816 供下帧同步读)
                 S_B0DOT: begin
                     if (step_idx == 4'd0) begin
                         if (ptr816 == GUARD_WIDTH - 1) ptr816 <= 10'd0;
@@ -495,7 +512,6 @@ module hrg_obs_split_q24 #(
                     else step_idx <= step_idx + 4'd1;
                 end
 
-                // 霍纳二次插值
                 S_HORNER1: begin
                     b1_acc <= b1_acc + ((mul_p + 68'sd32768) >>> 16);
                     state  <= S_HORNER2;
