@@ -1,0 +1,108 @@
+{
+  "top_module": "hrg_five_wa_top.v",
+  "obs_v3_dual_mode": {
+    "boxcar_compat_74": {
+      "frames": 81600,
+      "held_err": 0,
+      "ready_err": 0,
+      "bias_err": 0,
+      "dbg_err": 0,
+      "max_cycles": 182,
+      "passed": true
+    },
+    "linear_trend_75": {
+      "frames": 81600,
+      "held_err": 0,
+      "ready_err": 0,
+      "bias_err": 0,
+      "dbg_err": 0,
+      "max_cycles": 182,
+      "passed": true
+    }
+  },
+  "soc_closed_loop": {
+    "ticks": 160800,
+    "core_events": 50,
+    "out_events": 50,
+    "drive_ticks_verified": 8000,
+    "drive_axes": [
+      {
+        "axis": 0,
+        "corrected_ticks": 1998,
+        "peak_state": 2605
+      },
+      {
+        "axis": 1,
+        "corrected_ticks": 1422,
+        "peak_state": 3385
+      }
+    ],
+    "soc_frame_mismatches": 0,
+    "passed": true
+  },
+  "full_chip_synthesis": {
+    "part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "slice_luts": 450665,
+    "lut_as_logic": 444294,
+    "lut_as_memory": 6371,
+    "slice_registers": 4689,
+    "block_ram_tile": 2,
+    "dsps": 240,
+    "wns_ns": -1121.371,
+    "hierarchy": {
+      "hrg_five_wa_top": {
+        "module": "(top)",
+        "total_luts": 450665,
+        "logic_luts": 444294,
+        "lutram": 6338,
+        "ffs": 4689,
+        "ramb36": 2,
+        "ramb18": 0,
+        "dsps": 240
+      },
+      "u_core": {
+        "module": "hrg_five_digital",
+        "total_luts": 442445,
+        "logic_luts": 436208,
+        "lutram": 6204,
+        "ffs": 1399,
+        "ramb36": 0,
+        "ramb18": 0,
+        "dsps": 240
+      },
+      "ef": {
+        "module": "hrg_dac_def12_q12",
+        "total_luts": 11439,
+        "logic_luts": 5807,
+        "lutram": 5632,
+        "ffs": 229,
+        "ramb36": 0,
+        "ramb18": 0,
+        "dsps": 0
+      },
+      "u_obs": {
+        "module": "hrg_obs_split_q24",
+        "total_luts": 4668,
+        "logic_luts": 4534,
+        "lutram": 134,
+        "ffs": 1648,
+        "ramb36": 2,
+        "ramb18": 0,
+        "dsps": 0
+      }
+    }
+  },
+  "passed": true,
+  "obs_v3_standalone_synthesis": {
+    "part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "slice_luts": 2552,
+    "lut_as_logic": 2418,
+    "lut_as_memory": 134,
+    "slice_registers": 1648,
+    "block_ram_tile": 2,
+    "dsps": 4,
+    "wns_ns": 166.082
+  }
+}
