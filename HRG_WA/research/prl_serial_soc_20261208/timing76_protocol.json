@@ -1,0 +1,109 @@
+{
+  "experiment_id": 76,
+  "date": "2026-12-08",
+  "title": "First-Principles TDM Group-Delay Phase-Rate Lead (PRL), Joint 2*phi Rate+Angle Compensation, Bus-Free Gyro-Style Native Simulink, and FPGA-Ready Serial SoC RTL",
+  "scope_level": "L1/L2 algorithm, bus-free native Simulink, Vivado 2025.1 xsim & Artix-7 synthesis (no L3 bench hardware claims)",
+  "pre_design_audit_finding": {
+    "digital_nco_fixed_fs_ablation_verdict": "Rejected fixed-fs NCO because non-integer cycles in 800-tick window inject +-5.2 uRad/s spectral leakage and miss 170 Ts AFE group delay.",
+    "first_principles_loop_group_delay_Ts": {
+      "tdm_sense_to_drive_transport_Ts": 1200.0,
+      "analog_detect_cv_aaf_group_delay_Ts": 159.13,
+      "analog_drive_recon_group_delay_Ts": 10.84,
+      "total_tau_eff_Ts": 1369.97,
+      "k_lead_dimensionless": 0.2140578125,
+      "k_lead_q16": 14029,
+      "iir_shift_alpha": "1/64 (3-dB BW ~4.2 Hz, zero extra multiplier)"
+    }
+  },
+  "pillar1_prl_and_joint_2phi": {
+    "block0_independent_calibration": {
+      "angles_deg": [0.0, 7.5, 15.0, 22.5, 30.0, 37.5, 45.0, 52.5, 60.0, 67.5, 75.0, 82.5],
+      "splits_mHz": [44.0, 50.0, 56.0],
+      "probe_df0_mHz": [0.0, 200.0],
+      "frames": 10200,
+      "seed": [760001, 760002, 760003],
+      "dac_model": "m7_fix_20uV",
+      "prl_en": true,
+      "strictly_disjoint_from_test_angles": true
+    },
+    "block1_extreme_common_mode_span": {
+      "df0_mHz_list": [-500.0, 0.0, 50.0, 200.0, 350.0, 500.0, 1000.0],
+      "split_ramp_mHz": "45.0 -> 51.0 (+0.5 mHz/s over 12 s)",
+      "angles_deg": [9.375, 19.125, 25.3125, 36.5625],
+      "polarities": [0, 1, -1],
+      "frames": 20400,
+      "motion_segments_s": [0.0, 3.0, 7.0, 12.0],
+      "motion_profile_mrad_s": [0.0, 0.01, 0.0],
+      "seed": [760101, 760102, 760103],
+      "dac_model": "m7_fix_20uV",
+      "methods_compared": ["no_prl_75_ref", "prl_rate_only", "prl_joint_lin", "oracle_joint"]
+    },
+    "block2_simultaneous_dual_thermal_ramp": {
+      "df0_ramp_mHz": "0.0 -> +400.0 (+20.0 mHz/s over t=2..22 s, 25 mHz exact kernels)",
+      "split_ramp_mHz": "45.0 -> 55.0 -> 45.0 (+-1.0 mHz/s bidirectional triangle over t=2..22 s)",
+      "angles_deg": [9.375, 19.125, 25.3125, 36.5625],
+      "polarities": [0, 1, -1],
+      "frames": 40800,
+      "motion_segments_s": [0.0, 4.0, 10.0, 14.0, 20.0, 24.0],
+      "motion_profile_mrad_s": [0.0, 0.01, 0.0, -0.01, 0.0],
+      "seed": [760201, 760202, 760203],
+      "dac_model": "m7_fix_20uV"
+    },
+    "block3_nco_vs_prl_ablation": {
+      "df0_mHz": 200.0,
+      "split_mHz": 50.0,
+      "angles_deg": [9.375, 19.125, 36.5625],
+      "frames": 6800,
+      "variants": ["fixed_6800_uncomp", "digital_nco_200mHz_fixFs", "digital_fll_nco_fixFs", "prl_first_principles_1370Ts", "ideal_analog_pll_fs800f"]
+    }
+  },
+  "pillar2_busfree_gyro_native_simulink": {
+    "forbidden_blocks": [
+      "BusCreator", "BusSelector", "BusAssignment",
+      "Mux", "Demux", "Selector", "VectorConcatenate",
+      "DiscreteFir", "MATLABFcn", "InterpretedMATLABFcn",
+      "MATLABSystem", "S-Function", "FromWorkspace"
+    ],
+    "gyro_filter_conventions": [
+      "CIC moving-sum comb (Delay + Sum + UnitDelay) per Gyro/SDM/CIC.slx",
+      "Direct-form IIR (UnitDelay + Gain + Sum) per Gyro/SDM/IIR.slx",
+      "Explicit named 1-D scalar Inports/Outports & scalar Gain/Sum trees per Gyro/final/digitalGyro.slx"
+    ],
+    "models": [
+      {
+        "name": "hrg_wa76_native.slx",
+        "inports_scalar": ["az4_rad", "s3_norm", "phi2_rad", "ref_df_mHz", "ref_valid", "raw_angle_rad"],
+        "outports_scalar": ["held_df_mHz", "obs_ready", "bias_rate_rad_s", "ang_ripple_rad", "angle_corr_rad", "phi_lead_rad"],
+        "scenarios": 6,
+        "min_total_frames": 163200,
+        "tolerances": {"held_mHz": 1e-9, "ready": 0, "bias_rad_s": 1e-12, "ang_rad": 1e-11, "phi_lead_rad": 1e-12}
+      },
+      {
+        "name": "hrg_def12_76_busfree.slx",
+        "inports_scalar": ["drive_on", "raw_x_q24", "raw_y_q24", "tap_x_q24", "tap_y_q24", "slot_idx"],
+        "outports_scalar": ["dac_x_code", "dac_y_code", "dac_clip", "z1_x_q12", "z1_y_q12"],
+        "verification": "0-bit code/state parity against #71/#72 8,000 active drive ticks (10 TDM frames)"
+      }
+    ]
+  },
+  "pillar3_fpga_ready_serial_soc_rtl": {
+    "legacy_preservation": "hrg_five_digital.v and hrg_dac_def12_q12.v remain untouched frozen baselines",
+    "new_or_upgraded_rtl": [
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_five_tdm_core.v",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v (v4: cfg_addr=43..48 direct 2*phi angle ripple)",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_five_wa_top.v (v2: USE_SERIAL_CORE=1 + PRL + angle ripple)"
+    ],
+    "xsim_gates": [
+      "hrg_obs_split_q24 v4: 81,600 frames x 2 modes + angle-ripple = 0 bit errors",
+      "hrg_five_wa_top v2 Mode A (USE_SERIAL_CORE=1, prl_en=0, df0=0): 160,800 clocks (50 frames) bit-exact 0-error parity vs legacy hrg_five_digital on 8,000 drive ticks + 50 frames",
+      "hrg_five_wa_top v2 Mode B (USE_SERIAL_CORE=1, prl_en=1, df0=+500 mHz): 160,800 clocks (50 frames) live 26-state SV closed-loop 0-error verification"
+    ],
+    "artix7_synthesis_target": {
+      "part": "xc7a100tcsg324-1",
+      "clock_period_ns": 183.824,
+      "max_slice_luts_target": 25000,
+      "max_dsps_target": 24,
+      "min_wns_ns_target": 100.0
+    }
+  }
+}
