@@ -1,0 +1,74 @@
+{
+  "experiment": 75,
+  "date": "2026-12-08",
+  "parent_commit": "22e7377",
+  "scope": "MATLAB closed-loop (continuous thermal split ramp + common-mode thermal f0 drift + 9.375 deg residual dissection) + zero-script native Simulink + unified single-chip RTL (hrg_five_wa_top.v) live 26-state SV closed-loop xsim & Artix-7 full-chip synthesis (L1/L2 only; no L3 bench data).",
+  "frame_Hz": 1700,
+  "plant_baseline": "72/73/74 m7_fix (P4 0.25uV static LUT + Q12 D-EF12 + carry glitch + prev-frame bleed tap + 16b 2Vpp ADC + 20uV RMS readout noise + timing56 offset_16).",
+  "calibration_source": "Strictly reuse frozen #74 independent Block 0 calibration table (timing74_fit.json, fitted solely on 12 cal angles x [44,50,56] mHz x 3 phi0; zero retuning on #75 trajectories).",
+  "pillar1_continuous_ramp": {
+    "description": "Continuous bidirectional/monotonic thermal split ramps with exact 0.25 mHz expm frame kernels (45.0:0.25:55.0 mHz), paired +/-0.01 mrad/s mirror motion and static controls.",
+    "frames": 40800,
+    "duration_s": 24.0,
+    "kernel_grid_mHz": "45.0 to 55.0 in 0.25 mHz steps (41 exact expm kernels per speed)",
+    "angles_deg": [25.3125, 36.5625, 19.125, 9.375],
+    "polarities": [1, -1, 0],
+    "motion_segments_s": [0, 4.0, 10.0, 14.0, 20.0, 24.0],
+    "motion_profile_mrad_s": [0.0, 0.01, 0.0, -0.01, 0.0],
+    "ramp_profiles": [
+      {
+        "name": "ramp_0p2",
+        "description": "Slow monotonic thermal ramp +0.20 mHz/s (47.5 -> 52.3 mHz over 0..24s)",
+        "rate_mHz_s": 0.2
+      },
+      {
+        "name": "ramp_0p5",
+        "description": "Moderate monotonic thermal ramp +0.50 mHz/s (45.0 -> 55.0 mHz over 2..22s, hold 55.0 over 22..24s)",
+        "rate_mHz_s": 0.5
+      },
+      {
+        "name": "ramp_1p0_tri",
+        "description": "Fast bidirectional thermal triangle +/-1.00 mHz/s (45.0 -> 55.0 over 2..12s, 55.0 -> 45.0 over 12..22s)",
+        "rate_mHz_s": 1.0
+      }
+    ],
+    "seed": [191001331, 192002447, 193003559]
+  },
+  "pillar1b_common_mode_drift": {
+    "description": "Real fused-silica common-mode thermal frequency shift df0 (+50 mHz ~ 0.1 C, +200 mHz ~ 0.4 C) coupled simultaneously with continuous split ramp +0.50 mHz/s (45->55 mHz), testing whether B_2D_compact(a, 2*phi) + I/Q(S3) survive rapid 2*phi spinning without analog PLL.",
+    "frames": 20400,
+    "duration_s": 12.0,
+    "common_mode_df0_mHz": [0.0, 50.0, 200.0],
+    "split_profile": "45.0 -> 51.0 mHz continuous ramp (+0.5 mHz/s over 0..12s, 0.25 mHz exact steps)",
+    "angles_deg": [19.125, 36.5625, 9.375],
+    "polarities": [1, -1, 0],
+    "motion_segments_s": [0, 3.0, 7.0, 12.0],
+    "motion_profile_mrad_s": [0.0, 0.01, 0.0],
+    "seed": [194004667, 195005779, 196006883]
+  },
+  "pillar2_9p375_attribution": {
+    "description": "Dissect the sole Panel 2 non-full-pass residual (+2.5 uRad/s at 9.375 deg, pol=+1) across ideal_cont_noiseless vs m0_static_rc_20uV vs m7_fix_20uV and B_2D_compact (9) vs B_2D_compact+3a (11).",
+    "angles_deg": [9.375, 54.375],
+    "models": ["ideal_cont_noiseless", "m0_static_rc_20uV", "m7_fix_20uV"],
+    "polarities": [1, -1, 0],
+    "split_mHz": 50,
+    "frames": 20400,
+    "seed": [130463711, 131228303, 132999761]
+  },
+  "observers_compared": {
+    "new50_2D": "Fixed 50 mHz + B_2D_compact (baseline)",
+    "fisher_2D_box": "#74 zero-order 408-frame boxcar Fisher fusion + B_2D_compact (theoretical lag = -0.12 s * R)",
+    "fisher_2D_lin": "#75 zero-ramp-lag 2-half-window linear-trend I/Q ((3*num_H2 - num_H1)/(3*den_H2 - den_H1)) + Fisher fusion (with 5x variance factor on J_iq) + innovation fault gate + B_2D_compact",
+    "oracle_2D": "Exact physical split + B_2D_compact (diagnostic ceiling)"
+  },
+  "native_simulink_and_rtl": {
+    "native_model": "hrg_ramp75_native.slx (zero MATLAB Function/S-Function/FromWorkspace; pure standard blocks implementing linear-trend zero-ramp-lag I/Q + Fisher fusion + innovation guard + B_2D_compact + causal angle correction)",
+    "rtl_obs_upgrade": "hrg_obs_split_q24.v extended with backward-compatible 1-bit lin_trend_en input (0=#74 boxcar, 1=#75 zero-ramp-lag 2-half-window linear trend)",
+    "rtl_unified_top": "hrg_five_wa_top.v integrating hrg_five_digital (TDM=1, ADC16, DAC12, USE_DEF12=1) + algebraic Q24 Stokes/trig extractor (zero CORDIC) + hrg_obs_split_q24 + causal Q40/Q24 angle integrator",
+    "rtl_verification": [
+      "1. Vivado 2025.1 xsim 81,600-frame dual-mode regression on hrg_obs_split_q24.v (lin_trend_en=0 parity + lin_trend_en=1 ramp/blind/fault)",
+      "2. Vivado 2025.1 xsim live 26-state SV analog plant closed-loop regression on hrg_five_wa_top.v (160,000 clocks = 50 TDM frames, bit-exact drive + Stokes + observer + corrected-angle parity)",
+      "3. Vivado 2025.1 Artix-7 xc7a100tcsg324-1 full-chip out-of-context synthesis report on hrg_five_wa_top.v"
+    ]
+  }
+}
