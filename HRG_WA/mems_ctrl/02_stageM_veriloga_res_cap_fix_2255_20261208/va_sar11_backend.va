@@ -1,0 +1,96 @@
+// va_sar11_backend.va -- Innovation M6: 11-bit SAR ADC behavioral backend replacing U8 Flash
+//
+// Drop-in behavioral replacement for terminal Flash U8 in mypipe2255_v1/Top:
+//   - Models realistic input load capacitance c_load (default 0.60 pF differential -> 1.2 pF SE)
+//   - Samples settled Stage-1 differential residue (VOP - VON) on falling edge of CLK2
+//   - Adds optional Gaussian kT/C + comparator noise (sigma_v, default 0.0 for deterministic FFT)
+//   - Quantizes to 11-bit signed two's-complement / offset-binary code [-1024 .. +1023]
+//   - Combines Stage-1 4-bit code (d3..d0) with 11-bit SAR (1-bit redundancy overlap, G_stage1=8):
+//       code_14b = (code_s1 - s1_mid) * 1024 + sar_signed   (exact nominal digital recombination)
+//   - Writes every clock cycle directly to CSV for pure-Python tb_fft.py (4096-pt SNDR/SFDR/ENOB)
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_sar11_backend(clk2, vop, von, d3, d2, d1, d0, gnd);
+  input clk2, d3, d2, d1, d0;
+  inout vop, von, gnd;
+  electrical clk2, vop, von, d3, d2, d1, d0, gnd;
+
+  parameter string  out_file   = "hybrid14_fft.csv";
+  parameter real    vfs_diff   = 1.0     from (0:inf);  // Differential full-scale (+/- 0.5*vfs_diff) [V]
+  parameter real    c_load_se  = 1.2e-12 from [0:inf);  // Single-ended SAR CDAC input cap per side [F]
+  parameter real    sigma_v    = 0.0     from [0:inf);  // Input-referred RMS noise [V] (e.g. 58e-6)
+  parameter real    gain_err   = 0.0;                   // Fractional backend gain error (0 = ideal)
+  parameter real    v_th       = 0.9;                   // Digital logic threshold [V]
+  parameter integer s1_mid     = 8;                     // Stage-1 midscale digital code offset
+  parameter real    s1_gain    = 4.0     from (0:inf);  // Stage-1 MDAC gain (16*Cu / 4*Cu = 4.0)
+  parameter integer skip_first = 4       from [0:10000];
+  parameter integer seed_init  = 20261208;
+
+  integer fd;
+  integer idx;
+  integer seed;
+  integer b3, b2, b1, b0, code_s1;
+  integer sar_signed, sar_u11, comb_raw, w_s1;
+  real vres, v_eff, v_lsb, noise_v;
+  real q_real;
+
+  analog begin
+    // Physical single-ended CDAC loading presented to Stage-1 AMPLIFIER1 outputs
+    if (c_load_se > 0.0) begin
+      I(vop, gnd) <+ c_load_se * ddt(V(vop, gnd));
+      I(von, gnd) <+ c_load_se * ddt(V(von, gnd));
+    end
+
+    @(initial_step) begin
+      idx   = 0;
+      seed  = seed_init;
+      v_lsb = vfs_diff / 2048.0; // 11-bit SAR LSB across +/- 0.5*vfs_diff
+      w_s1  = floor(2048.0 / s1_gain + 0.5); // 512 for G1=4 (exact 16*Cu / 4*Cu)
+      fd    = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vres_diff_V,code_s1,sar_u11,sar_signed,comb_14b\n");
+      end
+    end
+
+    @(cross(V(clk2, gnd) - v_th, -1)) begin
+      idx = idx + 1;
+      if (idx > skip_first) begin
+        vres    = V(vop, von);
+        noise_v = 0.0;
+        if (sigma_v > 0.0) begin
+          noise_v = $rdist_normal(seed, 0.0, sigma_v);
+        end
+        v_eff = vres * (1.0 + gain_err) + noise_v;
+
+        // Quantize to signed 11-bit [-1024 .. +1023]
+        q_real = floor(v_eff / v_lsb + 0.5);
+        if (q_real > 1023.0)  q_real = 1023.0;
+        if (q_real < -1024.0) q_real = -1024.0;
+        sar_signed = q_real;
+        sar_u11    = sar_signed + 1024;
+
+        b3      = (V(d3, gnd) > v_th) ? 1 : 0;
+        b2      = (V(d2, gnd) > v_th) ? 1 : 0;
+        b1      = (V(d1, gnd) > v_th) ? 1 : 0;
+        b0      = (V(d0, gnd) > v_th) ? 1 : 0;
+        code_s1 = b3 * 8 + b2 * 4 + b1 * 2 + b0;
+
+        // Nominal digital recombination: Stage-1 weight = 2048 / G1 (512 for G1=4)
+        comb_raw = (code_s1 - s1_mid) * w_s1 + sar_signed;
+
+        if (fd != 0) begin
+          $fwrite(fd, "%d,%.12e,%.9f,%d,%d,%d,%d\n",
+                  idx, $abstime, vres, code_s1, sar_u11, sar_signed, comb_raw);
+        end
+      end
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule

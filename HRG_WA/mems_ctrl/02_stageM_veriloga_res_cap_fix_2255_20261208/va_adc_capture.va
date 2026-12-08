@@ -1,0 +1,56 @@
+// va_adc_capture.va -- Clock-strobed analog residue & 4-bit digital code CSV logger
+// Eliminates multi-GB .raw waveform parsing for Stage M4/M5 (65-pt residue curve & M1 step).
+// Strobes at the END of the hold/amplify phase (falling edge of clk_strobe = CLK2).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_adc_capture(clk_strobe, inp, inn, vop, von, d3, d2, d1, d0, gnd);
+  input clk_strobe, inp, inn, vop, von, d3, d2, d1, d0;
+  inout gnd;
+  electrical clk_strobe, inp, inn, vop, von, d3, d2, d1, d0, gnd;
+
+  parameter string  out_file   = "stage1_capture.csv";
+  parameter real    v_th       = 0.9;               // Logic threshold [V]
+  parameter integer trig_dir   = -1 from [-1:1];    // -1 = falling edge of CLK2 (settled residue)
+  parameter integer skip_first = 0  from [0:10000]; // Initial cycles to ignore
+
+  integer fd;
+  integer idx;
+  integer b3, b2, b1, b0, code4;
+  real vin_d, vres_d, vres_cm;
+
+  analog begin
+    @(initial_step) begin
+      idx = 0;
+      fd  = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vin_diff_V,vres_diff_V,vres_cm_V,b3,b2,b1,b0,code4\n");
+      end
+    end
+
+    @(cross(V(clk_strobe, gnd) - v_th, trig_dir)) begin
+      idx = idx + 1;
+      if (idx > skip_first) begin
+        vin_d   = V(inp, inn);
+        vres_d  = V(vop, von);
+        vres_cm = 0.5 * (V(vop, gnd) + V(von, gnd));
+        b3      = (V(d3, gnd) > v_th) ? 1 : 0;
+        b2      = (V(d2, gnd) > v_th) ? 1 : 0;
+        b1      = (V(d1, gnd) > v_th) ? 1 : 0;
+        b0      = (V(d0, gnd) > v_th) ? 1 : 0;
+        code4   = b3 * 8 + b2 * 4 + b1 * 2 + b0;
+        if (fd != 0) begin
+          $fwrite(fd, "%d,%.12e,%.9f,%.9f,%.9f,%d,%d,%d,%d,%d\n",
+                  idx, $abstime, vin_d, vres_d, vres_cm, b3, b2, b1, b0, code4);
+        end
+      end
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule

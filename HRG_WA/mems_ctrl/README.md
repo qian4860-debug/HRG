@@ -10,6 +10,7 @@
 | 步骤文件夹 | 对应阶段 / 目标 | 适用对象 | 核心交付内容 | 退出门禁 | 关联评审报告 |
 |---|---|---|---|---|---|
 | [`01_stageP_gateGReal_2255_2217_20261207/`](01_stageP_gateGReal_2255_2217_20261207/README.md) | **Stage P → Gate G-Real** + **Stage K1 只读导出** | `mypipe2255_v1`、`mypipe2217` | `tb_deck.py` v2、`tb_netlist_audit.py` v2、`tb_check_dc.py`（G9）、`tb_fix_cap_from_s.il` v2、`tb_fix_s3.il` v2、`tb_export_2217_power_map.il`、`run_step01_gate_greal.sh` | `G0–G8` 全 0 + `G9` 真通电（`|I| ≥ 10 µA`、0 断轨、0 SOA）+ `power_map_2217.json` 零误杀 | [`google_md/10`](../google_md/10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) |
+| [`02_stageM_veriloga_res_cap_fix_2255_20261208/`](02_stageM_veriloga_res_cap_fix_2255_20261208/README.md) | **Stage P-v2（三项根治）→ Stage M1–M5 & Stage H2** | `mypipe2255_v1`、`mypipe2255_v1_DLIB` | `tb_fix_cap_from_s_v3.il`（消 `m` 除数 bug）、`tb_fix_analog_res_all.il`（`SHA/R66` + 6 颗倒置 `52.5u/1.3u` + `Q100 m=8` + 三类电阻重定标）、`tb_fix_dlib_sizing_v2.il`、5 个 Verilog-A 台架（`va_clk_stim/va_cmfb_ideal/va_ref_pulse/va_adc_capture/va_sar11_backend`）、`tb_deck_v3.py`、`tb_bench_va.py`、`tb_fft.py`、`run_step02_stageM.sh` | `G-S2v3`（0 `<4 µm`、`C45/C49=895 fF` `$G_1=4$`）+ `G-M1`（`I<1.5 mA`、`VCM≈0.9 V`）+ `G-M3`（`SHA` 解锁 + 3 环 `PM≥55°` + 真实 `CMFB` 锁定）+ `G-M4/M5` 65 点曲线 + `G-H2` 14b FFT | [`google_md/13`](../google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md) |
 
 ---
 

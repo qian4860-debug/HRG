@@ -1,0 +1,48 @@
+// va_ref_pulse.va -- Periodic switched-capacitor charge-injection load for M1 / Innovation M4
+// Models Stage-1 MDAC capacitor-switching charge pulse (default Q = 1.5 pC per cycle)
+// drawn differentially between REFH and REFL synchronized to CLK2 rising edge.
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_ref_pulse(refh, refl, clk_trig, gnd);
+  inout refh, refl, gnd;
+  input clk_trig;
+  electrical refh, refl, clk_trig, gnd;
+
+  parameter real q_pulse = 1.5e-12 from [0:inf);  // Charge per pulse [C] (e.g. 1.5 pC)
+  parameter real t_width = 2.0e-9  from (0:inf);  // Pulse flat-top width [s]
+  parameter real t_edge  = 0.2e-9  from (0:inf);  // Pulse rise/fall time [s]
+  parameter real v_th    = 0.9;                   // Clock trigger threshold [V]
+  parameter real enable  = 1.0;                   // 1.0=active, 0.0=off (DC quiescent)
+
+  real i_pk;
+  integer on_flag;
+  real t_off;
+
+  analog begin
+    @(initial_step) begin
+      // Area of trapezoid with rise=t_edge, flat=t_width, fall=t_edge is i_pk * (t_width + t_edge)
+      i_pk    = q_pulse / (t_width + t_edge);
+      on_flag = 0;
+      t_off   = -1.0;
+    end
+
+    @(cross(V(clk_trig, gnd) - v_th, +1)) begin
+      if (enable > 0.5) begin
+        on_flag = 1;
+        t_off   = $abstime + t_width;
+      end
+    end
+
+    @(timer(t_off)) begin
+      if (t_off > 0.0) begin
+        on_flag = 0;
+        t_off   = -1.0;
+      end
+    end
+
+    // Positive current flows from refh to refl during charge draw
+    I(refh, refl) <+ transition(on_flag ? i_pk : 0.0, 0.0, t_edge, t_edge);
+  end
+endmodule

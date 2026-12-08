@@ -1,0 +1,37 @@
+// va_cmfb_ideal.va -- Smooth, bounded ideal continuous-time CMFB error amplifier
+// Use for isolated DC / AC / 3-loop STB bring-up of SHA or AMPLIFIER1 BEFORE attaching
+// switched-capacitor CMFB / VCMFB1.
+//
+// Polarity (pol = +1.0 for NMOS bottom current-sink control in SHA/AMPLIFIER1):
+//   V_cm_out = 0.5 * (V(vo_p,gnd) + V(vo_n,gnd))
+//   If V_cm_out > vcm_ref -> V(vcmfb,gnd) INCREASES -> NMOS sink pulls VO_P/VO_N DOWN.
+//
+// Smooth tanh limiter keeps Jacobian C-infinity continuous for fast Spectre DC/homotopy.
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_cmfb_ideal(vo_p, vo_n, vcmfb, gnd);
+  input  vo_p, vo_n;
+  output vcmfb;
+  inout  gnd;
+  electrical vo_p, vo_n, vcmfb, gnd;
+
+  parameter real vcm_ref = 0.90  from (0:inf);     // Target output common-mode [V]
+  parameter real v_nom   = 0.55  from (0:inf);     // Nominal VCMFB center voltage [V]
+  parameter real v_span  = 0.45  from (0.05:inf);  // Half-swing around v_nom [V]
+  parameter real a_cm    = 40.0  from (0:inf);     // Small-signal CMFB DC gain [V/V]
+  parameter real pol     = 1.0;                    // +1.0 = NMOS sink, -1.0 = PMOS load
+  parameter real r_out   = 100.0 from (0:inf);     // Finite output impedance [ohm]
+
+  real vcm_meas;
+  real verr;
+  real vtarget;
+
+  analog begin
+    vcm_meas = 0.5 * (V(vo_p, gnd) + V(vo_n, gnd));
+    verr     = pol * (vcm_meas - vcm_ref);
+    vtarget  = v_nom + v_span * tanh((a_cm * verr) / v_span);
+    I(vcmfb, gnd) <+ (V(vcmfb, gnd) - vtarget) / r_out;
+  end
+endmodule

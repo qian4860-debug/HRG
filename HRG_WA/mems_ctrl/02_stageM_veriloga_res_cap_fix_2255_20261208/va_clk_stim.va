@@ -1,0 +1,145 @@
+// va_clk_stim.va -- Programmable non-overlapping 2-phase clock, M1 reset slot & analog stimulus
+// Compatible with Spectre 21.1 ahdlcmi (IEEE 1364-AMS Verilog-A)
+//
+// Modes (stim_mode):
+//   0 = Coherent differential sine: V(inp,inn) = v_amp * sin(2*pi*fin*t + phi0)
+//   1 = Synchronized N-point DC staircase ramp for MDAC residue curve (e.g. 65-pt Stage-1)
+//   2 = Innovation M1 cross-window step: +v_amp drive -> win_rst guard slot -> v_sense probe
+//
+// Non-overlapping phases (period Ts = 1/fs):
+//   CLK  high: [0, 0.5*Ts]
+//   CLK1 high: [t_dead, 0.5*Ts - t_dead]          (sampling phase phi1)
+//   CLK2 high: [0.5*Ts + t_dead, Ts - t_dead]     (hold/amplify phase phi2)
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_clk_stim(clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd);
+  output clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn;
+  inout  gnd;
+  electrical clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd;
+
+  parameter real fs         = 10.88e6 from (0:inf);   // Sample rate [Hz] (10.88M gyro / 80M fast)
+  parameter real vdd        = 1.8     from (0:inf);   // Digital logic high [V]
+  parameter real vcm        = 0.9     from [0:inf);   // Analog input common-mode [V]
+  parameter real t_dead     = 1.5e-9  from (0:inf);   // Non-overlap dead time [s]
+  parameter real tr         = 200e-12 from (0:inf);   // Clock rise/fall edge [s]
+  parameter real tr_sig     = 1.0e-9  from (0:inf);   // Staircase/step signal transition [s]
+
+  parameter integer stim_mode  = 0 from [0:2];        // 0=sine, 1=ramp, 2=M1 cross-window
+  parameter real    v_amp      = 0.45 from [0:inf);   // Peak differential half-range: Vd = +/- v_amp [V]
+  parameter real    fin        = 6.8e3 from [0:inf);  // Sine frequency [Hz] (mode 0)
+  parameter real    phi0       = 0.0;                 // Sine initial phase [rad]
+
+  // Mode 1 (staircase ramp) parameters
+  parameter integer n_steps    = 65 from [2:4096];    // Number of DC ramp points
+  parameter integer warmup_cyc = 4  from [0:1000];    // Initial settling cycles before step 0
+  parameter integer hold_cyc   = 2  from [1:100];     // Cycles held per ramp point
+
+  // Mode 2 (M1 cross-window) parameters
+  parameter integer m1_pre_cyc = 8  from [1:1000];    // Cycles at +v_amp (drive saturation)
+  parameter integer m1_rst_cyc = 2  from [0:100];     // Guard-slot hard-reset cycles
+  parameter real    m1_v_sense = 0.01;                // Small sense signal after guard slot [V]
+
+  real ts;
+  real t_half;
+  integer cyc;
+  integer clk_hi, clk1_hi, clk2_hi, rst_hi;
+  real v_diff_step;
+  real v_step_smooth;
+  real v_diff_now;
+  real step_idx;
+
+  analog begin
+    @(initial_step) begin
+      ts          = 1.0 / fs;
+      t_half      = 0.5 * ts;
+      cyc         = 0;
+      clk_hi      = 0;
+      clk1_hi     = 0;
+      clk2_hi     = 1;
+      rst_hi      = 0;
+      v_diff_step = 0.0;
+      if (stim_mode == 1) begin
+        v_diff_step = -v_amp;
+      end else if (stim_mode == 2) begin
+        v_diff_step = v_amp;
+      end
+    end
+
+    // Event 0: rising edge of CLK (start of cycle)
+    @(timer(0.0, ts)) begin
+      clk_hi  = 1;
+      clk2_hi = 0;
+      cyc     = cyc + 1;
+      if (stim_mode == 2) begin
+        if (cyc <= m1_pre_cyc) begin
+          rst_hi      = 0;
+          v_diff_step = v_amp;
+        end else if (cyc <= (m1_pre_cyc + m1_rst_cyc)) begin
+          rst_hi      = 1;
+          v_diff_step = 0.0;
+        end else begin
+          rst_hi      = 0;
+          v_diff_step = m1_v_sense;
+        end
+      end
+    end
+
+    // Event 1: rising edge of CLK1 (sampling phase begins after dead time)
+    @(timer(t_dead, ts)) begin
+      clk1_hi = 1;
+    end
+
+    // Event 2: falling edge of CLK1 (sampling instant!)
+    @(timer(t_half - t_dead, ts)) begin
+      clk1_hi = 0;
+    end
+
+    // Event 3: falling edge of CLK (mid-cycle)
+    @(timer(t_half, ts)) begin
+      clk_hi = 0;
+      // Update staircase voltage cleanly at start of hold phase so next sample sees settled DC
+      if (stim_mode == 1) begin
+        if (cyc <= warmup_cyc) begin
+          v_diff_step = -v_amp;
+        end else begin
+          step_idx = floor((cyc - warmup_cyc - 1.0) / hold_cyc);
+          if (step_idx >= (n_steps - 1.0)) begin
+            step_idx = n_steps - 1.0;
+          end
+          v_diff_step = -v_amp + (2.0 * v_amp) * (step_idx / (n_steps - 1.0));
+        end
+      end
+    end
+
+    // Event 4: rising edge of CLK2 (hold/amplify phase begins)
+    @(timer(t_half + t_dead, ts)) begin
+      clk2_hi = 1;
+    end
+
+    // Event 5: falling edge of CLK2 (before next CLK rising edge)
+    @(timer(ts - t_dead, ts)) begin
+      clk2_hi = 0;
+    end
+
+    V(clk,     gnd) <+ transition(clk_hi  ? vdd : 0.0, 0.0, tr, tr);
+    V(clk_b,   gnd) <+ transition(clk_hi  ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk1,    gnd) <+ transition(clk1_hi ? vdd : 0.0, 0.0, tr, tr);
+    V(clk1_b,  gnd) <+ transition(clk1_hi ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk2,    gnd) <+ transition(clk2_hi ? vdd : 0.0, 0.0, tr, tr);
+    V(clk2_b,  gnd) <+ transition(clk2_hi ? 0.0 : vdd, 0.0, tr, tr);
+    V(rz,      gnd) <+ 0.0;
+    V(win_rst, gnd) <+ transition(rst_hi  ? vdd : 0.0, 0.0, tr, tr);
+
+    // Keep transition() unconditional for strict Spectre ahdlcmi compliance
+    v_step_smooth = transition(v_diff_step, 0.0, tr_sig, tr_sig);
+    if (stim_mode == 0) begin
+      v_diff_now = v_amp * sin(`M_TWO_PI * fin * $abstime + phi0);
+    end else begin
+      v_diff_now = v_step_smooth;
+    end
+    V(inp, gnd) <+ vcm + 0.5 * v_diff_now;
+    V(inn, gnd) <+ vcm - 0.5 * v_diff_now;
+  end
+endmodule
