@@ -1,0 +1,74 @@
+{
+  "parent": "407b2c6",
+  "date": "2026-12-08",
+  "hz": 1700,
+  "seconds": 32,
+  "angles_deg": [
+    9.375,
+    36.5625,
+    16.875,
+    63.125
+  ],
+  "seed": [
+    770501,
+    770502,
+    770503
+  ],
+  "polarity": [
+    0,
+    1,
+    -1
+  ],
+  "motion_s": [
+    0,
+    4,
+    10,
+    14,
+    20,
+    24,
+    28,
+    32
+  ],
+  "motion_mrad_s": [
+    0,
+    0.01,
+    0,
+    -0.01,
+    0,
+    0.01,
+    0
+  ],
+  "knot_s": [
+    0,
+    2,
+    9,
+    23,
+    30,
+    32
+  ],
+  "common_mHz": [
+    0,
+    0,
+    140,
+    -140,
+    0,
+    0
+  ],
+  "split_mHz": [
+    50,
+    50,
+    53.5,
+    46.5,
+    50,
+    50
+  ],
+  "node_period_s": 0.25,
+  "arms": [
+    "prl64",
+    "lead2"
+  ],
+  "filter": "x=wrapped increment of measured phi2. A=IIR(x,1/64), B=IIR(A,1/64), compare A vs 2*A-B for drive only. Frozen #76 readout in both arms. No refit.",
+  "reference": "Same synthetic sensor as #76, seed 770500. Repeat without reference and with dropped reference over [8,12) s. No truth supplied to drive.",
+  "score": "Frozen #62 thresholds and #76 segment tails + recoveries; report all static false and blocked frames after 2s, entire moving segments and last seconds separately. Require no lost frames/clips. Reject default change on worse aggregate false, tail failures, reverse, pending, or incomplete coverage. Report phase-rate noise and signed lag vs prescribed common ramp as diagnostics only.",
+  "implementation": "Vivado xc7a100tcsg324-1, #76 USE_SERIAL_CORE=1, 183.824 ns OOC, no made-up board I/O. Measure route/setup/hold and vectorless power. BRAM feasibility conditional on tick feedback parity; no pinout or SPI assumed."
+}
