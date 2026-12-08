@@ -1,0 +1,55 @@
+{
+  "module": "hrg_obs_split_q24.v",
+  "xsim": {
+    "frames": 81600,
+    "held_mismatches": 0,
+    "ready_mismatches": 0,
+    "bias_mismatches": 0,
+    "dbg_mismatches": 0,
+    "max_cycles_per_frame": 182,
+    "frame_budget_cycles": 3200,
+    "passed": true
+  },
+  "fixed_vs_float": [
+    {
+      "scenario": "obs_36p5625_55mHz_clean",
+      "max_abs_held_diff_mHz": 3.4e-05,
+      "ready_mismatches_vs_fp": 0,
+      "max_abs_bias_diff_nrad_s": 10.8322,
+      "avail_post_pct": 100.0
+    },
+    {
+      "scenario": "blind_9p375_55mHz_clean",
+      "max_abs_held_diff_mHz": 8e-06,
+      "ready_mismatches_vs_fp": 0,
+      "max_abs_bias_diff_nrad_s": 13.1455,
+      "avail_post_pct": 100.0
+    },
+    {
+      "scenario": "obs_36p5625_55mHz_drop",
+      "max_abs_held_diff_mHz": 3.4e-05,
+      "ready_mismatches_vs_fp": 0,
+      "max_abs_bias_diff_nrad_s": 10.8322,
+      "avail_post_pct": 100.0
+    },
+    {
+      "scenario": "obs_36p5625_55mHz_stealth5mrad",
+      "max_abs_held_diff_mHz": 3.4e-05,
+      "ready_mismatches_vs_fp": 0,
+      "max_abs_bias_diff_nrad_s": 10.8322,
+      "avail_post_pct": 100.0
+    }
+  ],
+  "synthesis": {
+    "part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "slice_luts": 2177,
+    "lut_as_logic": 2043,
+    "lut_as_memory": 134,
+    "slice_registers": 1489,
+    "block_ram_tile": 1,
+    "dsps": 4,
+    "wns_ns": 166.102
+  },
+  "passed": true
+}
