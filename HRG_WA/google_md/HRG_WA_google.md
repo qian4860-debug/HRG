@@ -30,7 +30,8 @@
 | 14 | 2026-12-07 14:42 | `mems_md` 中有最新执行情况，评审并给出下一步行动计划，不用以时间划分 | 第二轮执行结果取证评审 + 无时间轴门禁驱动行动计划 | 独立穿透审计 `REPORT_A1_execution_20261207.md`、`deck_dc.scs`、`dc.log`、`soa.csv`、13 组 `gate0` JSON 及全部新增脚本，编写 [`audit_mems_md_r2.ps1`](../research/mems_md_audit_20261207_r2/audit_mems_md_r2.ps1) 固化证据：肯定原库零改动、克隆库与 `732/732` `ad/as` 真修复；首次证伪“首个 Spectre DC 绿灯”（`tb_deck.py` 将 `global` 置第 1 行被当注释忽略，`Only one connection: VDD2!/VDD1!/P!/GND1!/G!`，`I(V_VDD2:p) = 0 A`）；查明 `--fix-power` 误短 `2217` 内部 `2,787` 个多端节点、`tb_fix_cap_from_s.il` 误指 `SRC_LIB=mypipe2255` 且 `tbSI(m)` 失灵、`tb_fix_s3.il` 漏括号仅修 `BOOTSTRAP1` 42 管即崩、新查出 `INPUT_SH/M119` 宽长倒置（`W=350n, L=10.1u`），并破案 `schCheck` 擦除无图形桩 `it~>net` 连线之谜；制定不以时间划分的 `Stage P → Gate G-Real → Stage M → Stage H / Stage K / Stage O` 行动计划，产出 [`10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md`](10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md) | `293e460`、`adcffa0` |
 | 15 | 2026-12-07 15:09 | 写好放入 `mems_ctrl` 文件夹中，以后对 `2217`、`2255` 以及提出的其他需要对服务器中修改的地方，每一步在 `mems_ctrl` 中新建文件夹放入 | 服务器端分步交付规范建立 + Step 01 全套可执行脚本交付 | 建立 `mems_ctrl/` 总目录与持续规范（同步固化至双工作区 [`AGENTS.md`](../AGENTS.md)），新建首步目录 [`mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/`](../mems_ctrl/01_stageP_gateGReal_2255_2217_20261207/README.md)，交付经静态语法/括号平衡/`bash -n`/纯 LF 核验的 7 个服务器执行脚本（`tb_deck.py` v2、`tb_netlist_audit.py` v2、`tb_check_dc.py`、`tb_fix_cap_from_s.il` v2、`tb_fix_s3.il` v2、`tb_export_2217_power_map.il`、`run_step01_gate_greal.sh`）并双仓镜像与 GitHub 推送 | `a5fbcac`、`8d2dae2` |
 | 16 | 2026-12-07 14:49 | 在本对话中只进行 matlab、原生 simulink 和 RTL 算法级验证，继续下一步，A 和 C 由其他对话完成 | 纯整数 Q12 动态感知 D-EF12 + 12 s 多阶跃/温漂 + Vivado RTL / 原生 Simulink 三方零差验证 | 攻克第 70 号暴露的 `36.60 µV` 非对称 RC 动态建立杀手：提出与 `hrg_five_digital.v` 原生 `Q24 Volts` 1:1 零缩放对齐的纯整数 `Q12` `D-EF12`，10 臂 × 72（720 条 4 s 闭环）压低 `111.2×` 至 `0.329 µV`（`70/72`、静止 `24/24`、`0` 反向，`±3%` 容差仍保静止 `24/24`）；完成 48 条 12 s 多阶跃与 `+5 mHz` 热频差恢复；可综合 [`hrg_dac_def12_q12.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v) 经 Vivado 2025.1 `xsim` 160,000 时钟校验 `0` 码差/`0` 状态差/`0` 关断违规；零脚本原生整机 [`hrg_def12_71_native.slx`](../research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx) 实测 `1700/1700 → 0/1700`（6,400 拍 `0` 码差）；定出 `>86 dB` 跨帧隔离硬指标与 `E3` 刚需，产出 [`11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md`](11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md) | `fafe282`、`7117b68`、`244b2a3` |
-| 17 | 2026-12-08 01:07 | 研判依据 `codex_md` 第 73 号实验，第 74 号优先推进三项（静止残差归因、盲角互补观测、真实低速保留）及“基于可观测性的自适应频差补偿与低速保真”创新方向是否合理 | 第 73 号穿透诊断 + 第 74 号实验设计修正与博士创新点研判 | 穿透复核 `codex_md/72`、`73` 与 `timing73_b0..b6.bin`/`timing73_fit.json`/`pcn_plant.m` 并做理想连续核快检：确认三项排序总体完全合理且直击核心，同时首次查出第 74 号第 1 项遗漏的头号物理主导因子——**无 PLL 固定 6800 Hz 分时载波相位滑移 `2φ(t)` 调制**（`R²=0.9972–0.9996`, 幅值 `7–12 µrad/s`, 跨三噪声种子完全确定性一致，直接解释 `4–6 s` 标定正常而 `9–12 s` 即使 `oracle` 亦漂移 `5–6 µrad/s` 与阶跃后慢发散之谜）；指出第 2 项须防范“合成独立差相参考”的物理可得性审稿漏洞，建议补入同源 `I/Q` 正交互补观测量 $\dot{\phi}\propto\cos(4(\theta-\theta_\omega))$ 边界测试与 Fisher 信息加权+新息门控融合；第 3 项须补“运动中叠加频差阶跃”“跨盲角慢转”与四元组联合门禁；明确“基于可观测性的自适应频差补偿与低速保真”具备高水平 SCI/博士创新潜力，并给出补齐审稿闭环的三项硬条件 | 本次 |
+| 17 | 2026-12-08 01:07 | 研判依据 `codex_md` 第 73 号实验，第 74 号优先推进三项（静止残差归因、盲角互补观测、真实低速保留）及“基于可观测性的自适应频差补偿与低速保真”创新方向是否合理 | 第 73 号穿透诊断 + 第 74 号实验设计修正与博士创新点研判 | 穿透复核 `codex_md/72`、`73` 与 `timing73_b0..b6.bin`/`timing73_fit.json`/`pcn_plant.m` 并做理想连续核快检：确认三项排序总体完全合理且直击核心，同时首次查出第 74 号第 1 项遗漏的头号物理主导因子——**无 PLL 固定 6800 Hz 分时载波相位滑移 `2φ(t)` 调制**（`R²=0.9972–0.9996`, 幅值 `7–12 µrad/s`, 跨三噪声种子完全确定性一致，直接解释 `4–6 s` 标定正常而 `9–12 s` 即使 `oracle` 亦漂移 `5–6 µrad/s` 与阶跃后慢发散之谜）；指出第 2 项须防范“合成独立差相参考”的物理可得性审稿漏洞，建议补入同源 `I/Q` 正交互补观测量 $\dot{\phi}\propto\cos(4(\theta-\theta_\omega))$ 边界测试与 Fisher 信息加权+新息门控融合；第 3 项须补“运动中叠加频差阶跃”“跨盲角慢转”与四元组联合门禁；明确“基于可观测性的自适应频差补偿与低速保真”具备高水平 SCI/博士创新潜力，并给出补齐审稿闭环的三项硬条件 | `82d1698` |
+| 18 | 2026-12-08 10:14 | 继续下一步（执行第 74 号全栈实验：静止 `2φ` 残差清零、Fisher 盲角融合、并发/跨盲角低速保真及原生 Simulink / Vivado RTL 三方落地） | 第 74 号全矩阵闭环 + 零脚本原生 Simulink + 可综合定点 RTL 与 Artix-7 综合验证 | 事前冻结协议（`0305588`）并向后兼容扩展 `phi2` 观测；跑通 358 条闭环（6,160,800 帧，与第 73 号 `162/162` 逐字节一致）：① `phi0` 90° 翻转铁证与 60 s 完整周期证实 `2φ` 主导残差，`B_2D_compact` 9 项基将 60 s 误报从 `16.3%/56.5%` 压至 **`0.0000%`**；② `fisher_2D` 使 P1 复现 + P3 留出 **`144/144 (100%)` 五段满通**、P2 双盲角（含新盲角 `54.375°`）可用率 **`100%`**，三类参考故障均 **`0` 阻断 / `0.023 mHz`**，并定量定界同源 `dphi` 共模漂移边界；③ 运动中并发阶跃（`8/8`）与 `10.50°` 跨盲角多速率（`6/6`）镜像四元组 **100% 全过**、`0` 反向；④ 零脚本原生 [`hrg_split74_native.slx`](../research/obs_split_comp_20261208/hrg_split74_native.slx) 163,200 帧等价 + 可综合 [`hrg_obs_split_q24.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v) Vivado `xsim` **81,600 帧全 0 差** + Artix-7 `2,177` LUT / `1,489` FF / `1` BRAM / `4` DSP / `WNS +166.10 ns`，产出 [`12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md`](12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md) | `0305588`、`bbc6ac1`、`c8f8ea0`、本次 |
 
 ---
 
@@ -463,6 +464,35 @@
 
 **产出文件与提交**
 
-- 更新沟通与索引记录：[`google_md/HRG_WA_google.md`](HRG_WA_google.md)、[`google_md/README.md`](README.md)，双仓镜像并同步 GitHub。
+- 更新沟通与索引记录：[`google_md/HRG_WA_google.md`](HRG_WA_google.md)、[`google_md/README.md`](README.md)，双仓镜像并同步 GitHub（提交 `82d1698`）。
+
+---
+
+### 沟通 18 · 第 74 号实验完整落地：`2φ` 静止残差清零、Fisher 盲角互补融合、并发低速保真与原生/RTL 三方验证（2026-12-08 10:14）
+
+**用户原文**
+
+> 继续下一步
+
+**做了什么**
+
+1. **事前冻结协议并保持完全向后兼容**：向 [`adc55_fast_run.m`](../research/adc_robustness_20261123/adc55_fast_run.m) 新增仅在 `nargout >= 5` 启用的同源双倍载波相位输出 `phi2`，事前提交 [`timing74_protocol.json`](../research/obs_split_comp_20261208/timing74_protocol.json)（`0305588`）。
+2. **执行 358 条全闭环（6,160,800 帧）与独立 Python/MATLAB 跨语言复算**：运行 [`timing74_sweep.m`](../research/obs_split_comp_20261208/timing74_sweep.m)（独立 Block 0 2D 标定 108 条 + 主矩阵 Blocks 1–6 171 条 + 五因子归因/60 s 长周期 Block 7 + 运动中并发阶跃/跨盲角多速率镜像 Block 8），经 [`check_timing74.py`](../research/obs_split_comp_20261208/check_timing74.py) 与 [`verify74_matlab.m`](../research/obs_split_comp_20261208/verify74_matlab.m) 复算确认与第 73 号重合 `162/162` 轨 `az4`/`S3` 逐字节一致。
+3. **完成零脚本原生 Simulink 与可综合定点 Verilog RTL 三方硬件落地**：构建零脚本纯标准库 [`hrg_split74_native.slx`](../research/obs_split_comp_20261208/hrg_split74_native.slx)（[`timing74_native.m`](../research/obs_split_comp_20261208/timing74_native.m)）冷加载验证 8 场景 `163,200` 帧；编写并迭代优化可综合定点 [`hrg_obs_split_q24.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v)（单共享 34×34 乘法器 + 单 64 位串行恢复除法器 + 同步 BRAM 环缓），经 Vivado 2025.1 `xsim` 81,600 帧零差回归与 Artix-7 `xc7a100tcsg324-1` 综合实测；生成 [`timing74_scoreboard.png`](../research/obs_split_comp_20261208/timing74_scoreboard.png) 与专题报告 [`12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md`](12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md)。
+
+**核心结论要点**
+
+- **`2φ` 静止残差彻底清零**：`phi0` 90° 旋转令 `36.5625°` `1D` 末秒偏置由 `-10.53` 翻号至 `+11.39 µrad/s`，9 项 `B_2D_compact`（`cond=2.02`）使 16 组 `phi0` 扫描全降 `0` 误报、60 s 长时（98,600 帧）误报率从 `16.31%/56.52%` 归零至 **`0.0000%`**；证实 `80–98%` 来自理想分时机电闭环自身。
+- **Fisher 盲角互补融合 + 故障容错全维跃升**：P1 复现 + P3 留出 `144/144 (100%)` 五段满通（对比第 73 号 `42/144`）；P2 双盲角（含新盲角 `54.375°`）阶跃后可用率 **`100%`**、纯静止 `9/9`、五段 `24/27`（与 `oracle_2D` 持平，并如实披露 `9.375°` 恒定 `+2.5 µrad/s` 单项诊断）；可观测角注入 `drop/jump_0p2/stealth_5mrad` 均 **`0` 阻断 / 故障段 `0.023 mHz`**（稳态 `0.001 mHz`）；同源 `dphi` 零共模下 `6/6`（`MAE 0.003 mHz`）、`+50/+500 mHz` 共模漂移下 `0` 误发布安全拦截。
+- **升级低速保真压测四元组 100% 通过**：运动中 `t=3.5 s` 并发阶跃 **`8/8`**、增益 `[0.9978, 1.0071]`、回零 `16/16`、`0` 反向；`10.50°` 跨盲角 `±0.01/0.10/0.50 mrad/s` **`6/6`**、增益 `[0.9979, 1.0013]`、`0` 反向。
+- **原生 Simulink / Vivado RTL 资源极简落地**：原生 163,200 帧最大差 `1.12×10⁻¹² mHz` / `0` 就绪差；RTL `xsim` 81,600 帧全 `0` 差（单帧峰值 `182/3200` 拍，相对浮点 `≤3.4×10⁻⁵ mHz` / `13.1 nrad/s`），Artix-7 实测 **`2,177` LUT (3.43%)、`1,489` FF (1.17%)、`1` BRAM、`4` DSP、`WNS = +166.102 ns`**。
+
+**产出文件与提交**
+
+- 事前协议与 `phi2` 扩展：[`timing74_protocol.json`](../research/obs_split_comp_20261208/timing74_protocol.json)、[`adc55_fast_run.m`](../research/adc_robustness_20261123/adc55_fast_run.m)（提交 `0305588`）
+- 可综合定点 RTL：[`HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v)（提交 `bbc6ac1`）
+- 实验代码、原生模型与验证证据：[`research/obs_split_comp_20261208/`](../research/obs_split_comp_20261208/)（31 个源码/原生模型/记分板/JSON 文件，提交 `c8f8ea0`）
+- 专题报告：[`google_md/12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md`](12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md)
+
 
 
