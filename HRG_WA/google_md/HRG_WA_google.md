@@ -32,6 +32,7 @@
 | 16 | 2026-12-07 14:49 | 在本对话中只进行 matlab、原生 simulink 和 RTL 算法级验证，继续下一步，A 和 C 由其他对话完成 | 纯整数 Q12 动态感知 D-EF12 + 12 s 多阶跃/温漂 + Vivado RTL / 原生 Simulink 三方零差验证 | 攻克第 70 号暴露的 `36.60 µV` 非对称 RC 动态建立杀手：提出与 `hrg_five_digital.v` 原生 `Q24 Volts` 1:1 零缩放对齐的纯整数 `Q12` `D-EF12`，10 臂 × 72（720 条 4 s 闭环）压低 `111.2×` 至 `0.329 µV`（`70/72`、静止 `24/24`、`0` 反向，`±3%` 容差仍保静止 `24/24`）；完成 48 条 12 s 多阶跃与 `+5 mHz` 热频差恢复；可综合 [`hrg_dac_def12_q12.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_dac_def12_q12.v) 经 Vivado 2025.1 `xsim` 160,000 时钟校验 `0` 码差/`0` 状态差/`0` 关断违规；零脚本原生整机 [`hrg_def12_71_native.slx`](../research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx) 实测 `1700/1700 → 0/1700`（6,400 拍 `0` 码差）；定出 `>86 dB` 跨帧隔离硬指标与 `E3` 刚需，产出 [`11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md`](11_动态感知Q12_DEF12闭环_多阶跃恢复与Vivado_RTL原生三方验证_20261207.md) | `fafe282`、`7117b68`、`244b2a3` |
 | 17 | 2026-12-08 01:07 | 研判依据 `codex_md` 第 73 号实验，第 74 号优先推进三项（静止残差归因、盲角互补观测、真实低速保留）及“基于可观测性的自适应频差补偿与低速保真”创新方向是否合理 | 第 73 号穿透诊断 + 第 74 号实验设计修正与博士创新点研判 | 穿透复核 `codex_md/72`、`73` 与 `timing73_b0..b6.bin`/`timing73_fit.json`/`pcn_plant.m` 并做理想连续核快检：确认三项排序总体完全合理且直击核心，同时首次查出第 74 号第 1 项遗漏的头号物理主导因子——**无 PLL 固定 6800 Hz 分时载波相位滑移 `2φ(t)` 调制**（`R²=0.9972–0.9996`, 幅值 `7–12 µrad/s`, 跨三噪声种子完全确定性一致，直接解释 `4–6 s` 标定正常而 `9–12 s` 即使 `oracle` 亦漂移 `5–6 µrad/s` 与阶跃后慢发散之谜）；指出第 2 项须防范“合成独立差相参考”的物理可得性审稿漏洞，建议补入同源 `I/Q` 正交互补观测量 $\dot{\phi}\propto\cos(4(\theta-\theta_\omega))$ 边界测试与 Fisher 信息加权+新息门控融合；第 3 项须补“运动中叠加频差阶跃”“跨盲角慢转”与四元组联合门禁；明确“基于可观测性的自适应频差补偿与低速保真”具备高水平 SCI/博士创新潜力，并给出补齐审稿闭环的三项硬条件 | `82d1698` |
 | 18 | 2026-12-08 10:14 | 继续下一步（执行第 74 号全栈实验：静止 `2φ` 残差清零、Fisher 盲角融合、并发/跨盲角低速保真及原生 Simulink / Vivado RTL 三方落地） | 第 74 号全矩阵闭环 + 零脚本原生 Simulink + 可综合定点 RTL 与 Artix-7 综合验证 | 事前冻结协议（`0305588`）并向后兼容扩展 `phi2` 观测；跑通 358 条闭环（6,160,800 帧，与第 73 号 `162/162` 逐字节一致）：① `phi0` 90° 翻转铁证与 60 s 完整周期证实 `2φ` 主导残差，`B_2D_compact` 9 项基将 60 s 误报从 `16.3%/56.5%` 压至 **`0.0000%`**；② `fisher_2D` 使 P1 复现 + P3 留出 **`144/144 (100%)` 五段满通**、P2 双盲角（含新盲角 `54.375°`）可用率 **`100%`**，三类参考故障均 **`0` 阻断 / `0.023 mHz`**，并定量定界同源 `dphi` 共模漂移边界；③ 运动中并发阶跃（`8/8`）与 `10.50°` 跨盲角多速率（`6/6`）镜像四元组 **100% 全过**、`0` 反向；④ 零脚本原生 [`hrg_split74_native.slx`](../research/obs_split_comp_20261208/hrg_split74_native.slx) 163,200 帧等价 + 可综合 [`hrg_obs_split_q24.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v) Vivado `xsim` **81,600 帧全 0 差** + Artix-7 `2,177` LUT / `1,489` FF / `1` BRAM / `4` DSP / `WNS +166.10 ns`，产出 [`12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md`](12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md) | `0305588`、`bbc6ac1`、`c8f8ea0`、本次 |
+| 19 | 2026-12-08 16:15 | `G:\HRG_WA\MEMS_md\tb` 中有本次在服务器中执行后生成的 md 文件等资料，给出下一步详细计划（详细到电路搭建和晶体管参数选择）与实验 skill 供服务器内部跑仿真，并论证是否可用 Verilog-A 搭建测试电路 | 第三轮服务器结果深度取证 + Verilog-A 仿真台架与 Step 02 全套脚本 + 逐管重定标详细计划 | 穿透取证 `MEMS_md/tb` 全部最新产出并与 `LTC2255_pipeline` 原 OA 二进制交叉比对，编写 [`audit_mems_md_r3.ps1`](../research/mems_md_audit_20261208/audit_mems_md_r3.ps1)：肯定 `Gate G-Real` 真通电（`3.976 mA`、`0` SOA、`ahdlcmi` 畅通）与 `Stage K1`（`2,323` 精确映射 0 误短）；首次查明 6 项深层根因（`SHA/R66` 漏修 + `AMP3 R81/R125=17.67 kΩ` 夹断 `M181/M242`、`FLEXIBLE_REFERENCE/{R28..R31}` 与 `DIFF_AMP/{R27,R32}` 6 颗 `52.5u/1.3u` 倒置致 `49.5 Ω` 短地拉流 `19.8 mA` + `BANDGAP/Q100` 退化 `m=1`、`tb_fix_cap_from_s.il` v2 对单元面积 `s` 误除 `m` 致 34 颗电容缩水与 Stage-1 $G_1: 4→16$、原库 `res_poly/res_pdiff/res_nwell` 三类电阻还原、`tb_fix_dlib_sizing.il` 缺括号与反宽）；拍板 Verilog-A 可行性与工程边界，交付经 8 项端到端校验的 12 文件服务器套件 [`mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/`](../mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md) 与专题报告 [`13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md`](13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md) | `67236ca`、本次 |
 
 ---
 
@@ -493,6 +494,32 @@
 - 可综合定点 RTL：[`HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v`](../HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v)（提交 `bbc6ac1`）
 - 实验代码、原生模型与验证证据：[`research/obs_split_comp_20261208/`](../research/obs_split_comp_20261208/)（31 个源码/原生模型/记分板/JSON 文件，提交 `c8f8ea0`）
 - 专题报告：[`google_md/12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md`](12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md)
+
+---
+
+### 沟通 19 · `MEMS_md/tb` 第三轮服务器结果深度诊断、Verilog-A 仿真台架与逐管重定标详细计划（2026-12-08 16:15）
+
+**用户原文**
+
+> G:\HRG_WA\MEMS_md\tb中有本次在服务器中执行后生成的md文件等资料，给出下一步详细计划（详细到电路搭建和晶体管参数选择）与实验skill供服务器内部跑仿真，如果可以的话是否可以用verilogA搭建测试电路
+
+**做了什么**
+
+1. **第三轮网表与原库 OA 二进制穿透取证**：编写并运行 [`audit_mems_md_r3.ps1`](../research/mems_md_audit_20261208/audit_mems_md_r3.ps1)（输出 [`mems_md_r3_forensic_audit.json`](../research/mems_md_audit_20261208/mems_md_r3_forensic_audit.json)），全面审查 `G:\HRG_WA\MEMS_md\tb\` 内最新报告、`deck_2255v1_dc_greal.scs`（2,207 行 / 87 子电路 / 732 MOS / 109 MIM / 209 电阻）、`cap_audit_2255_v1.csv`、`dc_greal.log`、`gate0_*.json` 与 `G:\学习资料\techrevzwb\LTC2255_pipeline\LTC2255\` 原库 OA 原理图二进制，完整破案 `M1` 与 `M3` 全部异常。
+2. **构建并 8 项端到端验证 Step 02 服务器交付套件**：在 [`mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/`](../mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md) 下交付 12 个自包含文件（`tb_fix_cap_from_s_v3.il`、`tb_fix_analog_res_all.il`、`tb_fix_dlib_sizing_v2.il`、5 个 Verilog-A 测试台架 `va_clk_stim/va_cmfb_ideal/va_ref_pulse/va_adc_capture/va_sar11_backend.va`、`tb_deck_v3.py`、`tb_bench_va.py`、`tb_fft.py`、`run_step02_stageM.sh`），并在本地完成服务器真实 `tb_lint.py`、`py_compile`、`bash -n`、真实服务器网表修补实跑、7 套台架生成、纯 Python 14-bit 相干 FFT 自检与 UTF-8 无 BOM / 纯 LF 核验。
+3. **撰写无时间轴、细化至电路搭建与逐管定标的专题报告**：产出 [`google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md`](13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md)，同步更新双索引、镜像至 `G:\HRG_WA\`，代码与文档分开提交并经代理推送 GitHub。
+
+**核心结论要点**
+
+- **六项新查明根因（F1–F6）**：① `M3 SHA` 顶死 `1.78 V` 且扫 `VCMFB` 零响应并非缺少 CMFB，而是 `SHA/R66` 漏修（`440.2 Ω` vs `R67=50 Ω`）+ `AMP3` `R81/R125=17.67 kΩ`（20×）把主级 `M181/M242` 彻底夹断 + `AMP4/BIAS1/CMFB` 滞留 20×（且 `SHA` 配套模块实为 `CMFB` 而非已在 `AMPLIFIER1` 内的 `VCMFB1`）；② `M1 FLEXIBLE_REFERENCE` 拉流 `19.8 mA`、`REFL=0 V`、`VCM=0.879 V` 源自 `FLEXIBLE_REFERENCE/{R28..R31}` 与 `DIFF_AMP/{R27,R32}` 共 6 颗 `52.5u/1.3u` 倒置成 `24.76 Ω`（`49.5 Ω` 短地）+ `BANDGAP/Q100` 退化为 `m=1`（$\Delta V_{BE}=0\text{ mV}$，理论 `0.871 V` 吻合实测 `0.879 V`）；③ `tb_fix_cap_from_s.il` v2 对单元面积 `s` 误除 `m`，致 34/109 颗电容缩水、`Stage-1 C45/C49` 缩水 4×（单侧增益由 `16Cu/4Cu = 4` 炸至 `16`）且 17 颗跌破 `4.0 µm` DRC；④ 完整还原原库 `res_poly (÷20) / res_pdiff (÷8) / res_nwell (÷1)` 三类物种；⑤ 修复 `tb_fix_dlib_sizing.il` 缺 6 个 `)` 且 `isN` 反转；⑥ 修复 `tb_bench.py` 负载与 `global` 缺陷。
+- **Verilog-A 测试台架明确拍板**：服务器 `ahdlcmi` 已在 `dc_greal.log` 实证畅通，**强烈推荐**用 Verilog-A 实现非交叠时钟与 M1 保护槽硬清零、相干正弦/65 点斜坡、参考脉冲负载、`tanh` 理想 CMFB、CSV 锁存采集与替换 `U8` 的 11-bit SAR 后端；原生 Spectre `iprobe`、`vsource`/`isource`、SOA 与晶体管级核心严禁替换。
+
+**产出文件与提交**
+
+- 取证脚本与机读证据：[`research/mems_md_audit_20261208/audit_mems_md_r3.ps1`](../research/mems_md_audit_20261208/audit_mems_md_r3.ps1)、[`mems_md_r3_forensic_audit.json`](../research/mems_md_audit_20261208/mems_md_r3_forensic_audit.json)（提交 `67236ca`）
+- 服务器 Step 02 交付套件：[`mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/`](../mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md)（13 个全校验文件，含 `README.md`）与 [`mems_ctrl/README.md`](../mems_ctrl/README.md)（提交 `67236ca`）
+- 专题报告与索引：[`google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md`](13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
+
 
 
 
