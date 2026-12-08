@@ -1,13 +1,14 @@
 `timescale 1ns/1ps
-// 第74/75号可综合定点观测与互补融合模块 (hrg_obs_split_q24.v, v3 兼容零斜坡滞后线性趋势模式)。
+// 第74/75/76号可综合定点观测与互补融合模块 (hrg_obs_split_q24.v, v4 兼容零斜坡滞后线性趋势 + 直接 2φ 角度纹波补偿)。
 // 功能：
 //   1. 纯整数实现 9 项物理最小 (4θ, 2φ) 二维交叉基与三结点霍纳静止偏置率 (Q32 rad/s)；
 //   2. 双 204 帧同步 BRAM 环缓支持两种 I/Q(S3) 频差估计模式（通过 cfg_addr=42 配置，复位默认 0 完全兼容第74号）：
 //        - lin_trend_en=0: 408 帧零阶滑窗均值 (num_H2+num_H1)/(den_H2+den_H1)
 //        - lin_trend_en=1: 第75号零斜坡滞后一阶线性趋势端点估计 (3*num_H2-num_H1)/(3*den_H2-den_H1)
 //   3. 基于局部 Fisher 信息软锥加权与双源新息故障剔除的盲角互补融合；
-//   4. 816 位完整性保护环缓门控（异常仅保持积分、连续 816 帧可信才恢复发布）。
-// 硬件优化：全模块显式共享 1 个有符号 34x34 乘法器 + 1 个 64 位串行恢复除法器，单帧峰值 ~185 拍。
+//   4. 816 位完整性保护环缓门控（异常仅保持积分、连续 816 帧可信才恢复发布）；
+//   5. 第76号新增 6 项直接 2φ 角度读出纹波补偿 ang_ripple_q32 (cfg_addr=43..48，默认 0 保持第74/75号完全兼容)。
+// 硬件优化：全模块显式共享 1 个有符号 34x34 乘法器 + 1 个 64 位串行恢复除法器，单帧峰值 ~188 拍。
 module hrg_obs_split_q24 #(
     parameter integer IQ_WIDTH    = 408,
     parameter integer GUARD_WIDTH = 816
@@ -17,6 +18,8 @@ module hrg_obs_split_q24 #(
     // 复位期间 (reset_n==0) 标定参数写口：
     //   0..41 : 同第74号完全一致（40: c_iq_ratio_q16 在 lin_trend_en=1 时按 1/5 先验写入）
     //   42    : lin_trend_en (bit 0, 复位默认 0 保持第74号箱式均值完全逐比特兼容)
+    //   43..48: w_ang[0..5] (Q32 rad，零失谐 2φ 角度纹波，默认 0)
+    //   49..54: w_ang1[0..5] (Q32 rad/(rad/frame)，非整数周期 2f0 解调泄漏系数，默认 0)
     input  wire               cfg_we,
     input  wire        [5:0]  cfg_addr,
     input  wire signed [31:0] cfg_wdata,
@@ -31,11 +34,13 @@ module hrg_obs_split_q24 #(
     input  wire signed [31:0] s3_q30,
     input  wire signed [23:0] ref_df_q16,
     input  wire               ref_valid,
+    input  wire signed [31:0] dph2_filt_q24,
     // 逐帧输出
     output reg                out_valid,
     output reg  signed [23:0] held_df_q16,
     output reg                ready_out,
     output reg  signed [31:0] bias_q32,
+    output reg  signed [31:0] ang_ripple_q32,
     output reg                iq_valid_dbg,
     output reg                ref_use_dbg
 );
@@ -56,6 +61,15 @@ module hrg_obs_split_q24 #(
     reg        [31:0] c_iq_ratio_q16;
     reg        [31:0] gate_q16;
     reg               lin_trend_en = 1'b0;
+    reg signed [31:0] w_ang      [0:5];
+    reg signed [31:0] w_ang1     [0:5];
+    integer           wi;
+    initial begin
+        for (wi = 0; wi < 6; wi = wi + 1) begin
+            w_ang[wi]  = 32'sd0;
+            w_ang1[wi] = 32'sd0;
+        end
+    end
 
     always @(posedge clk) begin
         if (!reset_n && cfg_we) begin
@@ -70,6 +84,8 @@ module hrg_obs_split_q24 #(
             else if (cfg_addr == 6'd40) c_iq_ratio_q16               <= cfg_wdata[31:0];
             else if (cfg_addr == 6'd41) gate_q16                     <= cfg_wdata[31:0];
             else if (cfg_addr == 6'd42) lin_trend_en                 <= cfg_wdata[0];
+            else if (cfg_addr >= 6'd43 && cfg_addr <= 6'd48) w_ang[cfg_addr - 6'd43]  <= cfg_wdata;
+            else if (cfg_addr >= 6'd49 && cfg_addr <= 6'd54) w_ang1[cfg_addr - 6'd49] <= cfg_wdata;
         end
     end
 
@@ -113,6 +129,7 @@ module hrg_obs_split_q24 #(
     reg signed [31:0] cp_lat, sp_lat, s3_lat;
     reg signed [31:0] ref_df_lat;
     reg               ref_v_lat;
+    reg signed [31:0] dph2_lat;
     reg signed [47:0] acc0, acc1;
     reg signed [31:0] df_iq_q16, df_fused_q16;
     reg               iq_valid_r, ref_use_r;
@@ -120,7 +137,7 @@ module hrg_obs_split_q24 #(
     reg        [15:0] alpha_q12, snorm_q12, fish_tmp_q12;
     reg        [47:0] abs_den_r;
     reg signed [63:0] fnum_acc;
-    reg signed [47:0] b0_acc, b1_acc, b2_acc;
+    reg signed [47:0] b0_acc, b1_acc, b2_acc, ang_acc, ang1_acc;
 
     // 共享 64 位串行恢复除法器
     reg        [63:0] div_dividend;
@@ -152,7 +169,10 @@ module hrg_obs_split_q24 #(
         S_B2DOT    = 5'd17,
         S_HORNER1  = 5'd18,
         S_HORNER2  = 5'd19,
-        S_DONE     = 5'd20;
+        S_ANGDOT   = 5'd20,
+        S_ANG1DOT  = 5'd21,
+        S_ANG1MUL  = 5'd22,
+        S_DONE     = 5'd23;
 
     reg [4:0] state;
     reg [3:0] step_idx;
@@ -226,6 +246,32 @@ module hrg_obs_split_q24 #(
                 mul_a = {{10{held_df_q16[23]}}, held_df_q16};
                 mul_b = {{2{b1_acc[31]}}, b1_acc[31:0]};
             end
+            S_ANGDOT: begin
+                case (step_idx)
+                    4'd0: mul_a = {{2{cp_lat[31]}}, cp_lat};
+                    4'd1: mul_a = {{2{sp_lat[31]}}, sp_lat};
+                    4'd2: mul_a = {{2{xv[5][31]}},  xv[5]};
+                    4'd3: mul_a = {{2{xv[6][31]}},  xv[6]};
+                    4'd4: mul_a = {{2{xv[7][31]}},  xv[7]};
+                    default: mul_a = {{2{xv[8][31]}}, xv[8]};
+                endcase
+                mul_b = {{2{w_ang[step_idx][31]}}, w_ang[step_idx]};
+            end
+            S_ANG1DOT: begin
+                case (step_idx)
+                    4'd0: mul_a = {{2{cp_lat[31]}}, cp_lat};
+                    4'd1: mul_a = {{2{sp_lat[31]}}, sp_lat};
+                    4'd2: mul_a = {{2{xv[5][31]}},  xv[5]};
+                    4'd3: mul_a = {{2{xv[6][31]}},  xv[6]};
+                    4'd4: mul_a = {{2{xv[7][31]}},  xv[7]};
+                    default: mul_a = {{2{xv[8][31]}}, xv[8]};
+                endcase
+                mul_b = {{2{w_ang1[step_idx][31]}}, w_ang1[step_idx]};
+            end
+            S_ANG1MUL: begin
+                mul_a = {{2{dph2_lat[31]}}, dph2_lat};
+                mul_b = {{2{ang1_acc[31]}}, ang1_acc[31:0]};
+            end
             default: begin
                 mul_a = 34'sd0;
                 mul_b = 34'sd0;
@@ -268,6 +314,10 @@ module hrg_obs_split_q24 #(
             held_df_q16    <= 24'sd0;
             ready_out      <= 1'b0;
             bias_q32       <= 32'sd0;
+            ang_ripple_q32 <= 32'sd0;
+            ang_acc        <= 48'sd0;
+            ang1_acc       <= 48'sd0;
+            dph2_lat       <= 32'sd0;
             iq_valid_dbg   <= 1'b0;
             ref_use_dbg    <= 1'b0;
             df_iq_q16      <= 32'sd0;
@@ -296,6 +346,7 @@ module hrg_obs_split_q24 #(
                         s3_lat     <= s3_q30;
                         ref_df_lat <= {{8{ref_df_q16[23]}}, ref_df_q16};
                         ref_v_lat  <= ref_valid;
+                        dph2_lat   <= dph2_filt_q24;
                         step_idx   <= 4'd0;
                         state      <= S_BASIS;
                     end
@@ -520,7 +571,32 @@ module hrg_obs_split_q24 #(
                 S_HORNER2: begin
                     horner_sum_c = b0_acc + ((mul_p + 68'sd32768) >>> 16);
                     bias_q32     <= horner_sum_c[31:0];
-                    state        <= S_DONE;
+                    ang_acc      <= 48'sd0;
+                    step_idx     <= 4'd0;
+                    state        <= S_ANGDOT;
+                end
+
+                S_ANGDOT: begin
+                    ang_acc <= ang_acc + ((mul_p + 68'sd8388608) >>> 24);
+                    if (step_idx == 4'd5) begin
+                        ang1_acc <= 48'sd0;
+                        step_idx <= 4'd0;
+                        state    <= S_ANG1DOT;
+                    end else begin
+                        step_idx <= step_idx + 4'd1;
+                    end
+                end
+
+                S_ANG1DOT: begin
+                    ang1_acc <= ang1_acc + ((mul_p + 68'sd8388608) >>> 24);
+                    if (step_idx == 4'd5) state <= S_ANG1MUL;
+                    else step_idx <= step_idx + 4'd1;
+                end
+
+                S_ANG1MUL: begin
+                    horner_sum_c   = ang_acc + ((mul_p + 68'sd8388608) >>> 24);
+                    ang_ripple_q32 <= horner_sum_c[31:0];
+                    state          <= S_DONE;
                 end
 
                 S_DONE: begin

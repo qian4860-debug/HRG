@@ -1,18 +1,19 @@
 `timescale 1ns/1ps
-// 第75号单芯片全角陀螺统一数字后端顶层 (hrg_five_wa_top.v)。
+// 第75/76号单芯片全角陀螺统一数字后端顶层 (hrg_five_wa_top.v, v2 支持 FPGA 可上板多拍串行核 + 首因 PRL + 直接 2φ 角度纹波补偿)。
 // 完整集成四大可综合数字子系统（全程零浮点、零额外 CORDIC）：
-//   1. hrg_five_digital (TDM=1, ADC16, DAC12, USE_DEF12=1): 分时解调、稳幅/正交闭环、Q12 D-EF12 + 跨帧记忆驱动；
+//   1. 核心核（USE_SERIAL_CORE=1 默认启用第76号 FPGA 收敛多拍串行核 hrg_five_tdm_core；=0 兼容历史 hrg_five_digital）；
 //   2. 零 CORDIC 代数 Stokes 归一化提取器: 直接从 (ix, iy, qx, qy) 通过单共享乘法/开方/除法器生成
 //      (cos a, sin a, cos 2a, sin 2a, cos 2φ, sin 2φ) 与 S3 (Q30)；
-//   3. hrg_obs_split_q24: 2D (4θ,2φ) 偏置 + 零斜坡滞后/箱式 Fisher 盲角互补融合 + 双源新息故障门控；
-//   4. 严格因果 Q40/Q24 偏置积分与校正方位角输出 (第 k 帧仅扣除至第 k-1 帧的偏置积分)。
+//   3. hrg_obs_split_q24 v4: 2D (4θ,2φ) 偏置 + 零斜坡滞后/箱式 Fisher 盲角互补融合 + 直接 2φ 角度纹波 ang_ripple_q32；
+//   4. 严格因果 Q40/Q24 偏置积分与校正方位角输出 (angle_corr = raw - ang_ripple - sum_{0..k-1} bias/1700)。
 module hrg_five_wa_top #(
-    parameter integer TDM          = 1,
-    parameter integer ADC_BITS     = 16,
-    parameter integer DAC_BITS     = 12,
-    parameter integer ADC_LATENCY  = 5,
-    parameter integer DAC_DIVISOR  = 1,
-    parameter integer USE_DEF12    = 1
+    parameter integer TDM             = 1,
+    parameter integer ADC_BITS        = 16,
+    parameter integer DAC_BITS        = 12,
+    parameter integer ADC_LATENCY     = 5,
+    parameter integer DAC_DIVISOR     = 1,
+    parameter integer USE_DEF12       = 1,
+    parameter integer USE_SERIAL_CORE = 1
 ) (
     input  wire                        clk,
     input  wire                        reset_n,
@@ -55,37 +56,78 @@ module hrg_five_wa_top #(
     output wire signed [23:0]          held_df_q16,
     output wire                        obs_ready,
     output wire signed [31:0]          bias_q32,
+    output wire signed [31:0]          ang_ripple_q32,
     // 诊断输出（供整机 xsim 零差核对）
     output reg  signed [25:0]          dbg_ca_q24,
     output reg  signed [25:0]          dbg_sa_q24,
     output reg  signed [25:0]          dbg_cp_q24,
     output reg  signed [25:0]          dbg_sp_q24,
-    output reg  signed [31:0]          dbg_s3_q30
+    output reg  signed [31:0]          dbg_s3_q30,
+    output wire signed [31:0]          dbg_phi_lead_q24
 );
     // round(2^32 / 1700) = 2,526,451 (bias_q32 * INV_1700_Q32 >>> 24 = bias/1700 in Q40 rad)
     localparam signed [31:0] INV_1700_Q32 = 32'sd2526451;
 
-    wire signed [63:0] ix_w, iy_w, qx_w, qy_w;
+    // 复位期配置寄存器：addr=56 为 prl_en (默认 0)，addr=57 为 k_lead_q24 (默认 3591294 = 1369.97/6400 * 2^24)
+    reg               prl_en_r     = 1'b0;
+    reg signed [31:0] k_lead_q24_r = 32'sd3591294;
+    always @(posedge clk) begin
+        if (!reset_n && obs_cfg_we) begin
+            if      (obs_cfg_addr == 6'd56) prl_en_r     <= obs_cfg_wdata[0];
+            else if (obs_cfg_addr == 6'd57) k_lead_q24_r <= obs_cfg_wdata;
+        end
+    end
 
-    // 1. 既定五电极数字核心（默认启用 Q12 D-EF12 + 跨帧末码记忆补偿）
-    hrg_five_digital #(
-        .TDM(TDM), .ADC_BITS(ADC_BITS), .DAC_BITS(DAC_BITS),
-        .ADC_LATENCY(ADC_LATENCY), .DAC_DIVISOR(DAC_DIVISOR), .USE_DEF12(USE_DEF12)
-    ) u_core (
-        .clk(clk), .reset_n(reset_n),
-        .adc_x(adc_x), .adc_y(adc_y), .adc_overrange(adc_overrange),
-        .detect_matrix(detect_matrix), .drive_matrix(drive_matrix),
-        .minimum_energy(minimum_energy), .minimum_linearity(minimum_linearity),
-        .intrinsic_damping(intrinsic_damping), .agc_gain(agc_gain),
-        .quadrature_gain(quadrature_gain), .angle_scale(angle_scale),
-        .seed_ticks(seed_ticks), .seed_command(seed_command),
-        .drive_on(drive_on), .sense_on(sense_on), .sample_valid(sample_valid),
-        .dac_x(dac_x), .dac_y(dac_y), .dac_clip(dac_clip),
-        .published(core_published), .angle_valid(angle_valid),
-        .tracking_lost(tracking_lost), .angle(angle_raw_q24),
-        .ix(ix_w), .iy(iy_w), .qx(qx_w), .qy(qy_w),
-        .def12_config(def12_config)
-    );
+    wire signed [63:0] ix_w, iy_w, qx_w, qy_w;
+    wire signed [31:0] dph2_filt_w;
+
+    // 1. 实例化五电极数字核（默认启用第76号 FPGA 收敛多拍串行核；USE_SERIAL_CORE=0 兼容历史单拍核）
+    generate
+        if (USE_SERIAL_CORE != 0) begin : g_ser
+            hrg_five_tdm_core #(
+                .ADC_BITS(ADC_BITS), .DAC_BITS(DAC_BITS), .ADC_LATENCY(ADC_LATENCY)
+            ) u_core (
+                .clk(clk), .reset_n(reset_n),
+                .adc_x(adc_x), .adc_y(adc_y), .adc_overrange(adc_overrange),
+                .detect_matrix(detect_matrix), .drive_matrix(drive_matrix),
+                .minimum_energy(minimum_energy), .minimum_linearity(minimum_linearity),
+                .intrinsic_damping(intrinsic_damping), .agc_gain(agc_gain),
+                .quadrature_gain(quadrature_gain), .angle_scale(angle_scale),
+                .seed_ticks(seed_ticks), .seed_command(seed_command),
+                .def12_config(def12_config),
+                .prl_en(prl_en_r), .k_lead_q24(k_lead_q24_r),
+                .drive_on(drive_on), .sense_on(sense_on), .sample_valid(sample_valid),
+                .dac_x(dac_x), .dac_y(dac_y), .dac_clip(dac_clip),
+                .published(core_published), .angle_valid(angle_valid),
+                .tracking_lost(tracking_lost), .angle(angle_raw_q24),
+                .ix(ix_w), .iy(iy_w), .qx(qx_w), .qy(qy_w),
+                .dbg_raw_x(), .dbg_raw_y(), .dbg_corr_x(), .dbg_corr_y(),
+                .dbg_z1_x(), .dbg_z1_y(), .dbg_phi_lead_q24(dbg_phi_lead_q24),
+                .dph2_filt_q24(dph2_filt_w)
+            );
+        end else begin : g_leg
+            assign dbg_phi_lead_q24 = 32'sd0;
+            assign dph2_filt_w      = 32'sd0;
+            hrg_five_digital #(
+                .TDM(TDM), .ADC_BITS(ADC_BITS), .DAC_BITS(DAC_BITS),
+                .ADC_LATENCY(ADC_LATENCY), .DAC_DIVISOR(DAC_DIVISOR), .USE_DEF12(USE_DEF12)
+            ) u_core (
+                .clk(clk), .reset_n(reset_n),
+                .adc_x(adc_x), .adc_y(adc_y), .adc_overrange(adc_overrange),
+                .detect_matrix(detect_matrix), .drive_matrix(drive_matrix),
+                .minimum_energy(minimum_energy), .minimum_linearity(minimum_linearity),
+                .intrinsic_damping(intrinsic_damping), .agc_gain(agc_gain),
+                .quadrature_gain(quadrature_gain), .angle_scale(angle_scale),
+                .seed_ticks(seed_ticks), .seed_command(seed_command),
+                .drive_on(drive_on), .sense_on(sense_on), .sample_valid(sample_valid),
+                .dac_x(dac_x), .dac_y(dac_y), .dac_clip(dac_clip),
+                .published(core_published), .angle_valid(angle_valid),
+                .tracking_lost(tracking_lost), .angle(angle_raw_q24),
+                .ix(ix_w), .iy(iy_w), .qx(qx_w), .qy(qy_w),
+                .def12_config(def12_config)
+            );
+        end
+    endgenerate
 
     // 2. 零 CORDIC 代数 Stokes 归一化提取器 FSM
     //    从 Q24 (ix, iy, qx, qy) 纯代数算出 (ca, sa, c2a, s2a, cp, sp, s3_q30)
@@ -127,6 +169,7 @@ module hrg_five_wa_top #(
     reg signed [31:0] ca2_r;
     reg signed [23:0] ref_df_lat;
     reg               ref_v_lat;
+    reg signed [31:0] dph2_filt_lat;
     reg               obs_frame_valid;
     wire              obs_out_valid;
 
@@ -187,7 +230,7 @@ module hrg_five_wa_top #(
     reg [31:0] cur_den_c;
     reg [4:0]  cur_sh_c;
 
-    // 3. 实例化第74/75号可综合观测与互补融合模块
+    // 3. 实例化第74/75/76号可综合观测与互补融合模块 (v4 含直接 2φ 角度纹波输出)
     hrg_obs_split_q24 u_obs (
         .clk(clk), .reset_n(reset_n),
         .cfg_we(obs_cfg_we), .cfg_addr(obs_cfg_addr), .cfg_wdata(obs_cfg_wdata),
@@ -195,8 +238,10 @@ module hrg_five_wa_top #(
         .ca_q24(ca_r), .sa_q24(sa_r), .c2a_q24(c2a_r), .s2a_q24(s2a_r),
         .cp_q24(cp_r), .sp_q24(sp_r), .s3_q30(s3_r),
         .ref_df_q16(ref_df_lat), .ref_valid(ref_v_lat),
+        .dph2_filt_q24(dph2_filt_lat),
         .out_valid(obs_out_valid), .held_df_q16(held_df_q16),
         .ready_out(obs_ready), .bias_q32(bias_q32),
+        .ang_ripple_q32(ang_ripple_q32),
         .iq_valid_dbg(), .ref_use_dbg()
     );
 
@@ -209,6 +254,7 @@ module hrg_five_wa_top #(
             bias_int_q40    <= 64'sd0;
             angle_raw_lat   <= 64'sd0;
             bias_lat        <= 32'sd0;
+            dph2_filt_lat   <= 32'sd0;
             dbg_ca_q24      <= 26'sd0;
             dbg_sa_q24      <= 26'sd0;
             dbg_cp_q24      <= 26'sd0;
@@ -228,9 +274,8 @@ module hrg_five_wa_top #(
                         r_qy          <= qy_w[31:0];
                         ref_df_lat    <= ref_df_q16;
                         ref_v_lat     <= ref_valid;
+                        dph2_filt_lat <= dph2_filt_w;
                         angle_raw_lat <= angle_raw_q24;
-                        // 严格因果：先用上一帧累计的偏置积分扣除当前帧原始方位角
-                        angle_corr_q24 <= angle_raw_q24 - (bias_int_q40 >>> 16);
                         est           <= E_M0;
                     end
                 end
@@ -380,8 +425,12 @@ module hrg_five_wa_top #(
 
                 E_WAIT_OB: begin
                     if (obs_out_valid) begin
-                        bias_lat <= bias_q32;
-                        est      <= E_INT_UPD;
+                        bias_lat       <= bias_q32;
+                        // 严格因果：先扣除至上一帧的偏置积分与当帧瞬时 2φ 角度纹波（拼接须显式 $signed 保证算术右移），再于下一拍累加当帧偏置
+                        angle_corr_q24 <= angle_raw_lat
+                                          - ($signed({{32{ang_ripple_q32[31]}}, ang_ripple_q32}) >>> 8)
+                                          - (bias_int_q40 >>> 16);
+                        est            <= E_INT_UPD;
                     end
                 end
 
