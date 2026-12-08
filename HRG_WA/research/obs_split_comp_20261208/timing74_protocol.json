@@ -1,0 +1,167 @@
+{
+  "experiment": 74,
+  "date": "2026-12-08",
+  "parent_commit": "82d1698",
+  "scope": "MATLAB closed-loop + zero-script native Simulink + synthesizable Q24 Verilog RTL algorithm verification (L1/L2 only; no L3 bench data).",
+  "frame_Hz": 1700,
+  "frames_12s": 20400,
+  "plant_baseline": "72/73 m7_fix (P4 0.25uV static LUT + Q12 D-EF12 + carry glitch + prev-frame bleed tap + 16b 2Vpp ADC + 20uV RMS readout noise + timing56 offset_16).",
+  "calibration": {
+    "description": "Strictly independent static calibration with NO overlap in angles or RNG seeds against replay/counter/holdout/stress panels.",
+    "split_mHz": [44, 50, 56],
+    "angles_deg": [3.75, 11.25, 18.75, 26.25, 33.75, 41.25, 48.75, 56.25, 63.75, 71.25, 78.75, 86.25],
+    "phi0_rad": [0.0, 1.0471975511965976, 2.0943951023931953],
+    "frames": 6800,
+    "fit_start": 3400,
+    "seed": [151002719, 152112803, 153245151],
+    "primary_bias_basis": "B_2D_compact (9 terms: [1, cos a, sin a, cos 2a, sin 2a, cos a cos 2phi, cos a sin 2phi, sin a cos 2phi, sin a sin 2phi])",
+    "comparison_bias_bases": [
+      "B_1D (5 terms: [1, cos a, sin a, cos 2a, sin 2a], identical to #73)",
+      "B_2D_full (13 terms: B_2D_compact + [cos 2a cos 2phi, cos 2a sin 2phi, sin 2a cos 2phi, sin 2a sin 2phi])"
+    ],
+    "s3_basis": "[1, cos a, sin a, cos 2a, sin 2a]",
+    "dphi_basis": "[1, cos a, sin a] fitted to unwrapped 2*phi slope / (4*pi) in mHz"
+  },
+  "pillar1_attribution": {
+    "description": "Orthogonal decomposition of static time-varying residual into 2*phi carrier slip, DAC/memory history, frequency-step transient, and basis order.",
+    "phi0_sweep": {
+      "angles_deg": [19.125, 36.5625, 68.4375, 9.375],
+      "phi0_rad": [0.0, 0.7853981633974483, 1.5707963267948966, 2.356194490192345],
+      "split_mHz": 50,
+      "frames": 20400,
+      "seed": [161001233, 162002347, 163003457]
+    },
+    "long60s_cycle": {
+      "angles_deg": [19.125, 68.4375],
+      "split_mHz": 50,
+      "frames": 102000,
+      "seed": [164004569, 165005677, 166006781],
+      "models": ["ideal_cont_noiseless", "m7_fix_20uV"]
+    },
+    "step_time_shift": {
+      "angles_deg": [19.125, 36.5625],
+      "split_after_mHz": [50, 55],
+      "step_times_s": [5.0, 8.0],
+      "frames": 20400,
+      "seed": [161001233, 162002347, 163003457]
+    },
+    "dac_history_ablation": {
+      "angles_deg": [19.125, 36.5625, 68.4375],
+      "split_mHz": 50,
+      "frames": 20400,
+      "seed": [161001233, 162002347, 163003457],
+      "models": ["ideal_cont_noiseless", "m0_static_rc_20uV", "m7_fix_20uV"]
+    }
+  },
+  "pillar2_main_panels": {
+    "split_before_mHz": 50,
+    "split_after_mHz": [45, 50, 55],
+    "split_step_s": 5.0,
+    "polarities": [1, -1, 0],
+    "motion_segments_s": [0, 2.5, 5.0, 7.5, 10.0, 12.0],
+    "motion_profile_mrad_s": [0.0, 0.01, 0.0, -0.01, 0.0],
+    "panels": [
+      {
+        "name": "replay",
+        "angles_deg": [25.3125, 36.5625, 53.4375, 87.1875],
+        "seeds": [
+          [121173293, 122617339, 123854537],
+          [124639627, 125438599, 126647963],
+          [128118373, 129382793, 130795817]
+        ]
+      },
+      {
+        "name": "blind_counter",
+        "angles_deg": [9.375, 68.4375, 54.375],
+        "seeds": [
+          [130463711, 131228303, 132999761]
+        ]
+      },
+      {
+        "name": "holdout",
+        "angles_deg": [19.125, 79.875],
+        "seeds": [
+          [140583673, 141624067, 142726583],
+          [143835697, 144948959, 145163719]
+        ]
+      }
+    ]
+  },
+  "pillar2_observers": {
+    "iq_window_frames": 408,
+    "iq_min_sens_ratio": 0.10,
+    "iq_taper_high_ratio": 0.20,
+    "split_bounds_mHz": [44.0, 56.0],
+    "guard_recovery_frames": 816,
+    "reference_period_frames": 425,
+    "reference_start_frame": 212,
+    "reference_noise_urad": 30.0,
+    "fisher_fusion": {
+      "description": "Continuous inverse-variance Fisher-information fusion with soft observability taper [k_min, 2*k_min] and dual-source innovation fault gate.",
+      "sigma_s3_prior": "Estimated solely from calibration block residual + frame noise floor (fixed before test evaluation).",
+      "sigma_ref_mHz": 0.027008568,
+      "innovation_gate_mHz": 1.2,
+      "fault_injection_scenarios": [
+        "clean_ref",
+        "drop_sample_k20 (missing sample at frame 8712)",
+        "jump_0p2rad_k20 (+0.2 rad step glitch at frame 8712)"
+      ]
+    },
+    "dphi_ortho_boundary": {
+      "description": "Co-located I/Q carrier phase rate d(2phi)/(4*pi*dt) complementary channel tested at blind angles 9.375 & 54.375 deg under zero common-mode drift vs +50/+500 mHz common-mode thermal frequency drift.",
+      "window_frames": 408,
+      "common_mode_drift_mHz": [0.0, 50.0, 500.0]
+    },
+    "methods_compared": [
+      "new50_1D",
+      "iq_1D",
+      "oracle_1D",
+      "iq_2D",
+      "ref_2D",
+      "hard_switch_2D",
+      "fisher_2D",
+      "oracle_2D"
+    ]
+  },
+  "pillar3_stress_mirror": {
+    "concurrent_step": {
+      "description": "Split step moved to t=3.5 s DURING active +/-0.01 mrad/s motion (never tested in #73).",
+      "angles_deg": [25.3125, 36.5625, 19.125, 9.375],
+      "split_after_mHz": [45, 55],
+      "step_s": 3.5,
+      "motion_segments_s": [0, 1.5, 6.5, 12.0],
+      "motion_profile_mrad_s": [0.0, 0.01, 0.0],
+      "polarities": [1, -1, 0],
+      "frames": 20400,
+      "seed": [171001111, 172002222, 173003333]
+    },
+    "cross_blind_angle": {
+      "description": "Mirror motion crossing the 10.60 deg stiffness blind axis at +/-0.01, +/-0.1, +/-0.5 mrad/s with 50->55 mHz step at t=5 s.",
+      "start_angle_deg": 10.50,
+      "rates_mrad_s": [0.01, 0.1, 0.5],
+      "split_after_mHz": [50, 55],
+      "step_s": 5.0,
+      "polarities": [1, -1, 0],
+      "frames": 20400,
+      "seed": [181001111, 182002222, 183003333]
+    }
+  },
+  "scoring_gates": {
+    "direction_gate": "Frozen #62 480 ms threshold (D, Z unchanged).",
+    "tail_static_false_pct_lt": 1.5,
+    "tail_motion_correct_pct_gt": 88.0,
+    "tail_motion_wrong_eq": 0,
+    "recovery_rule": "Frozen #72/#73 precondition (>=180/200 prior target, last!=new) + first 200 contiguous target frames + 0 subsequent violations + 100% ready.",
+    "mirror_quad_gate": [
+      "odd_gain in [0.9, 1.1]",
+      "abs(even_urad_s) reported",
+      "abs(even_minus_static_urad_s) reported",
+      "both + and - tail correct > 88% with 0 wrong frames"
+    ]
+  },
+  "native_simulink_and_rtl": {
+    "native_model": "hrg_split74_native.slx (zero MATLAB Function/S-Function/FromWorkspace; pure standard blocks for B_2D_compact + Fisher fusion + innovation fault guard)",
+    "rtl_module": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/rtl/hrg_obs_split_q24.v (synthesizable Q24 integer observer/fusion/2D-bias compensator)",
+    "rtl_verification": "Vivado 2025.1 xsim multi-scenario regression (45/50/55 mHz + blind 9.375 deg + ref jump/missing fault) + Artix-7 xc7a100tcsg324-1 synthesis resource/timing report."
+  }
+}
