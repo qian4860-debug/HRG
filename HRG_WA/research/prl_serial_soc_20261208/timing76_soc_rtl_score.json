@@ -1,0 +1,116 @@
+{
+  "top_module": "hrg_five_wa_top.v (v2, USE_SERIAL_CORE=1)",
+  "obs_v4_xsim": {
+    "frames": 81600,
+    "held_err": 0,
+    "ready_err": 0,
+    "bias_err": 0,
+    "arip_err": 0,
+    "dbg_err": 0,
+    "max_cycles": 196,
+    "passed": true
+  },
+  "soc_closed_loop": {
+    "mode0_df0_prl0_parity": {
+      "ticks": 161200,
+      "core_events": 50,
+      "out_events": 50,
+      "drive_ticks_verified": 8000,
+      "drive_axes": [
+        {
+          "axis": 0,
+          "corrected_ticks": 1998,
+          "peak_state": 2605
+        },
+        {
+          "axis": 1,
+          "corrected_ticks": 1422,
+          "peak_state": 3385
+        }
+      ],
+      "legacy_hrg_five_digital_max_bit_diff": 0,
+      "soc_frame_mismatches": 0,
+      "max_abs_phi_lead_q24": 0,
+      "end_phi_lead_urad": 0.0,
+      "passed": true
+    },
+    "mode1_df500_prl1_live": {
+      "ticks": 161200,
+      "core_events": 50,
+      "out_events": 50,
+      "drive_ticks_verified": 8000,
+      "drive_axes": [
+        {
+          "axis": 0,
+          "corrected_ticks": 2044,
+          "peak_state": 2605
+        },
+        {
+          "axis": 1,
+          "corrected_ticks": 1444,
+          "peak_state": 3385
+        }
+      ],
+      "legacy_hrg_five_digital_max_bit_diff": null,
+      "soc_frame_mismatches": 0,
+      "max_abs_phi_lead_q24": 6795,
+      "end_phi_lead_urad": -405.014,
+      "passed": true
+    }
+  },
+  "obs_v4_standalone_synthesis": {
+    "part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "slice_luts": 2896,
+    "lut_as_logic": 2714,
+    "lut_as_memory": 182,
+    "slice_registers": 1774,
+    "block_ram_tile": 2,
+    "dsps": 4,
+    "wns_ns": 166.074
+  },
+  "full_chip_serial_synthesis": {
+    "part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "slice_luts": 22772,
+    "lut_as_logic": 16925,
+    "lut_as_memory": 5847,
+    "slice_registers": 7204,
+    "block_ram_tile": 3,
+    "dsps": 39,
+    "wns_ns": 105.968,
+    "hierarchy": {
+      "hrg_five_wa_top": {
+        "module": "(top)",
+        "total_luts": 22772,
+        "logic_luts": 16925,
+        "lutram": 5814,
+        "ffs": 7204,
+        "ramb36": 2,
+        "ramb18": 2,
+        "dsps": 39
+      },
+      "u_ef": {
+        "module": "hrg_dac_def12_q12",
+        "total_luts": 9571,
+        "logic_luts": 3939,
+        "lutram": 5632,
+        "ffs": 229,
+        "ramb36": 0,
+        "ramb18": 0,
+        "dsps": 8
+      },
+      "u_obs": {
+        "module": "hrg_obs_split_q24",
+        "total_luts": 2948,
+        "logic_luts": 2766,
+        "lutram": 182,
+        "ffs": 1777,
+        "ramb36": 2,
+        "ramb18": 0,
+        "dsps": 4
+      }
+    }
+  },
+  "passed": true
+}
