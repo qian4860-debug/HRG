@@ -1,0 +1,6750 @@
+{
+  "summary": [
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 0,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 20606,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 10,
+      "returns": [
+        7,
+        8,
+        7
+      ],
+      "mirror_pass": 10,
+      "gain_pass": 12
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 24120,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 19529,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 9,
+      "returns": [
+        6,
+        8,
+        7
+      ],
+      "mirror_pass": 11,
+      "gain_pass": 11
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 153000,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 9915,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 9,
+      "returns": [
+        6,
+        6,
+        6
+      ],
+      "mirror_pass": 9,
+      "gain_pass": 9
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 0,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 20754,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 10,
+      "returns": [
+        7,
+        8,
+        7
+      ],
+      "mirror_pass": 10,
+      "gain_pass": 12
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 24120,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 19661,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 9,
+      "returns": [
+        6,
+        8,
+        7
+      ],
+      "mirror_pass": 11,
+      "gain_pass": 11
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "false": 0,
+      "static_frames": 204000,
+      "blocked": 153000,
+      "post_frames": 612000,
+      "reverse": 0,
+      "pending": 9871,
+      "motion_frames": 217600,
+      "tail_reverse": 0,
+      "all7": 9,
+      "returns": [
+        6,
+        6,
+        6
+      ],
+      "mirror_pass": 9,
+      "gain_pass": 9
+    }
+  ],
+  "diagnostic": [
+    {
+      "arm": "prl64",
+      "angle": 9.375,
+      "up_mean_mHz": -25.643431975643814,
+      "down_mean_mHz": -24.174206324682505,
+      "flat_std_mHz": 0.007358725818478177,
+      "peak_abs_lead_urad": 258.18241426146034
+    },
+    {
+      "arm": "prl64",
+      "angle": 36.5625,
+      "up_mean_mHz": 5.597394696773938,
+      "down_mean_mHz": 7.109116349997945,
+      "flat_std_mHz": 0.012630952200290434,
+      "peak_abs_lead_urad": 232.02944986623328
+    },
+    {
+      "arm": "prl64",
+      "angle": 16.875,
+      "up_mean_mHz": -23.59535020753152,
+      "down_mean_mHz": -22.1411879314997,
+      "flat_std_mHz": 0.009411056915522936,
+      "peak_abs_lead_urad": 255.33518387033234
+    },
+    {
+      "arm": "prl64",
+      "angle": 63.125,
+      "up_mean_mHz": 21.19467911869204,
+      "down_mean_mHz": 22.725233900343486,
+      "flat_std_mHz": 0.010899297287443788,
+      "peak_abs_lead_urad": 258.4901471522598
+    },
+    {
+      "arm": "lead2",
+      "angle": 9.375,
+      "up_mean_mHz": -24.91138617201703,
+      "down_mean_mHz": -24.90632246532131,
+      "flat_std_mHz": 0.014618077914052816,
+      "peak_abs_lead_urad": 259.2668460325764
+    },
+    {
+      "arm": "lead2",
+      "angle": 36.5625,
+      "up_mean_mHz": 6.341910076570733,
+      "down_mean_mHz": 6.366305873480255,
+      "flat_std_mHz": 0.017842257619672012,
+      "peak_abs_lead_urad": 233.1305054084195
+    },
+    {
+      "arm": "lead2",
+      "angle": 16.875,
+      "up_mean_mHz": -22.863056633664325,
+      "down_mean_mHz": -22.874572249556294,
+      "flat_std_mHz": 0.015694117613887486,
+      "peak_abs_lead_urad": 256.39985643575073
+    },
+    {
+      "arm": "lead2",
+      "angle": 63.125,
+      "up_mean_mHz": 21.94482445580285,
+      "down_mean_mHz": 21.976477888276463,
+      "flat_std_mHz": 0.016579786205706878,
+      "peak_abs_lead_urad": 259.5912385402296
+    }
+  ],
+  "sha256": {
+    "timing77_a1.bin": "ae3c8a06cd18de06768cec3cb1b9c1e52f11e548a640ab5b7f3f80974f14b9a6",
+    "timing77_a2.bin": "00b0790d7ac71a13373f8354fc38399b51d40a20366d9c312462c5490eca889f"
+  },
+  "pairs": [
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.004865694360477,
+      "even_urad_s": 1.081448383819377
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0045465569498788,
+      "even_urad_s": 2.318384517656617
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9883972088673303,
+      "even_urad_s": -0.010651652690052589
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9943380680524239,
+      "even_urad_s": 0.8119352984869684
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0019734277366474,
+      "even_urad_s": 0.6858995138159032
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9905774930642142,
+      "even_urad_s": -0.9979258102973954
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": false,
+      "gain": 0.9947326629865743,
+      "even_urad_s": -2.0451020360797747
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0015857859331674,
+      "even_urad_s": -1.9490700199181494
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0036780440627713,
+      "even_urad_s": 1.8461758535328254
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": false,
+      "gain": 1.002662570428645,
+      "even_urad_s": 0.29896557953510305
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0052764787162323,
+      "even_urad_s": -1.0546336390575493
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.004597986718232,
+      "even_urad_s": 1.597869270247506
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0045465569498795,
+      "even_urad_s": 2.31838451765662
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9883972088673276,
+      "even_urad_s": -0.010651652690069069
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9943402255437106,
+      "even_urad_s": 0.7773918733418526
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.001973427736655,
+      "even_urad_s": 0.6858995138158565
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9905774930642122,
+      "even_urad_s": -0.9979258102974604
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.99457366910005,
+      "even_urad_s": -1.8824243575406487
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0015857859331578,
+      "even_urad_s": -1.9490700199182274
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0036780440627617,
+      "even_urad_s": 1.8461758535327377
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.00262330088514,
+      "even_urad_s": 0.45643344739354325
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0052764787162418,
+      "even_urad_s": -1.0546336390576463
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0045979867182326,
+      "even_urad_s": 1.5978692702478658
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9943402255437092,
+      "even_urad_s": 0.7773918733418569
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.001970554790605,
+      "even_urad_s": 0.4995012909390943
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9905749299069542,
+      "even_urad_s": -0.8124654278103081
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9945736691000451,
+      "even_urad_s": -1.882424357540646
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0015236035198427,
+      "even_urad_s": -0.7307770806786393
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0036177018973351,
+      "even_urad_s": 0.46129434159911714
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.002623300885141,
+      "even_urad_s": 0.45643344739352587
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.005267174881648,
+      "even_urad_s": 0.029077243531396187
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0045678613925482,
+      "even_urad_s": 0.4212603714532576
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0039317043220741,
+      "even_urad_s": 1.083607719602627
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0011429056086303,
+      "even_urad_s": 2.2729725219423593
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9871101553524054,
+      "even_urad_s": -0.0007949352664043952
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9957658106054889,
+      "even_urad_s": 0.9425290217981971
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.000612421190655,
+      "even_urad_s": 0.9965992454816809
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9936132909240242,
+      "even_urad_s": -1.3541475930358842
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": false,
+      "gain": 0.9927608164485122,
+      "even_urad_s": -2.0365337784451487
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9970958697323338,
+      "even_urad_s": -1.8288460907316846
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0029044475572892,
+      "even_urad_s": 1.7351860860455297
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": false,
+      "gain": 1.002764891365628,
+      "even_urad_s": 0.28936672779837636
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0060341716601104,
+      "even_urad_s": -1.203066324902936
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.002681252946271,
+      "even_urad_s": 1.7497648550141185
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0011429056086314,
+      "even_urad_s": 2.2729725219423575
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9871101553524029,
+      "even_urad_s": -0.0007949352663983236
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9957688814234238,
+      "even_urad_s": 0.9079944954685331
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0006124211906664,
+      "even_urad_s": 0.9965992454816419
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9936132909238831,
+      "even_urad_s": -1.3541475930344817
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9926284756144325,
+      "even_urad_s": -1.874224470335248
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9970958697323417,
+      "even_urad_s": -1.8288460907316586
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0029044475572753,
+      "even_urad_s": 1.7351860860454273
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0027100228970267,
+      "even_urad_s": 0.44665291944754204
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0060341716601107,
+      "even_urad_s": -1.2030663249029145
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0026812529462785,
+      "even_urad_s": 1.7497648550139693
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 1,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 3,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "segment": 5,
+      "valid": false,
+      "passed": false,
+      "gain": null,
+      "even_urad_s": null
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9957688814234487,
+      "even_urad_s": 0.9079944954683543
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0006088296974305,
+      "even_urad_s": 0.8101886363833478
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9936105005803164,
+      "even_urad_s": -1.168693623741379
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 0.9926284756144325,
+      "even_urad_s": -1.874224470335288
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 0.997035521858815,
+      "even_urad_s": -0.6107251843364405
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0028320718753325,
+      "even_urad_s": 0.3503402783442402
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 1,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0027100228970267,
+      "even_urad_s": 0.4466529194474692
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 3,
+      "valid": true,
+      "passed": true,
+      "gain": 1.006031096138075,
+      "even_urad_s": -0.11929520391793652
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "segment": 5,
+      "valid": true,
+      "passed": true,
+      "gain": 1.0026434299645106,
+      "even_urad_s": 0.5730912472123543
+    }
+  ],
+  "records": [
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010116388668996808
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003107120551443623
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002315379806983246
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002060065252733404
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00019508105433089292
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0008254589318053864
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 8040,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.004918118631384898
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0031071205514436304
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023153798069832352
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002060065252733421
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00019508105433086356
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0008254589318053981
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005614029266478912
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.038391790099924994
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.01376781151551761
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.018510056870557286
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.037020954218380885
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.015770750073876783
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.0007435991905805345
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 845,
+      "reverse": 0,
+      "pending": 5445,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011130105327424146,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003352176802033884,
+          "recovery": true,
+          "confirm_s": 0.38176470588235295
+        },
+        {
+          "target": -1,
+          "correct": 1518,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.007727081051842171,
+          "recovery": true,
+          "confirm_s": 0.9005882352941177
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002055536482338375,
+          "recovery": true,
+          "confirm_s": 0.20941176470588235
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009873320435983251,
+          "recovery": true,
+          "confirm_s": 0.40058823529411763
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010566201724058074,
+          "recovery": true,
+          "confirm_s": 0.25882352941176473
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 8040,
+      "false_static": 396,
+      "reverse": 0,
+      "pending": 5445,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.005196243637384669,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003352176802033875,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 1518,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.007727081051842176,
+          "recovery": true,
+          "confirm_s": 0.9005882352941177
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0020555364823383955,
+          "recovery": true,
+          "confirm_s": 0.20941176470588235
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009873320435983208,
+          "recovery": true,
+          "confirm_s": 0.40058823529411763
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010566201724057976,
+          "recovery": true,
+          "confirm_s": 0.25882352941176473
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005614029266478912
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.02830059299790761,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.013536154597238,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.008468647111691058,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.037015228855099155,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.025455599772833216,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.000974716615323608,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 794,
+      "reverse": 0,
+      "pending": 1329,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008967208559785392,
+          "recovery": true,
+          "confirm_s": 0.4335294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0032385139374391443,
+          "recovery": true,
+          "confirm_s": 0.16294117647058823
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.012363850087155405,
+          "recovery": true,
+          "confirm_s": 0.2529411764705882
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0020669355296376447,
+          "recovery": true,
+          "confirm_s": 0.3458823529411765
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009894623741363356,
+          "recovery": true,
+          "confirm_s": 0.46
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0011062198229122838,
+          "recovery": true,
+          "confirm_s": 0.3111764705882353
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 8040,
+      "false_static": 717,
+      "reverse": 0,
+      "pending": 1329,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00020596328737565003
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.01489285343080609,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0032385139374391334,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.012363850087155416,
+          "recovery": true,
+          "confirm_s": 0.2529411764705882
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00206693552963766,
+          "recovery": true,
+          "confirm_s": 0.3458823529411765
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009894623741363346,
+          "recovery": true,
+          "confirm_s": 0.46
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001106219822912269,
+          "recovery": true,
+          "confirm_s": 0.3111764705882353
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005614029266478912
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.048343314018448214,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.013623013588341639,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.028557429904974337,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.037028899121458785,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.0056743806730339425,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.001024403525081023,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009898246171809388
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009067301249505856
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0006813255413100968
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -5.230045976809114e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001032317653102348
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008858765419439837
+        }
+      ],
+      "mae_mHz": 0.04145822110194645,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009552631403175492
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009067301249506122
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0006813255413100883
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -5.2300459768225415e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001032317653102347
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008858765419439217
+        }
+      ],
+      "mae_mHz": 0.041893944902682424,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004774921665081021
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009552631403175176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0006998500800041062
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004949108817996616
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -2.7811957129457395e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008469010421658284
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009121239733183693
+        }
+      ],
+      "mae_mHz": 0.04422308937089924,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 947,
+      "reverse": 0,
+      "pending": 1505,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010755315979011209,
+          "recovery": true,
+          "confirm_s": 0.44176470588235295
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009235058719749294,
+          "recovery": true,
+          "confirm_s": 0.3952941176470588
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009333834763550571,
+          "recovery": true,
+          "confirm_s": 0.4147058823529412
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.80445471135428e-05,
+          "recovery": true,
+          "confirm_s": 0.23
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008907849120344747,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.000762187250278801,
+          "recovery": true,
+          "confirm_s": 0.3176470588235294
+        }
+      ],
+      "mae_mHz": 0.04145146031558945,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 926,
+      "reverse": 0,
+      "pending": 1505,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010720794128778958,
+          "recovery": true,
+          "confirm_s": 0.44176470588235295
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009235058719749257,
+          "recovery": true,
+          "confirm_s": 0.3870588235294118
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009333834763550694,
+          "recovery": true,
+          "confirm_s": 0.4147058823529412
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.8044547113497474e-05,
+          "recovery": true,
+          "confirm_s": 0.23
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008907849120344662,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0007621872502787746,
+          "recovery": true,
+          "confirm_s": 0.3176470588235294
+        }
+      ],
+      "mae_mHz": 0.04188587598736733,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 987,
+      "reverse": 0,
+      "pending": 1453,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004774921665081021
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01072079412877895,
+          "recovery": true,
+          "confirm_s": 0.4235294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0007166897914463089,
+          "recovery": true,
+          "confirm_s": 0.3870588235294118
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009520204256966957,
+          "recovery": true,
+          "confirm_s": 0.40647058823529414
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 7.255826570085116e-05,
+          "recovery": true,
+          "confirm_s": 0.23823529411764705
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009093283871259234,
+          "recovery": true,
+          "confirm_s": 0.38941176470588235
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0007884421202227265,
+          "recovery": true,
+          "confirm_s": 0.32176470588235295
+        }
+      ],
+      "mae_mHz": 0.04421488760790579,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1027,
+      "reverse": 0,
+      "pending": 1490,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009131445382037272,
+          "recovery": true,
+          "confirm_s": 0.41
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0007662858810114234,
+          "recovery": true,
+          "confirm_s": 0.2988235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010705633791182377,
+          "recovery": true,
+          "confirm_s": 0.3835294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001226467621971059,
+          "recovery": true,
+          "confirm_s": 0.3688235294117647
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010903700740939538,
+          "recovery": true,
+          "confirm_s": 0.43941176470588234
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009143710303183069,
+          "recovery": true,
+          "confirm_s": 0.29058823529411765
+        }
+      ],
+      "mae_mHz": 0.04150413543747555,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1031,
+      "reverse": 0,
+      "pending": 1490,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002787546833155292
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009166010382095253,
+          "recovery": true,
+          "confirm_s": 0.41
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0007662858810114012,
+          "recovery": true,
+          "confirm_s": 0.3029411764705882
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010705633791182407,
+          "recovery": true,
+          "confirm_s": 0.3835294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00012264676219717543,
+          "recovery": true,
+          "confirm_s": 0.3688235294117647
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010903700740939583,
+          "recovery": true,
+          "confirm_s": 0.43941176470588234
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009143710303141683,
+          "recovery": true,
+          "confirm_s": 0.29058823529411765
+        }
+      ],
+      "mae_mHz": 0.04193947613139615,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1020,
+      "reverse": 0,
+      "pending": 1527,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004774921665081021
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009166010382095236,
+          "recovery": true,
+          "confirm_s": 0.4211764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0005593096203002732,
+          "recovery": true,
+          "confirm_s": 0.3029411764705882
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010519206838845146,
+          "recovery": true,
+          "confirm_s": 0.38941176470588235
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00014718112720975407,
+          "recovery": true,
+          "confirm_s": 0.36764705882352944
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.01071821472687985,
+          "recovery": true,
+          "confirm_s": 0.45235294117647057
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009406097914867288,
+          "recovery": true,
+          "confirm_s": 0.28823529411764703
+        }
+      ],
+      "mae_mHz": 0.04427077949468991,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0020591108279869887
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0014604237390573411
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0019568914052747245
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016868142888336777
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0019233967196857795
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012180410912119442
+        }
+      ],
+      "mae_mHz": 0.04361552979892373,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001896423646690216
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0014604237390558176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0019568914052747292
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001686814288833642
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0019233967196857413
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012180410912118118
+        }
+      ],
+      "mae_mHz": 0.043412829295201336,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00031620751891211693
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0018964236466917019
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -9.218954495810763e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0007382945054731494
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00144908650551824
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0005381545629975523
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011333028362570674
+        }
+      ],
+      "mae_mHz": 0.04402397314240143,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 940,
+      "reverse": 0,
+      "pending": 1902,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": 1,
+          "correct": 922,
+          "bad": 0,
+          "blocked": 0,
+          "passed": false,
+          "mean480": 0.007902224593785968,
+          "recovery": true,
+          "confirm_s": 0.3629411764705882
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013481530097863548,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011964927879249822,
+          "recovery": true,
+          "confirm_s": 0.38
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001705012813367581,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011882956294160538,
+          "recovery": true,
+          "confirm_s": 0.2752941176470588
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012922528581454866,
+          "recovery": true,
+          "confirm_s": 0.3864705882352941
+        }
+      ],
+      "mae_mHz": 0.04357867957662815,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1113,
+      "reverse": 0,
+      "pending": 1192,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": 1,
+          "correct": 1632,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008063312333459851,
+          "recovery": true,
+          "confirm_s": 0.3629411764705882
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013481530097905052,
+          "recovery": true,
+          "confirm_s": 0.23823529411764705
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011964927879249807,
+          "recovery": true,
+          "confirm_s": 0.38
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017050128133673781,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011882956294160356,
+          "recovery": true,
+          "confirm_s": 0.2752941176470588
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012922528581454963,
+          "recovery": true,
+          "confirm_s": 0.3864705882352941
+        }
+      ],
+      "mae_mHz": 0.04337398380988648,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 912,
+      "reverse": 0,
+      "pending": 1401,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00031620751891211693
+        },
+        {
+          "target": 1,
+          "correct": 1632,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008063312333459806,
+          "recovery": true,
+          "confirm_s": 0.4076470588235294
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 2.012972031275827e-05,
+          "recovery": true,
+          "confirm_s": 0.23823529411764705
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010746013115877067,
+          "recovery": true,
+          "confirm_s": 0.4194117647058824
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0014665071621431814,
+          "recovery": true,
+          "confirm_s": 0.3652941176470588
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010497471360572467,
+          "recovery": true,
+          "confirm_s": 0.3335294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012067376266205587,
+          "recovery": true,
+          "confirm_s": 0.28941176470588237
+        }
+      ],
+      "mae_mHz": 0.043973821897773345,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 875,
+      "reverse": 0,
+      "pending": 4110,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011992428665945517,
+          "recovery": true,
+          "confirm_s": 0.45176470588235296
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013116664468060006,
+          "recovery": true,
+          "confirm_s": 0.4123529411764706
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008066787839413524,
+          "recovery": true,
+          "confirm_s": 0.4423529411764706
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017034849697883747,
+          "recovery": true,
+          "confirm_s": 0.2252941176470588
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008190604587094887,
+          "recovery": true,
+          "confirm_s": 1.6135294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013020111913427332,
+          "recovery": true,
+          "confirm_s": 0.23823529411764705
+        }
+      ],
+      "mae_mHz": 0.04361479375475003,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 785,
+      "reverse": 0,
+      "pending": 4108,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0018005866977159586
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011828161048541149,
+          "recovery": true,
+          "confirm_s": 0.45176470588235296
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013116664468080816,
+          "recovery": true,
+          "confirm_s": 0.3623529411764706
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008066787839413352,
+          "recovery": true,
+          "confirm_s": 0.4423529411764706
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017034849697883441,
+          "recovery": true,
+          "confirm_s": 0.2252941176470588
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00819060458709488,
+          "recovery": true,
+          "confirm_s": 1.6135294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013020111913428021,
+          "recovery": true,
+          "confirm_s": 0.23823529411764705
+        }
+      ],
+      "mae_mHz": 0.04344791457229641,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1003,
+      "reverse": 0,
+      "pending": 2514,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00031620751891211693
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011828161048541098,
+          "recovery": true,
+          "confirm_s": 0.4211764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 5.733104726181684e-05,
+          "recovery": true,
+          "confirm_s": 0.3623529411764706
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009284458954519789,
+          "recovery": true,
+          "confirm_s": 0.41705882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0014665031401302428,
+          "recovery": true,
+          "confirm_s": 0.2735294117647059
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009574882677374233,
+          "recovery": true,
+          "confirm_s": 1.4876470588235293
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012163229421211662,
+          "recovery": true,
+          "confirm_s": 0.31176470588235294
+        }
+      ],
+      "mae_mHz": 0.0441606614987385,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002482744795205512
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012100821421699734
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009651909429109623
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.000447003131070721
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001556647641025138
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00011117207214096552
+        }
+      ],
+      "mae_mHz": 0.039697840347996616,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00040527712310896037
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012100821421699454
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.000965190942910876
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004470031310707346
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0015566476410251494
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00011117207214082691
+        }
+      ],
+      "mae_mHz": 0.040169647191753984,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010659884842390787
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00040527712310896676
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 1.7340555486455414e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001185250863484009
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00023630705107163488
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00038047514801411715
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00018650469304184967
+        }
+      ],
+      "mae_mHz": 0.044238954856387847,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 929,
+      "reverse": 0,
+      "pending": 1251,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010325591283821553,
+          "recovery": true,
+          "confirm_s": 0.36176470588235293
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012369584677834468,
+          "recovery": true,
+          "confirm_s": 0.27176470588235296
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011107398426219871,
+          "recovery": true,
+          "confirm_s": 0.4082352941176471
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0005720441598720591,
+          "recovery": true,
+          "confirm_s": 0.3305882352941176
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011643849137429824,
+          "recovery": true,
+          "confirm_s": 0.34941176470588237
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 3.5737854348781066e-05,
+          "recovery": true,
+          "confirm_s": 0.29823529411764704
+        }
+      ],
+      "mae_mHz": 0.03967622198060462,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 1004,
+      "reverse": 0,
+      "pending": 1251,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010482666456244943,
+          "recovery": true,
+          "confirm_s": 0.36176470588235293
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012369584677834286,
+          "recovery": true,
+          "confirm_s": 0.32
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011107398426220065,
+          "recovery": true,
+          "confirm_s": 0.4082352941176471
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0005720441598719166,
+          "recovery": true,
+          "confirm_s": 0.3305882352941176
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011643849137430192,
+          "recovery": true,
+          "confirm_s": 0.34941176470588237
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 3.573785434858557e-05,
+          "recovery": true,
+          "confirm_s": 0.29823529411764704
+        }
+      ],
+      "mae_mHz": 0.04014985740011903,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 883,
+      "reverse": 0,
+      "pending": 1404,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010659884842390787
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010482666456244936,
+          "recovery": true,
+          "confirm_s": 0.38
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -9.575296229128074e-06,
+          "recovery": true,
+          "confirm_s": 0.32
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010023594505285085,
+          "recovery": true,
+          "confirm_s": 0.43058823529411766
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0003619755653456671,
+          "recovery": true,
+          "confirm_s": 0.2917647058823529
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01046693898537874,
+          "recovery": true,
+          "confirm_s": 0.36823529411764705
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00011133206935440251,
+          "recovery": true,
+          "confirm_s": 0.2647058823529412
+        }
+      ],
+      "mae_mHz": 0.04419317725123135,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "prl64",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 778,
+      "reverse": 0,
+      "pending": 3574,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": -1,
+          "correct": 1367,
+          "bad": 0,
+          "blocked": 0,
+          "passed": false,
+          "mean480": -0.009727660124751347,
+          "recovery": true,
+          "confirm_s": 0.5176470588235295
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012496681751910281,
+          "recovery": true,
+          "confirm_s": 0.3164705882352941
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008998131148104773,
+          "recovery": true,
+          "confirm_s": 0.7258823529411764
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00044913834666564223,
+          "recovery": true,
+          "confirm_s": 0.2088235294117647
+        },
+        {
+          "target": -1,
+          "correct": 1636,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008448110596934812,
+          "recovery": true,
+          "confirm_s": 0.48411764705882354
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.2828393258403635e-05,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": 0.0397028317844137,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 702,
+      "reverse": 0,
+      "pending": 3209,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0023285002753040936
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009569799561457856,
+          "recovery": true,
+          "confirm_s": 0.5176470588235295
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012496681751910277,
+          "recovery": true,
+          "confirm_s": 0.2817647058823529
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008998131148104773,
+          "recovery": true,
+          "confirm_s": 0.7258823529411764
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00044913834666564223,
+          "recovery": true,
+          "confirm_s": 0.2088235294117647
+        },
+        {
+          "target": -1,
+          "correct": 1636,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00844811059693446,
+          "recovery": true,
+          "confirm_s": 0.48411764705882354
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.282839325825901e-05,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": 0.040149868931589006,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "prl64",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 5.421010862427522e-20,
+      "blocked": 0,
+      "false_static": 900,
+      "reverse": 0,
+      "pending": 1616,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010659884842390787
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009569799561457884,
+          "recovery": true,
+          "confirm_s": 0.44529411764705884
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -2.2156457386153796e-05,
+          "recovery": true,
+          "confirm_s": 0.2817647058823529
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010081748992347877,
+          "recovery": true,
+          "confirm_s": 0.39941176470588236
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002400743976732136,
+          "recovery": true,
+          "confirm_s": 0.27
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009624418242472225,
+          "recovery": true,
+          "confirm_s": 0.4623529411764706
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001177919953716755,
+          "recovery": true,
+          "confirm_s": 0.35411764705882354
+        }
+      ],
+      "mae_mHz": 0.044195601136296045,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010367022872972192
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003112177177418835
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0022675673113580416
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0020903553408593892
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00023296446404513313
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0007997972911612261
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 8040,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.004893068898086142
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003112177177418808
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0022675673113580243
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002090355340859395
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00023296446404512874
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0007997972911612366
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": 0,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005591493388631623
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.03836681734729409
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.013762763827203444
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.018462215431265288
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.03705114621654026
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.015808603621495068
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.0007179376067486498
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 858,
+      "reverse": 0,
+      "pending": 5330,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011122924762823368,
+          "recovery": true,
+          "confirm_s": 0.38823529411764707
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003275199981921483,
+          "recovery": true,
+          "confirm_s": 0.38176470588235295
+        },
+        {
+          "target": -1,
+          "correct": 1502,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.007738456534143943,
+          "recovery": true,
+          "confirm_s": 0.8917647058823529
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0020632553865853193,
+          "recovery": true,
+          "confirm_s": 0.21941176470588236
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00987030661825765,
+          "recovery": true,
+          "confirm_s": 0.38058823529411767
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010319350902723184,
+          "recovery": true,
+          "confirm_s": 0.25823529411764706
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 8040,
+      "false_static": 409,
+      "reverse": 0,
+      "pending": 5330,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.005189046472558324,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0032751999819214776,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 1502,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.007738456534143955,
+          "recovery": true,
+          "confirm_s": 0.8917647058823529
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.002063255386585307,
+          "recovery": true,
+          "confirm_s": 0.21941176470588236
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00987030661825763,
+          "recovery": true,
+          "confirm_s": 0.38058823529411767
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010319350902723524,
+          "recovery": true,
+          "confirm_s": 0.25823529411764706
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005591493388631623
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.028307883387852065,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.013613146926745347,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.008457241956400978,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.03702284189820667,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.025452561597255473,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.0009500316020047636,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 0,
+      "false_static": 799,
+      "reverse": 0,
+      "pending": 1332,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008955709323618114,
+          "recovery": true,
+          "confirm_s": 0.4335294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.003234635747497802,
+          "recovery": true,
+          "confirm_s": 0.17
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.012284401578028662,
+          "recovery": true,
+          "confirm_s": 0.2605882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0021276857691946015,
+          "recovery": true,
+          "confirm_s": 0.34823529411764703
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00987189648879046,
+          "recovery": true,
+          "confirm_s": 0.4505882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010835938196825632,
+          "recovery": true,
+          "confirm_s": 0.31176470588235294
+        }
+      ],
+      "mae_mHz": 0.1179232217581847,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 8040,
+      "false_static": 720,
+      "reverse": 0,
+      "pending": 1332,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00022850025835547243
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.014881365759932057,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0032346357474977946,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01228440157802867,
+          "recovery": true,
+          "confirm_s": 0.2605882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0021276857691946297,
+          "recovery": true,
+          "confirm_s": 0.34823529411764703
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009871896488790426,
+          "recovery": true,
+          "confirm_s": 0.4505882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001083593819682569,
+          "recovery": true,
+          "confirm_s": 0.31176470588235294
+        }
+      ],
+      "mae_mHz": 0.11682120997635555,
+      "ready_sha256": "79dd7b49cf7dcc3c9d2384f65f686bda149e11f7df200f97900007dc1c355feb"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 9.375,
+      "polarity": -1,
+      "lead_err": 1.8973538018496328e-19,
+      "blocked": 51000,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.005591493388631623
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.04833188980170813,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": -0.013626899916562461,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.028477945059200396,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.037089516825590044,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 0,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.005697057033733218,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 1700,
+          "passed": false,
+          "mean480": 0.0010017777119813985,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": null,
+      "ready_sha256": "f3fc3bc82821608af76ef867be2c850b78938ae46273d9f0ab8e7cd70b84ef97"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010850801617820615
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012286876014610724
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010181430011273127
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00016397603762406335
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013746545744646333
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008869252842749694
+        }
+      ],
+      "mae_mHz": 0.04145098526893158,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010505127034482861
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012286876014610797
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010181430011273443
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0001639760376239631
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013746545744645722
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008869252842750071
+        }
+      ],
+      "mae_mHz": 0.041886243882369584,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": 0,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001380349481481964
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010505127034483059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010217968181949286
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0008317232755212055
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00013948570131813956
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001189231701103594
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009131795372880933
+        }
+      ],
+      "mae_mHz": 0.044215995410624584,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 770,
+      "reverse": 0,
+      "pending": 1542,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010900187127853084,
+          "recovery": true,
+          "confirm_s": 0.4476470588235294
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001225473895558354,
+          "recovery": true,
+          "confirm_s": 0.3988235294117647
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00900952496642487,
+          "recovery": true,
+          "confirm_s": 0.41705882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -9.786189785384898e-05,
+          "recovery": true,
+          "confirm_s": 0.1723529411764706
+        },
+        {
+          "target": 1,
+          "correct": 1699,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008581985316204358,
+          "recovery": true,
+          "confirm_s": 0.39705882352941174
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0007801282799969439,
+          "recovery": true,
+          "confirm_s": 0.2958823529411765
+        }
+      ],
+      "mae_mHz": 0.04146267279368309,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 764,
+      "reverse": 0,
+      "pending": 1542,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010865683309702771,
+          "recovery": true,
+          "confirm_s": 0.4476470588235294
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012254738955583217,
+          "recovery": true,
+          "confirm_s": 0.39588235294117646
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009009524966425023,
+          "recovery": true,
+          "confirm_s": 0.41705882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -9.786189785394766e-05,
+          "recovery": true,
+          "confirm_s": 0.1723529411764706
+        },
+        {
+          "target": 1,
+          "correct": 1699,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00858198531620435,
+          "recovery": true,
+          "confirm_s": 0.39705882352941174
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.000780128279996995,
+          "recovery": true,
+          "confirm_s": 0.2958823529411765
+        }
+      ],
+      "mae_mHz": 0.04189852175192546,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": 1,
+      "lead_err": 1.3552527156068805e-19,
+      "blocked": 0,
+      "false_static": 894,
+      "reverse": 0,
+      "pending": 1527,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001380349481481964
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01086568330970284,
+          "recovery": true,
+          "confirm_s": 0.4423529411764706
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0010186798113791579,
+          "recovery": true,
+          "confirm_s": 0.39588235294117646
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009195899660590959,
+          "recovery": true,
+          "confirm_s": 0.41705882352941176
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -7.334471686143663e-05,
+          "recovery": true,
+          "confirm_s": 0.1864705882352941
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008767411382061786,
+          "recovery": true,
+          "confirm_s": 0.39588235294117646
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0008063762694002277,
+          "recovery": true,
+          "confirm_s": 0.31470588235294117
+        }
+      ],
+      "mae_mHz": 0.044228408640356966,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 1028,
+      "reverse": 0,
+      "pending": 1457,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00901512908425669,
+          "recovery": true,
+          "confirm_s": 0.40176470588235297
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001127881838624393,
+          "recovery": true,
+          "confirm_s": 0.29411764705882354
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011002723457388232,
+          "recovery": true,
+          "confirm_s": 0.38058823529411767
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -1.120233441299536e-05,
+          "recovery": true,
+          "confirm_s": 0.3729411764705882
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011290280502276127,
+          "recovery": true,
+          "confirm_s": 0.42823529411764705
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009427259086373391,
+          "recovery": true,
+          "confirm_s": 0.29470588235294115
+        }
+      ],
+      "mae_mHz": 0.04150974721716491,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 1041,
+      "reverse": 0,
+      "pending": 1457,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -6.071954395720651e-05
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009049694318765705,
+          "recovery": true,
+          "confirm_s": 0.40176470588235297
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.001127881838624407,
+          "recovery": true,
+          "confirm_s": 0.2988235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011002723457388307,
+          "recovery": true,
+          "confirm_s": 0.38058823529411767
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -1.1202334413052733e-05,
+          "recovery": true,
+          "confirm_s": 0.3729411764705882
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011290280502273313,
+          "recovery": true,
+          "confirm_s": 0.42823529411764705
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009427259086373439,
+          "recovery": true,
+          "confirm_s": 0.29470588235294115
+        }
+      ],
+      "mae_mHz": 0.04194511712158533,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 36.5625,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 1031,
+      "reverse": 0,
+      "pending": 1472,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001380349481481964
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009049694318766132,
+          "recovery": true,
+          "confirm_s": 0.40294117647058825
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0009209138235088452,
+          "recovery": true,
+          "confirm_s": 0.2988235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010816276933357655,
+          "recovery": true,
+          "confirm_s": 0.3811764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 1.3328282823227484e-05,
+          "recovery": true,
+          "confirm_s": 0.37176470588235294
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011104798629544544,
+          "recovery": true,
+          "confirm_s": 0.43470588235294116
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0009689507410783725,
+          "recovery": true,
+          "confirm_s": 0.29058823529411765
+        }
+      ],
+      "mae_mHz": 0.044276174521030866,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0020111632664313933
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012925388325833844
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0017900610396200535
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016782953744704674
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017759946996502868
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011910483105595283
+        }
+      ],
+      "mae_mHz": 0.043613302596511555,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0018487937041833605
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012925388325854283
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0017900610396199084
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016782953744704924
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017759946996502864
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011910483105599542
+        }
+      ],
+      "mae_mHz": 0.043423800391218854,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001533971951437995
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0018487937041833595
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 7.600222745541832e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.000571180462336462
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0014407651631514389
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0003913636780698434
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011063344124489071
+        }
+      ],
+      "mae_mHz": 0.04404910078895168,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 981,
+      "reverse": 0,
+      "pending": 1874,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": 1,
+          "correct": 994,
+          "bad": 0,
+          "blocked": 0,
+          "passed": false,
+          "mean480": 0.007891074386039974,
+          "recovery": true,
+          "confirm_s": 0.37058823529411766
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011966200079765248,
+          "recovery": false,
+          "confirm_s": null
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011799804788055023,
+          "recovery": true,
+          "confirm_s": 0.3935294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016309588035892466,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011764230561618422,
+          "recovery": true,
+          "confirm_s": 0.2911764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013225280253441841,
+          "recovery": true,
+          "confirm_s": 0.3776470588235294
+        }
+      ],
+      "mae_mHz": 0.04359004651065954,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 1174,
+      "reverse": 0,
+      "pending": 1176,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": 1,
+          "correct": 1692,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008052060285809078,
+          "recovery": true,
+          "confirm_s": 0.37058823529411766
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011966200079717346,
+          "recovery": true,
+          "confirm_s": 0.27705882352941175
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011799804788055075,
+          "recovery": true,
+          "confirm_s": 0.3935294117647059
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016309588035892397,
+          "recovery": true,
+          "confirm_s": 0.39
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01176423056161818,
+          "recovery": true,
+          "confirm_s": 0.2911764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001322528025343972,
+          "recovery": true,
+          "confirm_s": 0.3776470588235294
+        }
+      ],
+      "mae_mHz": 0.043390163884890136,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": 1,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 973,
+      "reverse": 0,
+      "pending": 1363,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001533971951437995
+        },
+        {
+          "target": 1,
+          "correct": 1692,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008052060285809036,
+          "recovery": true,
+          "confirm_s": 0.4176470588235294
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00017155359094994622,
+          "recovery": true,
+          "confirm_s": 0.27705882352941175
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010581080402924593,
+          "recovery": true,
+          "confirm_s": 0.4194117647058824
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0013922941633177494,
+          "recovery": true,
+          "confirm_s": 0.36058823529411765
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010378660997097564,
+          "recovery": true,
+          "confirm_s": 0.3341176470588235
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012375178498190591,
+          "recovery": true,
+          "confirm_s": 0.28941176470588237
+        }
+      ],
+      "mae_mHz": 0.0440482554611319,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 2.168404344971009e-19,
+      "blocked": 0,
+      "false_static": 895,
+      "reverse": 0,
+      "pending": 3821,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011964141942930271,
+          "recovery": true,
+          "confirm_s": 0.45
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012223073621616194,
+          "recovery": true,
+          "confirm_s": 0.4088235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008142112606591654,
+          "recovery": true,
+          "confirm_s": 0.43941176470588234
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016106657903430216,
+          "recovery": true,
+          "confirm_s": 0.23
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008293858389527363,
+          "recovery": true,
+          "confirm_s": 1.681764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013253470550389575,
+          "recovery": true,
+          "confirm_s": 0.24058823529411766
+        }
+      ],
+      "mae_mHz": 0.043616906228938324,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 2.168404344971009e-19,
+      "blocked": 0,
+      "false_static": 798,
+      "reverse": 0,
+      "pending": 3821,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016376584017104652
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011800509226479574,
+          "recovery": true,
+          "confirm_s": 0.45
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012223073621658114,
+          "recovery": true,
+          "confirm_s": 0.3611764705882353
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008142112606591758,
+          "recovery": true,
+          "confirm_s": 0.43941176470588234
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0016106657903429229,
+          "recovery": true,
+          "confirm_s": 0.23
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008293858389527325,
+          "recovery": true,
+          "confirm_s": 1.681764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013253470550388868,
+          "recovery": true,
+          "confirm_s": 0.24058823529411766
+        }
+      ],
+      "mae_mHz": 0.0434597575762181,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 16.875,
+      "polarity": -1,
+      "lead_err": 2.168404344971009e-19,
+      "blocked": 0,
+      "false_static": 1008,
+      "reverse": 0,
+      "pending": 2452,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0001533971951437995
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011800509226479612,
+          "recovery": true,
+          "confirm_s": 0.4152941176470588
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00014670626807615297,
+          "recovery": true,
+          "confirm_s": 0.3611764705882353
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009359630034251712,
+          "recovery": true,
+          "confirm_s": 0.4164705882352941
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0013729401951894983,
+          "recovery": true,
+          "confirm_s": 0.28352941176470586
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009677980440409083,
+          "recovery": true,
+          "confirm_s": 1.473529411764706
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0012399740207603125,
+          "recovery": true,
+          "confirm_s": 0.3135294117647059
+        }
+      ],
+      "mae_mHz": 0.044163235335287654,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002888988183298609
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013975481099174705
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011561665785583403
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004904271916925789
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017439632311653367
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 6.356851493971935e-05
+        }
+      ],
+      "mae_mHz": 0.03969097291245074,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004460911276206849
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0013975481099175516
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0011561665785581364
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004904271916925349
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0017439632311653489
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 6.356851493971817e-05
+        }
+      ],
+      "mae_mHz": 0.04016731155723806,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": 0,
+      "lead_err": 1.6263032587282567e-19,
+      "blocked": 0,
+      "false_static": 0,
+      "reverse": 0,
+      "pending": 0,
+      "motion_frames": 0,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012768176548032552
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00044609112762061966
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00016990665979829065
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -7.257857871040045e-05
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002798067142292518
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0005677250071645314
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00013916392935260774
+        }
+      ],
+      "mae_mHz": 0.04422230628010841,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 925,
+      "reverse": 0,
+      "pending": 1248,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010317015641454656,
+          "recovery": true,
+          "confirm_s": 0.36176470588235293
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0014134807945289098,
+          "recovery": true,
+          "confirm_s": 0.2641176470588235
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011263408041504042,
+          "recovery": true,
+          "confirm_s": 0.41411764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0006437434787995884,
+          "recovery": true,
+          "confirm_s": 0.3488235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011776577384476829,
+          "recovery": true,
+          "confirm_s": 0.3488235294117647
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -4.000493174812679e-05,
+          "recovery": true,
+          "confirm_s": 0.30470588235294116
+        }
+      ],
+      "mae_mHz": 0.0396667785555456,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 1045,
+      "reverse": 0,
+      "pending": 1248,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010473753148417808,
+          "recovery": true,
+          "confirm_s": 0.36176470588235293
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.001413480794528898,
+          "recovery": true,
+          "confirm_s": 0.3205882352941177
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.011263408041504022,
+          "recovery": true,
+          "confirm_s": 0.41411764705882353
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0006437434788036236,
+          "recovery": true,
+          "confirm_s": 0.3488235294117647
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.011776577384476756,
+          "recovery": true,
+          "confirm_s": 0.3488235294117647
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -4.000493174824694e-05,
+          "recovery": true,
+          "confirm_s": 0.30470588235294116
+        }
+      ],
+      "mae_mHz": 0.04014422545793081,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": 1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 913,
+      "reverse": 0,
+      "pending": 1404,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012768176548032552
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.010473753148417737,
+          "recovery": true,
+          "confirm_s": 0.38
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00018599721302402773,
+          "recovery": true,
+          "confirm_s": 0.3205882352941177
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.010179606165298685,
+          "recovery": true,
+          "confirm_s": 0.43058823529411766
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00043384216136805947,
+          "recovery": true,
+          "confirm_s": 0.3029411764705882
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.01059952554685746,
+          "recovery": true,
+          "confirm_s": 0.36823529411764705
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 3.553225886795237e-05,
+          "recovery": true,
+          "confirm_s": 0.26705882352941174
+        }
+      ],
+      "mae_mHz": 0.04418167461557627,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    },
+    {
+      "arm": "lead2",
+      "reference": "normal",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 778,
+      "reverse": 0,
+      "pending": 4150,
+      "motion_frames": 27200,
+      "used_ref": 51000,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": -1,
+          "correct": 1380,
+          "bad": 0,
+          "blocked": 0,
+          "passed": false,
+          "mean480": -0.009738282185857903,
+          "recovery": true,
+          "confirm_s": 0.5364705882352941
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.0014119081653016525,
+          "recovery": true,
+          "confirm_s": 0.3347058823529412
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00885727539169817,
+          "recovery": true,
+          "confirm_s": 0.7270588235294118
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004621276770879307,
+          "recovery": true,
+          "confirm_s": 0.2076470588235294
+        },
+        {
+          "target": -1,
+          "correct": 1588,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008277047674448592,
+          "recovery": true,
+          "confirm_s": 0.48705882352941177
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.092288107228497e-05,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": 0.03967691986053418,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "gap",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 707,
+      "reverse": 0,
+      "pending": 3755,
+      "motion_frames": 27200,
+      "used_ref": 43775,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0025393472445654867
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009580447309522724,
+          "recovery": true,
+          "confirm_s": 0.5364705882352941
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00141190816530155,
+          "recovery": true,
+          "confirm_s": 0.29411764705882354
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.008857275391698193,
+          "recovery": true,
+          "confirm_s": 0.7270588235294118
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0004621276770877586,
+          "recovery": true,
+          "confirm_s": 0.2076470588235294
+        },
+        {
+          "target": -1,
+          "correct": 1588,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.008277047674448817,
+          "recovery": true,
+          "confirm_s": 0.48705882352941177
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 4.09228810726662e-05,
+          "recovery": false,
+          "confirm_s": null
+        }
+      ],
+      "mae_mHz": 0.04012281291701073,
+      "ready_sha256": "b012181e3b9e95e00dbceb66af8ba54128bba01165cc3ed3945c5298a080bc9b"
+    },
+    {
+      "arm": "lead2",
+      "reference": "none",
+      "angle": 63.125,
+      "polarity": -1,
+      "lead_err": 1.0842021724855044e-19,
+      "blocked": 0,
+      "false_static": 918,
+      "reverse": 0,
+      "pending": 1653,
+      "motion_frames": 27200,
+      "used_ref": 0,
+      "segments": [
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0012768176548032552
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009580447309522799,
+          "recovery": true,
+          "confirm_s": 0.45176470588235296
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.00018436364086426516,
+          "recovery": true,
+          "confirm_s": 0.29411764705882354
+        },
+        {
+          "target": 1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.009941015757462812,
+          "recovery": true,
+          "confirm_s": 0.3988235294117647
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.0002528977846891726,
+          "recovery": true,
+          "confirm_s": 0.25588235294117645
+        },
+        {
+          "target": -1,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": -0.009453343052432752,
+          "recovery": true,
+          "confirm_s": 0.4682352941176471
+        },
+        {
+          "target": 0,
+          "correct": 1700,
+          "bad": 0,
+          "blocked": 0,
+          "passed": true,
+          "mean480": 0.00011613933131632386,
+          "recovery": true,
+          "confirm_s": 0.35058823529411764
+        }
+      ],
+      "mae_mHz": 0.04414355189240864,
+      "ready_sha256": "35f2b821690860a339671baa9d0d098aee371afa8501a6c239c0a71f1833f8a9"
+    }
+  ]
+}

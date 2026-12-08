@@ -1,0 +1,159 @@
+{
+  "device": "xc7a100tcsg324-1",
+  "scope": "OOC, clk only, no board IO or fixed clock buffer, vectorless power",
+  "version": "Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025",
+  "period_ns": 183.824,
+  "synthesis": {
+    "lut": 22772.0,
+    "ff": 7204.0,
+    "lut_mem": 5847.0,
+    "bram": 3.0,
+    "dsp": 39.0,
+    "setup_ns": 105.968,
+    "tns_ns": 0.0,
+    "setup_fails": 0.0,
+    "setup_total": 14988.0,
+    "hold_ns": 0.186,
+    "ths_ns": 0.0,
+    "hold_fails": 0.0,
+    "hold_total": 14988.0,
+    "pulse_ns": 90.662
+  },
+  "routed": {
+    "lut": 22310.0,
+    "ff": 7206.0,
+    "lut_mem": 5847.0,
+    "bram": 3.0,
+    "dsp": 39.0,
+    "setup_ns": 72.808,
+    "tns_ns": 0.0,
+    "setup_fails": 0.0,
+    "setup_total": 14992.0,
+    "hold_ns": 0.07,
+    "ths_ns": 0.0,
+    "hold_fails": 0.0,
+    "hold_total": 14992.0,
+    "pulse_ns": 90.662
+  },
+  "bram_only_synth": {
+    "lut": 1846.0,
+    "ff": 257.0,
+    "lut_mem": 0.0,
+    "bram": 4.0,
+    "dsp": 8.0,
+    "setup_ns": 37.565,
+    "tns_ns": 0.0,
+    "setup_fails": 0.0,
+    "setup_total": 561.0,
+    "hold_ns": 0.256,
+    "ths_ns": 0.0,
+    "hold_fails": 0.0,
+    "hold_total": 561.0,
+    "pulse_ns": 30.137
+  },
+  "bram_period_ns": 61.274,
+  "bram_test": "BRAM77_PASS samples=40194 active=15170 clips=6902 aborts=2 modes=8",
+  "paths": [
+    "max 72.808 g_ser.u_core/phase_reg_rep[1]_rep__0/C g_ser.u_core/u_ef/z1_y_reg[29]/D",
+    "min 0.070 u_obs/ring_h1_din_reg[17]/C u_obs/ring_h1_mem_reg/DIADI[17]"
+  ],
+  "route_status": [
+    "Design Route Status",
+    "                                               :      # nets :",
+    "   ------------------------------------------- : ----------- :",
+    "   # of logical nets.......................... :       45618 :",
+    "       # of nets not needing routing.......... :       17139 :",
+    "           # of internally routed nets........ :       13305 :",
+    "           # of nets with no loads............ :        1620 :",
+    "           # of implicitly routed ports....... :        2214 :",
+    "       # of routable nets..................... :       28479 :",
+    "           # of fully routed nets............. :       28479 :",
+    "       # of nets with routing errors.......... :           0 :",
+    "   ------------------------------------------- : ----------- :"
+  ],
+  "warnings": [
+    [
+      "CFGBVS-1",
+      "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+      "1"
+    ],
+    [
+      "CHECK-3",
+      "Report rule limit reached",
+      "2"
+    ],
+    [
+      "DPIP-1",
+      "Input pipelining",
+      "72"
+    ],
+    [
+      "DPOP-1",
+      "PREG Output pipelining",
+      "39"
+    ],
+    [
+      "DPOP-2",
+      "MREG Output pipelining",
+      "39"
+    ],
+    [
+      "REQP-1839",
+      "RAMB36 async control check",
+      "20"
+    ],
+    [
+      "REQP-1840",
+      "RAMB18 async control check",
+      "20"
+    ],
+    [
+      "RTSTAT-10",
+      "No routable loads",
+      "1"
+    ]
+  ],
+  "checks": 194,
+  "coverage": [
+    "There are 0 register/latch pins with no clock.",
+    "There are 0 register/latch pins with constant_clock.",
+    "There are 0 register/latch pins which need pulse_width check",
+    "There are 0 pins that are not constrained for maximum delay.",
+    "There are 0 pins that are not constrained for maximum delay due to constant clock.",
+    "There are 1969 input ports with no input delay specified. (HIGH)",
+    "There are 0 input ports with no input delay but user has a false path constraint.",
+    "There are 417 ports with no output delay specified. (HIGH)",
+    "There are 0 ports with no output delay but user has a false path constraint",
+    "There are 0 ports with no output delay but with a timing clock defined on it or propagating through it",
+    "There are 0 register/latch pins with multiple clocks.",
+    "There are 0 generated clocks that are not connected to a clock source.",
+    "There are 0 combinational loops in the design.",
+    "There are 0 input ports with partial input delay specified.",
+    "There are 0 ports with partial output delay specified.",
+    "There are 0 combinational latch loops in the design through latch input"
+  ],
+  "power_summary": [
+    "| Total On-Chip Power (W)  | 0.111        |",
+    "| Dynamic (W)              | 0.027        |",
+    "| Device Static (W)        | 0.084        |",
+    "| Confidence Level         | Medium       |"
+  ],
+  "hierarchy": [
+    "|       Instance      |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+    "| hrg_five_wa_top     |             (top) |      22310 |      16463 |    5814 |   33 | 7206 |      2 |      2 |         39 |",
+    "|   (hrg_five_wa_top) |             (top) |       1260 |       1260 |       0 |    0 | 1771 |      0 |      0 |          4 |",
+    "|   g_ser.u_core      | hrg_five_tdm_core |      18126 |      12461 |    5632 |   33 | 3656 |      0 |      2 |         31 |",
+    "|     (g_ser.u_core)  | hrg_five_tdm_core |       8877 |       8844 |       0 |   33 | 3427 |      0 |      2 |         23 |",
+    "|     u_ef            | hrg_dac_def12_q12 |       9316 |       3684 |    5632 |    0 |  229 |      0 |      0 |          8 |",
+    "|   u_obs             | hrg_obs_split_q24 |       2928 |       2746 |     182 |    0 | 1779 |      2 |      0 |          4 |"
+  ],
+  "rtl_sha256": {
+    "hrg_dac_def12_q12.v": "96a3a0666a3985a1001ac8498d5fc8b915c48c35e1106d0b31ecfa139f909ae6",
+    "hrg_def12_drive.v": "969c87f1b8e3d6077863a1edc980358b606833c00ca83f40eb69e9cccb2ca273",
+    "hrg_five_digital.v": "4136cfe748a489a9bd36a07fa46136ef494bb8be5ee329651e802f953ca39a54",
+    "hrg_five_tdm_core.v": "d0b84a31c1cdbb78b1094c47ca59fd18b1a7a65ac2cb02b6ee82d679fc3f5edd",
+    "hrg_five_wa_top.v": "c730dd1b82114a5a61de2a61ae624a19e17387ffea47dab4bfd40dcf7d528b9c",
+    "hrg_obs_split_q24.v": "88226be5a20b73396f7ac60aa53bd3caec061ee9a33533d7943ff45e20ebecfa",
+    "hrg_dac_def12_bram.v": "3048a72ae456eec4ffbea5bd3ff066d580cfe6930089a79852c12f1e2fdb94a2"
+  }
+}
