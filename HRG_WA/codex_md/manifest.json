@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-12-07",
-  "source_base_commit": "bbd2a2932cc8daa7e470379c79945d4ae9a7a6c8",
+  "date": "2026-12-09",
+  "source_base_commit": "755ddfcd124e08c1f6377396c2b293ed2e3b22fe",
   "mode": "central_archive_with_original_paths_preserved",
   "entries": [
     {
@@ -2451,15 +2451,36 @@
       ]
     },
     {
-      "source": "mems_ctrl/README.md",
-      "archive": "codex_md/历史文档/mems_ctrl/README.md",
+      "source": "mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md",
+      "archive": "codex_md/历史文档/mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md",
       "category": "工程说明与需求",
-      "source_commit": "a13a2aa04d33ca38dc99ca8f29d731820ac8e3a7",
+      "source_commit": "755ddfcd124e08c1f6377396c2b293ed2e3b22fe",
       "source_mode": "committed_snapshot",
       "source_encoding": "utf-8",
       "source_dirty_at_archive": false,
-      "source_sha256": "ca446cd62134bc1ab6559c2dcfa438cf0d216fa69884dae74ee42eb64d551066",
-      "archive_sha256": "12e73c940a602b9c6516ca1bf5f08a69084271839adb0e89e7221b2b93d6fcaa",
+      "source_sha256": "5dbdaeb42cf3b6a43f8b195472066b44ec5bee96c911f9b2ee2b92dfa6e317cb",
+      "archive_sha256": "e6b3fc1a4548614f35d5ecbbd886e86ba9f38ded54f4a6c5b3ae92144caf80b8",
+      "rewritten_local_links": [
+        {
+          "source_href": "../../google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md",
+          "resolved_target": "google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md"
+        },
+        {
+          "source_href": "../../research/mems_md_audit_20261208/mems_md_r3_forensic_audit.json",
+          "resolved_target": "research/mems_md_audit_20261208/mems_md_r3_forensic_audit.json"
+        }
+      ]
+    },
+    {
+      "source": "mems_ctrl/README.md",
+      "archive": "codex_md/历史文档/mems_ctrl/README.md",
+      "category": "工程说明与需求",
+      "source_commit": "755ddfcd124e08c1f6377396c2b293ed2e3b22fe",
+      "source_mode": "committed_snapshot",
+      "source_encoding": "utf-8",
+      "source_dirty_at_archive": false,
+      "source_sha256": "544707da8f63e04035d7a3a80f684704047ccd82c70e60385dec6f8d992be3bd",
+      "archive_sha256": "686a41f4e3cc41175da424ace00157d3a137a0e03f790630097e79f35f98f9a2",
       "rewritten_local_links": [
         {
           "source_href": "../AGENTS.md",
@@ -2472,6 +2493,14 @@
         {
           "source_href": "../google_md/10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md",
           "resolved_target": "google_md/10_MEMS_md_A0A1执行评审与下一步门禁驱动行动计划_20261207.md"
+        },
+        {
+          "source_href": "02_stageM_veriloga_res_cap_fix_2255_20261208/README.md",
+          "resolved_target": "codex_md/历史文档/mems_ctrl/02_stageM_veriloga_res_cap_fix_2255_20261208/README.md"
+        },
+        {
+          "source_href": "../google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md",
+          "resolved_target": "google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md"
         }
       ]
     },
@@ -3183,12 +3212,12 @@
       "source": "全角陀螺/HRG_WA_codex.md",
       "archive": "codex_md/00_用户提问记录.md",
       "category": "资料与文献管理",
-      "source_commit": "bbd2a2932cc8daa7e470379c79945d4ae9a7a6c8",
+      "source_commit": "755ddfcd124e08c1f6377396c2b293ed2e3b22fe",
       "source_mode": "working_question_append",
       "source_encoding": "utf-8",
       "source_dirty_at_archive": true,
-      "source_sha256": "988c5af6733cb74b9b7a591c727a1a2b7dbe58b333ed312b62e1788d923be806",
-      "archive_sha256": "fa051ef8af1f4dabeaeaa9ffecaca2c573dd7f86006ac18df7065ff55d0b5437",
+      "source_sha256": "617eeada3efcd940a9ab5fb239f8da5ce3d2e02b58a82ee832a73c2d27d0cb67",
+      "archive_sha256": "84c54f08755119eed012d1e5eb43c691cd218e6e973dc614276dca65609d3709",
       "rewritten_local_links": []
     },
     {
@@ -3930,6 +3959,22 @@
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
     {
+      "path": "google_md/12_分时2phi静止残差清零_Fisher盲角互补融合_并发低速保真与原生RTL验证_20261208.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
+      "path": "google_md/13_MEMS_md服务器结果深度诊断_VerilogA仿真台架与逐管重定标详细计划_20261208.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
+      "path": "google_md/14_连续热斜坡零滞后跟踪_共模频漂耦合与单芯片统一RTL闭环验证_20261208.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
+      "path": "google_md/15_首因零PLL热漂免疫_免总线原生模型与Artix7单芯片串行RTL收敛验证_20261208.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
       "path": "google_md/HRG_WA_google.md",
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
@@ -3943,13 +3988,13 @@
     }
   ],
   "history_counts": {
-    "source_records": 495,
-    "kept": 182
+    "source_records": 497,
+    "kept": 183
   },
   "generated_index_sha256": {
-    "README.md": "a6f13ba2c73fb9ecc3401c737ce4d19106d262eaf70c2dbeba59e99ed078722b",
-    "00_文档索引.md": "28ae64846604cb5781bd81f97ac3aba9b2bf68689251f9b3c11d1f809993cab4",
-    "history_filter_audit.json": "5e686d892d15746f56feba03d6bca1a0349fcf90de18f673b0ff0c424ad530b1"
+    "README.md": "a898b665929f001f868595c52e95042371009a76064ad2aecbb9e85ebcbc0c81",
+    "00_文档索引.md": "11bf64b7864a6c08778c8e2d67dee45870dfcec120173b5740b580c349c78470",
+    "history_filter_audit.json": "f35c7596a093d837699f0d1262c79124610e1ece3a853cd95d4fb12ddd406564"
   },
   "current_document_sha256": {
     "01_五个创新点_复核后改良V3_20261102.md": "40e1c0b5f27d63ef8179d53a8ff156cf4016631573ed29df4703326a7cb4518e",
@@ -4022,6 +4067,7 @@
     "68_Google创新路线评审与同位宽驱动对照_20261203.md": "d98e0a2afa95acb93c0febe10070b89086133965009c48b4c510cfe4a66d85f6",
     "69_整形驱动与读出噪声闭环预算_20261206.md": "6df91c5373e0a90798439098f8fc85c67251005754597c2b5babcaec7ec33967",
     "72_动态标定复核与跨帧记忆归因_20261207.md": "42c9986663357518950990a14c916311479672899e1416156af286b4cad796c3",
-    "73_频差阶跃与真实低速保留_20261207.md": "111b825edddfe972565fef800cf46666481d18846cb72cfe2c985297564bc2c2"
+    "73_频差阶跃与真实低速保留_20261207.md": "111b825edddfe972565fef800cf46666481d18846cb72cfe2c985297564bc2c2",
+    "77_频漂动态与串行整机实现复核_20261208.md": "36dc5cf1b1d8df602a28dafa96d43aee2fd655f67f0fca0d3fd4209a1769b89c"
   }
 }
