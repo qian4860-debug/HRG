@@ -1,0 +1,110 @@
+{
+  "parent": "5207d5ae16e9c77e23cd2ad92cfb94ca6f0f9f29",
+  "date": "2026-12-09",
+  "hz": 1700,
+  "seconds": 12,
+  "angles_deg": [
+    9.375,
+    10.625,
+    29.625,
+    70.875
+  ],
+  "polarity": [
+    0,
+    1,
+    -1
+  ],
+  "seeds": [
+    [
+      780101,
+      780102,
+      780103
+    ],
+    [
+      780201,
+      780202,
+      780203
+    ]
+  ],
+  "phase_seeds": [
+    781001,
+    781002
+  ],
+  "motion_s": [
+    0,
+    2,
+    4.5,
+    6.5,
+    9.5,
+    12
+  ],
+  "motion_mrad_s": [
+    0,
+    0.01,
+    0,
+    -0.01,
+    0
+  ],
+  "node_period_s": 0.25,
+  "knot_s": [
+    0,
+    1,
+    3.5,
+    8.5,
+    11,
+    12
+  ],
+  "ramp_s": [
+    0,
+    0,
+    2.5,
+    -2.5,
+    0,
+    0
+  ],
+  "profile": [
+    "flat",
+    "common",
+    "split",
+    "same",
+    "opposite"
+  ],
+  "rates_mHz_s": [
+    [
+      0,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      -1
+    ]
+  ],
+  "drive": "Use #77 one-pole PRL; do not change calibration, gates or drive. Nearest quarter-second physical kernels rounded half up. Pair all profiles within each noise seed.",
+  "sources": [
+    "clean",
+    "gap",
+    "absent",
+    "jump"
+  ],
+  "fault": "Sample #76 differential phase from frame 212 every 425 frames. During gap remove endpoints in [3,5) s. Jump adds 0.005 rad to first endpoint at or after 3 s. Absent: no reference even at startup.",
+  "methods": [
+    "base",
+    "age",
+    "oracle"
+  ],
+  "age": "No extrapolation. For consecutive valid reference interval values spaced 425 frames, proxy variance V = sigma_ref^2 + max(0,(f[k]-f[k-425])^2-3*sigma_ref^2)*(0.5+age_frames/425)^2. Otherwise nominal variance. Use the same IQ weights, innovation limit, [44,56] and 816-frame guard. Nominal initialization before second phase endpoint matched to #76 when reference exists.",
+  "margin": "Diagnostic only. Project fused local split standard uncertainty through the derivative of #76 quadratic bias vs split. Compare absolute 480 ms rate minus #62 amplitude threshold to this rate uncertainty. Score risk only on eligible motion tails. No oracle decision feeds model.",
+  "validation": "Replay #76 dual and #77 a1, then score 120 unseen trials by full segments, last seconds, signed motion, static false, blocked, longest pending, mirror pairs and both returns. New angles and seeds scored separately. No update if any previously passing trajectory fails, any increase in false/reverse/blocked, or no strict improvement in all-tail passes on both replay and unseen. No threshold tuning. Preserve failures."
+}
