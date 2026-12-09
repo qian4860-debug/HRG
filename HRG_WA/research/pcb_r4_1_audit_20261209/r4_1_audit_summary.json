@@ -1,0 +1,2040 @@
+{
+  "analog_pcb": {
+    "label": "Analog_R4_1",
+    "path": "G:\\HRG_WA\\HRG_WA_Altium_DualBoard_R4_1\\Analog\\HRG_Analog_R4_1.PcbDoc",
+    "outline_mm": [
+      81.7626,
+      89.535
+    ],
+    "origin_mm": [
+      15.5702,
+      49.8602
+    ],
+    "comp_total": 507,
+    "comp_top": 330,
+    "comp_bot": 177,
+    "net_count": 369,
+    "pad_count": 1632,
+    "fiducials": [
+      "FID1",
+      "FID2",
+      "FID3",
+      "FID4"
+    ],
+    "tracks_by_layer": {
+      "57": 388,
+      "33": 631,
+      "34": 1025,
+      "56": 10
+    },
+    "copper_tracks": 0,
+    "vias_bytes": 0,
+    "polygons_bytes": 0,
+    "regions_bytes": 0,
+    "arcs_bytes": 2374,
+    "stackup": {
+      "v7_chain_count": 6,
+      "v7_layers": [
+        {
+          "id": 1,
+          "name": "Top Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 5.118,
+          "used_diel_mil": 5.118,
+          "diel_type": "2",
+          "next": 2
+        },
+        {
+          "id": 2,
+          "name": "GND1",
+          "cop_mil": 1.378,
+          "diel_mil": 11.811,
+          "used_diel_mil": 11.811,
+          "diel_type": "0",
+          "next": 3
+        },
+        {
+          "id": 3,
+          "name": "SIG_NORTH",
+          "cop_mil": 0.689,
+          "diel_mil": 22.244,
+          "used_diel_mil": 22.244,
+          "diel_type": "2",
+          "next": 4
+        },
+        {
+          "id": 4,
+          "name": "PWR_SIG",
+          "cop_mil": 0.689,
+          "diel_mil": 11.811,
+          "used_diel_mil": 11.811,
+          "diel_type": "0",
+          "next": 5
+        },
+        {
+          "id": 5,
+          "name": "GND2",
+          "cop_mil": 1.378,
+          "diel_mil": 5.118,
+          "used_diel_mil": 5.118,
+          "diel_type": "2",
+          "next": 32
+        },
+        {
+          "id": 32,
+          "name": "Bottom Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 12.6,
+          "used_diel_mil": 0.0,
+          "diel_type": "0",
+          "next": 0
+        }
+      ],
+      "v7_sum_mil": 62.992,
+      "v7_sum_mm": 1.6,
+      "v8_v9_key_count": 1125,
+      "v9_layers": [
+        {
+          "idx": 0,
+          "name": "Top Paste",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 1,
+          "name": "Top Overlay",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 2,
+          "name": "Top Solder",
+          "cop_mil": 0.0,
+          "diel_mil": 0.4,
+          "diel_type": "3"
+        },
+        {
+          "idx": 3,
+          "name": "Top Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 4,
+          "name": "FR4_1 1",
+          "cop_mil": 0.0,
+          "diel_mil": 5.118,
+          "diel_type": "2"
+        },
+        {
+          "idx": 5,
+          "name": "GND1",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 6,
+          "name": "FR4_1 2",
+          "cop_mil": 0.0,
+          "diel_mil": 11.811,
+          "diel_type": "0"
+        },
+        {
+          "idx": 7,
+          "name": "SIG_NORTH",
+          "cop_mil": 0.689,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 8,
+          "name": "FR4_1 3",
+          "cop_mil": 0.0,
+          "diel_mil": 22.244,
+          "diel_type": "2"
+        },
+        {
+          "idx": 9,
+          "name": "PWR_SIG",
+          "cop_mil": 0.689,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 10,
+          "name": "FR4_1 4",
+          "cop_mil": 0.0,
+          "diel_mil": 11.811,
+          "diel_type": "0"
+        },
+        {
+          "idx": 11,
+          "name": "GND2",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 12,
+          "name": "FR4_1 5",
+          "cop_mil": 0.0,
+          "diel_mil": 5.118,
+          "diel_type": "2"
+        },
+        {
+          "idx": 13,
+          "name": "Bottom Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 14,
+          "name": "Bottom Solder",
+          "cop_mil": 0.0,
+          "diel_mil": 0.4,
+          "diel_type": "3"
+        },
+        {
+          "idx": 15,
+          "name": "Bottom Overlay",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 16,
+          "name": "Bottom Paste",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        }
+      ],
+      "v9_core_sum_mm": 1.6,
+      "v9_total_incl_sm_mm": 1.6203,
+      "layer_stack_style": "0",
+      "board_thickness_kv": ""
+    },
+    "rules": [
+      {
+        "name": "UnpouredPolygon",
+        "kind": "UnpouredPolygon",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "AssemblyTestPointUsage",
+        "kind": "AssemblyTestPointUsage",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "AssemblyTestpoint",
+        "kind": "AssemblyTestpoint",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "NetAntennae",
+        "kind": "NetAntennae",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToSilkClearance",
+        "kind": "SilkToSilkClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToSolderMaskClearance",
+        "kind": "SilkToSolderMaskClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "IsPad",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "MinimumSolderMaskSliver",
+        "kind": "MinimumSolderMaskSliver",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "HoleToHoleClearance",
+        "kind": "HoleToHoleClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "10mil",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "DiffPairsRouting",
+        "kind": "DiffPairsRouting",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "10mil",
+        "pref_w": "",
+        "max_w": "10mil"
+      },
+      {
+        "name": "Height",
+        "kind": "Height",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_Default",
+        "kind": "FanoutControl",
+        "priority": "5",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_Small",
+        "kind": "FanoutControl",
+        "priority": "4",
+        "enabled": "TRUE",
+        "scope1": "(CompPinCount < 5)",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_SOIC",
+        "kind": "FanoutControl",
+        "priority": "3",
+        "enabled": "TRUE",
+        "scope1": "IsSOIC",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_LCC",
+        "kind": "FanoutControl",
+        "priority": "2",
+        "enabled": "TRUE",
+        "scope1": "IsLCC",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_BGA",
+        "kind": "FanoutControl",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "IsBGA",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "LayerPairs",
+        "kind": "LayerPairs",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "FabricationTestPointUsage",
+        "kind": "FabricationTestPointUsage",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "FabricationTestpoint",
+        "kind": "FabricationTestpoint",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "HoleSize",
+        "kind": "HoleSize",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "1mil",
+        "pref_w": "",
+        "max_w": "100mil"
+      },
+      {
+        "name": "ComponentClearance",
+        "kind": "ComponentClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "10mil",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PolygonConnect",
+        "kind": "PolygonConnect",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "UnRoutedNet",
+        "kind": "UnRoutedNet",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "ShortCircuit",
+        "kind": "ShortCircuit",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PasteMaskExpansion",
+        "kind": "PasteMaskExpansion",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SolderMaskExpansion",
+        "kind": "SolderMaskExpansion",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PlaneClearance",
+        "kind": "PlaneClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingVias",
+        "kind": "RoutingVias",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingCorners",
+        "kind": "RoutingCorners",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingLayers",
+        "kind": "RoutingLayers",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingPriority",
+        "kind": "RoutingPriority",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingTopology",
+        "kind": "RoutingTopology",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PlaneConnect",
+        "kind": "PlaneConnect",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Width",
+        "kind": "Width",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "6mil",
+        "pref_w": "10mil",
+        "max_w": "200mil"
+      },
+      {
+        "name": "ChargeInput_15mil",
+        "kind": "Clearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "InNet('HEAD_DS') Or InNet('HEAD_SS') Or InNet('Y_INPUT') Or InNet('SIM_X') Or InNet('SIM_Y') Or InNet('CAL_A') Or InNet('CAL_B') Or InNet('SENSE_A') Or InNet('SENSE_B') Or InNet('A_DS+') Or InNet('A_DS-') Or InNet('A_SS+') Or InNet('A_SS-') Or InNet('B_DS+') Or InNet('B_DS-') Or InNet('B_SS+') Or InNet('B_SS-')",
+        "scope2": "All",
+        "gap": "15mil",
+        "ignore_in_fp": "TRUE",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Clearance",
+        "kind": "Clearance",
+        "priority": "2",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "6mil",
+        "ignore_in_fp": "FALSE",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToBoardRegionClearance",
+        "kind": "SilkToBoardRegionClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      }
+    ],
+    "pad_clearance_lt_6mil_count": 0,
+    "pad_clearance_lt_6mil_sample": []
+  },
+  "digital_pcb": {
+    "label": "Digital_R4_1",
+    "path": "G:\\HRG_WA\\HRG_WA_Altium_DualBoard_R4_1\\Digital\\HRG_Digital_R4_1.PcbDoc",
+    "outline_mm": [
+      99.06,
+      99.06
+    ],
+    "origin_mm": [
+      55.753,
+      26.543
+    ],
+    "comp_total": 117,
+    "comp_top": 117,
+    "comp_bot": 0,
+    "net_count": 174,
+    "pad_count": 803,
+    "fiducials": [
+      "FID1",
+      "FID2",
+      "FID3",
+      "FID4"
+    ],
+    "tracks_by_layer": {
+      "33": 442,
+      "56": 6
+    },
+    "copper_tracks": 0,
+    "vias_bytes": 0,
+    "polygons_bytes": 0,
+    "regions_bytes": 0,
+    "arcs_bytes": 610,
+    "stackup": {
+      "v7_chain_count": 4,
+      "v7_layers": [
+        {
+          "id": 1,
+          "name": "Top Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 6.299,
+          "used_diel_mil": 6.299,
+          "diel_type": "2",
+          "next": 2
+        },
+        {
+          "id": 2,
+          "name": "DGND_REF",
+          "cop_mil": 1.378,
+          "diel_mil": 44.882,
+          "used_diel_mil": 44.882,
+          "diel_type": "0",
+          "next": 3
+        },
+        {
+          "id": 3,
+          "name": "PWR_SIG",
+          "cop_mil": 1.378,
+          "diel_mil": 6.299,
+          "used_diel_mil": 6.299,
+          "diel_type": "2",
+          "next": 32
+        },
+        {
+          "id": 32,
+          "name": "Bottom Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 12.6,
+          "used_diel_mil": 0.0,
+          "diel_type": "0",
+          "next": 0
+        }
+      ],
+      "v7_sum_mil": 62.992,
+      "v7_sum_mm": 1.6,
+      "v8_v9_key_count": 1032,
+      "v9_layers": [
+        {
+          "idx": 0,
+          "name": "Top Paste",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 1,
+          "name": "Top Overlay",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 2,
+          "name": "Top Solder",
+          "cop_mil": 0.0,
+          "diel_mil": 0.4,
+          "diel_type": "3"
+        },
+        {
+          "idx": 3,
+          "name": "Top Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 4,
+          "name": "FR4_1 1",
+          "cop_mil": 0.0,
+          "diel_mil": 6.299,
+          "diel_type": "2"
+        },
+        {
+          "idx": 5,
+          "name": "DGND_REF",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 6,
+          "name": "FR4_1 2",
+          "cop_mil": 0.0,
+          "diel_mil": 44.882,
+          "diel_type": "0"
+        },
+        {
+          "idx": 7,
+          "name": "PWR_SIG",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 8,
+          "name": "FR4_1 3",
+          "cop_mil": 0.0,
+          "diel_mil": 6.299,
+          "diel_type": "2"
+        },
+        {
+          "idx": 9,
+          "name": "Bottom Layer",
+          "cop_mil": 1.378,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 10,
+          "name": "Bottom Solder",
+          "cop_mil": 0.0,
+          "diel_mil": 0.4,
+          "diel_type": "3"
+        },
+        {
+          "idx": 11,
+          "name": "Bottom Overlay",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        },
+        {
+          "idx": 12,
+          "name": "Bottom Paste",
+          "cop_mil": 0.0,
+          "diel_mil": 0.0,
+          "diel_type": ""
+        }
+      ],
+      "v9_core_sum_mm": 1.6,
+      "v9_total_incl_sm_mm": 1.6203,
+      "layer_stack_style": "0",
+      "board_thickness_kv": ""
+    },
+    "rules": [
+      {
+        "name": "UnpouredPolygon",
+        "kind": "UnpouredPolygon",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "AssemblyTestPointUsage",
+        "kind": "AssemblyTestPointUsage",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "AssemblyTestpoint",
+        "kind": "AssemblyTestpoint",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "NetAntennae",
+        "kind": "NetAntennae",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToSilkClearance",
+        "kind": "SilkToSilkClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToSolderMaskClearance",
+        "kind": "SilkToSolderMaskClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "IsPad",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "MinimumSolderMaskSliver",
+        "kind": "MinimumSolderMaskSliver",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "HoleToHoleClearance",
+        "kind": "HoleToHoleClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "10mil",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "DiffPairsRouting",
+        "kind": "DiffPairsRouting",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "10mil",
+        "pref_w": "",
+        "max_w": "10mil"
+      },
+      {
+        "name": "Height",
+        "kind": "Height",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_Default",
+        "kind": "FanoutControl",
+        "priority": "5",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_Small",
+        "kind": "FanoutControl",
+        "priority": "4",
+        "enabled": "TRUE",
+        "scope1": "(CompPinCount < 5)",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_SOIC",
+        "kind": "FanoutControl",
+        "priority": "3",
+        "enabled": "TRUE",
+        "scope1": "IsSOIC",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_LCC",
+        "kind": "FanoutControl",
+        "priority": "2",
+        "enabled": "TRUE",
+        "scope1": "IsLCC",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Fanout_BGA",
+        "kind": "FanoutControl",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "IsBGA",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "LayerPairs",
+        "kind": "LayerPairs",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "FabricationTestPointUsage",
+        "kind": "FabricationTestPointUsage",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "FabricationTestpoint",
+        "kind": "FabricationTestpoint",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "HoleSize",
+        "kind": "HoleSize",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "1mil",
+        "pref_w": "",
+        "max_w": "100mil"
+      },
+      {
+        "name": "ComponentClearance",
+        "kind": "ComponentClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "10mil",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PolygonConnect",
+        "kind": "PolygonConnect",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "UnRoutedNet",
+        "kind": "UnRoutedNet",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "ShortCircuit",
+        "kind": "ShortCircuit",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PasteMaskExpansion",
+        "kind": "PasteMaskExpansion",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SolderMaskExpansion",
+        "kind": "SolderMaskExpansion",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PlaneClearance",
+        "kind": "PlaneClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingVias",
+        "kind": "RoutingVias",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingCorners",
+        "kind": "RoutingCorners",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingLayers",
+        "kind": "RoutingLayers",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingPriority",
+        "kind": "RoutingPriority",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "RoutingTopology",
+        "kind": "RoutingTopology",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "PlaneConnect",
+        "kind": "PlaneConnect",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "Width",
+        "kind": "Width",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "6mil",
+        "pref_w": "10mil",
+        "max_w": "200mil"
+      },
+      {
+        "name": "Clearance",
+        "kind": "Clearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "6mil",
+        "ignore_in_fp": "FALSE",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      },
+      {
+        "name": "SilkToBoardRegionClearance",
+        "kind": "SilkToBoardRegionClearance",
+        "priority": "1",
+        "enabled": "TRUE",
+        "scope1": "All",
+        "scope2": "All",
+        "gap": "",
+        "ignore_in_fp": "",
+        "min_w": "",
+        "pref_w": "",
+        "max_w": ""
+      }
+    ],
+    "pad_clearance_lt_6mil_count": 0,
+    "pad_clearance_lt_6mil_sample": []
+  },
+  "sch_checks": {
+    "analog_placeholders": 0,
+    "digital_placeholders": 0,
+    "analog_x7r_cv": 0
+  },
+  "r4_issue_closure": {
+    "p0_1_dc3_3d_chirality": {
+      "det_j411": -1.0,
+      "det_jp2": -1.0,
+      "matched": true,
+      "power_pin_mismatches": []
+    },
+    "p0_4_routing": {
+      "analog_copper_tracks": 0,
+      "digital_copper_tracks": 0,
+      "analog_vias_bytes": 0,
+      "digital_vias_bytes": 0,
+      "analog_polys_bytes": 0,
+      "digital_polys_bytes": 0
+    },
+    "p1_2_head_zone_clean": {
+      "digital_nets_in_44mm_count": 0,
+      "bottom_smd_in_44mm_count": 0,
+      "m3_10mm_invaders_count": 0,
+      "head_fb_to_a1_vrefp_mm": 6.74
+    },
+    "p1_3_clock_damping": {
+      "u403_pin6_to_c431_pin1_mm": 0.563,
+      "u403_vcc_net": "CLK_VCC",
+      "r1_comment": "22R MISO",
+      "r201_comment": "22R MISO"
+    },
+    "p1_5_charge_rule_and_ep": {
+      "charge_input_15mil_missing_nets": [],
+      "rs2299_ep_nets": {
+        "U3.17": "EP_U3",
+        "U4.17": "EP_U4",
+        "U6.17": "EP_U6",
+        "U203.17": "EP_U203",
+        "U204.17": "EP_U204",
+        "U206.17": "EP_U206"
+      }
+    },
+    "ffc_and_tp": {
+      "ffc_a_mismatches": 0,
+      "ffc_b_mismatches": 0,
+      "missing_source_tp_a": 0,
+      "missing_source_tp_b": 0,
+      "bottom_tp_analog": 0
+    },
+    "p2_4_digital_p1_p2": {
+      "pad_od_mm": 4.6,
+      "hole_mm": 3.175,
+      "chamfer_edge_clearance_mm": 0.571
+    }
+  },
+  "new_r4_1_layout_and_routability_findings": {
+    "j250_to_a1_fanout_slit": {
+      "j250_sig_xmax_mm": 7.4,
+      "a1_left_xmin_mm": 7.95,
+      "horizontal_copper_gap_mm": 0.55,
+      "overlap_y_range_mm": [
+        48.05,
+        67.67
+      ],
+      "j250_pins_facing_a1_wall": 39,
+      "a201_east_edge_margin_mm": 1.16,
+      "u205_east_edge_margin_mm": 0.733
+    },
+    "analog_tp_stub_and_zoning_audit": {
+      "tp_stubs_gt_30mm_count": 34,
+      "longest_20_tp_stubs": [
+        {
+          "tp": "TP528",
+          "net": "A_RESET_IN",
+          "tp_xy": [
+            76.0,
+            7.9
+          ],
+          "d_nearest_mm": 70.2,
+          "nearest": "J50.37@(6.7,19.6)"
+        },
+        {
+          "tp": "TP519",
+          "net": "A_QFD3",
+          "tp_xy": [
+            67.4,
+            20.2
+          ],
+          "d_nearest_mm": 58.3,
+          "nearest": "U3.11@(13.2,41.7)"
+        },
+        {
+          "tp": "TP524",
+          "net": "A_CSN",
+          "tp_xy": [
+            70.6,
+            28.9
+          ],
+          "d_nearest_mm": 56.5,
+          "nearest": "A1.26@(17.1,47.1)"
+        },
+        {
+          "tp": "TP533",
+          "net": "A_L_TDC0",
+          "tp_xy": [
+            62.5,
+            18.9
+          ],
+          "d_nearest_mm": 54.5,
+          "nearest": "R507.2@(9.4,31.0)"
+        },
+        {
+          "tp": "TP633",
+          "net": "B_L_TDC0",
+          "tp_xy": [
+            79.2,
+            23.4
+          ],
+          "d_nearest_mm": 53.7,
+          "nearest": "R607.2@(73.4,76.8)"
+        },
+        {
+          "tp": "TP513",
+          "net": "A_SFD1",
+          "tp_xy": [
+            65.0,
+            18.9
+          ],
+          "d_nearest_mm": 50.4,
+          "nearest": "U4.7@(15.2,26.5)"
+        },
+        {
+          "tp": "TP535",
+          "net": "A_L_TDC2",
+          "tp_xy": [
+            67.4,
+            17.9
+          ],
+          "d_nearest_mm": 50.0,
+          "nearest": "R509.2@(17.5,21.0)"
+        },
+        {
+          "tp": "TP515",
+          "net": "A_SFD3",
+          "tp_xy": [
+            65.8,
+            39.9
+          ],
+          "d_nearest_mm": 48.5,
+          "nearest": "U5.8@(17.4,43.8)"
+        },
+        {
+          "tp": "TP615",
+          "net": "B_SFD3",
+          "tp_xy": [
+            79.2,
+            25.7
+          ],
+          "d_nearest_mm": 48.4,
+          "nearest": "U205.8@(80.3,74.1)"
+        },
+        {
+          "tp": "TP619",
+          "net": "B_QFD3",
+          "tp_xy": [
+            76.7,
+            28.8
+          ],
+          "d_nearest_mm": 47.9,
+          "nearest": "U203.11@(72.0,76.5)"
+        },
+        {
+          "tp": "TP614",
+          "net": "B_SFD2",
+          "tp_xy": [
+            79.2,
+            28.0
+          ],
+          "d_nearest_mm": 46.6,
+          "nearest": "U205.9@(80.3,74.6)"
+        },
+        {
+          "tp": "TP534",
+          "net": "A_L_TDC1",
+          "tp_xy": [
+            60.0,
+            17.6
+          ],
+          "d_nearest_mm": 45.7,
+          "nearest": "R508.2@(14.3,20.0)"
+        },
+        {
+          "tp": "TP609",
+          "net": "B_DFD1",
+          "tp_xy": [
+            79.2,
+            30.4
+          ],
+          "d_nearest_mm": 45.1,
+          "nearest": "U203.7@(73.9,75.2)"
+        },
+        {
+          "tp": "TP536",
+          "net": "A_L_TDC3",
+          "tp_xy": [
+            57.5,
+            17.6
+          ],
+          "d_nearest_mm": 44.0,
+          "nearest": "R510.2@(13.5,18.3)"
+        },
+        {
+          "tp": "TP511",
+          "net": "A_DFD3",
+          "tp_xy": [
+            1.3,
+            81.5
+          ],
+          "d_nearest_mm": 42.9,
+          "nearest": "U3.15@(11.9,39.9)"
+        },
+        {
+          "tp": "TP610",
+          "net": "B_DFD2",
+          "tp_xy": [
+            76.7,
+            32.7
+          ],
+          "d_nearest_mm": 40.9,
+          "nearest": "U203.3@(72.5,73.3)"
+        },
+        {
+          "tp": "TP669",
+          "net": "B_TDC5",
+          "tp_xy": [
+            79.2,
+            32.7
+          ],
+          "d_nearest_mm": 40.5,
+          "nearest": "U205.6@(80.3,73.1)"
+        },
+        {
+          "tp": "TP570",
+          "net": "A_TDC6",
+          "tp_xy": [
+            36.6,
+            78.5
+          ],
+          "d_nearest_mm": 40.1,
+          "nearest": "U5.7@(17.4,43.3)"
+        },
+        {
+          "tp": "TP630",
+          "net": "B_GPIO8",
+          "tp_xy": [
+            76.0,
+            12.6
+          ],
+          "d_nearest_mm": 39.8,
+          "nearest": "A201.58@(68.4,51.7)"
+        },
+        {
+          "tp": "TP623",
+          "net": "B_L_PLLFB",
+          "tp_xy": [
+            36.9,
+            82.6
+          ],
+          "d_nearest_mm": 39.1,
+          "nearest": "J250.31@(6.7,57.7)"
+        }
+      ],
+      "southeast_analog_zone_digital_tps_count": 24,
+      "southeast_analog_zone_digital_tps": [
+        {
+          "tp": "TP528",
+          "net": "A_RESET_IN",
+          "tp_xy": [
+            76.0,
+            7.9
+          ],
+          "d_nearest_mm": 70.2,
+          "nearest": "J50.37@(6.7,19.6)"
+        },
+        {
+          "tp": "TP626",
+          "net": "B_MOSI",
+          "tp_xy": [
+            76.0,
+            10.3
+          ],
+          "d_nearest_mm": 35.5,
+          "nearest": "J251.3@(68.9,45.1)"
+        },
+        {
+          "tp": "TP630",
+          "net": "B_GPIO8",
+          "tp_xy": [
+            76.0,
+            12.6
+          ],
+          "d_nearest_mm": 39.8,
+          "nearest": "A201.58@(68.4,51.7)"
+        },
+        {
+          "tp": "TP627",
+          "net": "B_MISO",
+          "tp_xy": [
+            78.5,
+            14.1
+          ],
+          "d_nearest_mm": 31.8,
+          "nearest": "J251.5@(71.5,45.1)"
+        },
+        {
+          "tp": "TP616",
+          "net": "B_QFD0",
+          "tp_xy": [
+            76.0,
+            14.9
+          ],
+          "d_nearest_mm": 37.8,
+          "nearest": "A201.57@(67.4,51.7)"
+        },
+        {
+          "tp": "TP638",
+          "net": "B_VDDIO",
+          "tp_xy": [
+            51.4,
+            17.2
+          ],
+          "d_nearest_mm": 27.9,
+          "nearest": "R211.1@(70.6,37.5)"
+        },
+        {
+          "tp": "TP632",
+          "net": "B_VCOCTL_DATA",
+          "tp_xy": [
+            54.6,
+            17.2
+          ],
+          "d_nearest_mm": 2.5,
+          "nearest": "R241.1@(57.1,17.6)"
+        },
+        {
+          "tp": "TP536",
+          "net": "A_L_TDC3",
+          "tp_xy": [
+            57.5,
+            17.6
+          ],
+          "d_nearest_mm": 44.0,
+          "nearest": "R510.2@(13.5,18.3)"
+        },
+        {
+          "tp": "TP534",
+          "net": "A_L_TDC1",
+          "tp_xy": [
+            60.0,
+            17.6
+          ],
+          "d_nearest_mm": 45.7,
+          "nearest": "R508.2@(14.3,20.0)"
+        },
+        {
+          "tp": "TP535",
+          "net": "A_L_TDC2",
+          "tp_xy": [
+            67.4,
+            17.9
+          ],
+          "d_nearest_mm": 50.0,
+          "nearest": "R509.2@(17.5,21.0)"
+        },
+        {
+          "tp": "TP533",
+          "net": "A_L_TDC0",
+          "tp_xy": [
+            62.5,
+            18.9
+          ],
+          "d_nearest_mm": 54.5,
+          "nearest": "R507.2@(9.4,31.0)"
+        },
+        {
+          "tp": "TP513",
+          "net": "A_SFD1",
+          "tp_xy": [
+            65.0,
+            18.9
+          ],
+          "d_nearest_mm": 50.4,
+          "nearest": "U4.7@(15.2,26.5)"
+        },
+        {
+          "tp": "TP519",
+          "net": "A_QFD3",
+          "tp_xy": [
+            67.4,
+            20.2
+          ],
+          "d_nearest_mm": 58.3,
+          "nearest": "U3.11@(13.2,41.7)"
+        },
+        {
+          "tp": "TP612",
+          "net": "B_SFD0",
+          "tp_xy": [
+            79.1,
+            21.1
+          ],
+          "d_nearest_mm": 33.2,
+          "nearest": "A201.56@(66.4,51.7)"
+        },
+        {
+          "tp": "TP633",
+          "net": "B_L_TDC0",
+          "tp_xy": [
+            79.2,
+            23.4
+          ],
+          "d_nearest_mm": 53.7,
+          "nearest": "R607.2@(73.4,76.8)"
+        },
+        {
+          "tp": "TP608",
+          "net": "B_DFD0",
+          "tp_xy": [
+            76.7,
+            24.2
+          ],
+          "d_nearest_mm": 29.8,
+          "nearest": "A201.55@(65.4,51.7)"
+        },
+        {
+          "tp": "TP615",
+          "net": "B_SFD3",
+          "tp_xy": [
+            79.2,
+            25.7
+          ],
+          "d_nearest_mm": 48.4,
+          "nearest": "U205.8@(80.3,74.1)"
+        },
+        {
+          "tp": "TP624",
+          "net": "B_CSN",
+          "tp_xy": [
+            76.7,
+            26.5
+          ],
+          "d_nearest_mm": 18.8,
+          "nearest": "J251.7@(74.0,45.1)"
+        },
+        {
+          "tp": "TP614",
+          "net": "B_SFD2",
+          "tp_xy": [
+            79.2,
+            28.0
+          ],
+          "d_nearest_mm": 46.6,
+          "nearest": "U205.9@(80.3,74.6)"
+        },
+        {
+          "tp": "TP619",
+          "net": "B_QFD3",
+          "tp_xy": [
+            76.7,
+            28.8
+          ],
+          "d_nearest_mm": 47.9,
+          "nearest": "U203.11@(72.0,76.5)"
+        },
+        {
+          "tp": "TP524",
+          "net": "A_CSN",
+          "tp_xy": [
+            70.6,
+            28.9
+          ],
+          "d_nearest_mm": 56.5,
+          "nearest": "A1.26@(17.1,47.1)"
+        },
+        {
+          "tp": "TP609",
+          "net": "B_DFD1",
+          "tp_xy": [
+            79.2,
+            30.4
+          ],
+          "d_nearest_mm": 45.1,
+          "nearest": "U203.7@(73.9,75.2)"
+        },
+        {
+          "tp": "TP610",
+          "net": "B_DFD2",
+          "tp_xy": [
+            76.7,
+            32.7
+          ],
+          "d_nearest_mm": 40.9,
+          "nearest": "U203.3@(72.5,73.3)"
+        },
+        {
+          "tp": "TP669",
+          "net": "B_TDC5",
+          "tp_xy": [
+            79.2,
+            32.7
+          ],
+          "d_nearest_mm": 40.5,
+          "nearest": "U205.6@(80.3,73.1)"
+        }
+      ]
+    },
+    "u401_fb_placement_mm": {
+      "u401_pin4_to_r425_pin2_mm": 3.389,
+      "u401_pin4_to_c425_pin2_mm": 1.801
+    },
+    "digital_bottom_canyon": {
+      "j2_sig_ymax_mm": 7.4,
+      "r_row_ymin_mm": 8.2,
+      "r_row_ymax_mm": 9.0,
+      "j411_shroud_ymin_mm": 10.2,
+      "gap_j2_to_r_row_mm": 0.8,
+      "gap_r_row_to_j411_mm": 1.2,
+      "j412_shroud_ymax_mm": 30.3,
+      "j3_ymin_mm": 37.47,
+      "free_vertical_headroom_above_j412_mm": 7.17
+    }
+  },
+  "analog_bode_stability_and_crosstalk": {
+    "u401_vcm_head": [
+      {
+        "case": "R4.1_C425_only_1nF_CL10.1uF",
+        "cf_nf": 1.0,
+        "r_fb_kohm": 10.0,
+        "cl_uf": 10.1,
+        "crossings_khz_pm_deg": [
+          [
+            551.1,
+            90.3
+          ]
+        ],
+        "closed_loop_peak_db": 13.88,
+        "closed_loop_peak_khz": 3.29,
+        "zout_6800hz_ohm": 3.022,
+        "vcm_crosstalk_1x_db": -82.2,
+        "vcm_crosstalk_4x_r413_1k_db": -62.4,
+        "cv_out_feedthrough_4x_r413_1k_db": -46.9
+      },
+      {
+        "case": "R4.1_default_48nF_CL10.1uF",
+        "cf_nf": 48.0,
+        "r_fb_kohm": 10.0,
+        "cl_uf": 10.1,
+        "crossings_khz_pm_deg": [
+          [
+            556.6,
+            88.7
+          ]
+        ],
+        "closed_loop_peak_db": 1.98,
+        "closed_loop_peak_khz": 0.38,
+        "zout_6800hz_ohm": 2.317,
+        "vcm_crosstalk_1x_db": -84.5,
+        "vcm_crosstalk_4x_r413_1k_db": -64.7,
+        "cv_out_feedthrough_4x_r413_1k_db": -49.2
+      },
+      {
+        "case": "R4.1_default_48nF_X7R_derated_6uF",
+        "cf_nf": 48.0,
+        "r_fb_kohm": 10.0,
+        "cl_uf": 6.0,
+        "crossings_khz_pm_deg": [
+          [
+            556.6,
+            88.6
+          ]
+        ],
+        "closed_loop_peak_db": 1.35,
+        "closed_loop_peak_khz": 0.46,
+        "zout_6800hz_ohm": 3.878,
+        "vcm_crosstalk_1x_db": -80.1,
+        "vcm_crosstalk_4x_r413_1k_db": -60.3,
+        "cv_out_feedthrough_4x_r413_1k_db": -44.7
+      },
+      {
+        "case": "Recommended_100nF_CL10.1uF",
+        "cf_nf": 100.0,
+        "r_fb_kohm": 10.0,
+        "cl_uf": 10.1,
+        "crossings_khz_pm_deg": [
+          [
+            556.6,
+            88.6
+          ]
+        ],
+        "closed_loop_peak_db": 1.14,
+        "closed_loop_peak_khz": 0.23,
+        "zout_6800hz_ohm": 2.311,
+        "vcm_crosstalk_1x_db": -84.5,
+        "vcm_crosstalk_4x_r413_1k_db": -64.8,
+        "cv_out_feedthrough_4x_r413_1k_db": -49.2
+      },
+      {
+        "case": "Recommended_R425_100k_C425_10nF_C0G",
+        "cf_nf": 10.0,
+        "r_fb_kohm": 100.0,
+        "cl_uf": 10.1,
+        "crossings_khz_pm_deg": [
+          [
+            556.6,
+            88.6
+          ]
+        ],
+        "closed_loop_peak_db": 1.15,
+        "closed_loop_peak_khz": 0.23,
+        "zout_6800hz_ohm": 2.311,
+        "vcm_crosstalk_1x_db": -84.5,
+        "vcm_crosstalk_4x_r413_1k_db": -64.8,
+        "cv_out_feedthrough_4x_r413_1k_db": -49.2
+      }
+    ],
+    "u402_drive_buffer": [
+      {
+        "r415_ohm": 47.0,
+        "phase_6800hz_600pf_deg": -0.069,
+        "1x_Rf0_CL600pF": {
+          "xover_mhz": 2.58,
+          "pm_deg": 31.9
+        },
+        "1x_Rf0_CL1200pF": {
+          "xover_mhz": 1.94,
+          "pm_deg": 39.0
+        },
+        "4x_3k01_1k00_18pF_CL600pF": {
+          "xover_mhz": 1.21,
+          "pm_deg": 52.0
+        },
+        "4x_3k01_1k00_18pF_CL1200pF": {
+          "xover_mhz": 0.89,
+          "pm_deg": 46.6
+        },
+        "4x_10k_3k32_6p8pF_CL600pF": {
+          "xover_mhz": 1.25,
+          "pm_deg": 48.1
+        },
+        "4x_10k_3k32_6p8pF_CL1200pF": {
+          "xover_mhz": 0.9,
+          "pm_deg": 44.1
+        }
+      },
+      {
+        "r415_ohm": 82.0,
+        "phase_6800hz_600pf_deg": -0.12,
+        "1x_Rf0_CL600pF": {
+          "xover_mhz": 2.7,
+          "pm_deg": 45.2
+        },
+        "1x_Rf0_CL1200pF": {
+          "xover_mhz": 2.21,
+          "pm_deg": 55.7
+        },
+        "4x_3k01_1k00_18pF_CL600pF": {
+          "xover_mhz": 1.19,
+          "pm_deg": 58.2
+        },
+        "4x_3k01_1k00_18pF_CL1200pF": {
+          "xover_mhz": 0.9,
+          "pm_deg": 56.4
+        },
+        "4x_10k_3k32_6p8pF_CL600pF": {
+          "xover_mhz": 1.22,
+          "pm_deg": 54.8
+        },
+        "4x_10k_3k32_6p8pF_CL1200pF": {
+          "xover_mhz": 0.91,
+          "pm_deg": 54.2
+        }
+      },
+      {
+        "r415_ohm": 100.0,
+        "phase_6800hz_600pf_deg": -0.147,
+        "1x_Rf0_CL600pF": {
+          "xover_mhz": 2.81,
+          "pm_deg": 50.7
+        },
+        "1x_Rf0_CL1200pF": {
+          "xover_mhz": 2.38,
+          "pm_deg": 61.5
+        },
+        "4x_3k01_1k00_18pF_CL600pF": {
+          "xover_mhz": 1.19,
+          "pm_deg": 61.2
+        },
+        "4x_3k01_1k00_18pF_CL1200pF": {
+          "xover_mhz": 0.9,
+          "pm_deg": 60.8
+        },
+        "4x_10k_3k32_6p8pF_CL600pF": {
+          "xover_mhz": 1.22,
+          "pm_deg": 58.0
+        },
+        "4x_10k_3k32_6p8pF_CL1200pF": {
+          "xover_mhz": 0.92,
+          "pm_deg": 58.8
+        }
+      }
+    ]
+  }
+}
