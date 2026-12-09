@@ -32,7 +32,7 @@ for j=1:3
     for k=1:3
         z=d(strcmp({d.dataset},'timing77_a1') & strcmp({d.source},methods{k}) & [d.angle]==ang(j) & [d.polarity]==pol(j));
         assert(isscalar(z));
-        if ~isempty(z.fail),v(j,k)=z.fail(1).below_amp;end
+        v(j,k)=z.below_amp(2);
     end
 end
 b=bar(ax,v);grid(ax,'on');ylim(ax,[0 1350]);xticks(ax,1:3);xticklabels(ax,{'9.375° 负','16.875° 正','63.125° 负'});

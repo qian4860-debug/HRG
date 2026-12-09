@@ -58,18 +58,20 @@ for trial in (76,77):
                         z['reference']=='normal' and z['angle']==row['angle'] and z['polarity']==pol)
                     assert old['segments']==seg
                 # 分离幅值门与快慢窗一致性门。两门可同时不通过，计数不可相加。
-                fail=[]
+                fail=[];below=[]
                 for j,z in enumerate(seg):
-                    if z['passed']:continue
                     sl=slice(edges[j+1]-hz,edges[j+1])
+                    # 达标窗口仍可有少数帧处于幅度门下，不能把这些帧按零显示。
+                    below.append(int(np.sum(abs(rates[sl,2])<=meta['Z'][1][0])))
+                    if z['passed']:continue
                     fail.append(dict(segment=j,hits=z['correct'],bad=z['bad'],blocked=z['blocked'],
-                        below_amp=int(np.sum(abs(rates[sl,2])<=meta['Z'][1][0])),
+                        below_amp=below[-1],
                         inconsistent=int(np.sum(abs(rates[sl,0]-rates[sl,2])>meta['D'][1]))))
                 rows.append(dict(dataset=path.name,source=src,angle=row['angle'],polarity=pol,
                        blocked=int(np.sum(~ready[2*hz:])),returns=sum(z.get('recovery',False) for z in seg[2::2]),
                        motion_reverse=sum(z['bad'] for z in seg if z['target']),
                        motion_mean=[z['mean480'] for z in seg[1::2]],
-                       ties_changed=tie_diff,mae_mHz=float(np.mean(abs(held[2*hz:]-truth[2*hz:]))),
+                       below_amp=below,ties_changed=tie_diff,mae_mHz=float(np.mean(abs(held[2*hz:]-truth[2*hz:]))),
                        static_bad=int(np.count_nonzero(d[2*hz:])) if not pol else None,fail=fail))
 assert len(rows)==108
 for dataset in sorted({r['dataset'] for r in rows}):
