@@ -1,0 +1,824 @@
+{
+  "audit_date": "2026-12-09",
+  "audit_round": "R5 (Post-Step03 Server Execution)",
+  "gate_scorecard": {
+    "pass": 8,
+    "fail": 13,
+    "total": 21,
+    "verdict": {
+      "G-M1-Banba": "FAIL",
+      "G-M3a": "FAIL",
+      "G-M3b": "FAIL",
+      "G-M5-v2": "FAIL",
+      "G-H2-v2": "FAIL",
+      "G-K3-2217": "FAIL"
+    },
+    "gates": {
+      "G-M1-Banba": {
+        "n_pass": 3,
+        "n_fail": 2,
+        "checks": [
+          {
+            "gate": "G-M1-Banba",
+            "check": "VCM = 0.900 +/- 0.025 V",
+            "status": "PASS",
+            "detail": "VCM=0.90594 V"
+          },
+          {
+            "gate": "G-M1-Banba",
+            "check": "REFH = 1.150 +/- 0.030 V",
+            "status": "PASS",
+            "detail": "REFH=1.16509 V"
+          },
+          {
+            "gate": "G-M1-Banba",
+            "check": "REFL = 0.650 +/- 0.030 V",
+            "status": "PASS",
+            "detail": "REFL=0.64686 V"
+          },
+          {
+            "gate": "G-M1-Banba",
+            "check": "I(VDD2) < 1.2 mA",
+            "status": "FAIL",
+            "detail": "I=1.712 mA"
+          },
+          {
+            "gate": "G-M1-Banba",
+            "check": "Tempco < 35 ppm/degC (-40..85C)",
+            "status": "FAIL",
+            "detail": "TC=770.12 ppm/degC"
+          }
+        ]
+      },
+      "G-M3a": {
+        "n_pass": 3,
+        "n_fail": 4,
+        "checks": [
+          {
+            "gate": "G-M3a",
+            "check": "SHA OL A0 >= 80 dB @ 10uA",
+            "status": "PASS",
+            "detail": "A0=93.46 dB, fu=94.69 MHz"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "SHA OL PM >= 60 deg @ 10uA (normalized)",
+            "status": "FAIL",
+            "detail": "PM=56.06 deg @ fu=94.69 MHz"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "SHA OL PM >= 55 deg & fu >= 70 MHz @ 20uA",
+            "status": "FAIL",
+            "detail": "PM=51.53 deg, fu=176.71 MHz"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "CMFB loop PM in [50, 180] deg (anti-wrap!)",
+            "status": "FAIL",
+            "detail": "|T|dc=121.2 dB, PM=-27.66 deg @ fu=721.80 MHz [Spectre: The circuit is not stable, because the gain(db) is larger than 0 at 3.414549e+08 Hz when phase of loopGain crosses zero degree.]"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "AMP3 loop PM in [50, 180] deg (anti-wrap!)",
+            "status": "PASS",
+            "detail": "|T|dc=30.6 dB, PM=61.61 deg @ fu=162.35 MHz"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "AMP4 loop PM in [50, 180] deg (anti-wrap!)",
+            "status": "PASS",
+            "detail": "|T|dc=3.5 dB, PM=84.36 deg @ fu=59.75 MHz"
+          },
+          {
+            "gate": "G-M3a",
+            "check": "True noiseless RTI noise < 40 uVrms (10Hz..100MHz)",
+            "status": "FAIL",
+            "detail": "RTI=53.83 uVrms (direct 0-ohm follower, ZERO 100k bench R!)"
+          }
+        ]
+      },
+      "G-M3b": {
+        "n_pass": 1,
+        "n_fail": 2,
+        "checks": [
+          {
+            "gate": "G-M3b",
+            "check": "ANTI-SHUTDOWN GUARD: I_supply >= 200 uA (_EN=0 ACTIVE)",
+            "status": "PASS",
+            "detail": "I_supply=912.6 uA"
+          },
+          {
+            "gate": "G-M3b",
+            "check": "Real SC CMFB locks VO_cm = 0.900 +/- 0.025 V",
+            "status": "FAIL",
+            "detail": "cm=0.86914 V"
+          },
+          {
+            "gate": "G-M3b",
+            "check": "CM ripple < 25 mVpp",
+            "status": "FAIL",
+            "detail": "ripple=42.17 mVpp"
+          }
+        ]
+      },
+      "G-M5-v2": {
+        "n_pass": 1,
+        "n_fail": 2,
+        "checks": [
+          {
+            "gate": "G-M5-v2",
+            "check": "65 points captured",
+            "status": "PASS",
+            "detail": "134 rows"
+          },
+          {
+            "gate": "G-M5-v2",
+            "check": "15 clean transitions (16 segments)",
+            "status": "FAIL",
+            "detail": "0 transitions, 1 codes"
+          },
+          {
+            "gate": "G-M5-v2",
+            "check": "|G1| in [3.85, 4.10]",
+            "status": "FAIL",
+            "detail": "G1=-0.2583"
+          }
+        ]
+      },
+      "G-H2-v2": {
+        "n_pass": 0,
+        "n_fail": 2,
+        "checks": [
+          {
+            "gate": "G-H2-v2",
+            "check": "14b uncalibrated ENOB >= 11.5 bit",
+            "status": "FAIL",
+            "detail": "ENOB=1.47 b, SNDR=10.60 dB (N=256)"
+          },
+          {
+            "gate": "G-H2-v2",
+            "check": "SFDR >= 80 dB",
+            "status": "FAIL",
+            "detail": "SFDR=11.36 dB, THD=-11.29 dB"
+          }
+        ]
+      },
+      "G-K3-2217": {
+        "n_pass": 0,
+        "n_fail": 1,
+        "checks": [
+          {
+            "gate": "G-K3-2217",
+            "check": "2217 AMP4 gain >= 6 dB & f_u >= 100 MHz",
+            "status": "FAIL",
+            "detail": "A0=-6.18 dB, fu=0.0 MHz"
+          }
+        ]
+      }
+    }
+  },
+  "spectre_logs_summary": {
+    "total_benches": 9,
+    "zero_error_benches": 9,
+    "total_soa_violations": 0,
+    "benches": [
+      {
+        "file": "log_m1_ref_banba.txt",
+        "errors": 0,
+        "warnings": 11,
+        "notices": 12,
+        "wall_clock": "2.27 s.",
+        "tran_steps": 304,
+        "max_v": [
+          "EN",
+          "1.8 V"
+        ],
+        "max_i": [
+          "V_GND1:p",
+          "1.713 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_m1_ref_orig_patched.txt",
+        "errors": 0,
+        "warnings": 6,
+        "notices": 18,
+        "wall_clock": "12.1 s.",
+        "tran_steps": 284,
+        "max_v": [
+          "X_DUT.U4.R9_MINUS",
+          "1.801 V"
+        ],
+        "max_i": [
+          "V_VDD2:p",
+          "816.2 uA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_m3a_sha_ol_noise.txt",
+        "errors": 0,
+        "warnings": 7,
+        "notices": 16,
+        "wall_clock": "17.8 s.",
+        "tran_steps": null,
+        "max_v": [
+          "X_DUT.U3.I215.M4:int_s",
+          "1.8 V"
+        ],
+        "max_i": [
+          "V_VDD2:p",
+          "3.383 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_m3b_sha_cmfb_real.txt",
+        "errors": 0,
+        "warnings": 5,
+        "notices": 8,
+        "wall_clock": "19.6 s.",
+        "tran_steps": 3441,
+        "max_v": [
+          "X_CMFB.M325:int_d",
+          "1.865 V"
+        ],
+        "max_i": [
+          "X_CLK:clk1_b_gnd_flow",
+          "3.627 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_m4_ish_hrg_piezo.txt",
+        "errors": 0,
+        "warnings": 6,
+        "notices": 12,
+        "wall_clock": "36.3 s.",
+        "tran_steps": 3624,
+        "max_v": [
+          "X_ISH.U2.M110:int_s",
+          "3.577 V"
+        ],
+        "max_i": [
+          "V_GND1:p",
+          "36.12 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_m5_stage1_65pt_v2.txt",
+        "errors": 0,
+        "warnings": 6,
+        "notices": 8,
+        "wall_clock": "1.39 ks (23m  8.6s).",
+        "tran_steps": 68407,
+        "max_v": [
+          "X_S1.U9.U6.M500:int_s",
+          "3.663 V"
+        ],
+        "max_i": [
+          "V_P:p",
+          "36.54 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_h3_sar11_core_tran.txt",
+        "errors": 0,
+        "warnings": 10,
+        "notices": 10,
+        "wall_clock": "12.3 s.",
+        "tran_steps": 6074,
+        "max_v": [
+          "CLK_SAMP",
+          "2.5 V"
+        ],
+        "max_i": [
+          "V_VDD2:p",
+          "2.477 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_h2_top_hybrid14_v2.txt",
+        "errors": 0,
+        "warnings": 10,
+        "notices": 12,
+        "wall_clock": "3.35 ks (55m  47.5s).",
+        "tran_steps": 145523,
+        "max_v": [
+          "X_S1.U9.U6.M500:int_s",
+          "3.663 V"
+        ],
+        "max_i": [
+          "V_GND1:p",
+          "38.82 mA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      },
+      {
+        "file": "log_k2_k3_2217_amp4.txt",
+        "errors": 0,
+        "warnings": 5,
+        "notices": 6,
+        "wall_clock": "5.7 s.",
+        "tran_steps": null,
+        "max_v": [
+          "VDD!",
+          "3.3 V"
+        ],
+        "max_i": [
+          "V_VDD:p",
+          "248 uA"
+        ],
+        "soa_violations": 0,
+        "soa_sample": []
+      }
+    ]
+  },
+  "m5_stage1_raw_sawtooth_discovery": {
+    "total_rows": 134,
+    "unique_vin_steps": 65,
+    "unique_code4_values": [
+      15
+    ],
+    "sawtooth_jumps_detected": 15,
+    "segments_detected": 16,
+    "mean_per_segment_G1": -3.6213,
+    "min_per_segment_G1": -3.6974,
+    "max_per_segment_G1": -3.4883,
+    "mean_true_dac_step_V": 0.22655,
+    "min_true_dac_step_V": 0.2201,
+    "max_true_dac_step_V": 0.23275,
+    "vres_min_V": -0.49173,
+    "vres_max_V": 0.44293,
+    "vcm_min_V": 0.44396,
+    "vcm_max_V": 0.87426,
+    "vcm_final_V": 0.87396,
+    "jump_spacings_mV": [
+      42.19,
+      28.13,
+      28.13,
+      42.19,
+      42.19,
+      56.25,
+      168.75,
+      168.75,
+      42.19,
+      42.19,
+      42.19,
+      28.13,
+      28.13,
+      42.19
+    ],
+    "jumps": [
+      {
+        "jump_idx": 1,
+        "vin_before_V": -0.407813,
+        "vin_after_V": -0.39375,
+        "vin_mid_V": -0.400781,
+        "vres_before_V": -0.231568,
+        "vres_after_V": -0.049744,
+        "raw_jump_V": 0.181824,
+        "true_dac_step_V": 0.23275
+      },
+      {
+        "jump_idx": 2,
+        "vin_before_V": -0.365625,
+        "vin_after_V": -0.351562,
+        "vin_mid_V": -0.358594,
+        "vres_before_V": -0.153136,
+        "vres_after_V": 0.026292,
+        "raw_jump_V": 0.179428,
+        "true_dac_step_V": 0.230354
+      },
+      {
+        "jump_idx": 3,
+        "vin_before_V": -0.3375,
+        "vin_after_V": -0.323437,
+        "vin_mid_V": -0.330469,
+        "vres_before_V": -0.025625,
+        "vres_after_V": 0.153233,
+        "raw_jump_V": 0.178858,
+        "true_dac_step_V": 0.229784
+      },
+      {
+        "jump_idx": 4,
+        "vin_before_V": -0.309375,
+        "vin_after_V": -0.295312,
+        "vin_mid_V": -0.302344,
+        "vres_before_V": 0.101661,
+        "vres_after_V": 0.277895,
+        "raw_jump_V": 0.176234,
+        "true_dac_step_V": 0.22716
+      },
+      {
+        "jump_idx": 5,
+        "vin_before_V": -0.267188,
+        "vin_after_V": -0.253125,
+        "vin_mid_V": -0.260156,
+        "vres_before_V": 0.176334,
+        "vres_after_V": 0.350554,
+        "raw_jump_V": 0.17422,
+        "true_dac_step_V": 0.225146
+      },
+      {
+        "jump_idx": 6,
+        "vin_before_V": -0.225,
+        "vin_after_V": -0.210938,
+        "vin_mid_V": -0.217969,
+        "vres_before_V": 0.250038,
+        "vres_after_V": 0.421174,
+        "raw_jump_V": 0.171136,
+        "true_dac_step_V": 0.222058
+      },
+      {
+        "jump_idx": 7,
+        "vin_before_V": -0.16875,
+        "vin_after_V": -0.154688,
+        "vin_mid_V": -0.161719,
+        "vres_before_V": 0.272409,
+        "vres_after_V": 0.442931,
+        "raw_jump_V": 0.170522,
+        "true_dac_step_V": 0.221444
+      },
+      {
+        "jump_idx": 8,
+        "vin_before_V": 0.0,
+        "vin_after_V": 0.014063,
+        "vin_mid_V": 0.007031,
+        "vres_before_V": -0.115296,
+        "vres_after_V": 0.063417,
+        "raw_jump_V": 0.178713,
+        "true_dac_step_V": 0.229639
+      },
+      {
+        "jump_idx": 9,
+        "vin_before_V": 0.16875,
+        "vin_after_V": 0.182812,
+        "vin_mid_V": 0.175781,
+        "vres_before_V": -0.491733,
+        "vres_after_V": -0.322554,
+        "raw_jump_V": 0.169179,
+        "true_dac_step_V": 0.220101
+      },
+      {
+        "jump_idx": 10,
+        "vin_before_V": 0.210938,
+        "vin_after_V": 0.225,
+        "vin_mid_V": 0.217969,
+        "vres_before_V": -0.420663,
+        "vres_after_V": -0.250191,
+        "raw_jump_V": 0.170472,
+        "true_dac_step_V": 0.221394
+      },
+      {
+        "jump_idx": 11,
+        "vin_before_V": 0.253125,
+        "vin_after_V": 0.267188,
+        "vin_mid_V": 0.260156,
+        "vres_before_V": -0.349887,
+        "vres_after_V": -0.176138,
+        "raw_jump_V": 0.173749,
+        "true_dac_step_V": 0.224675
+      },
+      {
+        "jump_idx": 12,
+        "vin_before_V": 0.295312,
+        "vin_after_V": 0.309375,
+        "vin_mid_V": 0.302344,
+        "vres_before_V": -0.277332,
+        "vres_after_V": -0.101495,
+        "raw_jump_V": 0.175837,
+        "true_dac_step_V": 0.226763
+      },
+      {
+        "jump_idx": 13,
+        "vin_before_V": 0.323437,
+        "vin_after_V": 0.3375,
+        "vin_mid_V": 0.330469,
+        "vres_before_V": -0.153074,
+        "vres_after_V": 0.025551,
+        "raw_jump_V": 0.178626,
+        "true_dac_step_V": 0.229552
+      },
+      {
+        "jump_idx": 14,
+        "vin_before_V": 0.351562,
+        "vin_after_V": 0.365625,
+        "vin_mid_V": 0.358594,
+        "vres_before_V": -0.026226,
+        "vres_after_V": 0.152267,
+        "raw_jump_V": 0.178493,
+        "true_dac_step_V": 0.229419
+      },
+      {
+        "jump_idx": 15,
+        "vin_before_V": 0.39375,
+        "vin_after_V": 0.407813,
+        "vin_mid_V": 0.400781,
+        "vres_before_V": 0.049242,
+        "vres_after_V": 0.226373,
+        "raw_jump_V": 0.177131,
+        "true_dac_step_V": 0.228057
+      }
+    ],
+    "segment_fits": [
+      {
+        "seg_idx": 0,
+        "n_pts": 4,
+        "vin_min_V": -0.45,
+        "vin_max_V": -0.407813,
+        "slope_G1": -3.6974,
+        "max_lin_err_mV": 0.477
+      },
+      {
+        "seg_idx": 1,
+        "n_pts": 3,
+        "vin_min_V": -0.39375,
+        "vin_max_V": -0.365625,
+        "slope_G1": -3.6761,
+        "max_lin_err_mV": 0.147
+      },
+      {
+        "seg_idx": 2,
+        "n_pts": 2,
+        "vin_min_V": -0.351562,
+        "vin_max_V": -0.3375,
+        "slope_G1": -3.6919,
+        "max_lin_err_mV": 0.0
+      },
+      {
+        "seg_idx": 3,
+        "n_pts": 2,
+        "vin_min_V": -0.323437,
+        "vin_max_V": -0.309375,
+        "slope_G1": -3.6674,
+        "max_lin_err_mV": 0.0
+      },
+      {
+        "seg_idx": 4,
+        "n_pts": 3,
+        "vin_min_V": -0.295312,
+        "vin_max_V": -0.267188,
+        "slope_G1": -3.6111,
+        "max_lin_err_mV": 0.518
+      },
+      {
+        "seg_idx": 5,
+        "n_pts": 3,
+        "vin_min_V": -0.253125,
+        "vin_max_V": -0.225,
+        "slope_G1": -3.5739,
+        "max_lin_err_mV": 0.054
+      },
+      {
+        "seg_idx": 6,
+        "n_pts": 4,
+        "vin_min_V": -0.210938,
+        "vin_max_V": -0.16875,
+        "slope_G1": -3.5222,
+        "max_lin_err_mV": 0.726
+      },
+      {
+        "seg_idx": 7,
+        "n_pts": 12,
+        "vin_min_V": -0.154688,
+        "vin_max_V": 0.0,
+        "slope_G1": -3.6183,
+        "max_lin_err_mV": 3.737
+      },
+      {
+        "seg_idx": 8,
+        "n_pts": 12,
+        "vin_min_V": 0.014063,
+        "vin_max_V": 0.16875,
+        "slope_G1": -3.5921,
+        "max_lin_err_mV": 3.493
+      },
+      {
+        "seg_idx": 9,
+        "n_pts": 3,
+        "vin_min_V": 0.182812,
+        "vin_max_V": 0.210938,
+        "slope_G1": -3.4883,
+        "max_lin_err_mV": 0.8
+      },
+      {
+        "seg_idx": 10,
+        "n_pts": 3,
+        "vin_min_V": 0.225,
+        "vin_max_V": 0.253125,
+        "slope_G1": -3.5448,
+        "max_lin_err_mV": 0.081
+      },
+      {
+        "seg_idx": 11,
+        "n_pts": 3,
+        "vin_min_V": 0.267188,
+        "vin_max_V": 0.295312,
+        "slope_G1": -3.598,
+        "max_lin_err_mV": 0.272
+      },
+      {
+        "seg_idx": 12,
+        "n_pts": 2,
+        "vin_min_V": 0.309375,
+        "vin_max_V": 0.323437,
+        "slope_G1": -3.6679,
+        "max_lin_err_mV": 0.0
+      },
+      {
+        "seg_idx": 13,
+        "n_pts": 2,
+        "vin_min_V": 0.3375,
+        "vin_max_V": 0.351562,
+        "slope_G1": -3.682,
+        "max_lin_err_mV": 0.0
+      },
+      {
+        "seg_idx": 14,
+        "n_pts": 3,
+        "vin_min_V": 0.365625,
+        "vin_max_V": 0.39375,
+        "slope_G1": -3.6631,
+        "max_lin_err_mV": 0.068
+      },
+      {
+        "seg_idx": 15,
+        "n_pts": 4,
+        "vin_min_V": 0.407813,
+        "vin_max_V": 0.45,
+        "slope_G1": -3.6459,
+        "max_lin_err_mV": 0.483
+      }
+    ]
+  },
+  "m4_hrg_piezo_discovery": {
+    "total_samples": 24,
+    "drive_samples": 8,
+    "guard_samples": 2,
+    "sense_samples": 14,
+    "drive_vin_max_V": 0.45,
+    "drive_vout_max_V": 0.44581,
+    "guard_vout_final_mV": -48.6825,
+    "first_sense_sample": 11,
+    "first_sense_vin_mV": 1.4103,
+    "first_sense_vout_mV": -4.0275,
+    "first_sense_residual_mV": 2.6171,
+    "first_sense_pass_lt_5mV": true,
+    "steady_sense_max_err_uV": 18.69,
+    "steady_sense_mean_err_uV": 15.52,
+    "steady_sense_max_err_lsb14": 0.306,
+    "vcm_start_V": 0.09604,
+    "vcm_end_V": 0.75891
+  },
+  "h2_hybrid14_fft_discovery": {
+    "total_samples": 260,
+    "unique_code_s1": [
+      15
+    ],
+    "vres_min_V": -0.97526,
+    "vres_max_V": 0.97528,
+    "samples_exceeding_sar_fs_0p5V": 134,
+    "sar_clip_hi_count": 66,
+    "sar_clip_lo_count": 68,
+    "sar_clip_fraction_pct": 51.54,
+    "fft_N": 256,
+    "fft_M_expected": 11,
+    "top5_bins": [
+      [
+        11,
+        103.73
+      ],
+      [
+        33,
+        92.14
+      ],
+      [
+        99,
+        77.58
+      ],
+      [
+        25,
+        75.07
+      ],
+      [
+        121,
+        74.84
+      ]
+    ],
+    "sinad_dB": 10.48,
+    "enob_bits": 1.45
+  },
+  "banba_12x_mirror_proof": {
+    "core_Mp1_3_WL_eff": 32.0,
+    "buf_Mop_WL_eff": 384.0,
+    "mirror_ratio_Mop_to_Mp3": 12.0,
+    "est_I_branch_uA": 46.0,
+    "est_3x_buf_Mop_mA": 1.656,
+    "measured_total_I_mA": 1.7122,
+    "expected_I_after_L2u_fix_mA": 0.47
+  },
+  "amp4_2217_bias_proof": {
+    "M1404_diode_W_m": "24.55u * 64 = 1571.2u",
+    "M1367_tail_W_m": "24.60u * 76 = 1869.6u",
+    "mirror_ratio_tail_to_IBNI": 1.19,
+    "bench_I_IBNI_uA": 100.0,
+    "resulting_I_tail_uA": 119.0,
+    "measured_I_VDD_uA": 248.0,
+    "M240_input_W_m": "24.70u * 84 = 2074.8u",
+    "I_per_side_uA": 59.5,
+    "est_gm_subthreshold_mS": 1.65,
+    "R219_R771_nom_ohm": 160.0,
+    "measured_A0_dB": -6.18,
+    "recommended_I_IBNI_mA": "1.5 - 3.0 mA (with VBNI2=2.9V so net48~2.25V)"
+  },
+  "cap_audit_2217_b1": {
+    "columns": [
+      "cell",
+      "inst",
+      "src_master",
+      "src_s",
+      "src_c",
+      "m",
+      "C_one_fF",
+      "C_tot_fF",
+      "side_um",
+      "status"
+    ],
+    "total_caps": 432,
+    "unique_cells": 64,
+    "clamped_4u_rows": 41,
+    "sample_rows": [
+      {
+        "cell": "BOOTSTRAP1",
+        "inst": "C31",
+        "src_master": "moscap",
+        "src_s": "40.76u",
+        "src_c": "1p",
+        "m": "1",
+        "C_one_fF": "44.836",
+        "C_tot_fF": "44.836",
+        "side_um": "6.5251",
+        "status": "OK"
+      },
+      {
+        "cell": "BOOTSTRAP1",
+        "inst": "C75",
+        "src_master": "moscap",
+        "src_s": "40.76u",
+        "src_c": "1p",
+        "m": "1",
+        "C_one_fF": "44.836",
+        "C_tot_fF": "44.836",
+        "side_um": "6.5251",
+        "status": "OK"
+      },
+      {
+        "cell": "BOOTSTRAP1",
+        "inst": "C255",
+        "src_master": "pipcap",
+        "src_s": "176.28u",
+        "src_c": "1p",
+        "m": "3",
+        "C_one_fF": "193.908",
+        "C_tot_fF": "581.724",
+        "side_um": "13.8204",
+        "status": "OK"
+      }
+    ],
+    "c_count_parsed": 432,
+    "c_min_fF": 17.573,
+    "c_max_fF": 54327.9,
+    "c_sum_pF": 379.14
+  },
+  "oa_repair_summary": {
+    "oa_2255_done_lines": [
+      "OSSHNL-109 CLEANUP: schCheck+dbSave executed on 49 cellviews in mypipe2255_v1",
+      "STEP03_OA SUMMARY lib=mypipe2255_v1 edits=19 cells=(\"BANDGAP\" \"AMP4\" \"SHA\") DRY_RUN=0",
+      "FIX_2255_STEP03_DONE"
+    ],
+    "oa_2217_done_lines": [
+      "Warning: Terminal \"CLK2_2\" in view schematic is (unused) but is (output) in \"CLK_BUF_4 symbol\".",
+      "Warning: Terminal \"CLK2_1\" in view schematic is (unused) but is (output) in \"CLK_BUF_4 symbol\".",
+      "Warning: Terminal \"_CLK2\" in view schematic is (unused) but is (output) in \"CLK_BUF_4 symbol\".",
+      "Warning: Terminal \"_CLK2_1\" in view schematic is (unused) but is (output) in \"CLK_BUF_4 symbol\".",
+      "Warning: Terminal \"_CLK2\" in view schematic is (unused) but is (input) in \"VCM_GEN1 symbol\".",
+      "Warning: Terminal \"CLK2_1\" in view schematic is (unused) but is (input) in \"SCK_BOOTSTRAP symbol\".",
+      "K2_2217 SUMMARY dst=mypipe2217_b1 cells=230 caps=432 clamp4u=41 miss=0 mos_adas=5313 lmin=370 res=2 DRY_RUN=0",
+      "FIX_2217_K2_DONE"
+    ]
+  }
+}
