@@ -1,0 +1,56 @@
+// va_adc_capture_v2.va -- Clock-strobed residue, 4-bit code & telemetry CSV logger (v2)
+// Captures Stage-1 / INPUT_SH outputs at falling edge of clk_strobe (= CLK1 amplify phase
+// for STAGE1, or CLK2 hold phase for INPUT_SH) plus auxiliary telemetry aux_v (e.g. VCMFB).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_adc_capture_v2(clk_strobe, inp, inn, vop, von, d3, d2, d1, d0, aux_v, gnd);
+  input clk_strobe, inp, inn, vop, von, d3, d2, d1, d0, aux_v;
+  inout gnd;
+  electrical clk_strobe, inp, inn, vop, von, d3, d2, d1, d0, aux_v, gnd;
+
+  parameter string  out_file   = "stage1_65pt_v2.csv";
+  parameter real    v_th       = 0.9;
+  parameter integer trig_dir   = -1 from [-1:1];
+  parameter integer skip_first = 0  from [0:10000];
+
+  integer fd, idx;
+  integer b3, b2, b1, b0, code4;
+  real vin_d, vres_d, vres_cm, v_aux;
+
+  analog begin
+    @(initial_step) begin
+      idx = 0;
+      fd  = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vin_diff_V,vres_diff_V,vres_cm_V,b3,b2,b1,b0,code4,aux_V\n");
+      end
+    end
+
+    @(cross(V(clk_strobe, gnd) - v_th, trig_dir)) begin
+      idx = idx + 1;
+      if (idx > skip_first) begin
+        vin_d   = V(inp, inn);
+        vres_d  = V(vop, von);
+        vres_cm = 0.5 * (V(vop, gnd) + V(von, gnd));
+        v_aux   = V(aux_v, gnd);
+        b3      = (V(d3, gnd) > v_th) ? 1 : 0;
+        b2      = (V(d2, gnd) > v_th) ? 1 : 0;
+        b1      = (V(d1, gnd) > v_th) ? 1 : 0;
+        b0      = (V(d0, gnd) > v_th) ? 1 : 0;
+        code4   = b3 * 8 + b2 * 4 + b1 * 2 + b0;
+        if (fd != 0) begin
+          $fwrite(fd, "%d,%.12e,%.9f,%.9f,%.9f,%d,%d,%d,%d,%d,%.9f\n",
+                  idx, $abstime, vin_d, vres_d, vres_cm, b3, b2, b1, b0, code4, v_aux);
+        end
+      end
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule

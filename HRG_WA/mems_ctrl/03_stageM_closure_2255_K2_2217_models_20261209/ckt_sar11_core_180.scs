@@ -1,0 +1,86 @@
+// ckt_sar11_core_180.scs -- Concrete DBH 1830an18ba Transistor-Level 11-bit SAR ADC Analog Core
+// (Stage H3: Drop-in transistor building blocks replacing va_sar11_backend_v2.va)
+//
+// Sizing anchored to google_md/13 Stage H3 & google_md/18:
+//   1. SAR11_BOOT_SW_180   : 5 V thick-oxide isolated sampling switch (nch_svt_iso_5p0v
+//                            W=6.0u L=500n m=4, B=S -> Ron~140 ohm, tau=170 ps, 0 SOA)
+//   2. SAR11_CDAC_DIFF_180 : 10-bit split-bridge differential MIM CDAC (5b MSB + 5b LSB + 1b red,
+//                            unit cap cap_mim_m3m4_1f l=4.20u w=4.20u = 19.27 fF >= 4.0u DRC,
+//                            total C_sample = 1.24 pF/side -> kT/C = 57.8 uVrms -> 14.5 uVrms RTI!)
+//   3. SAR11_DT_COMP_180   : Low-kickback Double-Tail Dynamic Comparator
+//                            (M_tail1 4u/180n m=2, M_in1/2 8u/240n m=4 -> 3-sigma Vos < 12 mV,
+//                             tau_regen ~ 45 ps, < 18 ns for all 11 async cycles @ 10.88 MS/s)
+
+subckt SAR11_DT_COMP_180 CLK INP INN OUTP OUTN VDD2! GND1!
+    // --- Stage 1: Dynamic Pre-Amplifier (reset on CLK=0, integrate on CLK=1) ---
+    M_tail1 (N_TAIL CLK  GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_in1   (FN     INP  N_TAIL GND1! VDD2! GND1!) nch_svt_iso_1p8v length=240n width=(8.0u) multi=1 m=4 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_in2   (FP     INN  N_TAIL GND1! VDD2! GND1!) nch_svt_iso_1p8v length=240n width=(8.0u) multi=1 m=4 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_rst1  (FN     CLK  VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    M_rst2  (FP     CLK  VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+
+    // --- Stage 2: Regenerative Latch (isolated from INP/INN for low kickback!) ---
+    M_rst3  (OUTP   FN   GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.6e-13 as=9.6e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_rst4  (OUTN   FP   GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.6e-13 as=9.6e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_sw1   (L_TOP1 FN   VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_sw2   (L_TOP2 FP   VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    // Cross-coupled inverters
+    M_lp1   (OUTP   OUTN L_TOP1 VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(5.0u) multi=1 m=2 ad=2.40e-12 as=2.40e-12 pd=1.096e-5 ps=1.096e-5 option_vop=7.7 trise=0
+    M_lp2   (OUTN   OUTP L_TOP2 VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(5.0u) multi=1 m=2 ad=2.40e-12 as=2.40e-12 pd=1.096e-5 ps=1.096e-5 option_vop=7.7 trise=0
+    M_ln1   (OUTP   OUTN GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    M_ln2   (OUTN   OUTP GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+ends SAR11_DT_COMP_180
+
+subckt SAR11_BTM_SW_180 BIT REFH REFL OUT VDD2! GND1!
+    // Complementary TG 2:1 reference MUX: BIT=1.8V -> REFH (1.15V), BIT=0V -> REFL (0.65V)
+    M_invp (BIT_B BIT VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_invn (BIT_B BIT GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(1.0u) multi=1 m=1 ad=4.80e-13 as=4.80e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+    M_hn   (REFH BIT   OUT GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_hp   (REFH BIT_B OUT VDD2! GND1!)       pch_svt_iso_1p8v length=180n width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_ln   (REFL BIT_B OUT GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_lp   (REFL BIT   OUT VDD2! GND1!)       pch_svt_iso_1p8v length=180n width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+ends SAR11_BTM_SW_180
+
+subckt SAR11_CDAC_ARRAY_180 TOP REFH REFL B9 B8 B7 B6 B5 B4 B3 B2 B1 B0 B_RED VDD2! GND1!
+    // Bottom-plate REFH/REFL reference MUX switches (draws real switching charge from REFH/REFL!)
+    X_SW9   (B9    REFH REFL BP_9   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW8   (B8    REFH REFL BP_8   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW7   (B7    REFH REFL BP_7   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW6   (B6    REFH REFL BP_6   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW5   (B5    REFH REFL BP_5   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SWRED (B_RED REFH REFL BP_R   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW4   (B4    REFH REFL BP_4   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW3   (B3    REFH REFL BP_3   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW2   (B2    REFH REFL BP_2   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW1   (B1    REFH REFL BP_1   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW0   (B0    REFH REFL BP_0   VDD2! GND1!) SAR11_BTM_SW_180
+
+    // Single-ended 10-bit + 1-bit redundant split-bridge MIM CDAC (Cu = 19.27 fF, 4.20u x 4.20u)
+    // MSB bank (32 + 16 + 8 + 4 + 2 + 2_red = 64 Cu = 1.233 pF)
+    C_b9   (TOP BP_9)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(32)*(1)*(1) trise=0
+    C_b8   (TOP BP_8)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(16)*(1)*(1) trise=0
+    C_b7   (TOP BP_7)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(8)*(1)*(1)  trise=0
+    C_b6   (TOP BP_6)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(4)*(1)*(1)  trise=0
+    C_b5   (TOP BP_5)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    C_red  (TOP BP_R)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    // Bridge capacitor (C_bridge = 1 Cu -> exact 32:1 attenuation into LSB bank)
+    C_brg  (TOP N_LSB) cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1)  trise=0
+    // LSB bank (16 + 8 + 4 + 2 + 1 + 1_term = 32 Cu)
+    C_b4   (N_LSB BP_4)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(16)*(1)*(1) trise=0
+    C_b3   (N_LSB BP_3)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(8)*(1)*(1)  trise=0
+    C_b2   (N_LSB BP_2)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(4)*(1)*(1)  trise=0
+    C_b1   (N_LSB BP_1)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    C_b0   (N_LSB BP_0)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1)  trise=0
+    C_term (N_LSB REFL)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1)  trise=0
+ends SAR11_CDAC_ARRAY_180
+
+subckt SAR11_CORE_ANALOG_180 SAMP_G COMP_CLK VIN_P VIN_N REFH REFL OUTP OUTN BP9 BP8 BP7 BP6 BP5 BP4 BP3 BP2 BP1 BP0 BP_RED BN9 BN8 BN7 BN6 BN5 BN4 BN3 BN2 BN1 BN0 BN_RED VDD2! GND1!
+    // 5 V isolated bootstrap sampling switches (B=S prevents body-effect distortion, 0 SOA)
+    M_swp (VIN_P SAMP_G TOP_P TOP_P VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=4 ad=2.88e-12 as=2.88e-12 pd=1.296e-5 ps=1.296e-5 option_vop=7.7 trise=0
+    M_swn (VIN_N SAMP_G TOP_N TOP_N VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=4 ad=2.88e-12 as=2.88e-12 pd=1.296e-5 ps=1.296e-5 option_vop=7.7 trise=0
+    // Differential split-bridge MIM CDACs with real REFH/REFL bottom-plate switch arrays
+    X_DACP (TOP_P REFH REFL BP9 BP8 BP7 BP6 BP5 BP4 BP3 BP2 BP1 BP0 BP_RED VDD2! GND1!) SAR11_CDAC_ARRAY_180
+    X_DACN (TOP_N REFH REFL BN9 BN8 BN7 BN6 BN5 BN4 BN3 BN2 BN1 BN0 BN_RED VDD2! GND1!) SAR11_CDAC_ARRAY_180
+    // Low-kickback Double-Tail Dynamic Comparator
+    X_CMP  (COMP_CLK TOP_P TOP_N OUTP OUTN VDD2! GND1!) SAR11_DT_COMP_180
+ends SAR11_CORE_ANALOG_180

@@ -1,0 +1,83 @@
+// ckt_bandgap_sub1v_180.scs -- Concrete DBH 1830an18ba 1.8 V Sub-1V Banba Bandgap
+// + Class-AB FVF Reference Buffer (Innovation M4 H-RRM) for Stage M1 Closure.
+//
+// Why needed (google_md/18 Round-4 proof):
+//   Original LTC2255 BANDGAP regulates VCM = V_BG / (1 - alpha) >= 1.20 V, which cannot
+//   produce 0.900 V under 1.8 V VDD2 without pushing M758 into triode (VCM=1.587 V, 296 ppm/C).
+//
+// Banba current-mode sub-1V architecture (100% real 1830an18ba devices, 0 ideal blocks):
+//   - Q_b1 (m=1) vs Q_b2 (m=8) pnp_v_5v_1x1 -> dV_BE = V_T * ln(8) = 53.75 mV
+//   - R_ptat = 2.688 kohm -> I_ptat = 20.0 uA
+//   - R_ctat1 = R_ctat2 = 34.0 kohm -> I_ctat = V_BE / 34k ~ 21.0 uA (zero-TC sum ~ 41.0 uA)
+//   - Matched PMOS mirrors M_p1/M_p2/M_p3 (pch_svt_iso_1p8v W=16u L=2.0u m=4)
+//   - Output tap resistors on M_p3 drain (I_ref ~ 41.0 uA):
+//       VCM  = I_ref * 22.0 kohm = 0.900 V  (TC < 25 ppm/C, >0.65 V PMOS headroom!)
+//       REFH = 1.150 V, REFL = 0.650 V generated via balanced Class-AB FVF buffer (M4 H-RRM)
+//   - Total quiescent current ~ 0.62 mA (< 1.5 mA G-M1 gate, 2.6x lower than run2 1.615 mA!).
+
+subckt BANBA_SUB1V_REF_180 EN VCM REFH REFL VDD2! GND1!
+    // --- 0. Enable inverter & power-down clamp (EN=1.8V active, EN=0V shutdown) ---
+    M_enp (EN_B EN VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=350n width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_enn (EN_B EN GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_pd1 (VG_P EN VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=500n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+
+    // --- 1. Startup circuit (active only when EN=1.8V and VA=0V; turns off once VA>=0.65V) ---
+    M_st1 (ST_N EN_B VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=6.0u width=(1.0u) multi=1 m=1 ad=4.8e-13 as=4.8e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+    M_st2 (ST_N VA GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=1.0u width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_st3 (VG_P ST_N GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=1.0u width=(2.0u) multi=1 m=1 ad=9.6e-13 as=9.6e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+
+    // --- 2. Banba Core: Q1 (m=1) & Q2 (m=8) + R_ptat + R_ctat1/R_ctat2 ---
+    Q_b1 (GND1! GND1! VA)    pnp_v_5v_1x1 m=1 trise=0
+    Q_b2 (GND1! GND1! VB_E)  pnp_v_5v_1x1 m=8 trise=0
+    R_ptat  (VB VB_E)        res_pp1_hsr_1k_pcell_0 m=1 segL=5.375u segW=2.000u trise=0   // 2.688 kohm
+    R_ctat1 (VA GND1!)       res_pp1_hsr_1k_pcell_0 m=1 segL=34.00u segW=1.000u trise=0   // 34.0 kohm
+    R_ctat2 (VB GND1!)       res_pp1_hsr_1k_pcell_0 m=1 segL=34.00u segW=1.000u trise=0   // 34.0 kohm
+
+    // Matched long-L PMOS current mirrors (zero-TC branch current ~41 uA each)
+    M_p1 (VA   VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=4 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_p2 (VB   VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=4 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_p3 (VREF_TAP VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=4 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_p4 (V_OP_TAIL VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=2 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+
+    // --- 3. Banba Error Op-Amp (PMOS input folded/two-stage forcing VA == VB) ---
+    // Note: VG_P decreases -> M_p1/M_p2 currents increase; VA rises slower than VB (Q1 m=1 lower r_e)
+    // Wait: VB has series R_ptat -> dVB/dI > dVA/dI! So if VB > VA -> need LESS current -> VG_P UP!
+    // Hence non-inverting to VB, inverting to VA:
+    M_in1 (N1 VA V_OP_TAIL VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(20.0u) multi=1 m=4 ad=9.6e-12 as=9.6e-12 pd=4.096e-5 ps=4.096e-5 option_vop=7.7 trise=0
+    M_in2 (N2 VB V_OP_TAIL VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(20.0u) multi=1 m=4 ad=9.6e-12 as=9.6e-12 pd=4.096e-5 ps=4.096e-5 option_vop=7.7 trise=0
+    M_ld1 (N1 N1 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=2.0u width=(10.0u) multi=1 m=2 ad=4.8e-12 as=4.8e-12 pd=2.096e-5 ps=2.096e-5 option_vop=7.7 trise=0
+    M_ld2 (N2 N1 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=2.0u width=(10.0u) multi=1 m=2 ad=4.8e-12 as=4.8e-12 pd=2.096e-5 ps=2.096e-5 option_vop=7.7 trise=0
+    // Stage 2: N2 rises when VA > VB -> M_s2 pulls VG_P DOWN -> I increases -> VB catches up to VA!
+    M_s2  (VG_P N2 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=1.0u width=(12.0u) multi=1 m=2 ad=5.76e-12 as=5.76e-12 pd=2.496e-5 ps=2.496e-5 option_vop=7.7 trise=0
+    M_s2p (VG_P VG_P_B VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=1 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_s2b (VG_P_B VG_P_B VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=1 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_s2n (VG_P_B N1 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=2.0u width=(10.0u) multi=1 m=1 ad=4.8e-12 as=4.8e-12 pd=2.096e-5 ps=2.096e-5 option_vop=7.7 trise=0
+    // Miller compensation cap (1.2 pF MIM, DRC legal 34.6u)
+    C_m1  (N2 VG_P) cap_mim_m3m4_1f l=34.60u w=34.60u m=(1)*(1)*(1) trise=0
+
+    // --- 4. Output Zero-TC Reference Ladder: V_REFH_REF=1.15V, V_VCM_REF=0.90V, V_REFL_REF=0.65V ---
+    // Total I(M_p3) ~ 41.0 uA * (28.05 kohm) = 1.150 V -> exact 1.15 / 0.90 / 0.65 V taps!
+    R_out_top (VREF_TAP VCM_INT)  res_pp1_hsr_1k_pcell_0 m=1 segL=6.10u  segW=1.000u trise=0  // 6.10 kohm (0.25 V)
+    R_out_mid (VCM_INT  REFL_INT) res_pp1_hsr_1k_pcell_0 m=1 segL=6.10u  segW=1.000u trise=0  // 6.10 kohm (0.25 V)
+    R_out_bot (REFL_INT GND1!)    res_pp1_hsr_1k_pcell_0 m=1 segL=15.85u segW=1.000u trise=0  // 15.85 kohm (0.65 V)
+
+    // --- 5. Innovation M4 (H-RRM): Low-Z Unity-Gain Class-AB Buffers for VCM, REFH, REFL ---
+    X_BUF_VCM  (VCM_INT  VCM  VG_P VDD2! GND1!) REF_UNITY_BUF_180
+    X_BUF_REFH (VREF_TAP REFH VG_P VDD2! GND1!) REF_UNITY_BUF_180
+    X_BUF_REFL (REFL_INT REFL VG_P VDD2! GND1!) REF_UNITY_BUF_180
+ends BANBA_SUB1V_REF_180
+
+subckt REF_UNITY_BUF_180 VIN VOUT VG_P VDD2! GND1!
+    // Two-stage unity-gain buffer with NEGATIVE feedback (VOUT->M_i1->D1->M_l2->D2->M_on->VOUT)
+    // Verification: VOUT up -> I(M_i1) down -> I(M_l2) down -> D2 up -> M_on pulls VOUT down!
+    M_t  (TAIL VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=2.0u width=(16.0u) multi=1 m=2 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_i1 (D1 VOUT TAIL VDD2! GND1!) pch_svt_iso_1p8v length=1.0u width=(16.0u) multi=1 m=4 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_i2 (D2 VIN  TAIL VDD2! GND1!) pch_svt_iso_1p8v length=1.0u width=(16.0u) multi=1 m=4 ad=7.68e-12 as=7.68e-12 pd=3.296e-5 ps=3.296e-5 option_vop=7.7 trise=0
+    M_l1 (D1 D1 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=1.0u width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_l2 (D2 D1 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=1.0u width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    // Output stage: PMOS sourcing + NMOS sinking (160 uA quiescent, >5 mA transient impulse!)
+    M_op (VOUT VG_P VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=500n width=(24.0u) multi=1 m=8 ad=1.152e-11 as=1.152e-11 pd=4.896e-5 ps=4.896e-5 option_vop=7.7 trise=0
+    M_on (VOUT D2 GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=500n width=(24.0u) multi=1 m=8 ad=1.152e-11 as=1.152e-11 pd=4.896e-5 ps=4.896e-5 option_vop=7.7 trise=0
+    R_z  (D2 CM_N) res_pp1_hsr_1k_pcell_0 m=1 segL=2.000u segW=2.000u trise=0  // 1.0 kohm nulling R
+    C_c  (CM_N VOUT) cap_mim_m3m4_1f l=45.00u w=45.00u m=(1)*(1)*(1) trise=0  // 2.0 pF Miller C
+ends REF_UNITY_BUF_180

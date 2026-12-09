@@ -1,0 +1,80 @@
+// va_hrg_piezo_afe_src.va -- HRG Hemispherical Piezoelectric Gyro Time-Multiplexed AFE Source
+//
+// Bridges system-level HRG_WA Simulink/RTL (#74-#76) with 180 nm Virtuoso transistor-level ADC:
+//   Models the 5-electrode time-multiplexed piezo resonator readout window:
+//     1. Drive window (0 .. t_drive): high-amplitude feedthrough residual saturating AFE to +/- v_sat
+//     2. Bleed / guard slot (t_drive .. t_drive + t_bleed): matched bleed resistor
+//        R_bleed = tau_drv / C_p = 3.333 kohm exponential decay + WIN_RST guard pulse
+//     3. Sense window (t_drive + t_bleed .. t_frame): low-amplitude 6.8 kHz gyro carrier
+//        V_sense(t) = A_car * sin(2*pi*f_car*t + phi_0) + A_quad * cos(2*pi*f_car*t)
+//        plus optional first-order C/V AFE thermal noise (sigma_afe).
+//
+// Drop-in stimulus for INPUT_SH / my2255-Hybrid / my2217_b1 to verify Innovation M1
+// (guard-slot memory clear < 0.05 LSB14) under physically realistic HRG waveforms!
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_hrg_piezo_afe_src(out_p, out_n, win_rst, win_sense, gnd);
+  output out_p, out_n, win_rst, win_sense;
+  inout  gnd;
+  electrical out_p, out_n, win_rst, win_sense, gnd;
+
+  parameter real vdd         = 1.8     from (0:inf);   // Logic high [V]
+  parameter real vcm         = 0.9     from [0:inf);   // Differential CM [V]
+  parameter real f_car       = 6.8e3   from (0:inf);   // Piezo gyro resonant carrier [Hz]
+  parameter real t_frame     = 20.0e-6 from (0:inf);   // Accelerated TDM frame for Virtuoso tran [s]
+  parameter real t_drive     = 4.0e-6  from (0:inf);   // Drive saturation sub-window [s]
+  parameter real t_bleed     = 1.0e-6  from (0:inf);   // Bleed/guard-slot sub-window [s]
+  parameter real tau_bleed   = 200e-9  from (0:inf);   // RC bleed decay constant (R_bleed*C_p) [s]
+  parameter real v_sat       = 0.45    from [0:inf);   // Drive-window feedthrough peak [V]
+  parameter real v_sense_pk  = 0.025   from [0:inf);   // Sense-window 6.8 kHz carrier peak [V]
+  parameter real v_quad_pk   = 0.002   from [0:inf);   // Quadrature error component [V]
+  parameter real phi0        = 0.0;                    // Carrier initial phase [rad]
+  parameter real tr          = 500e-12 from (0:inf);   // Logic transition edge [s]
+
+  integer state; // 0=drive, 1=bleed/guard, 2=sense
+  real t_bleed_start;
+  real v_bleed, v_sense, v_diff;
+  real f_drv, f_bld, f_sns;
+  real t_in_bleed;
+
+  analog begin
+    @(initial_step) begin
+      state         = 0;
+      t_bleed_start = 0.0;
+    end
+
+    // Start of TDM frame: enter drive saturation window
+    @(timer(0.0, t_frame)) begin
+      state = 0;
+    end
+
+    // End of drive window: enter matched bleed + M1 guard reset slot
+    @(timer(t_drive, t_frame)) begin
+      state         = 1;
+      t_bleed_start = $abstime;
+    end
+
+    // End of guard slot: enter sense window
+    @(timer(t_drive + t_bleed, t_frame)) begin
+      state = 2;
+    end
+
+    t_in_bleed = ($abstime > t_bleed_start) ? ($abstime - t_bleed_start) : 0.0;
+    v_bleed    = v_sat * exp(-t_in_bleed / tau_bleed);
+    v_sense    = v_sense_pk * sin(`M_TWO_PI * f_car * $abstime + phi0)
+               + v_quad_pk  * cos(`M_TWO_PI * f_car * $abstime + phi0);
+
+    // Apply transition() strictly to discrete window indicator flags (zero continuous-signal overhead)
+    f_drv  = transition((state == 0) ? 1.0 : 0.0, 0.0, tr, tr);
+    f_bld  = transition((state == 1) ? 1.0 : 0.0, 0.0, tr, tr);
+    f_sns  = transition((state == 2) ? 1.0 : 0.0, 0.0, tr, tr);
+    v_diff = f_drv * v_sat + f_bld * v_bleed + f_sns * v_sense;
+
+    V(out_p,     gnd) <+ vcm + 0.5 * v_diff;
+    V(out_n,     gnd) <+ vcm - 0.5 * v_diff;
+    V(win_rst,   gnd) <+ vdd * f_bld;
+    V(win_sense, gnd) <+ vdd * f_sns;
+  end
+endmodule

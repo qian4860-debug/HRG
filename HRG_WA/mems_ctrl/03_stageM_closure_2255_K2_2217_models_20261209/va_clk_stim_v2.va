@@ -1,0 +1,168 @@
+// va_clk_stim_v2.va -- Dual-topology clock generator (INPUT_SH vs STAGE1/Top), RZ normal-run
+// control, Innovation M1 guard-slot reset, and 3-mode analog stimulus.
+// Compatible with Spectre 21.1 ahdlcmi (IEEE 1364-AMS Verilog-A).
+//
+// CRITICAL ROUND-4 CLOCK FIXES (google_md/18):
+//   clk_mode = 0 (INPUT_SH / CMFB mode matching real CLK_BUF):
+//     CLK, CLK1, CLK2 are IN-PHASE (CLK2 delayed by t_bp for bottom-plate sampling).
+//     Fixes M3b CMFB where anti-phase CLK2 shorted IREF/VIN/VO/C84_PLUS simultaneously!
+//   clk_mode = 1 (PIPELINED_ADC_STAGE1 / Top mode matching CLK_BUF1 + DAC1 + ADC1 + AMPLIFIER1):
+//     CLK is ANTI-PHASE to CLK1 (CLK = phi1 = Stage-1 sample/reset, CLK1 = phi2 = Stage-1 amplify)!
+//     CLK2 aligns with COMPARATOR mux phase; RZ = vdd (HIGH = normal run, 0 = reset!).
+//     Fixes M5 Stage-1 where CLK==CLK1 shorted AMPLIFIER1 VO_P/VO_N during amplify phase
+//     and RZ=0 locked ENC1_2ND permanently at code4=0!
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_clk_stim_v2(clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd);
+  output clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn;
+  inout  gnd;
+  electrical clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd;
+
+  parameter real    fs         = 10.88e6 from (0:inf);   // Sample rate [Hz]
+  parameter real    vdd        = 1.8     from (0:inf);   // Digital logic high [V]
+  parameter real    vcm        = 0.9     from [0:inf);   // Input common-mode [V]
+  parameter real    t_dead     = 1.5e-9  from (0:inf);   // Non-overlap dead time [s]
+  parameter real    t_bp       = 1.0e-9  from (0:inf);   // Bottom-plate edge delay [s]
+  parameter real    tr         = 200e-12 from (0:inf);   // Digital edge time [s]
+  parameter real    tr_sig     = 1.0e-9  from (0:inf);   // Analog staircase transition [s]
+
+  parameter integer clk_mode   = 1       from [0:1];     // 0=INPUT_SH/CMFB, 1=STAGE1/Top
+  parameter integer rz_init_cyc = 2      from [0:100];   // Initial POR cycles with RZ=0 (then RZ=vdd!)
+  parameter integer stim_mode  = 0       from [0:2];     // 0=sine, 1=staircase ramp, 2=M1 step
+
+  parameter real    v_amp      = 0.45    from [0:inf);   // Peak diff half-swing: Vd = +/- v_amp [V]
+  parameter real    fin        = 6.8e3   from [0:inf);   // Coherent sine freq [Hz] (mode 0)
+  parameter real    phi0       = 0.0;                    // Initial phase [rad]
+
+  // Mode 1 (staircase ramp) parameters
+  parameter integer n_steps    = 65      from [2:4096];
+  parameter integer warmup_cyc = 6       from [0:1000];
+  parameter integer hold_cyc   = 2       from [1:100];
+
+  // Mode 2 (M1 cross-window saturation -> guard slot -> sense)
+  parameter integer m1_pre_cyc = 8       from [1:1000];
+  parameter integer m1_rst_cyc = 2       from [0:100];
+  parameter real    m1_v_sense = 0.01;
+
+  real ts, t_half;
+  integer cyc;
+  integer phi1_hi, phi2_hi, phi1_d_hi, rz_hi, rst_hi;
+  integer clk_out, clk1_out, clk2_out;
+  real v_diff_step, v_step_smooth, v_diff_now, step_idx;
+
+  analog begin
+    @(initial_step) begin
+      ts          = 1.0 / fs;
+      t_half      = 0.5 * ts;
+      cyc         = 0;
+      phi1_hi     = 0;
+      phi1_d_hi   = 0;
+      phi2_hi     = 1;
+      rz_hi       = (rz_init_cyc == 0) ? 1 : 0;
+      rst_hi      = 0;
+      v_diff_step = 0.0;
+      if (stim_mode == 1) begin
+        v_diff_step = -v_amp;
+      end else if (stim_mode == 2) begin
+        v_diff_step = v_amp;
+      end
+    end
+
+    // Event 0: start of cycle -> enter phi1 (Stage-1 sample / INPUT_SH track)
+    @(timer(0.0, ts)) begin
+      phi2_hi = 0;
+      cyc     = cyc + 1;
+      rz_hi   = (cyc > rz_init_cyc) ? 1 : 0;
+
+      // Update staircase cleanly BEFORE phi1 rising edge so entire sample phase is settled DC!
+      if (stim_mode == 1) begin
+        if (cyc <= warmup_cyc) begin
+          v_diff_step = -v_amp;
+        end else begin
+          step_idx = floor((cyc - warmup_cyc - 1.0) / hold_cyc);
+          if (step_idx >= (n_steps - 1.0)) begin
+            step_idx = n_steps - 1.0;
+          end
+          v_diff_step = -v_amp + (2.0 * v_amp) * (step_idx / (n_steps - 1.0));
+        end
+      end else if (stim_mode == 2) begin
+        if (cyc <= m1_pre_cyc) begin
+          rst_hi      = 0;
+          v_diff_step = v_amp;
+        end else if (cyc <= (m1_pre_cyc + m1_rst_cyc)) begin
+          rst_hi      = 1;
+          v_diff_step = 0.0;
+        end else begin
+          rst_hi      = 0;
+          v_diff_step = m1_v_sense;
+        end
+      end
+    end
+
+    // Event 1: phi1 rising edge (after dead time)
+    @(timer(t_dead, ts)) begin
+      phi1_hi = 1;
+    end
+
+    // Event 2: delayed bottom-plate rising edge
+    @(timer(t_dead + t_bp, ts)) begin
+      phi1_d_hi = 1;
+    end
+
+    // Event 3: phi1 early falling edge (bottom-plate sampling instant)
+    @(timer(t_half - t_dead - t_bp, ts)) begin
+      phi1_d_hi = 0;
+    end
+
+    // Event 4: phi1 falling edge
+    @(timer(t_half - t_dead, ts)) begin
+      phi1_hi = 0;
+    end
+
+    // Event 5: phi2 rising edge (Stage-1 amplify / hold)
+    @(timer(t_half + t_dead, ts)) begin
+      phi2_hi = 1;
+    end
+
+    // Event 6: phi2 falling edge (end of cycle)
+    @(timer(ts - t_dead, ts)) begin
+      phi2_hi = 0;
+    end
+
+    // Map internal non-overlapping phases to cell port semantics
+    if (clk_mode == 0) begin
+      // INPUT_SH / CMFB mode (matches CLK_BUF: CLK1 & CLK2 IN-PHASE with CLK)
+      clk_out  = phi1_hi;
+      clk1_out = phi1_hi;
+      clk2_out = phi1_d_hi;
+    end else begin
+      // STAGE1 / Top mode:
+      //   CLK = phi1 (Stage-1 sample/reset), CLK1 = phi2 (Stage-1 amplify -> _CLK1 = phi1!)
+      //   CLK2 = phi1 (COMPARATOR tracks INP/INN during phi1, compares against REFP/REFN on phi2)
+      clk_out  = phi1_hi;
+      clk1_out = phi2_hi;
+      clk2_out = phi1_hi;
+    end
+
+    V(clk,     gnd) <+ transition(clk_out  ? vdd : 0.0, 0.0, tr, tr);
+    V(clk_b,   gnd) <+ transition(clk_out  ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk1,    gnd) <+ transition(clk1_out ? vdd : 0.0, 0.0, tr, tr);
+    V(clk1_b,  gnd) <+ transition(clk1_out ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk2,    gnd) <+ transition(clk2_out ? vdd : 0.0, 0.0, tr, tr);
+    V(clk2_b,  gnd) <+ transition(clk2_out ? 0.0 : vdd, 0.0, tr, tr);
+    V(rz,      gnd) <+ transition(rz_hi    ? vdd : 0.0, 0.0, tr, tr);
+    V(win_rst, gnd) <+ transition(rst_hi   ? vdd : 0.0, 0.0, tr, tr);
+
+    // Unconditional transition() for strict ahdlcmi compliance
+    v_step_smooth = transition(v_diff_step, 0.0, tr_sig, tr_sig);
+    if (stim_mode == 0) begin
+      v_diff_now = v_amp * sin(`M_TWO_PI * fin * $abstime + phi0);
+    end else begin
+      v_diff_now = v_step_smooth;
+    end
+    V(inp, gnd) <+ vcm + 0.5 * v_diff_now;
+    V(inn, gnd) <+ vcm - 0.5 * v_diff_now;
+  end
+endmodule

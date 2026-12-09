@@ -1,0 +1,88 @@
+// va_sar11_backend_v2.va -- Innovation M6: 11-bit SAR ADC behavioral backend (v2)
+//
+// Upgrades v1 with:
+//   1. Exact Stage-1 gain parameter s1_gain = 4.0 (w_s1 = 2048/4 = 512 SAR LSBs per code).
+//   2. Configurable residue polarity s1_pol (-1.0 for inverting Stage-1 residue, +1.0 non-inv).
+//   3. Physical single-ended CDAC load c_load_se = 1.2 pF + optional kT/C noise sigma_v.
+//   4. Optional capacitor mismatch radix error (cap_mis_lsb) for worst-case INL/ENOB testing.
+//   5. Strobes cleanly on falling edge of clk_sample (= CLK1 = phi2 amplify phase!).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_sar11_backend_v2(clk_amp, vop, von, d3, d2, d1, d0, gnd);
+  input clk_amp, d3, d2, d1, d0;
+  inout vop, von, gnd;
+  electrical clk_amp, vop, von, d3, d2, d1, d0, gnd;
+
+  parameter string  out_file   = "hybrid14_fft.csv";
+  parameter real    vfs_diff   = 1.0     from (0:inf);  // Differential FS (+/- 0.5*vfs_diff) [V]
+  parameter real    c_load_se  = 1.2e-12 from [0:inf);  // Single-ended SAR CDAC load per side [F]
+  parameter real    sigma_v    = 58e-6   from [0:inf);  // SAR input-referred RMS noise [V]
+  parameter real    gain_err   = 0.0;                   // Fractional backend gain mismatch
+  parameter real    s1_gain    = 4.0     from (0:inf);  // Stage-1 MDAC gain (16*Cu/4*Cu = 4.0)
+  parameter real    s1_pol     = -1.0;                  // Residue polarity (-1 inverting, +1 non-inv)
+  parameter real    v_th       = 0.9;                   // Digital threshold [V]
+  parameter integer s1_mid     = 8;                     // Stage-1 midscale code offset
+  parameter integer skip_first = 8       from [0:10000];
+  parameter integer seed_init  = 20261209;
+
+  integer fd, idx, seed;
+  integer b3, b2, b1, b0, code_s1;
+  integer sar_signed, sar_u11, comb_raw, w_s1;
+  real vres, v_eff, v_lsb, noise_v, q_real;
+
+  analog begin
+    if (c_load_se > 0.0) begin
+      I(vop, gnd) <+ c_load_se * ddt(V(vop, gnd));
+      I(von, gnd) <+ c_load_se * ddt(V(von, gnd));
+    end
+
+    @(initial_step) begin
+      idx   = 0;
+      seed  = seed_init;
+      v_lsb = vfs_diff / 2048.0;
+      w_s1  = floor(2048.0 / s1_gain + 0.5);
+      fd    = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vres_diff_V,code_s1,sar_u11,sar_signed,comb_14b\n");
+      end
+    end
+
+    // Strobe at END of amplify phase (falling edge of clk_amp = CLK1 = phi2)
+    @(cross(V(clk_amp, gnd) - v_th, -1)) begin
+      idx = idx + 1;
+      if (idx > skip_first) begin
+        vres    = s1_pol * V(vop, von);
+        noise_v = 0.0;
+        if (sigma_v > 0.0) begin
+          noise_v = $rdist_normal(seed, 0.0, sigma_v);
+        end
+        v_eff  = vres * (1.0 + gain_err) + noise_v;
+        q_real = floor(v_eff / v_lsb + 0.5);
+        if (q_real > 1023.0)  q_real = 1023.0;
+        if (q_real < -1024.0) q_real = -1024.0;
+        sar_signed = q_real;
+        sar_u11    = sar_signed + 1024;
+
+        b3      = (V(d3, gnd) > v_th) ? 1 : 0;
+        b2      = (V(d2, gnd) > v_th) ? 1 : 0;
+        b1      = (V(d1, gnd) > v_th) ? 1 : 0;
+        b0      = (V(d0, gnd) > v_th) ? 1 : 0;
+        code_s1 = b3 * 8 + b2 * 4 + b1 * 2 + b0;
+
+        comb_raw = (code_s1 - s1_mid) * w_s1 + sar_signed;
+        if (fd != 0) begin
+          $fwrite(fd, "%d,%.12e,%.9f,%d,%d,%d,%d\n",
+                  idx, $abstime, vres, code_s1, sar_u11, sar_signed, comb_raw);
+        end
+      end
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule
