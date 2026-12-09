@@ -1,0 +1,60 @@
+// va_hrg_piezo_afe_src_v2.va -- HRG 6.8 kHz Piezo Full-Angle TDM AFE Source (S4 Signoff)
+// Upgrades v1 with:
+//   1. Configurable pre-warmup cycles (warmup_cyc=24) at 0 V so INPUT_SH SC-CMFB reaches
+//      steady 0.900 V common-mode BEFORE the drive-saturation burst begins!
+//   2. Configurable drive saturation -> 2-cycle bleed guard slot -> multi-cycle 6.8 kHz
+//      sense carrier window with exact known amplitude & phase for digital I/Q phase-error
+//      verification (< 0.05 deg S4-2 gate!).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_hrg_piezo_afe_src_v2(inp, inn, win_sense, gnd);
+  output inp, inn, win_sense;
+  inout  gnd;
+  electrical inp, inn, win_sense, gnd;
+
+  parameter real    fs         = 10.88e6 from (0:inf);
+  parameter real    vcm        = 0.900;
+  parameter real    vdd        = 1.800;
+  parameter real    f_hrg      = 6.8e3   from (0:inf);
+  parameter real    v_drive    = 0.450   from [0:inf);   // Peak drive saturation [V]
+  parameter real    v_sense    = 0.050   from [0:inf);   // 6.8 kHz sense amplitude [V]
+  parameter real    phi_sense  = 0.35;                   // Known true phase [rad] for I/Q check
+  parameter real    tau_bleed  = 40e-9   from (0:inf);
+  parameter integer warmup_cyc = 24      from [0:1000];  // Settling warmup at 0 V
+  parameter integer drive_cyc  = 8       from [1:1000];  // Drive saturation cycles
+  parameter integer guard_cyc  = 2       from [0:100];   // Bleed guard slot cycles
+  parameter real    tr_win     = 500e-12 from (0:inf);
+
+  real ts, t_warm_end, t_drv_end, t_grd_end, t_bleed;
+  real v_diff, v_env, win_hi;
+
+  analog begin
+    ts         = 1.0 / fs;
+    t_warm_end = warmup_cyc * ts;
+    t_drv_end  = (warmup_cyc + drive_cyc) * ts;
+    t_grd_end  = (warmup_cyc + drive_cyc + guard_cyc) * ts;
+
+    if ($abstime < t_warm_end) begin
+      v_diff = 0.0;
+      win_hi = 0.0;
+    end else if ($abstime < t_drv_end) begin
+      v_diff = v_drive;
+      win_hi = 0.0;
+    end else if ($abstime < t_grd_end) begin
+      t_bleed = $abstime - t_drv_end;
+      v_diff  = v_drive * exp(-t_bleed / tau_bleed);
+      win_hi  = 0.0;
+    end else begin
+      t_bleed = $abstime - t_drv_end;
+      v_env   = v_drive * exp(-t_bleed / tau_bleed);
+      v_diff  = v_env + v_sense * sin(`M_TWO_PI * f_hrg * ($abstime - t_grd_end) + phi_sense);
+      win_hi  = vdd;
+    end
+
+    V(inp, gnd)       <+ vcm + 0.5 * v_diff;
+    V(inn, gnd)       <+ vcm - 0.5 * v_diff;
+    V(win_sense, gnd) <+ transition(win_hi, 0.0, tr_win, tr_win);
+  end
+endmodule

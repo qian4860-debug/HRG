@@ -1,0 +1,57 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\04_step04_signoff_s1s5_2255_2217_20261209",
+  "n_pass": 8,
+  "n_fail": 0,
+  "n_total": 8,
+  "transistor_circuit_stats": {
+    "subckts": 26,
+    "mos_1p8v": 100,
+    "mos_5p0v": 9,
+    "mim_caps": 18,
+    "bjts": 2,
+    "res": 8,
+    "x_insts": 143
+  },
+  "checks": [
+    {
+      "check": "1_utf8_no_bom_lf",
+      "status": "PASS",
+      "detail": "files=16, bad=[]"
+    },
+    {
+      "check": "2_python_compile_and_selftest",
+      "status": "PASS",
+      "detail": "SELF-TEST PASS: raw_ENOB=7.22b -> cal_ENOB=12.76b (w=467.219), IMD3=-300.24dBc, IQ_err=-0.0deg"
+    },
+    {
+      "check": "3_skill_balance_and_guards",
+      "status": "PASS",
+      "detail": "issues=[]"
+    },
+    {
+      "check": "4_transistor_circuits_drc_and_ports",
+      "status": "PASS",
+      "detail": "stats={'subckts': 26, 'mos_1p8v': 100, 'mos_5p0v': 9, 'mim_caps': 18, 'bjts': 2, 'res': 8, 'x_insts': 143}, issues=[]"
+    },
+    {
+      "check": "5_veriloga_modules",
+      "status": "PASS",
+      "detail": "modules={'va_adc_capture_v2': 11, 'va_clk_stim_v3': 11, 'va_cmfb_ideal_v3': 4, 'va_hrg_piezo_afe_src_v2': 4, 'va_sar11_backend_v3': 8, 'va_xtor_bus_capture': 24}, issues=[]"
+    },
+    {
+      "check": "6_real_deck_gen_and_idempotency",
+      "status": "PASS",
+      "detail": "generated=22 benches, idempotent=True"
+    },
+    {
+      "check": "7_runner_coverage_and_bench_audit",
+      "status": "PASS",
+      "detail": "runner_benches=22, missing=[], bench_issues=[]"
+    },
+    {
+      "check": "8_shell_structure_check",
+      "status": "PASS",
+      "detail": "if/fi=13/13, for/done=6/6"
+    }
+  ]
+}

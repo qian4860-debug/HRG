@@ -1,0 +1,175 @@
+// va_clk_stim_v3.va -- Signoff Dual-Mode Clock & Multi-Mode Stimulus Generator (Step-04)
+// Compatible with Spectre 21.1 ahdlcmi (IEEE 1364-AMS Verilog-A).
+//
+// CRITICAL ROUND-5 FIXES over v2 (google_md/19 §3.1):
+//   1. OVERLAPPED CLK2 IN clk_mode=1 (STAGE1 / Top):
+//      - CLK2 RISES  t_ovl (1.2 ns) BEFORE CLK1 FALLS -> latches ENC1/laez_s1_1 BEFORE
+//        COMPARATOR resets OUT1..15=1 (100% eliminates code4=15 bug!).
+//      - CLK2 FALLS  t_ovl (1.2 ns) AFTER  CLK1 RISES -> holds COMPARATOR mux21 on INP/INN
+//        until AFTER latch regenerates (100% eliminates +/-169 mV dead-zone!).
+//   2. FOUR STIMULUS MODES:
+//      stim_mode = 0 : Coherent single-tone sine (fin)
+//      stim_mode = 1 : Staircase ramp (n_steps, warmup_cyc, hold_cyc) for Stage-1 / INL-DNL
+//      stim_mode = 2 : Cross-window saturation step (m1_pre_cyc, m1_rst_cyc, m1_v_sense)
+//      stim_mode = 3 : Coherent two-tone IMD3 (fin + fin2, each at 0.5*v_amp = -6 dBFS)
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_clk_stim_v3(clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd);
+  output clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn;
+  inout  gnd;
+  electrical clk, clk_b, clk1, clk1_b, clk2, clk2_b, rz, win_rst, inp, inn, gnd;
+
+  parameter real    fs          = 10.88e6 from (0:inf);
+  parameter real    vdd         = 1.8     from (0:inf);
+  parameter real    vcm         = 0.9     from [0:inf);
+  parameter real    t_dead      = 1.5e-9  from (0:inf);
+  parameter real    t_bp        = 1.0e-9  from (0:inf);
+  parameter real    t_ovl       = 1.2e-9  from (0:inf);  // CLK2 overlap margin over CLK1 edges!
+  parameter real    tr          = 200e-12 from (0:inf);
+  parameter real    tr_sig      = 1.0e-9  from (0:inf);
+
+  parameter integer clk_mode    = 1       from [0:1];    // 0=INPUT_SH/CMFB, 1=STAGE1/Top (overlapped CLK2!)
+  parameter integer rz_init_cyc = 2       from [0:100];
+  parameter integer stim_mode   = 0       from [0:3];    // 0=sine, 1=ramp, 2=M1 step, 3=two-tone IMD3
+
+  parameter real    v_amp       = 0.45    from [0:inf);
+  parameter real    fin         = 467.5e3 from [0:inf);
+  parameter real    fin2        = 552.5e3 from [0:inf);
+  parameter real    phi0        = 0.0;
+
+  parameter integer n_steps     = 129     from [2:8192];
+  parameter integer warmup_cyc  = 6       from [0:1000];
+  parameter integer hold_cyc    = 2       from [1:100];
+
+  parameter integer m1_pre_cyc  = 8       from [1:1000];
+  parameter integer m1_rst_cyc  = 2       from [0:100];
+  parameter real    m1_v_sense  = 0.01;
+
+  real ts, t_half;
+  integer cyc;
+  integer phi1_hi, phi2_hi, phi1_d_hi, ck2_ovl_hi, rz_hi, rst_hi;
+  integer clk_out, clk1_out, clk2_out;
+  real v_diff_step, v_step_smooth, v_diff_now, step_idx;
+
+  analog begin
+    @(initial_step) begin
+      ts          = 1.0 / fs;
+      t_half      = 0.5 * ts;
+      cyc         = 0;
+      phi1_hi     = 0;
+      phi1_d_hi   = 0;
+      phi2_hi     = 0;
+      ck2_ovl_hi  = 1;
+      rz_hi       = (rz_init_cyc == 0) ? 1 : 0;
+      rst_hi      = 0;
+      v_diff_step = 0.0;
+      if (stim_mode == 1) begin
+        v_diff_step = -v_amp;
+      end else if (stim_mode == 2) begin
+        v_diff_step = v_amp;
+      end
+    end
+
+    // Event 0: start of cycle (t = 0)
+    @(timer(0.0, ts)) begin
+      phi2_hi = 0;
+      cyc     = cyc + 1;
+      rz_hi   = (cyc > rz_init_cyc) ? 1 : 0;
+
+      if (stim_mode == 1) begin
+        if (cyc <= warmup_cyc) begin
+          v_diff_step = -v_amp;
+        end else begin
+          step_idx = floor((cyc - warmup_cyc - 1.0) / hold_cyc);
+          if (step_idx >= (n_steps - 1.0)) begin
+            step_idx = n_steps - 1.0;
+          end
+          v_diff_step = -v_amp + (2.0 * v_amp) * (step_idx / (n_steps - 1.0));
+        end
+      end else if (stim_mode == 2) begin
+        if (cyc <= m1_pre_cyc) begin
+          rst_hi      = 0;
+          v_diff_step = v_amp;
+        end else if (cyc <= (m1_pre_cyc + m1_rst_cyc)) begin
+          rst_hi      = 1;
+          v_diff_step = 0.0;
+        end else begin
+          rst_hi      = 0;
+          v_diff_step = m1_v_sense;
+        end
+      end
+    end
+
+    // Event 1: phi1 rising (after dead time)
+    @(timer(t_dead, ts)) begin
+      phi1_hi = 1;
+    end
+
+    // Event 2: delayed bottom-plate rising
+    @(timer(t_dead + t_bp, ts)) begin
+      phi1_d_hi = 1;
+    end
+
+    // Event 3: phi1 early falling (bottom-plate)
+    @(timer(t_half - t_dead - t_bp, ts)) begin
+      phi1_d_hi = 0;
+    end
+
+    // Event 4: phi1 falling
+    @(timer(t_half - t_dead, ts)) begin
+      phi1_hi = 0;
+    end
+
+    // Event 5: phi2 (CLK1) rising (COMPARATOR latch fires!)
+    @(timer(t_half + t_dead, ts)) begin
+      phi2_hi = 1;
+    end
+
+    // Event 6: CLK2 FALLS t_ovl AFTER CLK1 rises (keeps mux21 on INP/INN during latch!)
+    @(timer(t_half + t_dead + t_ovl, ts)) begin
+      ck2_ovl_hi = 0;
+    end
+
+    // Event 7: CLK2 RISES t_ovl BEFORE CLK1 falls (latches ENC1/laez_s1_1 BEFORE comp reset!)
+    @(timer(ts - t_dead - t_ovl, ts)) begin
+      ck2_ovl_hi = 1;
+    end
+
+    // Event 8: phi2 (CLK1) falling (COMPARATOR resets AFTER ENC1 already latched!)
+    @(timer(ts - t_dead, ts)) begin
+      phi2_hi = 0;
+    end
+
+    if (clk_mode == 0) begin
+      clk_out  = phi1_hi;
+      clk1_out = phi1_hi;
+      clk2_out = phi1_d_hi;
+    end else begin
+      clk_out  = phi1_hi;
+      clk1_out = phi2_hi;
+      clk2_out = ck2_ovl_hi;
+    end
+
+    V(clk,     gnd) <+ transition(clk_out  ? vdd : 0.0, 0.0, tr, tr);
+    V(clk_b,   gnd) <+ transition(clk_out  ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk1,    gnd) <+ transition(clk1_out ? vdd : 0.0, 0.0, tr, tr);
+    V(clk1_b,  gnd) <+ transition(clk1_out ? 0.0 : vdd, 0.0, tr, tr);
+    V(clk2,    gnd) <+ transition(clk2_out ? vdd : 0.0, 0.0, tr, tr);
+    V(clk2_b,  gnd) <+ transition(clk2_out ? 0.0 : vdd, 0.0, tr, tr);
+    V(rz,      gnd) <+ transition(rz_hi    ? vdd : 0.0, 0.0, tr, tr);
+    V(win_rst, gnd) <+ transition(rst_hi   ? vdd : 0.0, 0.0, tr, tr);
+
+    v_step_smooth = transition(v_diff_step, 0.0, tr_sig, tr_sig);
+    if (stim_mode == 0) begin
+      v_diff_now = v_amp * sin(`M_TWO_PI * fin * $abstime + phi0);
+    end else if (stim_mode == 3) begin
+      v_diff_now = 0.5 * v_amp * (sin(`M_TWO_PI * fin * $abstime + phi0) + sin(`M_TWO_PI * fin2 * $abstime));
+    end else begin
+      v_diff_now = v_step_smooth;
+    end
+    V(inp, gnd) <+ vcm + 0.5 * v_diff_now;
+    V(inn, gnd) <+ vcm - 0.5 * v_diff_now;
+  end
+endmodule

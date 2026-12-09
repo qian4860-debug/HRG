@@ -1,0 +1,88 @@
+// va_xtor_bus_capture.va -- Pure Passive Zero-Loading Digital Bus Observer (S3 / S4 Signoff)
+// Draws ZERO current and adds ZERO capacitance to any DUT node; purely logs full-transistor
+// STAGE1 4-bit code (d3..d0) + SAR11_FULL_180 12-bit redundant code (b11..b0) + DONE + VIN/VRES.
+// Compatible with Spectre 21.1 ahdlcmi.
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_xtor_bus_capture(clk_strobe, inp, inn, vres_p, vres_n,
+                           d3, d2, d1, d0,
+                           b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0,
+                           done_in, aux_in, gnd);
+  input clk_strobe, inp, inn, vres_p, vres_n;
+  input d3, d2, d1, d0;
+  input b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0;
+  input done_in, aux_in;
+  inout gnd;
+  electrical clk_strobe, inp, inn, vres_p, vres_n;
+  electrical d3, d2, d1, d0;
+  electrical b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0;
+  electrical done_in, aux_in, gnd;
+
+  parameter string  out_file   = "xtor_bus_capture.csv";
+  parameter real    v_th       = 0.9;
+  parameter integer trig_dir   = 1 from [-1:1];   // +1 = CLK1 rising (after SAR11 finished phi1!)
+  parameter integer skip_first = 4 from [0:10000];
+
+  integer fd, idx;
+  integer s1_code, sar_raw_u12, sar_signed2, done_bit;
+  integer k11, k10, k9, k8, k7, k6, k5, k4, k3, k2, k1, k0;
+  real vin_d, vres_d, vres_cm, aux_v;
+
+  analog begin
+    @(initial_step) begin
+      idx = 0;
+      fd  = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vin_diff_V,vres_diff_V,vres_cm_V,code_s1,sar_u12,sar_wsum2,done,aux_V\n");
+      end
+    end
+
+    @(cross(V(clk_strobe, gnd) - v_th, trig_dir)) begin
+      idx = idx + 1;
+      if (idx > skip_first && fd != 0) begin
+        vin_d   = V(inp, inn);
+        vres_d  = V(vres_p, vres_n);
+        vres_cm = 0.5 * (V(vres_p, gnd) + V(vres_n, gnd));
+        aux_v   = V(aux_in, gnd);
+        done_bit = (V(done_in, gnd) > v_th) ? 1 : 0;
+
+        s1_code = ((V(d3, gnd) > v_th) ? 8 : 0)
+                + ((V(d2, gnd) > v_th) ? 4 : 0)
+                + ((V(d1, gnd) > v_th) ? 2 : 0)
+                + ((V(d0, gnd) > v_th) ? 1 : 0);
+
+        k11 = (V(b11, gnd) > v_th) ? 1 : 0;
+        k10 = (V(b10, gnd) > v_th) ? 1 : 0;
+        k9  = (V(b9,  gnd) > v_th) ? 1 : 0;
+        k8  = (V(b8,  gnd) > v_th) ? 1 : 0;
+        k7  = (V(b7,  gnd) > v_th) ? 1 : 0;
+        k6  = (V(b6,  gnd) > v_th) ? 1 : 0;
+        k5  = (V(b5,  gnd) > v_th) ? 1 : 0;
+        k4  = (V(b4,  gnd) > v_th) ? 1 : 0;
+        k3  = (V(b3,  gnd) > v_th) ? 1 : 0;
+        k2  = (V(b2,  gnd) > v_th) ? 1 : 0;
+        k1  = (V(b1,  gnd) > v_th) ? 1 : 0;
+        k0  = (V(b0,  gnd) > v_th) ? 1 : 0;
+
+        sar_raw_u12 = k11*2048 + k10*1024 + k9*512 + k8*256 + k7*128 + k6*64
+                    + k5*32 + k4*16 + k3*8 + k2*4 + k1*2 + k0;
+        // Exact signed 2x weighted sum for up-monotonic weights [1024,512,256,128,64,64_red,32,16,8,4,2,1]
+        sar_signed2 = (2*k11 - 1)*1024 + (2*k10 - 1)*512 + (2*k9 - 1)*256
+                    + (2*k8  - 1)*128  + (2*k7  - 1)*64  + (2*k6 - 1)*64
+                    + (2*k5  - 1)*32   + (2*k4  - 1)*16  + (2*k3 - 1)*8
+                    + (2*k2  - 1)*4    + (2*k1  - 1)*2   + (2*k0 - 1)*1;
+
+        $fwrite(fd, "%d,%.12e,%.9f,%.9f,%.9f,%d,%d,%d,%d,%.6f\n",
+                idx, $abstime, vin_d, vres_d, vres_cm, s1_code, sar_raw_u12, sar_signed2, done_bit, aux_v);
+      end
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule

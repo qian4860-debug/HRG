@@ -1,0 +1,33 @@
+// va_cmfb_ideal_v3.va -- Damped Ideal Continuous-Time CMFB for Open-Loop Op-Amp Bench (S1-2a)
+// Uses gentle gain a_cm=4.0 + 20 MHz dominant pole so AC-open SHA DC bias locks cleanly
+// without exciting the 722 MHz bench artifact seen in Step-03 with a_cm=40!
+// NOTE: Real SC-CMFB stability is verified strictly in S1-2b (transistor CMFB).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_cmfb_ideal_v3(vop, von, vcmfb, gnd);
+  input  vop, von;
+  output vcmfb;
+  inout  gnd;
+  electrical vop, von, vcmfb, gnd;
+
+  parameter real vcm_ref = 0.900;
+  parameter real v_nom   = 0.550;
+  parameter real v_span  = 0.450 from (0:inf);
+  parameter real a_cm    = 4.0   from (0:inf);
+  parameter real pol     = 1.0;
+  parameter real f_pole  = 20e6  from (0:inf);
+  parameter real r_out   = 100.0 from (0:inf);
+
+  real v_cm, v_err, v_raw, v_filt, w_p;
+
+  analog begin
+    w_p    = `M_TWO_PI * f_pole;
+    v_cm   = 0.5 * (V(vop, gnd) + V(von, gnd));
+    v_err  = v_cm - vcm_ref;
+    v_raw  = v_nom + v_span * tanh((pol * a_cm * v_err) / v_span);
+    v_filt = laplace_nd(v_raw, {1.0}, {1.0, 1.0 / w_p});
+    V(vcmfb, gnd) <+ v_filt - r_out * I(vcmfb, gnd);
+  end
+endmodule

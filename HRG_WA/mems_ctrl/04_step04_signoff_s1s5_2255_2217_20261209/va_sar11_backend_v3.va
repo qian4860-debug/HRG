@@ -1,0 +1,87 @@
+// va_sar11_backend_v3.va -- Behavioral 11-bit SAR Backend (v3, Step-04 S2 Fast Sweeps)
+// Upgrades v2 with exact Stage-1 ENC1_2ND half/full-cycle pipeline digital delay logging
+// (records BOTH current code_s1 AND prior-cycle sar_signed so post-processor can verify
+//  0-cycle vs 1-cycle alignment unambiguously, plus optional sigma_v=0 for noiseless linearity).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_sar11_backend_v3(clk_amp, vop, von, d3, d2, d1, d0, gnd);
+  input clk_amp, d3, d2, d1, d0;
+  inout vop, von, gnd;
+  electrical clk_amp, vop, von, d3, d2, d1, d0, gnd;
+
+  parameter string  out_file   = "hybrid14_fft_v3.csv";
+  parameter real    vfs_diff   = 1.0     from (0:inf);
+  parameter real    c_load_se  = 1.25e-12 from [0:inf);  // Exact match to SAR11_FULL_180 65*Cu!
+  parameter real    sigma_v    = 57.5e-6 from [0:inf);   // Set 0 for tran-noise runs!
+  parameter real    s1_gain    = 4.0     from (0:inf);
+  parameter real    s1_pol     = -1.0;
+  parameter real    v_th       = 0.9;
+  parameter integer s1_mid     = 8;
+  parameter integer skip_first = 8       from [0:10000];
+  parameter integer seed_init  = 20261209;
+
+  integer fd, idx, seed;
+  integer b3, b2, b1, b0, code_s1;
+  integer sar_signed, sar_prev, comb_d0, comb_d1, w_s1;
+  real vres, vres_prev, v_eff, v_lsb, noise_v, q_real;
+
+  analog begin
+    if (c_load_se > 0.0) begin
+      I(vop, gnd) <+ c_load_se * ddt(V(vop, gnd));
+      I(von, gnd) <+ c_load_se * ddt(V(von, gnd));
+    end
+
+    @(initial_step) begin
+      idx       = 0;
+      seed      = seed_init;
+      v_lsb     = vfs_diff / 2048.0;
+      w_s1      = floor(2048.0 / s1_gain + 0.5);
+      sar_prev  = 0;
+      vres_prev = 0.0;
+      fd        = $fopen(out_file, "w");
+      if (fd != 0) begin
+        $fwrite(fd, "sample,time_s,vres_diff_V,vres_prev_V,code_s1,sar_signed,sar_prev,comb_d0,comb_d1\n");
+      end
+    end
+
+    @(cross(V(clk_amp, gnd) - v_th, -1)) begin
+      idx = idx + 1;
+      vres    = s1_pol * V(vop, von);
+      noise_v = 0.0;
+      if (sigma_v > 0.0) begin
+        noise_v = $rdist_normal(seed, 0.0, sigma_v);
+      end
+      v_eff  = vres + noise_v;
+      q_real = floor(v_eff / v_lsb + 0.5);
+      if (q_real > 1023.0)  q_real = 1023.0;
+      if (q_real < -1024.0) q_real = -1024.0;
+      sar_signed = q_real;
+
+      b3      = (V(d3, gnd) > v_th) ? 1 : 0;
+      b2      = (V(d2, gnd) > v_th) ? 1 : 0;
+      b1      = (V(d1, gnd) > v_th) ? 1 : 0;
+      b0      = (V(d0, gnd) > v_th) ? 1 : 0;
+      code_s1 = b3 * 8 + b2 * 4 + b1 * 2 + b0;
+
+      // comb_d0: code_s1 paired with current sar_signed
+      // comb_d1: code_s1 (delayed 1/2 cycle by laen_s1_1!) paired with previous sar_signed!
+      comb_d0 = (code_s1 - s1_mid) * w_s1 + sar_signed;
+      comb_d1 = (code_s1 - s1_mid) * w_s1 + sar_prev;
+
+      if (idx > skip_first && fd != 0) begin
+        $fwrite(fd, "%d,%.12e,%.9f,%.9f,%d,%d,%d,%d,%d\n",
+                idx, $abstime, vres, vres_prev, code_s1, sar_signed, sar_prev, comb_d0, comb_d1);
+      end
+      sar_prev  = sar_signed;
+      vres_prev = vres;
+    end
+
+    @(final_step) begin
+      if (fd != 0) begin
+        $fclose(fd);
+      end
+    end
+  end
+endmodule

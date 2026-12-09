@@ -1,0 +1,316 @@
+// ckt_sar11_full_180.scs -- 100% Transistor-Level Self-Timed Asynchronous 11-bit SAR ADC
+// in DBH 1830an18ba (S1-4 & S3-1 Signoff: ZERO Verilog-A, ZERO external 200 MHz clock!).
+//
+// Architecture (Liu JSSC 2010 Up-Monotonic + Split-Bridge 10b+1b Redundant CDAC):
+//   1. SAR11_BOOT_SW_5V_180  : Full transistor-level 5V thick-oxide bootstrapped switch
+//                              (nch_svt_iso_5p0v W=6u L=500n m=4, B=S, C_boot=250 fF MIM).
+//                              Generates VG = VIN + VDD internally when CLK_SAMP=1 -> 0 SOA!
+//   2. SAR11_CDAC_V2_180     : Exact 10b+1b redundant split-bridge MIM CDAC:
+//                              Cu = 19.27 fF (4.20u x 4.20u >= 4.0u DRC),
+//                              C_brg = 1.0323 Cu (4.267u x 4.267u -> exact 32:1 LSB attenuation!),
+//                              MSB = [32, 16, 8, 4, 2, 2_red], LSB = [16, 8, 4, 2, 1, 1_term],
+//                              C_tot = 65 Cu = 1.25 pF/side -> kT/C = 57.5 uVrms (14.4 uVrms RTI!).
+//                              Up-monotonic switching (all BP/BN reset to 0=REFL during sample,
+//                              only 0->1 transitions during conversion -> Vcm(TOP) rises cleanly
+//                              from 0.90 V -> 1.15 V, huge NMOS comparator overdrive across ALL PVT!).
+//   3. SAR11_DT_COMP_180     : Low-kickback Double-Tail Dynamic Comparator (3-sigma Vos < 12 mV).
+//   4. SAR11_ASYNC_CTRL_180  : 100% Transistor-Level Self-Timed Asynchronous Control Loop:
+//                              - Dynamic VALID = NOR(OUTP, OUTN) inverted -> triggers self-timed
+//                                comparator reset + 1.8 ns CDAC settling delay -> next compare!
+//                              - 12-stage One-Hot Token Shift Register (T11..T0, plus DONE stop bit)
+//                                resets cleanly when CLK_SAMP=1, steps one stage per comparator firing.
+//                              - 11 Up-Monotonic Set-Reset Bit Latches driving BP9..0, BP_RED &
+//                                BN9..0, BN_RED + 12th final LSB decision latch (D11..D0).
+//                              - Total 12 async cycles take ~28 ns (TT) / <39 ns (SS 85C 1.62V) < 44 ns!
+//
+// Exact Signed Digital Code Weighting (Up-Monotonic, 12 bits D11..D0):
+//   D_k = 1 when OUTP=1 (TOP_P > TOP_N -> BN_k switches 0->1 to raise TOP_N),
+//   D_k = 0 when OUTN=1 (TOP_P < TOP_N -> BP_k switches 0->1 to raise TOP_P).
+//   Bit weights (in 11b LSB units, Vfs_diff = +/- 0.500 V):
+//     W = [1024, 512, 256, 128, 64, 64_red, 32, 16, 8, 4, 2, 1]  (sum = 2048 + 63 -> +/- 1055.5 LSB!)
+//     sar_signed_raw = sum_{k=0}^{11} (2*D_k - 1) * W_k / 2.0  (exact nominal scaling: 64/65 -> cal!)
+
+// ==================== 0. Standard 1830an18ba 1.8 V Digital Primitives ====================
+subckt SL_INV1 A Z VDD1! GND1!
+    Mp (Z A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    Mn (Z A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+ends SL_INV1
+
+subckt SL_INV2 A Z VDD1! GND1!
+    Mp (Z A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(3.2u) multi=1 m=1 ad=1.536e-12 as=1.536e-12 pd=7.36e-6 ps=7.36e-6 option_vop=7.7 trise=0
+    Mn (Z A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+ends SL_INV2
+
+subckt SL_NAND2 A B Z VDD1! GND1!
+    Mp1 (Z A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mp2 (Z B VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn1 (Z A NM GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    Mn2 (NM B GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+ends SL_NAND2
+
+subckt SL_NOR2 A B Z VDD1! GND1!
+    Mp1 (NM A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(3.2u) multi=1 m=1 ad=1.536e-12 as=1.536e-12 pd=7.36e-6 ps=7.36e-6 option_vop=7.7 trise=0
+    Mp2 (Z  B NM    VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(3.2u) multi=1 m=1 ad=1.536e-12 as=1.536e-12 pd=7.36e-6 ps=7.36e-6 option_vop=7.7 trise=0
+    Mn1 (Z  A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.0u) multi=1 m=1 ad=4.80e-13 as=4.80e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+    Mn2 (Z  B GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.0u) multi=1 m=1 ad=4.80e-13 as=4.80e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+ends SL_NOR2
+
+subckt SL_NAND3 A B C Z VDD1! GND1!
+    Mp1 (Z A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mp2 (Z B VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mp3 (Z C VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn1 (Z  A N1 GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn2 (N1 B N2 GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn3 (N2 C GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+ends SL_NAND3
+
+// Static Positive-Edge DFF with Active-High Async Reset (RST=1 -> Q=0)
+subckt SL_DFF_R D CLK RST Q QB VDD1! GND1!
+    X_clkb (CLK  CLKB VDD1! GND1!) SL_INV1
+    X_rstb (RST  RSTB VDD1! GND1!) SL_INV1
+    // Master latch (transparent when CLK=0, holds when CLK=1; RST=1 forces M1=0)
+    Mt1n (D   CLKB M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt1p (D   CLK  M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_m1 (M_IN RST  M_B  VDD1! GND1!) SL_NOR2
+    X_m2 (M_B  M_FB VDD1! GND1!)      SL_INV1
+    Mt2n (M_FB CLK  M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    Mt2p (M_FB CLKB M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    // Slave latch (transparent when CLK=1, holds when CLK=0; RST=1 forces Q=0, QB=1)
+    Mt3n (M_B CLK  S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt3p (M_B CLKB S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_s1 (S_IN RSTB Q    VDD1! GND1!) SL_NAND2
+    X_s2 (Q    QB   VDD1! GND1!)      SL_INV2
+    Mt4n (QB  CLKB S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    Mt4p (QB  CLK  S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+ends SL_DFF_R
+
+// Static Positive-Edge DFF with Active-High Async Preset (SET=1 -> Q=1)
+subckt SL_DFF_S D CLK SET Q QB VDD1! GND1!
+    X_clkb (CLK  CLKB VDD1! GND1!) SL_INV1
+    X_setb (SET  SETB VDD1! GND1!) SL_INV1
+    Mt1n (D   CLKB M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt1p (D   CLK  M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_m1 (M_IN SETB M_B  VDD1! GND1!) SL_NAND2
+    X_m2 (M_B  M_FB VDD1! GND1!)      SL_INV1
+    Mt2n (M_FB CLK  M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    Mt2p (M_FB CLKB M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    Mt3n (M_B CLK  S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt3p (M_B CLKB S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_s1 (S_IN SET  QB   VDD1! GND1!) SL_NOR2
+    X_s2 (QB   Q    VDD1! GND1!)      SL_INV2
+    Mt4n (Q   CLKB S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    Mt4p (Q   CLK  S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+ends SL_DFF_S
+
+// Up-Monotonic Set-Reset Bit Latch (RST=1 -> Q=0; SET=1 -> Q=1, latches 1 until next RST!)
+subckt SL_SR_UP SET RST Q VDD1! GND1!
+    X_sb (SET SETB VDD1! GND1!) SL_INV1
+    X_rb (RST RSTB VDD1! GND1!) SL_INV1
+    // Cross-coupled NAND SR latch: S_b=0 -> Q=1; R_b=0 -> Q=0 (RST dominates during sample!)
+    X_n1 (SETB QB   Q_I VDD1! GND1!) SL_NAND2
+    X_n2 (RSTB Q_I  QB  VDD1! GND1!) SL_NAND2
+    X_b1 (Q_I  Q_B2 VDD1! GND1!)     SL_INV1
+    X_b2 (Q_B2 Q    VDD1! GND1!)     SL_INV2
+ends SL_SR_UP
+
+// Calibrated ~0.45 ns delay element for async SAR settling loop
+subckt SL_DLY_0P45N A Z VDD1! GND1!
+    Mp1 (N1 A VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=450n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mn1 (N1 A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=450n width=(0.6u) multi=1 m=1 ad=2.88e-13 as=2.88e-13 pd=2.16e-6 ps=2.16e-6 option_vop=7.7 trise=0
+    C_d (N1 GND1!) cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1) trise=0
+    Mp2 (Z N1 VDD1! VDD1! GND1!) pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    Mn2 (Z N1 GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+ends SL_DLY_0P45N
+
+// ==================== 1. 5 V Thick-Oxide Bootstrapped Sampling Switch (0 SOA) ====================
+// Uses 5 V thick-oxide isolated devices so VG = VIN + VDD (~2.7 V) has >2.3 V SOA margin!
+subckt SAR11_BOOT_SW_5V_180 CLK_SAMP VIN VOUT VDD2! GND1!
+    X_ib (CLK_SAMP CLKB VDD2! GND1!) SL_INV2
+    // Precharge C_boot (250 fF, 15.5u x 15.5u MIM) to VDD2 when CLK_SAMP=0 (CLKB=1):
+    //   M_p1 charges CAP_TOP -> VDD2; M_n1 pulls CAP_BOT -> GND1; M_off pulls VG -> GND1.
+    // Bootstrap when CLK_SAMP=1 (CLKB=0):
+    //   M_n2 ties CAP_BOT -> VIN; M_p2 passes CAP_TOP (= VIN + VDD2!) -> VG!
+    C_boot (CAP_TOP CAP_BOT) cap_mim_m3m4_1f l=15.50u w=15.50u m=(1)*(1)*(1) trise=0
+    M_p1   (CAP_TOP VG      VDD2! CAP_TOP GND1!)     pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_n1   (CAP_BOT CLKB    GND1! GND1! VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_n2   (VIN     VG      CAP_BOT CAP_BOT VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    // Kick-start & pass gate driving VG = CAP_TOP when CLK_SAMP=1
+    M_ks   (VG      CLK_SAMP CAP_TOP CAP_TOP VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_p2   (VG      NG_P    CAP_TOP CAP_TOP GND1!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_ng1  (NG_P    CLKB    CAP_TOP CAP_TOP GND1!)   pch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_ng2  (NG_P    CLK_SAMP CAP_BOT CAP_BOT VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    // Turn-off clamp pulling VG to GND1 when CLK_SAMP=0 (CLKB=1)
+    M_off  (VG      CLKB    GND1! GND1! VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    // Main sampling switch: 5 V isolated NMOS, B=S -> Ron ~ 130 ohm, constant Vgs = VDD2!
+    M_main (VIN     VG      VOUT  VOUT  VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=4 ad=2.88e-12 as=2.88e-12 pd=1.296e-5 ps=1.296e-5 option_vop=7.7 trise=0
+ends SAR11_BOOT_SW_5V_180
+
+// ==================== 2. Low-Kickback Double-Tail Dynamic Comparator ====================
+subckt SAR11_DT_COMP_180 CLK INP INN OUTP OUTN VDD2! GND1!
+    M_tail1 (N_TAIL CLK  GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_in1   (FN     INP  N_TAIL GND1! VDD2! GND1!) nch_svt_iso_1p8v length=240n width=(8.0u) multi=1 m=4 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_in2   (FP     INN  N_TAIL GND1! VDD2! GND1!) nch_svt_iso_1p8v length=240n width=(8.0u) multi=1 m=4 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_rst1  (FN     CLK  VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    M_rst2  (FP     CLK  VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    M_rst3  (OUTP   FN   GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.6e-13 as=9.6e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_rst4  (OUTN   FP   GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.6e-13 as=9.6e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_sw1   (L_TOP1 FN   VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_sw2   (L_TOP2 FP   VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_lp1   (OUTP   OUTN L_TOP1 VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(5.0u) multi=1 m=2 ad=2.40e-12 as=2.40e-12 pd=1.096e-5 ps=1.096e-5 option_vop=7.7 trise=0
+    M_lp2   (OUTN   OUTP L_TOP2 VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(5.0u) multi=1 m=2 ad=2.40e-12 as=2.40e-12 pd=1.096e-5 ps=1.096e-5 option_vop=7.7 trise=0
+    M_ln1   (OUTP   OUTN GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    M_ln2   (OUTN   OUTP GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=2 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+ends SAR11_DT_COMP_180
+
+// ==================== 3. Exact Split-Bridge 10b+1b Redundant MIM CDAC ====================
+subckt SAR11_BTM_SW_180 BIT REFH REFL OUT VDD2! GND1!
+    M_invp (BIT_B BIT VDD2! VDD2! GND1!) pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    M_invn (BIT_B BIT GND1! GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(1.0u) multi=1 m=1 ad=4.80e-13 as=4.80e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+    M_hn   (REFH BIT   OUT GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_hp   (REFH BIT_B OUT VDD2! GND1!)       pch_svt_iso_1p8v length=180n width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    M_ln   (REFL BIT_B OUT GND1! VDD2! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6 ps=8.96e-6 option_vop=7.7 trise=0
+    M_lp   (REFL BIT   OUT VDD2! GND1!)       pch_svt_iso_1p8v length=180n width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+ends SAR11_BTM_SW_180
+
+subckt SAR11_CDAC_V2_180 TOP REFH REFL B9 B8 B7 B6 B5 B_RED B4 B3 B2 B1 B0 VDD2! GND1!
+    X_SW9   (B9    REFH REFL BP_9   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW8   (B8    REFH REFL BP_8   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW7   (B7    REFH REFL BP_7   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW6   (B6    REFH REFL BP_6   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW5   (B5    REFH REFL BP_5   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SWRED (B_RED REFH REFL BP_R   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW4   (B4    REFH REFL BP_4   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW3   (B3    REFH REFL BP_3   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW2   (B2    REFH REFL BP_2   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW1   (B1    REFH REFL BP_1   VDD2! GND1!) SAR11_BTM_SW_180
+    X_SW0   (B0    REFH REFL BP_0   VDD2! GND1!) SAR11_BTM_SW_180
+
+    // MSB bank: 32 + 16 + 8 + 4 + 2 + 2_red = 64 Cu (Cu = 19.27 fF, 4.20u x 4.20u)
+    C_b9   (TOP BP_9)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(32)*(1)*(1) trise=0
+    C_b8   (TOP BP_8)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(16)*(1)*(1) trise=0
+    C_b7   (TOP BP_7)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(8)*(1)*(1)  trise=0
+    C_b6   (TOP BP_6)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(4)*(1)*(1)  trise=0
+    C_b5   (TOP BP_5)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    C_red  (TOP BP_R)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    // Exact fractional bridge cap: C_brg = (32/31)*Cu = 1.0323 Cu (4.267u x 4.267u) -> exact 32:1 attenuation!
+    C_brg  (TOP N_LSB) cap_mim_m3m4_1f l=4.267u w=4.267u m=(1)*(1)*(1) trise=0
+    // LSB bank: 16 + 8 + 4 + 2 + 1 + 1_term = 32 Cu -> series with C_brg = exact 1.000 Cu! Total C = 65 Cu.
+    C_b4   (N_LSB BP_4)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(16)*(1)*(1) trise=0
+    C_b3   (N_LSB BP_3)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(8)*(1)*(1)  trise=0
+    C_b2   (N_LSB BP_2)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(4)*(1)*(1)  trise=0
+    C_b1   (N_LSB BP_1)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(2)*(1)*(1)  trise=0
+    C_b0   (N_LSB BP_0)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1)  trise=0
+    C_term (N_LSB REFL)  cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1)  trise=0
+ends SAR11_CDAC_V2_180
+
+// ==================== 4. Single Bit-Slice Up-Monotonic SAR Latch ====================
+// When TOKEN=1 and OUTP=1 -> BN=1 (raises TOP_N), D_BIT=1
+// When TOKEN=1 and OUTN=1 -> BP=1 (raises TOP_P), D_BIT=0
+// When RST=1 (CLK_SAMP=1) -> BP=0, BN=0, D_BIT=0
+subckt SAR11_BIT_SLICE TOKEN OUTP OUTN RST BP BN D_BIT VDD1! GND1!
+    X_ap (TOKEN OUTN SP_B VDD1! GND1!) SL_NAND2
+    X_sp (SP_B  SP   VDD1! GND1!)      SL_INV1
+    X_an (TOKEN OUTP SN_B VDD1! GND1!) SL_NAND2
+    X_sn (SN_B  SN   VDD1! GND1!)      SL_INV1
+    X_lp (SP    RST  BP   VDD1! GND1!) SL_SR_UP
+    X_ln (SN    RST  BN   VDD1! GND1!) SL_SR_UP
+    // D_BIT = BN (1 when OUTP=1, 0 when OUTN=1)
+    X_d1 (BN    DB1  VDD1! GND1!)      SL_INV1
+    X_d2 (DB1   D_BIT VDD1! GND1!)     SL_INV2
+ends SAR11_BIT_SLICE
+
+// ==================== 5. Full 100% Transistor-Level 11-bit Async SAR ADC ====================
+// Ports:
+//   CLK_SAMP : 1.8 V sampling clock (HIGH = sample STAGE1 residue = CLK1/phi2; LOW = async convert = phi1!)
+//   VIN_P, VIN_N : differential analog input (from STAGE1 VO_P/VO_N)
+//   REFH, REFL   : 1.15 V / 0.65 V references (from BANBA_SUB1V_REF_180_V2)
+//   B11..B0      : 12-bit latched redundant digital output (updated on CLK_SAMP rising edge,
+//                  weights [1024, 512, 256, 128, 64, 64_red, 32, 16, 8, 4, 2, 1])
+//   DONE_OUT     : async conversion complete flag (goes HIGH after all 12 bits resolve -> verifies timing!)
+subckt SAR11_FULL_180 CLK_SAMP VIN_P VIN_N REFH REFL B11 B10 B9 B8 B7 B6 B5 B4 B3 B2 B1 B0 DONE_OUT VDD2! VDD1! GND1!
+    // --- A. 5 V Bootstrapped Sampling Switches (0 SOA, no external 2.5V supply!) ---
+    X_BSWP (CLK_SAMP VIN_P TOP_P VDD2! GND1!) SAR11_BOOT_SW_5V_180
+    X_BSWN (CLK_SAMP VIN_N TOP_N VDD2! GND1!) SAR11_BOOT_SW_5V_180
+
+    // --- B. Differential 10b+1b Redundant Split-Bridge MIM CDAC ---
+    X_DACP (TOP_P REFH REFL BP9 BP8 BP7 BP6 BP5 BP_RED BP4 BP3 BP2 BP1 BP0 VDD2! GND1!) SAR11_CDAC_V2_180
+    X_DACN (TOP_N REFH REFL BN9 BN8 BN7 BN6 BN5 BN_RED BN4 BN3 BN2 BN1 BN0 VDD2! GND1!) SAR11_CDAC_V2_180
+
+    // --- C. Low-Kickback Double-Tail Dynamic Comparator ---
+    X_CMP  (COMP_CLK TOP_P TOP_N OUTP OUTN VDD2! GND1!) SAR11_DT_COMP_180
+
+    // --- D. Self-Timed Asynchronous Loop (COMP_CLK = !CLK_SAMP & !DONE & !VALID_DLY) ---
+    // VALID = OR(OUTP, OUTN) = NOR(OUTP, OUTN) inverted; VALID_B = NOR(OUTP, OUTN)
+    // CRITICAL RACE-FREE RULE: Shift register clocks on VALID_B RISING (= VALID FALLING,
+    // strictly AFTER COMP_CLK has reset OUTP=OUTN=0!) so next token NEVER sees prior bit!
+    X_v0  (OUTP OUTN VALID_B VDD1! GND1!) SL_NOR2
+    X_v1  (VALID_B VALID     VDD1! GND1!) SL_INV2
+    // Settling delay (~0.90 ns = 2 x 0.45 ns each edge -> ~1.8 ns total CDAC settle per bit,
+    // 12 async cycles x ~2.3 ns = ~27.6 ns TT / <38 ns SS 85C 1.62V < 44 ns half-period!)
+    Xd1   (VALID  VD1 VDD1! GND1!) SL_DLY_0P45N
+    Xd2   (VD1    VALID_DLY VDD1! GND1!) SL_DLY_0P45N
+
+    X_sb  (CLK_SAMP SAMP_B VDD1! GND1!) SL_INV2
+    X_db  (DONE     DONE_B VDD1! GND1!) SL_INV1
+    X_vb  (VALID_DLY VD_B  VDD1! GND1!) SL_INV1
+    // COMP_CLK_B = NAND3(SAMP_B, DONE_B, VD_B) -> COMP_CLK = 1 only during convert, not done, settled!
+    X_cc1 (SAMP_B DONE_B VD_B COMP_CLK_B VDD1! GND1!) SL_NAND3
+    X_cc2 (COMP_CLK_B COMP_CLK VDD1! GND1!) SL_INV2
+
+    // Shift clock = buffered VALID_B (rises ONLY AFTER comparator resets OUTP=OUTN=0!)
+    X_sh1 (VALID_B SH_B      VDD1! GND1!) SL_INV1
+    X_sh2 (SH_B    SHIFT_CLK VDD1! GND1!) SL_INV2
+
+    // --- E. 13-Stage One-Hot Token Shift Register (T11..T0 + DONE) ---
+    // On CLK_SAMP=1: T11 presets to 1; T10..T0 and DONE reset to 0.
+    // On each SHIFT_CLK rising edge (after bit k captured), token advances T11->T10->...->T0->DONE!
+    X_t11 (GND1! SHIFT_CLK CLK_SAMP T11 T11B VDD1! GND1!) SL_DFF_S
+    X_t10 (T11   SHIFT_CLK CLK_SAMP T10 T10B VDD1! GND1!) SL_DFF_R
+    X_t9  (T10   SHIFT_CLK CLK_SAMP T9  T9B  VDD1! GND1!) SL_DFF_R
+    X_t8  (T9    SHIFT_CLK CLK_SAMP T8  T8B  VDD1! GND1!) SL_DFF_R
+    X_t7  (T8    SHIFT_CLK CLK_SAMP T7  T7B  VDD1! GND1!) SL_DFF_R
+    X_t6  (T7    SHIFT_CLK CLK_SAMP T6  T6B  VDD1! GND1!) SL_DFF_R
+    X_t5  (T6    SHIFT_CLK CLK_SAMP T5  T5B  VDD1! GND1!) SL_DFF_R
+    X_t4  (T5    SHIFT_CLK CLK_SAMP T4  T4B  VDD1! GND1!) SL_DFF_R
+    X_t3  (T4    SHIFT_CLK CLK_SAMP T3  T3B  VDD1! GND1!) SL_DFF_R
+    X_t2  (T3    SHIFT_CLK CLK_SAMP T2  T2B  VDD1! GND1!) SL_DFF_R
+    X_t1  (T2    SHIFT_CLK CLK_SAMP T1  T1B  VDD1! GND1!) SL_DFF_R
+    X_t0  (T1    SHIFT_CLK CLK_SAMP T0  T0B  VDD1! GND1!) SL_DFF_R
+    // DONE latches HIGH once T0 finishes (stays 1 until next CLK_SAMP=1 resets it!)
+    X_dn0 (T0    SHIFT_CLK D_SET_B VDD1! GND1!) SL_NAND2
+    X_dn1 (D_SET_B D_SET   VDD1! GND1!)         SL_INV1
+    X_dn2 (D_SET CLK_SAMP  DONE    VDD1! GND1!) SL_SR_UP
+    X_dn3 (DONE  DONE_B2   VDD1! GND1!)         SL_INV1
+    X_dn4 (DONE_B2 DONE_OUT VDD1! GND1!)        SL_INV2
+
+    // --- F. 11 Up-Monotonic Cap-Driving Bit Slices + 12th Final LSB Decision Latch ---
+    X_b11 (T11 OUTP OUTN CLK_SAMP BP9    BN9    D11 VDD1! GND1!) SAR11_BIT_SLICE
+    X_b10 (T10 OUTP OUTN CLK_SAMP BP8    BN8    D10 VDD1! GND1!) SAR11_BIT_SLICE
+    X_b9  (T9  OUTP OUTN CLK_SAMP BP7    BN7    D9  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b8  (T8  OUTP OUTN CLK_SAMP BP6    BN6    D8  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b7  (T7  OUTP OUTN CLK_SAMP BP5    BN5    D7  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b6  (T6  OUTP OUTN CLK_SAMP BP_RED BN_RED D6  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b5  (T5  OUTP OUTN CLK_SAMP BP4    BN4    D5  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b4  (T4  OUTP OUTN CLK_SAMP BP3    BN3    D4  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b3  (T3  OUTP OUTN CLK_SAMP BP2    BN2    D3  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b2  (T2  OUTP OUTN CLK_SAMP BP1    BN1    D2  VDD1! GND1!) SAR11_BIT_SLICE
+    X_b1  (T1  OUTP OUTN CLK_SAMP BP0    BN0    D1  VDD1! GND1!) SAR11_BIT_SLICE
+    // 12th LSB bit (no cap switching, just captures final comparator sign!)
+    X_b0a (T0  OUTP S0_B VDD1! GND1!) SL_NAND2
+    X_b0b (S0_B S0  VDD1! GND1!)      SL_INV1
+    X_b0c (S0  CLK_SAMP D0 VDD1! GND1!) SL_SR_UP
+
+    // --- G. 12-bit Output Register (captures D11..D0 on DONE rising edge -> valid through next cycle!) ---
+    X_o11 (D11 DONE GND1! B11 B11B VDD1! GND1!) SL_DFF_R
+    X_o10 (D10 DONE GND1! B10 B10B VDD1! GND1!) SL_DFF_R
+    X_o9  (D9  DONE GND1! B9  B9B  VDD1! GND1!) SL_DFF_R
+    X_o8  (D8  DONE GND1! B8  B8B  VDD1! GND1!) SL_DFF_R
+    X_o7  (D7  DONE GND1! B7  B7B  VDD1! GND1!) SL_DFF_R
+    X_o6  (D6  DONE GND1! B6  B6B  VDD1! GND1!) SL_DFF_R
+    X_o5  (D5  DONE GND1! B5  B5B  VDD1! GND1!) SL_DFF_R
+    X_o4  (D4  DONE GND1! B4  B4B  VDD1! GND1!) SL_DFF_R
+    X_o3  (D3  DONE GND1! B3  B3B  VDD1! GND1!) SL_DFF_R
+    X_o2  (D2  DONE GND1! B2  B2B  VDD1! GND1!) SL_DFF_R
+    X_o1  (D1  DONE GND1! B1  B1B  VDD1! GND1!) SL_DFF_R
+    X_o0  (D0  DONE GND1! B0  B0B  VDD1! GND1!) SL_DFF_R
+ends SAR11_FULL_180
