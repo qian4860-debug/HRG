@@ -38,7 +38,8 @@
 | 22 | 2026-12-09 12:09 | R4.1板子原理图及布局是否合理 | 双模 PCB R4.1 独立二进制、可布通性与模拟环路 Bode 全面检视 | 独立穿透解析 `HRG_WA_Altium_DualBoard_R4_1`（34 页原理图、两板 `.PcbDoc`、`HRG_R4_1.PcbLib`）并代入 TI `OPA192/OPA2192`（$R_o=375\;\Omega$）做精确 Bode 仿真，编写 [`audit_dualboard_r4_1.py`](../research/pcb_r4_1_audit_20261209/audit_dualboard_r4_1.py) 固化证据：确认报告 `07` 全部 3 项新增 P0 与 6 项 P1 原理图项确已真修好（`DC3-ZM-2X10P_GAT` $\det=-1.0$ 匹配、`U401` 48 nF 峰值 `+1.98 dB / PM=88.7°`、`U403 CLK_VCC`、`SJ402`、17 网高阻规则、`Ø44 mm` 圆内 0 数字焊盘）；同时首次查出 2 项右板布局硬伤（`J250↔A1` 仅 `0.55 mm` 铜距堵死 `39/50` 针 FFC 扇出；24 颗数字/SPI/TDC/复位测点倒灌东南模拟供电区致 `TP528 A_RESET_IN` `70.2 mm` 长桩）+ 2 项模拟参数隐患（`U402` `4×` `R413=1 kΩ` 直回 `VCM_HEAD` 致 C/V 输出 `-49.2/-44.7 dB` 假正交串扰；默认 `1×` `R415=47 Ω` 致 `PM=31.9°`，调回 `100 Ω` 可提至 `50.7°`）+ `A201` 东缘 `1.16 mm` 与左板底部峡谷，产出 [`16_双模全角力平衡PCB_R4_1原理图与布局全面检视报告_20261209.md`](16_双模全角力平衡PCB_R4_1原理图与布局全面检视报告_20261209.md) | `f9f1dca`、`9beb6b9` |
 | 23 | 2026-12-09 12:57 | 不通过控制桌面的方式进行修改 | 无桌面原生 `ole32.dll` 二进制构建 `DualBoard R4.2` 与全项验真 | 编写无桌面二进制构建脚本 [`build_dualboard_r4_2.py`](../research/pcb_r4_2_build_20261209/build_dualboard_r4_2.py)（基于 Windows 原生 `ole32.dll` 68 流零差验证）与独立验真脚本 [`verify_dualboard_r4_2.py`](../research/pcb_r4_2_build_20261209/verify_dualboard_r4_2.py)，保留 `R4_1` 零覆盖、直接克隆生成 `G:\HRG_WA\HRG_WA_Altium_DualBoard_R4_2`：一次性闭环报告 `16` 全部 `S-1..S-3` 与 `L-1..L-4`（新增 `C432/C433 47uF` 经 `NGA_AC/NGB_AC` 回 `AGND` 消除 `4×` 串扰、改 `R415/416=100R ISO` 提 `1× PM` 至 `50.7°`、`A1` 平移打通 `3.05 mm` 零遮挡 `J250` 扇出通道并将 `HEAD_FB↔A1.35` 扩至 `14.60 mm`、东南模拟区 24 颗数字测点清零、`A201/U205` 东缘 `2.76/2.73 mm`、左板底部峡谷扩至 `2.20/3.20/2.35 mm`），双板 `0` `<6 mil` DRC、`0` `<15 mil` 高阻违规、`0` 法兰/M3 侵入、17/17 关键件 Sch↔PCB 一致，产出 [`17_双模全角力平衡PCB_R4_2无桌面二进制修订与全项验真报告_20261209.md`](17_双模全角力平衡PCB_R4_2无桌面二进制修订与全项验真报告_20261209.md) | `a0eee4a`、本次 |
 | 24 | 2026-12-09 15:36 | `G:\HRG_WA\MEMS_md` 中有 `mypipe2217`、`2255` 的 tb，包含本次测试电路以及仿真结果，进行评审并制定下一步在 Virtuoso 中仿真的计划 md，给出用 Verilog-A 描述的和晶体管搭建的具体电路仿真模型 | 第四轮台架取证评审 + 5 套 Verilog-A 与 4 套 `1830an18ba` 晶体管级模型 + 无时间轴 Virtuoso 阶段门禁计划 | 穿透取证 `MEMS_md/mypipe2255_tb`（`step02_stageM_run2 + E5b`）与 `mypipe2217_tb`（Stage K1），编写 [`audit_mems_md_r4.py`](../research/mems_md_audit_20261209/audit_mems_md_r4.py) 固化机读证据：肯定 `G-S2v3/G9/G-M2/G-M4`（`1.118 uV = 0.0183 LSB14`）与 `M3a` `1 GH` 开环 `A0=99.35 dB` 真实突破；首次击穿 5 项深层根因与假通过（`G-M3b PASS` 为 `_EN=1.8V` 关断假通过 `20.01 uA` + `CLK2` 反相；`M3a` `11.5 nVrms` `46,396×` 噪声分母错 + `AMP4 PM=337.4°` 绕回掩盖 Spectre 原文 `not stable @ 12.59 MHz`；`SHA PM=28.1°` 为折叠节点极点 $f_{p2}=55\text{ MHz}$；`M5` `code4≡0/G1=-0.427` 为 `CLK==CLK1` 反相与 `RZ=0` 复位锁死；`M1` 原厂带隙 `>=1.20 V` 物理极限）；交付 13 文件全校验（8 项 43/43 PASS）服务器套件 [`mems_ctrl/03_stageM_closure_2255_K2_2217_models_20261209/`](../mems_ctrl/03_stageM_closure_2255_K2_2217_models_20261209/README.md)（5 件 Verilog-A + 2 套实库 `1830an18ba` 晶体管电路 + 2 件 OA SKILL + 9 套幂等台架 + 加固门禁与纯 Python FFT）与报告 [`18_MEMS_md_2217与2255台架评审_VerilogA与晶体管级仿真模型及Virtuoso计划_20261209.md`](18_MEMS_md_2217与2255台架评审_VerilogA与晶体管级仿真模型及Virtuoso计划_20261209.md) | `4868d88`、`f1bb019` |
-| 25 | 2026-12-09 19:47 | `mypipe2217`、`2255` 的 tb 已更新，盘点我们已经完成了什么，并给出之后需要做什么仿真可以确定电路已经正确 | 第五轮 Step-03 实测深度复盘 + 已完成里程碑盘点 + S1–S6 电路正确性签核仿真清单 | 穿透审计 `MEMS_md/mypipe2255_tb` Step-03 全部 9 份 Spectre 日志、2 份 OA 日志与 3 份原始 CSV 及 `mypipe2217_tb`，编写 [`audit_step03_r5.py`](../research/mems_md_audit_20261209_r5/audit_step03_r5.py) 固化证据：全面盘点 `Stage 0 → Step 03` 已闭环里程碑（`mypipe2255_v1` 49 视图 `OSSHNL-109` 清零、`mypipe2217_b1` 克隆与 432 颗 MIM/5,313 `ad/as` Stage K2 实修、`9/9` 台架 0 errors/0 SOA 与 B1–B9 回传）；首次从原始 CSV 查明 5 大超越服务器报告的新发现（`M5` 模拟 MDAC 已有 15 级锯齿与 `G1=-3.62`，`ENC1 code4≡15` 与 `±169 mV` 中区死区同源于 `CLK2` 3 ns 死区 + `V_IB/V_VH7` 错接；`M4` HRG 压电首采 `2.617 mV < 5 mV` 实质已通过；`M1-Banba` `1.712 mA` 系 `M_op` `12×` 镜像失配；`2217 AMP4 -6.18 dB` 系 `I_IBNI=100 uA` 欠流）；制定不以时间划分的 **Level S1 → S6 电路正确性六级签核仿真矩阵**（明确 `MVG-Sch` 与 `Signoff-TO` 两道判定门槛）与 Step-04 五项最小闭环清单，产出报告 [`19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md`](19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md) | `0be5d78`、本次 |
+| 25 | 2026-12-09 19:47 | `mypipe2217`、`2255` 的 tb 已更新，盘点我们已经完成了什么，并给出之后需要做什么仿真可以确定电路已经正确 | 第五轮 Step-03 实测深度复盘 + 已完成里程碑盘点 + S1–S6 电路正确性签核仿真清单 | 穿透审计 `MEMS_md/mypipe2255_tb` Step-03 全部 9 份 Spectre 日志、2 份 OA 日志与 3 份原始 CSV 及 `mypipe2217_tb`，编写 [`audit_step03_r5.py`](../research/mems_md_audit_20261209_r5/audit_step03_r5.py) 固化证据：全面盘点 `Stage 0 → Step 03` 已闭环里程碑（`mypipe2255_v1` 49 视图 `OSSHNL-109` 清零、`mypipe2217_b1` 克隆与 432 颗 MIM/5,313 `ad/as` Stage K2 实修、`9/9` 台架 0 errors/0 SOA 与 B1–B9 回传）；首次从原始 CSV 查明 5 大超越服务器报告的新发现（`M5` 模拟 MDAC 已有 15 级锯齿与 `G1=-3.62`，`ENC1 code4≡15` 与 `±169 mV` 中区死区同源于 `CLK2` 3 ns 死区 + `V_IB/V_VH7` 错接；`M4` HRG 压电首采 `2.617 mV < 5 mV` 实质已通过；`M1-Banba` `1.712 mA` 系 `M_op` `12×` 镜像失配；`2217 AMP4 -6.18 dB` 系 `I_IBNI=100 uA` 欠流）；制定不以时间划分的 **Level S1 → S6 电路正确性六级签核仿真矩阵**（明确 `MVG-Sch` 与 `Signoff-TO` 两道判定门槛）与 Step-04 五项最小闭环清单，产出报告 [`19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md`](19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md) | `0be5d78`、`80814c1` |
+| 26 | 2026-12-09 20:30 | 给出下一步给到服务器验证的能够达到签核级标准的详细操作指南与晶体管参数级电路 | Step-04 S1–S5 签核级全晶体管服务器交付包（16 件，8/8 本地验真）+ 逐管设计规格与分阶段操作指南 | 建成自包含 16 文件签核级服务器交付包 [`mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/`](../mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/README.md)（内嵌 Step-03 全部 B1–B9 修复）并编写 [`verify_step04_local.py`](../research/mems_md_audit_20261209_r5/verify_step04_local.py) 完成 8/8 本地全验真（26 个真实 `1830an18ba` 晶体管子电路 0 DRC/端口错、22 组 S1–S5 台架对真实服务器双库网表幂等生成、S3 零 VA 隔离、DSP 校准 `7.22→12.76 b` & I/Q `0.0000°`）：交付 `BANBA_SUB1V_REF_180_V2`（修 `12×→2×` 镜像 `<0.5 mA` + `R_ctat` 零温漂扫描）、`SHA` OA 精调（`M171/420 m=36`, `M170/178 L=500n m=18`）、新增全晶体管 `CLK_GEN_NONOV_180`（双沿 `1.2 ns` 对称重叠 `CLK2`）、新增全晶体管自定时异步 `SAR11_FULL_180`（5 V 自偏 N-well 自举开关 + 精确 `C_brg=1.0323 Cu` 分裂桥接上单调 CDAC + `SHIFT_CLK=VALID_B` 竞态清零异步状态机）+ `PKG_RAIL_180` 2 nH 封装模型，产出 [`20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md`](20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md) | `1902df0`、本次 |
 
 ---
 
@@ -696,7 +697,40 @@
 
 - 第五轮机读审计脚本与结果：[`research/mems_md_audit_20261209_r5/audit_step03_r5.py`](../research/mems_md_audit_20261209_r5/audit_step03_r5.py)、[`mems_md_r5_forensic_audit.json`](../research/mems_md_audit_20261209_r5/mems_md_r5_forensic_audit.json)（提交 `0be5d78`）
 - 专题复盘与电路正确性签核清单报告：[`google_md/19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md`](19_MEMS_md_Step03实测深度复盘_已完成里程碑与电路正确性签核仿真清单_20261209.md)
-- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub（提交 `80814c1`）。
+
+---
+
+### 沟通 26 · Step-04 签核级服务器操作指南与全晶体管参数级电路设计交付（2026-12-09 20:30）
+
+**用户原文**
+
+> 给出下一步给到服务器验证的能够达到签核级标准的详细操作指南与晶体管参数级电路
+
+**做了什么**
+
+1. **构建 16 文件自包含 Step-04 签核级服务器交付包**（[`mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/`](../mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/README.md)，提交 `1902df0`）：
+   - **4 套 `1830an18ba` 晶体管参数级电路**：
+     - `ckt_bandgap_sub1v_180_v2.scs`：修复 `REF_UNITY_BUF_180_V2/M_op` `12× → 2×` 镜像比（`W=16u, L=2.0u, m=8`，总流 `1.712 → ~0.48 mA`）、参数化 `r_ctat_l` 零温漂扫描与 `EN=0` 掉电下拉；
+     - `ckt_clk_gen_nonov_180.scs`：**全晶体管片上非重叠时钟 + 双沿 `1.2 ns` 对称重叠 `CLK2` 发生器**（SR-NAND 核心 + `CLK2 = NAND(P2_A, P2_B)`，彻底根治 `ENC1 code4≡15` 与 `±169 mV` 死区，零 VA）；
+     - `ckt_sar11_full_180.scs`：**全晶体管自定时异步 11-bit SAR ADC**（5 V `B=S` 自偏 N-well 自举采样开关 `0 SOA` + 精确分数桥接 `C_brg=1.0323 Cu (4.267u)` 10b+1b 冗余上单调分裂 MIM CDAC + 双尾动态比较器 + `SHIFT_CLK=VALID_B` 竞态清零 13 级异步控制环路，12 位总转换 `~27.6 ns`）；
+     - `step04_helpers.scs`：PDK 电阻 pcell 包装 + `PKG_RAIL_180`（`2 nH / 0.2 Ω / 1 pF`）封装键合线模型。
+   - **6 套 Verilog-A v3 台架与零负载观测器**：`va_clk_stim_v3.va`（`t_ovl=1.2 ns` 重叠 `CLK2` + 双音 IMD3）、`va_sar11_backend_v3.va`（同步记录 `d0/d1` 流水线延迟对齐，支持 `sigma_v=0`）、`va_xtor_bus_capture.va`（S3 纯被动零负载总线观测器）、`va_cmfb_ideal_v3.va`（`a_cm=4` 阻尼）、`va_hrg_piezo_afe_src_v2.va`（带 24 周期预热与 `phi=0.35 rad` 6.8 kHz 载波）、`va_adc_capture_v2.va`。
+   - **OA 修复、导出与 S1–S5 自动化总控**：`tb_fix_2255_step04_oa.il`（`SHA M171/420 m=36`, `M170/178 L=500n m=18`）、`tb_export_netlists_step04.il`（重导 `2255_v1` & `2217_b1`）、`tb_signoff_step04.py`（自动生成 22 组 S1–S5 台架并动态解析服务器真实 PDK 工艺角/MC 段名）、`tb_post_signoff_step04.py`（纯 Python 加固签核评估含前台权重校准 FFT、IMD3、INL/DNL、6.8 kHz I/Q 相位误差与 PVT/MC 统计）、`run_step04_signoff.sh`（全内嵌 B1–B9 修复与 `++aps` 加速）及 `README.md`。
+2. **8/8 本地全链路自动验真（0 失败）**：编写并运行 [`verify_step04_local.py`](../research/mems_md_audit_20261209_r5/verify_step04_local.py)（[`step04_local_verification.json`](../research/mems_md_audit_20261209_r5/step04_local_verification.json)），覆盖编码/LF、Python/DSP 自测（校准 `7.22→12.76 b`、`IQ_err=0.0000°`）、SKILL 平衡、26 个晶体管子电路 PDK DRC/端口查错、22 组真实双库台架幂等生成与 S3 零 VA 隔离核查。
+3. **撰写完整专题规格与操作指南报告**：产出 [`google_md/20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md`](20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md)，更新 `mems_ctrl/README.md`、`google_md/README.md` 及本文件，双仓镜像并推送 GitHub。
+
+**核心结论要点**
+
+- 本交付包使服务器能够从当前的单元半闭环，按 **`Step 0 (Dry-Run) → S1 (8 组全单元 + 双库 OA 网表重导) → S2 (4 组混合 14b 动静态) → S3 (2 组零 VA 全晶体管顶层 + 封装功耗) + S4 (HRG 压电 TDM + I/Q 相位) → S5 (5 角 PVT + 真实 tran noise + 200 次 MC)`** 顺序逐级签核；全部变绿即可确认原理图级正确并直接转入版图与 PEX 后仿真。
+
+**产出文件与提交**
+
+- Step-04 签核级服务器交付包（16 件）：[`mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/`](../mems_ctrl/04_step04_signoff_s1s5_2255_2217_20261209/README.md)（提交 `1902df0`）
+- 本地 8/8 验真脚本与证据：[`research/mems_md_audit_20261209_r5/verify_step04_local.py`](../research/mems_md_audit_20261209_r5/verify_step04_local.py)、[`step04_local_verification.json`](../research/mems_md_audit_20261209_r5/step04_local_verification.json)（提交 `1902df0`）
+- 详细操作指南与全晶体管参数电路设计报告：[`google_md/20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md`](20_Step04_签核级服务器操作指南与全晶体管参数电路设计_S1至S5_20261209.md)
+- 同步更新 [`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双仓镜像至 `G:\HRG_WA\` 并经代理推送至 GitHub。
+
 
 
 
