@@ -94,25 +94,53 @@ if [ "${APPLY_OA}" = "1" ]; then
   grep -E 'STEP04_OA SUMMARY|SHA/|ERROR' "${OUT_ROOT}/log_oa_2255_step04.txt" || true
 fi
 
-# ---------- [2] Optional Fresh OA Netlist Export (2255_v1 & 2217_b1) ---------
+# ---------- [2] Optional Fresh OA Netlist Export + Gate G-Real Body/Power Bind
 if [ "${EXPORT_NL}" = "1" ] && [ "${DRY_RUN}" = "0" ]; then
   echo "[2/5] Exporting fresh OA netlists for mypipe2255_v1 & mypipe2217_b1..."
+  DECK_V3_PY="${TB2255_DIR}/step02_stageM/tb_deck_v3.py"
+  AUDIT_PY="${TB_DOC_DIR}/tb_netlist_audit.py"
+
   EXPORT_LIB=mypipe2255_v1 EXPORT_CELL=Top EXPORT_DIR="${RAW_ROOT}/nl_2255_s04" \
     run_il "${STEP_DIR}/tb_export_netlists_step04.il" "EXPORT_STEP04_DONE" 1200 \
            "${OUT_ROOT}/log_export_2255.txt"
-  if [ -f "${RAW_ROOT}/nl_2255_s04/netlist/input.scs" ]; then
-    cp -f "${RAW_ROOT}/nl_2255_s04/netlist/input.scs" "${OUT_ROOT}/deck_2255v1_step04.scs"
-    DECK2255="${OUT_ROOT}/deck_2255v1_step04.scs"
-    echo "  -> Updated DECK2255=${DECK2255}"
+  RAW_2255="$(find "${RAW_ROOT}/nl_2255_s04" -name input.scs 2>/dev/null | head -n 1 || true)"
+  if [ -n "${RAW_2255}" ] && [ -f "${RAW_2255}" ]; then
+    if [ -f "${DECK_V3_PY}" ]; then
+      python3 "${DECK_V3_PY}" "${RAW_2255}" \
+        --family 2255 --fix-body --unify-1p8v --fix-lmin --fix-res --fix-res-global \
+        --fix-wl --fix-dlib --tie-top-dc --vdd 1.8 --soa --dc \
+        --out "${OUT_ROOT}/deck_2255v1_step04.scs" || true
+    else
+      cp -f "${RAW_2255}" "${OUT_ROOT}/deck_2255v1_step04.scs"
+    fi
+    if [ -f "${OUT_ROOT}/deck_2255v1_step04.scs" ]; then
+      DECK2255="${OUT_ROOT}/deck_2255v1_step04.scs"
+      echo "  -> Updated DECK2255=${DECK2255}"
+      [ -f "${AUDIT_PY}" ] && python3 "${AUDIT_PY}" "${DECK2255}" \
+        --tag step04_2255v1 --out "${OUT_ROOT}" --expect-1p8v-core --check-core-res || true
+    fi
   fi
+
   if [ -d "${MYPIPE_ROOT}/mypipe2217_b1/Top" ]; then
     EXPORT_LIB=mypipe2217_b1 EXPORT_CELL=Top EXPORT_DIR="${RAW_ROOT}/nl_2217_s04" \
       run_il "${STEP_DIR}/tb_export_netlists_step04.il" "EXPORT_STEP04_DONE" 1800 \
              "${OUT_ROOT}/log_export_2217.txt"
-    if [ -f "${RAW_ROOT}/nl_2217_s04/netlist/input.scs" ]; then
-      cp -f "${RAW_ROOT}/nl_2217_s04/netlist/input.scs" "${OUT_ROOT}/deck_2217_b1_step04.scs"
-      DECK2217="${OUT_ROOT}/deck_2217_b1_step04.scs"
-      echo "  -> Updated DECK2217=${DECK2217}"
+    RAW_2217="$(find "${RAW_ROOT}/nl_2217_s04" -name input.scs 2>/dev/null | head -n 1 || true)"
+    if [ -n "${RAW_2217}" ] && [ -f "${RAW_2217}" ]; then
+      if [ -f "${DECK_V3_PY}" ] && [ -f "${TB2217_DIR}/profile/power_map_2217.json" ]; then
+        python3 "${DECK_V3_PY}" "${RAW_2217}" \
+          --family 2217 --power-map "${TB2217_DIR}/profile/power_map_2217.json" \
+          --fix-body --fix-lmin --fix-res --res-profile 2217_b1 --fix-dlib \
+          --out "${OUT_ROOT}/deck_2217_b1_step04.scs" || true
+      else
+        cp -f "${RAW_2217}" "${OUT_ROOT}/deck_2217_b1_step04.scs"
+      fi
+      if [ -f "${OUT_ROOT}/deck_2217_b1_step04.scs" ]; then
+        DECK2217="${OUT_ROOT}/deck_2217_b1_step04.scs"
+        echo "  -> Updated DECK2217=${DECK2217}"
+        [ -f "${AUDIT_PY}" ] && python3 "${AUDIT_PY}" "${DECK2217}" \
+          --tag step04_2217_b1 --out "${OUT_ROOT}" --check-core-res || true
+      fi
     fi
   fi
 fi
