@@ -1,0 +1,135 @@
+{
+  "experiment": 80,
+  "date": "2026-12-10",
+  "title": "Bounded-slope clean-anchor guard, timestamp-matched boxcar I/Q dual-source gate, standalone observability floor, recovery acceleration, and DRC-zero Artix-7 RTL closure",
+  "frozen_before_test_run": true,
+  "git_bin_policy": "Do not commit .bin waveform files to Git; archive exact SHA-256 checksums and reproducible generator scripts in JSON.",
+  "calibration_source": {
+    "file": "../prl_serial_soc_20261208/timing76_fit.json",
+    "note": "Strictly frozen Block 0 12-angle independent calibration from #76; zero refitting on #78/#79/#80."
+  },
+  "guard80_specification": {
+    "update_cadence_frames": 425,
+    "first_interval_start_frame": 637,
+    "single_channel_bounded_slope_guard": {
+      "threshold_mHz": 0.65,
+      "slope_cap_mHz_per_interval": 0.20,
+      "ewma_alpha": 0.50,
+      "skipped_interval_curvature_margin_mHz": 0.15,
+      "sustained_step_resync_min_consec_rejects": 2,
+      "sustained_step_resync_agree_mHz": 0.65,
+      "derivation": "At R_max=1.0 mHz/s (0.25 mHz/interval) and sigma_diff=sqrt(3)*sigma_ref=0.0468 mHz, thresh - slope_cap = 0.450 mHz preserves >4.2 sigma safety on exact-aligned +/-1.0 mHz/s triangle turnarounds while catching ramp-masked -1.2 mrad (-0.764 mHz) glitches on the first corrupted interval m and never locking out clean m+1 (step) or m+2 (spike)."
+    },
+    "boxcar_iq_dual_source_gate": {
+      "window_frames": 408,
+      "formula": "(num_H2 + num_H1) / (den_H2 + den_H1)",
+      "center_alignment_mismatch_frames": 9,
+      "center_alignment_mismatch_ms": 5.294,
+      "strong_observability_floor": "taper_high_sensitivity",
+      "sigma_multiplier": 6.0,
+      "curvature_margin_mHz": 0.12,
+      "gate_min_mHz": 0.30,
+      "gate_max_mHz": 1.20,
+      "corroboration_rule": "When s_box >= taper_high_sensitivity and f_box is in [44, 56] mHz, |f_ref - f_box| <= gate_box corroborates genuine physical split steps/pulses (overriding single-channel alarm) while |f_ref - f_box| > gate_box rejects reference phase faults down to +/-0.6 mrad."
+    },
+    "standalone_iq_publishing_floor": {
+      "fusion_participation_floor": "min_sensitivity",
+      "standalone_floor_when_ref_unavailable": "taper_high_sensitivity",
+      "derivation": "Reuses already-frozen timing76_fit.json taper_high_sensitivity (2*min_sensitivity, alpha=1) with zero new magic parameters; blocks near-blind angles (e.g. 9.125 deg at 1.004*min_sensitivity, 12.19 urad/s 1-sigma rate noise) from publishing unguarded noisy I/Q when ref is absent or isolated."
+    },
+    "recovery_guard": {
+      "cold_start_frames": 816,
+      "post_fault_recovery_frames": 680,
+      "rate_ols_window_frames": 816,
+      "ablation_recovery_frames_zero_leak": 816,
+      "derivation": "With fixed 816-frame OLS rate window (zero white-noise inflation), G_rec=680 (400 ms) limits oldest-edge blackout bias leakage to (1/6)^2*(3-2/6)=7.4% while cutting blind-angle step recovery from 1.347 s to 0.768 s (-43%) and spike recovery to 1.018 s (-24%)."
+    }
+  },
+  "datasets_and_benchmarks": {
+    "dev_regression": [
+      "timing76_b2_dualramp (12 traj, +/-1.0 mHz/s dual thermal ramp)",
+      "timing77_a1 (12 traj, 32 s turnaround)",
+      "timing78_120_dev (120 traj: clean, 0.5s gap, absent, +5 mrad jump)"
+    ],
+    "untouched_holdout_benchmark": {
+      "source": "../reference_guard_20261209/",
+      "trajectories": 48,
+      "fault_cases_per_trajectory": 24,
+      "total_fault_replays": 1152,
+      "note": "Zero parameter tuning on #79 holdout; scored strictly for blind before/after comparison against guard79."
+    },
+    "new_80_closed_loop_physical_sweeps": {
+      "frames": 20400,
+      "duration_s": 12.0,
+      "common_mode_df0_mHz": 200.0,
+      "prl_en": true,
+      "base_split_ramp_mHz": [46.5, 52.5],
+      "angles_deg": [9.125, 9.375, 19.125, 30.375],
+      "polarities": [0, 1, -1],
+      "motion_segments_s": [0.0, 2.0, 4.5, 6.5, 9.5, 12.0],
+      "motion_profile_mrad_s": [0.0, 0.01, 0.0, -0.01, 0.0],
+      "blocks": {
+        "b1_base": {
+          "seed": [800101, 800102],
+          "physical_event": "none (+0.5 mHz/s smooth thermal ramp); paired with mirrored +/-0.6, +/-1.2, +/-5.0 mrad reference spikes & steps at t=3.0 s and t=7.25 s"
+        },
+        "b2_real_pulse": {
+          "seed": [800201, 800202],
+          "physical_event": "+1.5 mHz real physical split pulse during t=[3.00, 3.25) s and -1.5 mHz real physical split pulse during t=[7.25, 7.50) s"
+        },
+        "b3_real_step": {
+          "seed": [800301, 800302],
+          "physical_event": "+1.5 mHz permanent real physical split step at t=3.00 s, then -1.5 mHz return step at t=7.25 s"
+        }
+      }
+    }
+  },
+  "native_simulink_specification": {
+    "model": "hrg_wa80_native.slx",
+    "forbidden_blocks": [
+      "MATLABFcn", "InterpretedMATLABFcn", "MATLABSystem", "S-Function",
+      "FromWorkspace", "BusCreator", "BusSelector", "BusAssignment",
+      "BusToVector", "Mux", "Demux", "Selector", "Concatenate",
+      "DiscreteFir", "VectorConcatenate", "Reshape"
+    ],
+    "strict_scalar_audit": "All CompiledPortWidths == 1 and zero Bus: data types across entire hierarchy.",
+    "parity_gates": {
+      "discrete_flags_and_direction_err": 0,
+      "held_df_max_err_mHz": 1e-9,
+      "rate_max_err_mrad_s": 1e-7
+    }
+  },
+  "rtl_track_b_specification": {
+    "target_part": "xc7a100tcsg324-1",
+    "clock_period_ns": 183.824,
+    "drc_targets": {
+      "REQP_1839_max": 0,
+      "REQP_1840_max": 0,
+      "routing_errors_max": 0
+    },
+    "timing_targets": {
+      "routed_wns_min_ns": 65.0,
+      "routed_whs_min_ns": 0.0
+    },
+    "simulation_targets": {
+      "obs_v4_frames": 81600,
+      "obs_v4_max_err": 0,
+      "wa_top_mode0_legacy_parity_ticks": 8000,
+      "wa_top_cross_guard_frames_min": 860,
+      "wa_top_cross_guard_max_err": 0,
+      "must_observe_live_transitions": ["iq_valid: 0->1 at frame 408", "obs_ready: 0->1 at frame 816"]
+    }
+  },
+  "pass_gates": {
+    "clean_regression_trajectories_max": 0,
+    "holdout79_extra_errors_max": 3500,
+    "holdout79_reversals_max": 0,
+    "holdout79_19p125_extra_max": 0,
+    "holdout79_max_recovery_step_s": 0.85,
+    "holdout79_max_recovery_spike_s": 1.10,
+    "new80_real_pulse_step_obs_false_isolations_max": 0,
+    "new80_real_step_blind_resync_max_intervals": 2,
+    "new80_reversals_max": 0,
+    "python_matlab_parity_max_diff": 1e-11
+  }
+}
