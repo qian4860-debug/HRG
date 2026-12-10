@@ -1,0 +1,142 @@
+{
+  "experiment": 80,
+  "part": "xc7a100tcsg324-1",
+  "clock_period_ns": 183.824,
+  "scope": "OOC clk-only place-and-route (no board pinout/IO delay/SAIF); BRAM async-control DRC fix verified.",
+  "rtl_sha256": {
+    "hrg_five_math.vh": "74831ebe1dcf4aa9d43951f6ef54e197213b8d5d55fdea5dee6dfc6c8cb6ea5b",
+    "hrg_five_analog_plant.sv": "1de358d0e495d71fe88459c331d494fc62274e71f0c6f1470cc65a063ebbd8af",
+    "hrg_dac_def12_q12.v": "96a3a0666a3985a1001ac8498d5fc8b915c48c35e1106d0b31ecfa139f909ae6",
+    "hrg_def12_drive.v": "969c87f1b8e3d6077863a1edc980358b606833c00ca83f40eb69e9cccb2ca273",
+    "hrg_five_digital.v": "4136cfe748a489a9bd36a07fa46136ef494bb8be5ee329651e802f953ca39a54",
+    "hrg_five_tdm_core.v": "3738f6eb2eae32eea76b85dba029d70319b64f4907b3bcf01fe4949396ef9ea3",
+    "hrg_obs_split_q24.v": "069f433132239dfb6b9cfd25d356eadcd4c67c1e93a5522c94a393ebab05a0f2",
+    "hrg_five_wa_top.v": "c730dd1b82114a5a61de2a61ae624a19e17387ffea47dab4bfd40dcf7d528b9c"
+  },
+  "obs_v4_81600_xsim": {
+    "frames": 81600,
+    "held_err": 0,
+    "ready_err": 0,
+    "bias_err": 0,
+    "arip_err": 0,
+    "dbg_err": 0,
+    "max_cycles": 196,
+    "passed": true
+  },
+  "wa_top_mode0_xsim": {
+    "frames": 50,
+    "mismatches": 0,
+    "legacy_drive_ticks": 8000,
+    "legacy_drive_diff": 0,
+    "passed": true
+  },
+  "wa_top_mode1_cross_guard_xsim": {
+    "ticks": 2817200,
+    "df0_mHz": 500.0,
+    "prl_en": true,
+    "mismatches": 0,
+    "frames": 880,
+    "iq_first_frame": 728,
+    "iq_active_frames": 153,
+    "ready_first_frame": 816,
+    "ready_active_frames": 65,
+    "passed": true
+  },
+  "artix7_ooc_routed": {
+    "synth_util": {
+      "lut": 22910.0,
+      "lut_mem": 5847.0,
+      "ff": 7219.0,
+      "bram": 3.0,
+      "dsp": 39.0
+    },
+    "synth_timing": {
+      "wns_ns": 105.928,
+      "tns_ns": 0.0,
+      "setup_fails": 0,
+      "setup_total": 14847,
+      "whs_ns": 0.186,
+      "ths_ns": 0.0,
+      "hold_fails": 0,
+      "hold_total": 14847,
+      "wpws_ns": 90.662
+    },
+    "routed_util": {
+      "lut": 22378.0,
+      "lut_mem": 5833.0,
+      "ff": 7219.0,
+      "bram": 3.0,
+      "dsp": 39.0
+    },
+    "routed_timing": {
+      "wns_ns": 70.634,
+      "tns_ns": 0.0,
+      "setup_fails": 0,
+      "setup_total": 14847,
+      "whs_ns": 0.071,
+      "ths_ns": 0.0,
+      "hold_fails": 0,
+      "hold_total": 14847,
+      "wpws_ns": 90.662
+    },
+    "route_status": {
+      "routable_nets": 28747,
+      "fully_routed_nets": 28747,
+      "routing_errors": 0
+    },
+    "drc_table": [
+      {
+        "rule": "CFGBVS-1",
+        "severity": "Warning",
+        "desc": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+        "violations": 1
+      },
+      {
+        "rule": "DPIP-1",
+        "severity": "Warning",
+        "desc": "Input pipelining",
+        "violations": 72
+      },
+      {
+        "rule": "DPOP-1",
+        "severity": "Warning",
+        "desc": "PREG Output pipelining",
+        "violations": 39
+      },
+      {
+        "rule": "DPOP-2",
+        "severity": "Warning",
+        "desc": "MREG Output pipelining",
+        "violations": 39
+      },
+      {
+        "rule": "RTSTAT-10",
+        "severity": "Warning",
+        "desc": "No routable loads",
+        "violations": 1
+      }
+    ],
+    "reqp_1839": 0,
+    "reqp_1840": 0,
+    "power": {
+      "total_W": 0.111,
+      "dynamic_W": 0.027,
+      "static_W": 0.084
+    },
+    "critical_paths": [
+      "max 70.634 g_ser.u_core/phase_reg_rep[0]_rep/C g_ser.u_core/u_ef/z1_y_reg[29]/D",
+      "min 0.071 u_obs/ring_h1_din_reg[62]/C u_obs/ring_h1_mem_reg/DIBDI[26]"
+    ],
+    "hierarchy": [
+      "| Design       : hrg_five_wa_top",
+      "|       Instance      |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+      "| hrg_five_wa_top     |             (top) |      22378 |      16545 |    5800 |   33 | 7219 |      2 |      2 |         39 |",
+      "|   (hrg_five_wa_top) |             (top) |       1260 |       1260 |       0 |    0 | 1772 |      0 |      0 |          4 |",
+      "|   g_ser.u_core      | hrg_five_tdm_core |      18200 |      12535 |    5632 |   33 | 3668 |      0 |      2 |         31 |",
+      "|     (g_ser.u_core)  | hrg_five_tdm_core |       8952 |       8919 |       0 |   33 | 3439 |      0 |      2 |         23 |",
+      "|     u_ef            | hrg_dac_def12_q12 |       9314 |       3682 |    5632 |    0 |  229 |      0 |      0 |          8 |",
+      "|   u_obs             | hrg_obs_split_q24 |       2921 |       2753 |     168 |    0 | 1779 |      2 |      0 |          4 |"
+    ]
+  },
+  "drc_zero_gate_passed": true
+}
