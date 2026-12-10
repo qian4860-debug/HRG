@@ -89,7 +89,7 @@ module hrg_obs_split_q24 #(
         end
     end
 
-    // ========== 双半窗 (204x64) 同步读写环缓（自动推断 1~2 块 BRAM，共享指针 ptr204） ==========
+    // ========== 双半窗 (204x64) 同步读写环缓（自动推断 2 块 RAMB36，共享同步复位指针 ptr204） ==========
     (* ram_style = "block" *) reg [63:0] ring_h2_mem [0:HALF_W-1];
     (* ram_style = "block" *) reg [63:0] ring_h1_mem [0:HALF_W-1];
     reg [63:0] ring_h2_dout, ring_h1_dout;
@@ -292,11 +292,38 @@ module hrg_obs_split_q24 #(
     reg        [31:0] j_tot_c;
     reg signed [47:0] horner_sum_c;
 
+    // 第80号 DRC-0 改造：RAMB36 地址/写使能/数据输入改由纯同步复位寄存器 (FDRE) 驱动，
+    // 消除 Vivado REQP-1839 异步复位直驱 RAMB36 控制端告警，保持逐拍 0 比特功能一致。
+    wire               ring_write_fire_w  = (state == S_RING);
+    wire               ring_ptr_step_w    = (state == S_DIV1_ST);
+    wire signed [31:0] ring_res_w         = s3_lat - acc0[31:0];
+    wire signed [31:0] ring_slope_w       = acc1[31:0];
+    wire signed [31:0] ring_mid_res_w     = (cnt408 < HALF_W) ? 32'sd0 : ring_h2_dout[31:0];
+    wire signed [31:0] ring_mid_slope_w   = (cnt408 < HALF_W) ? 32'sd0 : ring_h2_dout[63:32];
+
+    always @(posedge clk) begin
+        if (!reset_n) begin
+            ptr204      <= 8'd0;
+            ring_we     <= 1'b0;
+            ring_h2_din <= 64'd0;
+            ring_h1_din <= 64'd0;
+        end else begin
+            ring_we <= ring_write_fire_w;
+            if (ring_write_fire_w) begin
+                ring_h2_din <= {ring_slope_w, ring_res_w};
+                ring_h1_din <= {ring_mid_slope_w, ring_mid_res_w};
+            end
+            if (ring_ptr_step_w) begin
+                if (ptr204 == HALF_W - 1) ptr204 <= 8'd0;
+                else ptr204 <= ptr204 + 8'd1;
+            end
+        end
+    end
+
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             state          <= S_IDLE;
             step_idx       <= 4'd0;
-            ptr204         <= 8'd0;
             cnt408         <= 10'd0;
             ptr816         <= 10'd0;
             cnt816         <= 11'd0;
@@ -305,9 +332,6 @@ module hrg_obs_split_q24 #(
             den_h2         <= 48'sd0;
             num_h1         <= 48'sd0;
             den_h1         <= 48'sd0;
-            ring_we        <= 1'b0;
-            ring_h2_din    <= 64'd0;
-            ring_h1_din    <= 64'd0;
             val_ring_we    <= 1'b0;
             val_ring_din   <= 1'b0;
             out_valid      <= 1'b0;
@@ -331,7 +355,6 @@ module hrg_obs_split_q24 #(
             abs_den_r      <= 48'd0;
         end else begin
             out_valid   <= 1'b0;
-            ring_we     <= 1'b0;
             val_ring_we <= 1'b0;
             case (state)
                 S_IDLE: begin
@@ -380,7 +403,7 @@ module hrg_obs_split_q24 #(
                     else step_idx <= step_idx + 4'd1;
                 end
 
-                // 更新双 204 帧同步 BRAM 环缓与 H2/H1 半窗累加和
+                // 更新双 204 帧同步 BRAM 环缓与 H2/H1 半窗累加和（ring_we/din 由上方同步复位块同步驱动）
                 S_RING: begin
                     res_c       = s3_lat - acc0[31:0];
                     slope_c     = acc1[31:0];
@@ -388,9 +411,6 @@ module hrg_obs_split_q24 #(
                     mid_slope_c = (cnt408 < HALF_W)   ? 32'sd0 : ring_h2_dout[63:32];
                     old_res_c   = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring_h1_dout[31:0];
                     old_slope_c = (cnt408 < IQ_WIDTH) ? 32'sd0 : ring_h1_dout[63:32];
-                    ring_we     <= 1'b1;
-                    ring_h2_din <= {slope_c, res_c};
-                    ring_h1_din <= {mid_slope_c, mid_res_c};
                     num_h2      <= num_h2 + {{16{res_c[31]}}, res_c}     - {{16{mid_res_c[31]}}, mid_res_c};
                     den_h2      <= den_h2 + {{16{slope_c[31]}}, slope_c} - {{16{mid_slope_c[31]}}, mid_slope_c};
                     num_h1      <= num_h1 + {{16{mid_res_c[31]}}, mid_res_c}     - {{16{old_res_c[31]}}, old_res_c};
@@ -399,10 +419,8 @@ module hrg_obs_split_q24 #(
                     state <= S_DIV1_ST;
                 end
 
-                // 推进 ptr204 并按 lin_trend_en 选择箱式(H2+H1)或零斜坡滞后线性趋势(3*H2-H1)
+                // 按 lin_trend_en 选择箱式(H2+H1)或零斜坡滞后线性趋势(3*H2-H1)（ptr204 由同步复位块同步推进）
                 S_DIV1_ST: begin
-                    if (ptr204 == HALF_W - 1) ptr204 <= 8'd0;
-                    else ptr204 <= ptr204 + 8'd1;
                     if (lin_trend_en) begin
                         eff_num_c = (num_h2 <<< 1) + num_h2 - num_h1;
                         eff_den_c = (den_h2 <<< 1) + den_h2 - den_h1;

@@ -309,10 +309,22 @@ module hrg_five_tdm_core #(
     (* ram_style = "block" *) reg signed [15:0] tx_mem [0:799];
     (* ram_style = "block" *) reg signed [15:0] ty_mem [0:799];
     reg signed [15:0] tx_dout, ty_dout;
-    wire [9:0] tap_raddr = (!reset_n) ? 10'd0 : ((next_slot < 12'd800) ? next_slot[9:0] : 10'd0);
+
+    // 第80号 DRC-0 改造：RAMB18 读地址与写使能均脱离异步复位网络（FDRE 同步计数 + 同步复位采样的写允许），
+    // 消除 Vivado REQP-1840 异步复位直驱 RAMB18 控制端告警，首帧 prev_code=0、第 1 帧起逐拍 0 比特一致。
+    reg        rst_n_bram_sync = 1'b0;
+    reg [11:0] bram_slot_q     = 12'd0;
+    wire [11:0] bram_next_slot = (bram_slot_q == FRAME - 1) ? 12'd0 : (bram_slot_q + 12'd1);
+    always @(posedge clk) begin
+        rst_n_bram_sync <= reset_n;
+        if (!reset_n) bram_slot_q <= 12'd0;
+        else          bram_slot_q <= bram_next_slot;
+    end
+    wire [9:0] tap_raddr = (bram_next_slot < 12'd800) ? bram_next_slot[9:0] : 10'd0;
+    wire       tap_we    = !rst_n_bram_sync && def12_config[190] && def_tbl && (def_adr < 12'd800);
 
     always @(posedge clk) begin
-        if (def_we && def_tbl && (def_adr < 12'd800)) begin
+        if (tap_we) begin
             if (def_ch) ty_mem[def_adr[9:0]] <= def_dat;
             else        tx_mem[def_adr[9:0]] <= def_dat;
         end
