@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-12-09",
-  "source_base_commit": "366bcbb88348b19c6001fc0857b812b16981b6fe",
+  "date": "2026-12-12",
+  "source_base_commit": "ce75976fda4c7f3f2ba6aa35718eea2cc200dfc3",
   "mode": "central_archive_with_original_paths_preserved",
   "entries": [
     {
@@ -3257,12 +3257,12 @@
       "source": "全角陀螺/HRG_WA_codex.md",
       "archive": "codex_md/00_用户提问记录.md",
       "category": "资料与文献管理",
-      "source_commit": "366bcbb88348b19c6001fc0857b812b16981b6fe",
+      "source_commit": "ce75976fda4c7f3f2ba6aa35718eea2cc200dfc3",
       "source_mode": "working_question_append",
       "source_encoding": "utf-8",
-      "source_dirty_at_archive": true,
-      "source_sha256": "4dafbdbe522e8cae91612dd41d3673e678c0a8f181c7dc130b6f5f04b3995710",
-      "archive_sha256": "1990f9ddc8e6f4e7efe5dcdb7abeb087708370b1f343c41ed8593d75070ede0a",
+      "source_dirty_at_archive": false,
+      "source_sha256": "a81eab6f4ccd45c210d6a285c7daa23965a40dd624d604a466ef7636754f1046",
+      "archive_sha256": "37f0cbb47a921fbc30a61de6f773b43450850578ff54f386f45abd88327705f4",
       "rewritten_local_links": []
     },
     {
@@ -4040,6 +4040,18 @@
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
     {
+      "path": "google_md/21_第77至79号实验穿透审计与第80号研究方向研判_20261210.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
+      "path": "google_md/22_第80号实验_有界斜率箱式双源参考保护_真实频差脉冲阶跃对照_无总线原生模型与DRC清零RTL闭环验证_20261210.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
+      "path": "google_md/23_MEMS_md_20261210同步核验_Step03附录ABC勘误与电路正确性签核清单_20261210.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
       "path": "google_md/HRG_WA_google.md",
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
@@ -4053,13 +4065,13 @@
     }
   ],
   "history_counts": {
-    "source_records": 500,
-    "kept": 186
+    "source_records": 502,
+    "kept": 188
   },
   "generated_index_sha256": {
-    "README.md": "9b07aa38ea4bd4425de36804caf8c562cb2c53ab982b1c2d601ecfbf09e6c479",
-    "00_文档索引.md": "a03c6895c6989de1518fb0979fd10b5b052a50d24d9fd44e75ebb9716cf50c38",
-    "history_filter_audit.json": "70fb61194f59d293f0f9cb1e744edd732cc013158f1c8684a1734a88ba8b8fdb"
+    "README.md": "5893ba21e10856cddce04a50df41ae95f451746b2377c4b7fe5eaee772675b88",
+    "00_文档索引.md": "5406b32db2aad2647fd88d741575eb39ee0b9e395def136773c2912e2fd647d8",
+    "history_filter_audit.json": "63272d55f8e7ec004f85059f81ab7033e290f04e83e23a8ddb9eedb4bb8cc738"
   },
   "current_document_sha256": {
     "01_五个创新点_复核后改良V3_20261102.md": "40e1c0b5f27d63ef8179d53a8ff156cf4016631573ed29df4703326a7cb4518e",
@@ -4135,6 +4147,12 @@
     "73_频差阶跃与真实低速保留_20261207.md": "111b825edddfe972565fef800cf46666481d18846cb72cfe2c985297564bc2c2",
     "77_频漂动态与串行整机实现复核_20261208.md": "36dc5cf1b1d8df602a28dafa96d43aee2fd655f67f0fca0d3fd4209a1769b89c",
     "78_频漂解耦与低速判决余量_20261209.md": "0772278b0eac8e7efadc9d48cb8ae275690d75caa4bdcc33497ea8b45b1c571c",
-    "79_参考异常与低速发布保护_20261209.md": "0760955f6156d9490decf4dcd1607504a3334fcf2c6bf2c3f19d2b9a6f55c78e"
+    "79_参考异常与低速发布保护_20261209.md": "0760955f6156d9490decf4dcd1607504a3334fcf2c6bf2c3f19d2b9a6f55c78e",
+    "81_全角陀螺复审与并行路线_20261212.md": "2a701517bbd2479dae91b8e74ddf650a49b0dff39b501d7854e17ade33d80b9b",
+    "81_建模实验协议草案_20261212.md": "a5197c52bd48c85d75f9e2adeff2fdfc46f43205f6d98e983c57bb9f35426b30",
+    "81_文献对照与创新实验_20261212.md": "7f09c28370a06b3db29284cbf9d3a5b6a16f843ed325ca2f8ac7dba1d34e6364",
+    "附录A_原生模型与实验复核.md": "402c2ed2980df8bc06a7d0e4ecba099cbaa4f3240fa049b2a5a56efd1dd87e1f",
+    "附录B_PipelineADC.md": "d1fbea2783181f719dd681da1e3c6d020305d3abee4a50797c7af755d1d7bb91",
+    "附录C_全角与力平衡PCB.md": "98dabb050eb1be95cf3ad541afa2337cdf46a304c8879d88d03eb68c8954d922"
   }
 }
