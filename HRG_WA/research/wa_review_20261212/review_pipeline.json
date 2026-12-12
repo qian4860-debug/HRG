@@ -1,0 +1,142 @@
+{
+  "scope": "Step04 archived results and offline counterfactuals, no CAD execution",
+  "oa": {
+    "pairs": 774,
+    "file_hashes": {
+      "migrated_schematic_ok": 369,
+      "migrated_symbol_ok": 405,
+      "reference_schematic_ok": 369,
+      "reference_symbol_ok": 405
+    }
+  },
+  "package_files": 16,
+  "server_files_changed_or_missing": [
+    "ckt_bandgap_sub1v_180_v2.scs",
+    "tb_export_netlists_step04.il",
+    "tb_post_signoff_step04.py",
+    "tb_signoff_step04.py",
+    "va_cmfb_ideal_v3.va"
+  ],
+  "sha256": {
+    "ckt_sar11_full_180.scs": "6a53907d73482e838885d3093f15ef4c548d0cf57a39847e0a508327f90cf770",
+    "tb_post_signoff_step04.py": "9515c90c9fc9c912d409a827fe7a0e56634100891f01511c40e104582ea6cd6a",
+    "va_hrg_piezo_afe_src_v2.va": "86d5617c6c7a9ea6003dc8237e2a53255c8c243fe1451e810124cfbfb8539625",
+    "va_sar11_backend_v3.va": "446a8811dd181307f489ee0702c4aa788682bb850102741bc062654dcfae3a4b",
+    "deck_2255v1_step04.scs": "2c064f2059bf2091a99355391cc212f46bef13d4e841b761c1768e67cd2e14b2",
+    "deck_2217_b1_step04.scs": "cfa00a0ba56f7d633c6715e7aa95eff6d8d37a56ee119481202a242cc6c8572c",
+    "signoff_report_step04.json": "5ae1ba96235094811640aa18285c9c8831c5c763a59be0504f190e5d910f92ef",
+    "log_s1_2a_sha_ol_noise.txt": "a41f2f99b27e5cbeee54f64479e5709dc0852683cc674de74922706b34892434",
+    "s1_3b_stage1_129pt.csv": "3ab244dde3f9d6d0b4307f21332eb3b94b20caf29ec2512bfaeb27d2dd051240",
+    "s1_4_sar11_full.csv": "43144a4c64157c94150a312971826b5ca51bab995bf155bd560e0705bcf965bf",
+    "s2_1a_hybrid14_fft_mid.csv": "d67435badee729c9680b85f7c43569bd6b9017e4ce65076aac8a40b0f240b3df",
+    "s2_1b_hybrid14_fft_nyq.csv": "088d9a1938523c16a1e993ed74af6812e066623afead93e543bbab69ffa8401e",
+    "s2_2_hybrid14_imd3.csv": "77748d94146403ea9b9c6a5a95a2fbc7b916506dab49c7526e142a70796738fd",
+    "s2_3_hybrid14_inl_dnl.csv": "dffe3b069582496995bf25ea934df08844949738619a42702f347a89c330d4eb",
+    "s3_1_full_xtor_top.csv": "08c8cc890fe39fabda90279c4300fe128e0c5216b765ec5dc00b8cb2dcaab8bb",
+    "s3_2_full_xtor_pkg.csv": "9ad97d27455cb84000076de4deea21b056b6f925ed858e43ed6637b83028a9a2",
+    "s4_1_hrg_tdm_codes.csv": "8270c10fe3b5d8e557bb6a8f94e95e2e86ad12a2b6410761d2e5947f78626290",
+    "s4_1_hrg_tdm_fullchain.csv": "faa8c0778fb306400e8ebe9b0e4f45d106ff08943bad05be629f9f1b992a424c",
+    "s5_1_pvt_ff_m40_1p98.csv": "5b36ae794c7721607ab3e0a24f420195afd5b23e1b50ec90366fc0b2fd641839",
+    "s5_1_pvt_fs_27_1p80.csv": "d911a0632d7ec342d806ac182fa0837fd6a12db3f74d75d4c64fd26bc33dfaf4",
+    "s5_1_pvt_sf_27_1p80.csv": "ac552e5d090fa4679ef87b52eca7297da8442af55ebbdddf3a67270185a12521",
+    "s5_1_pvt_ss_85_1p62.csv": "314dc6ddd755daedeee89fceb0f3b4d912c3381047efef39f0569f16f497efc4",
+    "s5_1_pvt_tt_27_1p80.csv": "512ea6ff6f8df3b307b40b560fb26f5e40409779022e354649d39cbdb9f47ffe",
+    "s5_2_trannoise_fft.csv": "4152736f9987dec0f81fcfee12dda62477bef430990082cc326904c2e439cf32"
+  },
+  "spectre": {
+    "logs": 22,
+    "errors_sum": 0,
+    "warnings_sum": 294,
+    "logs_with_sqldb_warning": 20,
+    "sqldb_files_returned": 0,
+    "rows_unadjusted": {
+      "PASS": 18,
+      "FAIL": 20
+    }
+  },
+  "stb_pm_deg": {
+    "stb_cm": 6.49158,
+    "stb_a3": 50.5046,
+    "stb_a4": 82.3291,
+    "stb_a4_10": 82.8188
+  },
+  "both_aux_meet_60deg": false,
+  "logic": {
+    "DFF_R_Q_at_RST1_for_SIN_0_1": [
+      1,
+      1
+    ],
+    "DFF_S_Q_at_SET0_for_D_0_1": [
+      1,
+      0
+    ],
+    "scope": "ideal logic only"
+  },
+  "sar": {
+    "s1_4_sar11_full": {
+      "rows": 22,
+      "unique_vin": 17,
+      "done_high": 22,
+      "code_values": [
+        2047
+      ]
+    },
+    "s3_1_full_xtor_top": {
+      "rows": 68,
+      "unique_vin": 68,
+      "done_high": 68,
+      "code_values": [
+        0
+      ]
+    },
+    "s3_2_full_xtor_pkg": {
+      "rows": 68,
+      "unique_vin": 68,
+      "done_high": 68,
+      "code_values": [
+        0
+      ]
+    }
+  },
+  "counterfactual": {
+    "s2_1a_hybrid14_fft_mid": {
+      "rows": 260,
+      "outside_half_volt": 61,
+      "coarse_codes_seen": 11
+    },
+    "s2_1b_hybrid14_fft_nyq": {
+      "rows": 260,
+      "outside_half_volt": 29,
+      "coarse_codes_seen": 12
+    },
+    "s2_3_hybrid14_inl_dnl": {
+      "rows": 265,
+      "outside_half_volt": 24,
+      "coarse_codes_seen": 11,
+      "first_transition_counts": 1,
+      "backward_over_one_count": 9,
+      "first_240_rows_backward_over_one": 9
+    }
+  },
+  "phase": {
+    "fs_Hz": 10880000.0,
+    "carrier_Hz": 6800.0,
+    "samples_per_period": 1600,
+    "sense_count": 68,
+    "evaluation_count": 66,
+    "time_origin_delta_ns": 90.511815,
+    "equivalent_deg": 0.221572922,
+    "timing_budget_at_0p05deg_ns": 20.424837,
+    "condition_2": {
+      "66": 798.07708,
+      "256": 51.886594,
+      "1600": 1.414214
+    }
+  },
+  "pdf": {
+    "paths": 57,
+    "byte_unique": 56,
+    "pages": 408,
+    "memory_phrase_documents": 9
+  }
+}

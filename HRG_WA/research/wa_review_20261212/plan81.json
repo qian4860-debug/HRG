@@ -1,0 +1,196 @@
+{
+  "experiment": 81,
+  "status": "draft_not_frozen",
+  "created_on": "2026-12-12",
+  "focus": "参考审核、可用性与全角误差",
+  "historical_evidence": "4b09e713cfc05f9b0e36e19076e39025a0976c20",
+  "controls": [
+    "79_immediate",
+    "80_v1",
+    "80_v2_G680",
+    "80_v2_G816",
+    "80_v2_fixed_phase_and_expiry",
+    "IQ_only",
+    "offline_oracle_score_only"
+  ],
+  "candidates": [
+    "P1_atomic_timestamp",
+    "P2_angle_bound",
+    "P3_covariance_if_identifiable"
+  ],
+  "common": {
+    "frame_rate_Hz": 1700,
+    "frames": 20400,
+    "duration_s": 12,
+    "model_mode": "tdm_shared",
+    "carrier_Hz": 6800,
+    "update_frames": 425,
+    "reference_endpoint_first_zero_based": 212,
+    "first_interval_end_zero_based": 637,
+    "ols_frames": [
+      136,
+      816
+    ],
+    "recovery_frames": [
+      680,
+      816
+    ],
+    "motion_boundaries_s": [
+      0,
+      2,
+      4.5,
+      6.5,
+      9.5,
+      12
+    ],
+    "motion_base_urad_s": [
+      0,
+      10,
+      0,
+      -10,
+      0
+    ],
+    "polarity": [
+      0,
+      1,
+      -1
+    ],
+    "split_calibration_range_mHz": [
+      44,
+      56
+    ],
+    "calibration_sha256": "f435389d34dd3c42150535ccd5d97247f34deaa80a32308e4b3ebc29becae01e"
+  },
+  "replay": {
+    "anchor_cases_79": [
+      [
+        53,
+        1
+      ],
+      [
+        53,
+        7
+      ],
+      [
+        143,
+        1
+      ]
+    ],
+    "anchor_cases_80_b1": [
+      4,
+      6
+    ],
+    "cohorts": {
+      "primary79": 1152,
+      "missing79": 144,
+      "clean79": 48,
+      "mirror80": 144,
+      "physical_pulse80": 12,
+      "physical_step80": 12
+    },
+    "arrival_delay_frames": [
+      0,
+      1,
+      2,
+      17,
+      20
+    ],
+    "varying_delay_frames": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        17
+      ]
+    ],
+    "faults": [
+      "duplicate",
+      "missing",
+      "out_of_order",
+      "counter_wrap",
+      "restart",
+      "frozen_value_valid_high",
+      "new_seq_stale_measurement",
+      "no_reference",
+      "common_clock_error"
+    ],
+    "matched_endpoint": {
+      "pulse_mHz": 1.5,
+      "duration_s": 0.25,
+      "equiv_phase_step_mrad": 2.356194490192345,
+      "check_samples_before_classifying": true
+    }
+  },
+  "new_design": {
+    "C_development_beta_deg": [
+      7.7,
+      9.125,
+      9.375,
+      10.6,
+      12.05,
+      13.5,
+      19.125,
+      55.6
+    ],
+    "D_validation_beta_deg": [
+      7.82,
+      9.2,
+      10.45,
+      10.75,
+      11.98,
+      30.375,
+      54.3,
+      58.55
+    ],
+    "separate_noise_blocks_per_cohort": 2,
+    "profiles": [
+      "ramp",
+      "pulse",
+      "step"
+    ],
+    "trajectories_per_cohort": 144,
+    "frames_per_cohort": 2937600,
+    "seeds": null,
+    "holdout_not_accessed": true
+  },
+  "extension_split_mHz": [
+    0,
+    10,
+    25,
+    40,
+    44,
+    50,
+    56,
+    60
+  ],
+  "acceptance": {
+    "unreviewed_use": 0,
+    "duplicate_renewal": 0,
+    "out_of_order_commit": 0,
+    "old_protocol_recovery_s": {
+      "step": 0.85,
+      "spike": 1.1
+    },
+    "historical_extra_max_in_1296": 3500,
+    "historical_extra_at_19p125_max": 0,
+    "reverse_max": 0,
+    "per_segment_last_s": 1,
+    "static_false_strict_max_fraction": 0.015,
+    "motion_correct_strict_min_fraction": 0.88,
+    "blocked_last_s": 0,
+    "sustained_correct_frames": 200,
+    "discrete_parity_mismatch": 0,
+    "angle_abs_limit_urad": null,
+    "legacy_v2_recovery_passed": false
+  },
+  "freeze_before_running": [
+    "training/test disjoint random seeds and hashes",
+    "all arrival and profile arrays, including matched endpoint phase and synthetic reference covariance",
+    "rate, angle, gap and age budgets by scenario",
+    "realistic conversion and packet delays",
+    "score and implementation revisions",
+    "noninferiority and stop decisions by group"
+  ]
+}
