@@ -5,6 +5,8 @@ arguments
     outDir (1,:) char = fullfile(fileparts(mfilename('fullpath')),'joint_models')
     profile (1,1) struct = three_angle_joint_profile()
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 models = three_angle_joint_native_build(outDir,profile);
 for k = 1:numel(models), load_system(fullfile(outDir,[models{k} '.slx'])); end
 cleanup = onCleanup(@() closeModels(models)); %#ok<NASGU>
@@ -180,7 +182,7 @@ function out = nativeRun(model,c)
 input = Simulink.SimulationInput(model);
 input = input.setVariable('c',c,'Workspace',model);
 input = input.setModelParameter('SaveTime','off');
-out = sim(input);
+out = wa82_sim(input);
 end
 
 function delta = maxDifference(a,b)

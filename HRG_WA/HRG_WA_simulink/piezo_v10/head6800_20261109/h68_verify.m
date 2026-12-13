@@ -1,4 +1,6 @@
 function result=h68_verify
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 % 6800 Hz 三版原生模型回归：3 组 parity、9 组名义闭环、8 组灵敏度、
 % 9 组故障；只验证行为级模型，输出 verification.json，不是硬件验收。
 % Tests use real converter clock rates, not a silently reduced surrogate.
@@ -76,7 +78,7 @@ checkpoint(here,result);diary off;
 end
 function out=runmodel(m,c)
 assignin(get_param(m,'ModelWorkspace'),'c',c);
-set_param(m,'SaveTime','off'); out=sim(m);
+set_param(m,'SaveTime','off'); out=wa82_sim(m);
 assert(all(isfinite(out.trace),'all'));
 end
 function v=measure(out,c,settle)

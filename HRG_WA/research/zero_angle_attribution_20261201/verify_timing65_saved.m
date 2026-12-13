@@ -3,11 +3,13 @@ function verify_timing65_saved(folder)
 arguments
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 m='hrg_zero_angle_attribution_native';assert(~bdIsLoaded(m),'请保存并关闭同名模型。');
 load_system(fullfile(folder,[m '.slx']));guard=onCleanup(@()close_system(m,0)); %#ok<NASGU>
 project=fileparts(fileparts(folder));addpath(fullfile(project,'research','matched_direction_windows_20261130'),'-end');
 c=getVariable(get_param(m,'ModelWorkspace'),'c');table=jsondecode(fileread(fullfile(folder,'timing65_training.json')));
-si=Simulink.SimulationInput(m);si=si.setModelParameter('StopTime','0.52');o=sim(si);
+si=Simulink.SimulationInput(m);si=si.setModelParameter('StopTime','0.52');o=wa82_sim(si);
 old=o.causalScore;status=o.direction62;lookup=o.lookup65;f=o.angleCandidates;diag=o.diagnostic65;
 r=[old(:,[3 5]),status(:,3)];ok=logical([old(:,[4 6]),status(:,4)]);
 [v,b,h,bias,support]=timing65_direction(r,ok,f(:,4),table,c.dirD,c.dirZ);

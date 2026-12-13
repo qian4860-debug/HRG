@@ -4,6 +4,8 @@ function report=timing59_gaps(folder)
 arguments
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 model='hrg_causal_rate_native'; source=fullfile(folder,[model '.slx']);
 wasLoaded=bdIsLoaded(model); if wasLoaded
     assert(strcmpi(source,get_param(model,'FileName')) && strcmp(get_param(model,'Dirty'),'off'));
@@ -12,20 +14,13 @@ else
 end
 clean=onCleanup(@()closeIfOpened(model,wasLoaded)); %#ok<NASGU>
 c=getVariable(get_param(model,'ModelWorkspace'),'c'); c.biasWeights=zeros(5,1);
-name='hrg_causal_gap_test';assert(~bdIsLoaded(name));new_system(name);
-testCleanup=onCleanup(@()close_system(name,0)); %#ok<NASGU>
+name='hrg_causal_gap_test';
 dt=c.frame*c.Ts; n=2600; clock=(0:n-1)'*dt; t=clock+(c.validEnd+c.adcLatency)*c.Ts;
 flagOff=[500 1020 1540]; gap=2060; t(gap:end)=t(gap:end)+dt; angle=.3e-3*t;
 inrow=zeros(n,10);inrow(:,1)=t;inrow(:,9)=angle;inrow(:,[7 8 10])=1;
 flags=[7 8 10]; for j=1:3,inrow(flagOff(j),flags(j))=0;end
-set_param(name,'Solver','FixedStepDiscrete','FixedStep',num2str(dt,17),'StopTime',num2str(clock(end),17), ...
-    'SaveTime','off','ReturnWorkspaceOutputs','on');
-assignin(get_param(name,'ModelWorkspace'),'c',c);
-add_block('simulink/Ports & Subsystems/In1',[name '/Candidate rows'],'PortDimensions','10','SampleTime',num2str(dt,17));
-add_block([model '/Three angle observations/Candidate records/Causal angular rate'],[name '/Estimator']);
-add_line(name,'Candidate rows/1','Estimator/1');
-stim=Simulink.SimulationData.Dataset;stim=stim.addElement(timeseries(inrow,clock),'Candidate rows');
-in=Simulink.SimulationInput(name);in=in.setExternalInput(stim);o=sim(in);score=o.causalScore;
+o=wa82_fixture(name,[model '/Three angle observations/Candidate records/Causal angular rate'],c,inrow,clock,dt);
+score=o.causalScore;
 assert(isequal(size(score),[n 6]) && max(abs(t-score(:,1)))<1e-12);
 ok=all(inrow(:,[7 8 10])==1,2);[ref,ready]=timing59_rates(t,angle,ok,dt);
 nr=score(:,[3 5]);assert(isequal(ready,logical(score(:,[4 6]))) && isequal(isnan(nr),~ready));

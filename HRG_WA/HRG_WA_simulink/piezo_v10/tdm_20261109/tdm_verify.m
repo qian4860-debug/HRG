@@ -3,6 +3,8 @@ function result = tdm_verify(modelDir)
 arguments
     modelDir (1,:) char = fullfile(fileparts(mfilename('fullpath')), 'models')
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 models = {'hrg_tdm_separate','hrg_tdm_shared'};
 rates = [0 0.5 -0.5 4];
 result = struct('release',version('-release'),'scope','Synthetic closed-loop simulation', ...
@@ -58,7 +60,7 @@ end
 function [t,r,y] = run(model,c)
 [t,r] = tdm_reference(c);
 assignin(get_param(model,'ModelWorkspace'),'c',c);
-out = sim(model);
+out = wa82_sim(model);
 y = out.trace;
 assert(isequal(size(r),size(y)) && max(abs(t-out.tout))<1e-11);
 end

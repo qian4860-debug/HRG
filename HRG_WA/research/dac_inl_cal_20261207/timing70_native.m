@@ -1,7 +1,7 @@
 function timing70_native(project,folder)
 % 第70号原生Simulink零脚本闭环核验：
-%   基于 hrg_budget69_native.slx，仅使用标准库元件（1-D Lookup Table、Sum、Gain、
-%   Rounding、Saturation、Switch、Unit Delay、Demux/Mux），在数字侧 Gated EF12 内
+%   沿用第69号标量拓扑，仅使用标准库元件（1-D Lookup Table、Sum、Gain、
+%   Rounding、Saturation、Switch、Unit Delay），在数字侧 Gated EF12 内
 %   嵌入独立离线标定查表 delta_hat(q)，在数字输出之后接入真实模拟 Physical DAC INL
 %   查表 delta_true(q)（P1反相sin64 0.25 LSB）。
 %   在同一 57.421875° 静止、20 uV 噪声、种子1 工况下分别冷启动运行：
@@ -11,6 +11,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 
 research=fullfile(project,'research');
 addpath(fullfile(research,'bp_nsd_drive_20261203'), ...
@@ -42,9 +44,7 @@ codeBp=(-2048:2047);
 name='hrg_dac_cal70_native';
 assert(~bdIsLoaded(name),'请先关闭同名模型 hrg_dac_cal70_native。');
 work=tempname;mkdir(work);
-file=fullfile(work,[name '.slx']);
-copyfile(fullfile(research,'readout_drive_budget_20261204','hrg_budget69_native.slx'),file);
-
+file=wa82_parameters(name,work);
 load_system(file);
 guard=onCleanup(@()close_system(name,0));
 ws=get_param(name,'ModelWorkspace');
@@ -60,10 +60,6 @@ assignin(ws,'deltaTrueY',deltaTrue(:,2)');
 assignin(ws,'deltaHatX',deltaHat(:,1)');
 assignin(ws,'deltaHatY',deltaHat(:,2)');
 assignin(ws,'calEnable',1);
-
-% 改造 Gated EF12 为含独立标定预失真的纯标准库子系统，并在出口串联真实物理DAC INL
-patch_ef12_with_cal([name '/Converters']);
-set_param(name,'Description','第70号分时五电极原生整机：Gated EF12内置独立标定查表预失真，出口含真实物理DAC静态非线性(P1)。');
 save_system(name);
 clear guard
 
@@ -94,11 +90,11 @@ for mi=1:2
     in=Simulink.SimulationInput(name);
     in=in.setModelParameter('SimulationMode','accelerator');
     % 短跑10帧冷启动对拍检查
-    shortOut=sim(in.setModelParameter('StopTime',num2str(10*c.frame*c.Ts,17)));
+    shortOut=wa82_sim(in.setModelParameter('StopTime',num2str(10*c.frame*c.Ts,17)));
     verify_drive_native(shortOut.driveTrace66,c,deltaTrue,en*deltaHat);
     fprintf('Native %-10s 10-frame prefix verified (0 mismatch).\n',modes{mi});
     % 完整4 s（6800帧）原生闭环
-    fullOut=sim(in);
+    fullOut=wa82_sim(in);
     verify_drive_native(fullOut.driveTrace66,c,deltaTrue,en*deltaHat);
     assert(isequal(fullOut.driveTrace66,shortOut.driveTrace66));
     f=fullOut.angleCandidates;
@@ -134,93 +130,6 @@ fprintf(fid,'%s\n',jsonencode(result));
 clear wGuard
 [ok,msg]=movefile(tmp,fullfile(folder,'timing70_native.json'),'f');assert(ok,msg);
 fprintf('Saved native model %s.slx and timing70_native.json.\n',name);
-end
-
-function patch_ef12_with_cal(convPath)
-% 在 Gated EF12 内接入双轴 1-D Lookup Table 标定预失真，在 Gated EF12 与 DAC quantizer volts
-% 之间插入纯标准库 Physical DAC INL 子系统模拟物理模拟偏差。
-sub=[convPath '/Gated EF12'];
-delete_line(sub,'Internal w/1','Round code/1');
-delete_line(sub,'Round code/1','Signed 12 bit/1');
-delete_line(sub,'Signed 12 bit/1','Residual/2');
-delete_line(sub,'Signed 12 bit/1','Output code/1');
-
-% 1) 预量化初码 q0 = sat(round(w)) -> 查 delta_hat(q0) -> q = sat(round(w - calEnable*delta_hat(q0)))
-add_block('simulink/Math Operations/Rounding Function',[sub '/Round q0'], ...
-    'Operator','round','Position',[510 120 540 150]);
-add_block('simulink/Discontinuities/Saturation',[sub '/Sat q0'], ...
-    'LowerLimit','-2048','UpperLimit','2047','Position',[560 120 590 150]);
-add_lut_xy(sub,'CalLUT_Pre','deltaHatX','deltaHatY',[615 110 695 160]);
-add_block('simulink/Math Operations/Gain',[sub '/CalEn_Pre'], ...
-    'Gain','calEnable','Position',[715 120 745 150]);
-add_block('simulink/Math Operations/Sum',[sub '/PreDist w'], ...
-    'Inputs','+-','Position',[765 190 795 220]);
-
-% 2) 实际输出码 q 的标定电平 y_hat = q + calEnable*delta_hat(q)，送入 Residual = w - y_hat
-add_lut_xy(sub,'CalLUT_Fb','deltaHatX','deltaHatY',[720 265 800 315]);
-add_block('simulink/Math Operations/Gain',[sub '/CalEn_Fb'], ...
-    'Gain','calEnable','Position',[820 275 850 305]);
-add_block('simulink/Math Operations/Sum',[sub '/Yhat sum'], ...
-    'Inputs','++','Position',[870 265 900 295]);
-
-wire(sub,'Internal w/1','Round q0/1');
-wire(sub,'Round q0/1','Sat q0/1');
-wire(sub,'Sat q0/1','CalLUT_Pre/1');
-wire(sub,'CalLUT_Pre/1','CalEn_Pre/1');
-wire(sub,'Internal w/1','PreDist w/1');
-wire(sub,'CalEn_Pre/1','PreDist w/2');
-wire(sub,'PreDist w/1','Round code/1');
-wire(sub,'Round code/1','Signed 12 bit/1');
-wire(sub,'Signed 12 bit/1','Output code/1');
-wire(sub,'Signed 12 bit/1','CalLUT_Fb/1');
-wire(sub,'CalLUT_Fb/1','CalEn_Fb/1');
-wire(sub,'Signed 12 bit/1','Yhat sum/1');
-wire(sub,'CalEn_Fb/1','Yhat sum/2');
-wire(sub,'Yhat sum/1','Residual/2');
-
-% 3) 在 Gated EF12 与 DAC quantizer volts 之间串联真实模拟 Physical DAC INL
-delete_line(convPath,'Gated EF12/1','DAC quantizer volts/1');
-physSub=[convPath '/Physical DAC INL'];
-add_block('built-in/Subsystem',physSub,'Position',[1560 306 1640 364], ...
-    'Description','真实物理DAC静态传递误差(P1反相sin64 0.25 LSB)，位于数字误差反馈环外。');
-add_block('built-in/Inport',[physSub '/Code'],'Position',[40 80 70 94]);
-add_block('built-in/Outport',[physSub '/Analog LSB'],'Position',[360 80 390 94]);
-add_lut_xy(physSub,'TrueINL_LUT','deltaTrueX','deltaTrueY',[140 120 220 170]);
-add_block('simulink/Math Operations/Sum',[physSub '/Add INL'], ...
-    'Inputs','++','Position',[270 72 300 102]);
-wire(physSub,'Code/1','Add INL/1');
-wire(physSub,'Code/1','TrueINL_LUT/1');
-wire(physSub,'TrueINL_LUT/1','Add INL/2');
-wire(physSub,'Add INL/1','Analog LSB/1');
-
-wire(convPath,'Gated EF12/1','Physical DAC INL/1');
-wire(convPath,'Physical DAC INL/1','DAC quantizer volts/1');
-end
-
-function add_lut_xy(parent,subName,tblX,tblY,pos)
-% 使用纯标准库 Demux + 两个等距直寻址 1-D Lookup Table (Even spacing + Flat) + Mux 实现双轴O(1)逐码查表。
-p=[parent '/' subName];
-add_block('built-in/Subsystem',p,'Position',pos);
-add_block('built-in/Inport',[p '/CodeXY'],'Position',[30 80 60 94]);
-add_block('simulink/Signal Routing/Demux',[p '/Demux'],'Outputs','2','Position',[95 60 100 115]);
-add_block('simulink/Lookup Tables/1-D Lookup Table',[p '/LUT_X'], ...
-    'BreakpointsForDimension1','codeBp','Table',tblX,'IndexSearchMethod','Evenly spaced points', ...
-    'InterpMethod','Flat','ExtrapMethod','Clip','Position',[150 40 220 80]);
-add_block('simulink/Lookup Tables/1-D Lookup Table',[p '/LUT_Y'], ...
-    'BreakpointsForDimension1','codeBp','Table',tblY,'IndexSearchMethod','Evenly spaced points', ...
-    'InterpMethod','Flat','ExtrapMethod','Clip','Position',[150 105 220 145]);
-add_block('simulink/Signal Routing/Mux',[p '/Mux'],'Inputs','2','Position',[270 60 275 115]);
-add_block('built-in/Outport',[p '/DeltaXY'],'Position',[315 80 345 94]);
-wire(p,'CodeXY/1','Demux/1');
-wire(p,'Demux/1','LUT_X/1');
-wire(p,'Demux/2','LUT_Y/1');
-wire(p,'LUT_X/1','Mux/1');
-wire(p,'LUT_Y/1','Mux/2');
-wire(p,'Mux/1','DeltaXY/1');
-end
-
-function wire(g,a,b)
-add_line(g,a,b,'autorouting','on');
 end
 
 function verify_drive_native(d,c,deltaTrue,deltaHat)

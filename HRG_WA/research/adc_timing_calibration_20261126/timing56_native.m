@@ -5,13 +5,14 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(project,'research','three_angle_observation_20261115'), ...
     fullfile(project,'research','adc_robustness_20261123'));
 model='hrg_timing_calibration_native'; bits=16; beta=28.125; offset=[0 8];
 [c,~]=makeConfig(project,bits,beta,0,offset,.24,"corrected");
 h68_build(folder,{model},{c},false,true,true);
 load_system(fullfile(folder,[model '.slx'])); closeModel=onCleanup(@()close_system(model,0)); %#ok<NASGU>
-buildBlocks(model); save_system(model);
 allBlocks=find_system(model,'LookUnderMasks','all','FollowLinks','on','Type','Block');
 assert(~any(ismember(get_param(allBlocks,'BlockType'),{'MATLABFcn','InterpretedMATLABFcn','MATLABSystem','S-Function','FromWorkspace'})));
 assert(isempty(find_system(model,'SFBlockType','MATLAB Function')));
@@ -51,54 +52,10 @@ if arm=="corrected",assert(q.ok); c.timingIQ=timing56_rotation(c.w,q.delay_s);en
 if arm=="unlocked",assert(~q.ok);end
 end
 
-function buildBlocks(model)
-% 模拟孔径投影读取包含 THX C/V 与抗混叠滤波器的物理状态；保留名义组端读数探针。
-p=[model '/Four electrode groups and COM'];
-delete_line(p,'Group readout to X and Y/1','AFE/1');
-add_block('simulink/Sinks/Terminator',[p '/Nominal CV monitor']);
-add_line(p,'Group readout to X and Y/1','Nominal CV monitor/1','autorouting','on');
-for item={"Effective aperture","First connected aperture"}
-    name=char(item{1}); expr='c.pickoff';
-    if strcmp(name,'First connected aperture'),expr='c.firstSamplePickoff';end
-    add_block('simulink/Math Operations/Gain',[p '/' name],'Gain',expr,'Multiplication','Matrix(K*u)');
-    add_line(p,'State vector/1',[name '/1'],'autorouting','on');
-end
-add_block('simulink/Discrete/Unit Delay',[p '/Previous contact'],'InitialCondition','false','SampleTime','c.Ts');
-add_block('simulink/Signal Routing/Switch',[p '/First contact rule'],'Criteria','u2 ~= 0');
-add_line(p,'Sense/1','Previous contact/1','autorouting','on');
-add_line(p,'Effective aperture/1','First contact rule/1','autorouting','on');
-add_line(p,'Previous contact/1','First contact rule/2','autorouting','on');
-add_line(p,'First connected aperture/1','First contact rule/3','autorouting','on');
-add_line(p,'First contact rule/1','AFE/1','autorouting','on');
-set_param([p '/First contact rule'],'Description','接通后的第一拍将提前取样的通道钳在接通瞬间；有效窗内逐路使用冻结的物理偏移。');
-% 在 ADC 量化支路上先按两路参考延迟旋转，再由名义系数进行通道解耦与缩放。
-d=[model '/Coherent demodulation'];
-delete_line(d,'Include current sample/1','IQ and channel calibration/1');
-add_block('simulink/Math Operations/Gain',[d '/Frozen channel phase correction'],...
-    'Gain','c.timingIQ','Multiplication','Matrix(K*u)','Description',...
-    'I_X、I_Y、Q_X、Q_Y 分别按两路独立参考相位旋转。机械与未量化C/V观测沿用原解调。');
-add_line(d,'Include current sample/1','Frozen channel phase correction/1','autorouting','on');
-add_line(d,'Frozen channel phase correction/1','IQ and channel calibration/1','autorouting','on');
-delete_line(d,'Valid fit/1','Frame usable/1');
-add_block('simulink/Sources/Constant',[d '/Frozen reference valid'],'Value','c.refOK','OutDataTypeStr','boolean');
-add_block('simulink/Logic and Bit Operations/Logical Operator',[d '/Fit and reference valid'],...
-    'Operator','AND','Inputs','2','Description','只有解调拟合与独立校准参考均有效才允许进入导航及反馈。');
-add_line(d,'Valid fit/1','Fit and reference valid/1','autorouting','on');
-add_line(d,'Frozen reference valid/1','Fit and reference valid/2','autorouting','on');
-add_line(d,'Fit and reference valid/1','Frame usable/1','autorouting','on');
-add_block('simulink/Sinks/Scope',[d '/Timing calibration diagnostics'],'NumInputPorts','3','Description',...
-    '依次显示未校正积分I/Q、校正后积分I/Q、发布质量门状态。');
-add_line(d,'Include current sample/1','Timing calibration diagnostics/1','autorouting','on');
-add_line(d,'Frozen channel phase correction/1','Timing calibration diagnostics/2','autorouting','on');
-add_line(d,'Fit and reference valid/1','Timing calibration diagnostics/3','autorouting','on');
-Simulink.BlockDiagram.arrangeSystem(d); Simulink.BlockDiagram.arrangeSystem(p);
-set_param(model,'Description','五电极分时复用，第56号。默认Y延后半拍，16位、8倍增益，运行独立参考冻结后校正。');
-end
-
 function r=compareRun(model,c,q,v,offset,arm,cal)
 % 逐拍 MATLAB 预乘数字矩阵作独立闭环；未量化 C/V 另用原增益从物理采样重算。
 in=Simulink.SimulationInput(model); in=in.setVariable('c',c,'Workspace',model);
-out=sim(in); trace=out.trace; native=out.angleCandidates;
+out=wa82_sim(in); trace=out.trace; native=out.angleCandidates;
 bad=arm=="unlocked"; step=NaN; event=false; angles=nan(1,3); body=NaN; rates=[NaN NaN];
 deltaRate=NaN; count=size(native,1); passed=nnz(native(:,8)); nADC=size(trace,1)*2;
 if bad

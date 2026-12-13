@@ -5,6 +5,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(project,'research','three_mode_split_20261113'), ...
     fullfile(project,'research','three_angle_observation_20261115'));
 c=three_mode_split_config('tdm_shared',.0003,.05,28.125,5,40, ...
@@ -26,7 +28,7 @@ for j=1:3
     input=input.setVariable('pauseStart',1,'Workspace',model);
     input=input.setVariable('pauseWidth',profiles(j,1),'Workspace',model);
     input=input.setVariable('useLimiter',profiles(j,2),'Workspace',model);
-    out=sim(input); a=out.liftTrace; t=(0:size(a,1)-1)'*L.T;
+    out=wa82_sim(input); a=out.liftTrace; t=(0:size(a,1)-1)'*L.T;
     cmd=a(:,c.stateCount+(1:4)); env=max(hypot(cmd(:,1:2),cmd(:,3:4)),[],2);
     amplitude=sqrt(sum(a(:,c.stateCount+(5:8)).^2,2));
     % 请求量超限后，线性模型的响应用 NaN 隐去。驱动图保留请求值便于比较。

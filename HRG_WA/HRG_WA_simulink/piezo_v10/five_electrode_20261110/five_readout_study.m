@@ -4,6 +4,8 @@ function result = five_readout_study(modelDir)
 arguments
     modelDir (1,:) char = fullfile(fileparts(mfilename('fullpath')),'models')
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 result = struct('scope','Behavioral simulation; known carrier response is a calibration reference', ...
     'duration_s',0.18,'score_start_s',0.06,'input_rad_s',0.5,'modes',[]);
 for mode = ["continuous","tdm_shared"]
@@ -63,7 +65,7 @@ load_system(fullfile(modelDir,[name '.slx']));
 closeModel = onCleanup(@() close_system(name,0));
 in = Simulink.SimulationInput(name);
 in = in.setVariable('c',c,'Workspace',name);
-out = sim(in.setModelParameter('SignalLogging','off'));
+out = wa82_sim(in.setModelParameter('SignalLogging','off'));
 [~,trace,frames] = five_reference(c);
 flags = [1:4,9,15,20:22];
 assert(isequal(trace(:,flags),out.trace(:,flags)) && ...

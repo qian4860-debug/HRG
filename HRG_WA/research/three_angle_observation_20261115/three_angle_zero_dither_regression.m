@@ -4,6 +4,8 @@ function result=three_angle_zero_dither_regression(folder)
 arguments
     folder (1,:) char = fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(folder,'..','three_mode_split_20261113'));
 modes={'continuous','tdm_separate'};
 old={'hrg_rc_continuous','hrg_rc_separate'};
@@ -37,5 +39,5 @@ end
 
 function out=runOne(model,c)
 input=Simulink.SimulationInput(model); input=input.setVariable('c',c,'Workspace',model);
-input=input.setModelParameter('SaveTime','off'); out=sim(input);
+input=input.setModelParameter('SaveTime','off'); out=wa82_sim(input);
 end

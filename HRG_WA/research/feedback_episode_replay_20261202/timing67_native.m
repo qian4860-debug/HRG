@@ -4,13 +4,13 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
-prior=fullfile(project,'research','dac_drive_trace_20261202');
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 cfg=fullfile(project,'research','zero_angle_attribution_20261201');addpath(cfg,'-end');
 prot=jsondecode(fileread(fullfile(cfg,'timing65_protocol.json')));
 seed=[90172651 92815657 94923709];beta=57.421875;
 name='hrg_feedback_episode_native';assert(~bdIsLoaded(name),'请先关闭同名模型。');
-tmp=tempname;mkdir(tmp);file=fullfile(tmp,[name '.slx']);
-copyfile(fullfile(prior,'hrg_dac_drive_trace_native.slx'),file);
+tmp=tempname;mkdir(tmp);file=wa82_parameters(name,tmp);
 load_system(file);guard=onCleanup(@()close_system(name,0));
 ws=get_param(name,'ModelWorkspace');old=getVariable(ws,'c');
 c=timing65_setup(project,prot,beta,.05,0,seed);
@@ -22,17 +22,16 @@ for f={'dirD','dirZ','phaseRef','phaseKnots','residualTable','probeFrames'}
     k=f{1};c.(k)=old.(k);
 end
 c.inputLevel=2*ones(prot.frames,1);c.dacStep=c.dacStep/4;c.p.dac_bits=16;
-assignin(ws,'c',c);probe([name '/Amplitude and quadrature']);
-set_param(name,'Description','原生五电极闭环。幅值与正交控制器内的 Feedback branch records 采集接受帧的命令；下一驱动帧生效，支路单位为 V，通道次序 Xcos、Ycos、Xsin、Ysin。');
+assignin(ws,'c',c);
 save_system(name);
 blocks=find_system(name,'LookUnderMasks','all','FollowLinks','on','Type','Block');
 assert(~any(ismember(get_param(blocks,'BlockType'),{'MATLABFcn','InterpretedMATLABFcn','MATLABSystem','S-Function','FromWorkspace'})));
 assert(isempty(find_system(name,'SFBlockType','MATLAB Function')));
 % 先用短程捕获检验帧时序、单位和下一帧实际驱动，再运行全部6800帧。
-in=Simulink.SimulationInput(name);q=sim(in.setModelParameter('StopTime',num2str(10*c.frame*c.Ts,17)));
+in=Simulink.SimulationInput(name);q=wa82_sim(in.setModelParameter('StopTime',num2str(10*c.frame*c.Ts,17)));
 short=validateProbe(q,c);assert(size(q.feedbackBranches67,1)==10);
 fprintf('Native prefix: %d active drive ticks, branch closure %.4g V.\n',short.drive_ticks,short.closure_V);
-o=sim(in);r=o.feedbackBranches67;f=o.angleCandidates;st=o.direction62;basic=validateProbe(o,c);
+o=wa82_sim(in);r=o.feedbackBranches67;f=o.angleCandidates;st=o.direction62;basic=validateProbe(o,c);
 assert(size(r,1)==6800 && all(f(:,[5:8 10])==1,'all') && ~any(o.clipTicks) && all(o.physicalLevel==2));
 reference=jsondecode(fileread(fullfile(prior,'timing66_native.json')));
 rec=reference.rows([reference.rows.beta_deg]==beta & [reference.rows.dac_bits]==16);
@@ -82,40 +81,4 @@ assert(driveError<1e-11 && codeError==0);
 stats=struct('closure_V',closure,'held_delay_error_V',heldError,'drive_reconstruction_V',driveError, ...
     'quantized_drive_error_V',codeError,'drive_ticks',c.n*c.probeFrames,'capture_tick0',round(r(1,1)/c.Ts), ...
     'amplitude_peak_V',max(abs(r(:,2:5)),[],'all'),'quadrature_peak_V',max(abs(r(:,6:9)),[],'all'));
-end
-
-function probe(g)
-% 接入原 Fc、Fs 已完成旋转的实部/虚部。只在 Accept 采集，两个原反馈通路均保持原接线。
-label='Feedback branch records';p=[g '/' label];add_block('built-in/Subsystem',p);
-set_param(p,'Description','按检测接受帧导出。幅值包含固有损耗前馈；支路各经 DAC 相位/占空修正矩阵。');
-add_block('simulink/Sources/Digital Clock',[g '/Branch capture time'],'SampleTime','c.Ts');
-inputs={'Branch capture time','Fs sine','Fs cosine','Fc cosine','Fc sine','DAC phase and duty correction','Last DAC command'};
-names={'Time','Amplitude sine','Amplitude cosine','Quadrature cosine','Quadrature sine','Original total','Prior held'};
-for j=1:numel(names)
-    add_block('simulink/Ports & Subsystems/In1',[p '/' names{j}],'Port',num2str(j));
-    add_line(g,[inputs{j} '/1'],[label '/' num2str(j)],'autorouting','on');
-end
-add_block('simulink/Ports & Subsystems/Enable',[p '/Enable']);wire(g,'Accept/1',[label '/Enable']);
-add_block('simulink/Math Operations/Gain',[p '/Negative amplitude sine'],'Gain','-1');
-wire(p,'Amplitude sine/1','Negative amplitude sine/1');
-for arm={'Amplitude','Quadrature'}
-    tag=arm{1};add_block('simulink/Signal Routing/Mux',[p '/' tag ' pair'],'Inputs','2');
-    add_block('simulink/Math Operations/Gain',[p '/' tag ' in V'],'Gain','c.forceScale*c.drive','Multiplication','Matrix(K*u)');
-    wire(p,[tag ' pair/1'],[tag ' in V/1']);
-end
-wire(p,'Negative amplitude sine/1','Amplitude pair/1');wire(p,'Amplitude cosine/1','Amplitude pair/2');
-wire(p,'Quadrature cosine/1','Quadrature pair/1');wire(p,'Quadrature sine/1','Quadrature pair/2');
-add_block('simulink/Signal Routing/Mux',[p '/Time branches actual previous'],'Inputs','5');
-signals={'Time','Amplitude in V','Quadrature in V','Original total','Prior held'};
-for j=1:numel(signals),wire(p,[signals{j} '/1'],['Time branches actual previous/' num2str(j)]);end
-add_block('simulink/Sinks/To Workspace',[p '/Export at capture'],'VariableName','feedbackBranches67','SaveFormat','Array','MaxDataPoints','inf');
-wire(p,'Time branches actual previous/1','Export at capture/1');
-add_block('simulink/Sinks/Scope',[p '/Amplitude quadrature total'],'NumInputPorts','3', ...
-    'Description','依次为含损耗前馈的幅值、正交、两支路总命令，每个端口四分量，单位 V。');
-for j=1:3,wire(p,[signals{j+1} '/1'],['Amplitude quadrature total/' num2str(j)]);end
-Simulink.BlockDiagram.arrangeSystem(p);Simulink.BlockDiagram.arrangeSystem(g);
-end
-
-function wire(p,from,to)
-add_line(p,from,to,'autorouting','on');
 end

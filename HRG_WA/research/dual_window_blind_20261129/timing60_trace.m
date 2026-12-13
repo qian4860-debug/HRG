@@ -4,6 +4,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(project,'research','adc_robustness_20261123'), ...
     fullfile(project,'research','three_angle_observation_20261115'), ...
     fullfile(project,'research','causal_rate_windows_20261128'),'-end');
@@ -28,7 +30,7 @@ dt=c.frame*c.Ts;angle=split_bias_angle(obs(:,4),obs(:,9),dt,c.splitCalibration,.
 assert(max(abs(row.angle_rad(1:nf)-angle))<1e-12);
 g=[name '/Converters'];probe(g,'ADC','ADC input with dither','ADC valid gate','Valid');
 probe(g,'DAC','Startup or feedback drive','DAC drive gate','Drive');
-o=sim(name);nrows=nf*c.n;assert(size(o.tapADC,1)==nrows && size(o.tapDAC,1)==nrows+1);
+o=wa82_sim(name);nrows=nf*c.n;assert(size(o.tapADC,1)==nrows && size(o.tapDAC,1)==nrows+1);
 assert(isequaln(o.release60(:,1:4),native.release_rate_mrad_s(1:nf,:)) || ...
     (isequal(isnan(o.release60(:,1:4)),isnan(native.release_rate_mrad_s(1:nf,:))) && ...
     max(abs(o.release60(:,1:4)-native.release_rate_mrad_s(1:nf,:)),[],'all','omitnan')<1e-10));
@@ -47,11 +49,17 @@ end
 function probe(parent,tag,before,after,active)
 % 只保留有效采样窗或驱动窗。ADC 在流水延迟前比较，DAC 在保持与门控之后比较。
 name=['Observe ' tag];p=[parent '/' name];add_block('built-in/Subsystem',p);
-add_block('simulink/Ports & Subsystems/In1',[p '/Values']);add_block('simulink/Ports & Subsystems/Enable',[p '/Enable']);
-add_block('simulink/Sinks/To Workspace',[p '/Records'],'VariableName',['tap' tag],'SaveFormat','Array','MaxDataPoints','inf');
-add_line(p,'Values/1','Records/1');mux=[tag ' pair voltages'];add_block('simulink/Signal Routing/Mux',[parent '/' mux],'Inputs','2');
-add_line(parent,[before '/1'],[mux '/1'],'autorouting','on');add_line(parent,[after '/1'],[mux '/2'],'autorouting','on');
-add_line(parent,[mux '/1'],[name '/1'],'autorouting','on');add_line(parent,[active '/1'],[name '/Enable'],'autorouting','on');
+add_block('simulink/Ports & Subsystems/Enable',[p '/Enable']);
+% 量化前 X/Y、量化后 X/Y 共四路同步标量，窗使能单独接线。
+for k=1:4
+    field=sprintf('%s__%02d',['tap' tag],k);
+    src=before;if k>2,src=after;end
+    add_block('simulink/Ports & Subsystems/In1',[p '/' field],'PortDimensions','1');
+    add_block('simulink/Sinks/To Workspace',[p '/log ' field],'VariableName',field,'SaveFormat','Array','MaxDataPoints','inf');
+    add_line(p,[field '/1'],['log ' field '/1']);
+    add_line(parent,sprintf('%s %02d/1',src,1+mod(k-1,2)),sprintf('%s/%d',name,k),'autorouting','on');
+end
+add_line(parent,[active '/1'],[name '/Enable'],'autorouting','on');
 end
 
 function rec=compare(name,native,fast,input,step,slot,c)

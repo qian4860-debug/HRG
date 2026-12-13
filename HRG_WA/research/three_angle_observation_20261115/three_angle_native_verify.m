@@ -3,6 +3,8 @@ function receipt = three_angle_native_verify(outDir)
 arguments
     outDir (1,:) char = fullfile(fileparts(mfilename('fullpath')),'models')
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 models = three_angle_native_build(outDir);
 modes = {'continuous','tdm_separate','tdm_shared'};
 cases = {
@@ -71,7 +73,7 @@ function result = verifyCase(model,c)
 input = Simulink.SimulationInput(model);
 input = input.setVariable('c',c,'Workspace',model);
 input = input.setModelParameter('SaveTime','off');
-out = sim(input);
+out = wa82_sim(input);
 actual = out.angleCandidates;
 assert(size(expected,2)==10 && isequal(size(actual),size(expected)));
 assert(isequal(actual(:,5:8),expected(:,5:8)) && isequal(actual(:,10),expected(:,10)));

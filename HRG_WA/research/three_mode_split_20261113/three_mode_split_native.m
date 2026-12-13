@@ -5,6 +5,8 @@ arguments
     outPath (1,:) char = fullfile(fileparts(mfilename('fullpath')),'three_mode_split_native.json')
     outDir (1,:) char = tempname
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 models = three_mode_split_build(outDir);
 modes = {'continuous','tdm_separate','tdm_shared'};
 checks = [];
@@ -74,7 +76,7 @@ function result = checkModel(model,c,blockCount,forcedClip)
 in = Simulink.SimulationInput(model);
 in = in.setVariable('c',c,'Workspace',model);
 in = in.setModelParameter('SaveTime','off');
-out = sim(in);
+out = wa82_sim(in);
 traceDelta = maxDifference(out.trace,trace);
 frameDelta = maxDifference(out.frames,frames);
 eventColumns = [1:4 9 15 20:22];

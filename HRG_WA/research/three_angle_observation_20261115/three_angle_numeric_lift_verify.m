@@ -4,6 +4,8 @@ arguments
     folder (1,:) char = fileparts(mfilename('fullpath'))
     rebuild (1,1) logical = true
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(folder,'..','three_mode_split_20261113'));
 modes={'continuous','tdm_separate','tdm_shared'};
 models={'hrg_periodic_continuous','hrg_periodic_separate','hrg_periodic_shared'};
@@ -19,7 +21,7 @@ for k=1:3
     c=cfg{k};m=models{k};load_system(fullfile(modelDir,[m '.slx']));
     cleanup=onCleanup(@() close_system(m,0));
     [~,tr,fr,~,az]=five_reference(c,false);
-    in=Simulink.SimulationInput(m);in=in.setVariable('c',c,'Workspace',m);native=sim(in);
+    in=Simulink.SimulationInput(m);in=in.setVariable('c',c,'Workspace',m);native=wa82_sim(in);
     d=az(:,2:4)-native.angleCandidates(:,2:4); angle=max(abs(atan2(sin(d),cos(d))),[],'all');
     codes=nnz(tr(:,5:8)~=native.trace(:,5:8));
     events=isequal(tr(:,[1:4 9 15 20:22]),native.trace(:,[1:4 9 15 20:22]));
@@ -45,7 +47,7 @@ for k=2:3
     source=models{k};load_system(fullfile(modelDir,[source '.slx']));
     m=three_angle_lift_native_build(c,L,fullfile(folder,'lift_models'),source);close_system(source,0);
     load_system(fullfile(folder,'lift_models',[m '.slx']));
-    out=sim(m);close_system(m,0);
+    out=wa82_sim(m);close_system(m,0);
     delta=max(abs(out.liftTrace-lift.trace),[],'all');assert(delta<1e-7);
     shorts{end+1}=struct('mode',c.mode,'max_candidate_angle_delta_rad',err, ...
         'max_native_lift_trace_delta',delta,'precompute_seconds',precompute, ...

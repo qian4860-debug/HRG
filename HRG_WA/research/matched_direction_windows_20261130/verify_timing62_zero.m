@@ -5,6 +5,8 @@ arguments
     folder (1,:) char=fileparts(mfilename('fullpath'))
     angleIndex (1,:) double {mustBeMember(angleIndex,[1,2])}=[1 2]
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 here=fileparts(mfilename('fullpath'));s=jsondecode(fileread(fullfile(here,'timing62_protocol.json')));
 addpath(fullfile(project,'research','direction_status_blind_20261130'),'-end');
 m='hrg_matched_direction_windows_native';assert(~bdIsLoaded(m),'请先保存并关闭同名模型。');
@@ -15,7 +17,7 @@ for j=angleIndex
     c.dirD=saved.dirD;c.dirZ=saved.dirZ;c.windowFrames=saved.windowFrames;c.fit480=saved.fit480;
     k=11;[c.inputLevel,meta]=timing61_schedule(s,k,c.rateGrid_urad_s);
     c.p.noise_seed=meta.seeds(1);c.p.adc_dither_seeds=meta.seeds(2:3)';
-    in=Simulink.SimulationInput(m);in=in.setVariable('c',c,'Workspace',m);o=sim(in);
+    in=Simulink.SimulationInput(m);in=in.setVariable('c',c,'Workspace',m);o=wa82_sim(in);
     f=o.angleCandidates;log=o.direction62;old=o.causalScore;r=[old(:,[3 5]) log(:,3)];
     ok=logical([old(:,[4 6]) log(:,4)]);[v,d]=timing62_release(r,ok,c.dirD,c.dirZ);
     assert(isequaln(log,[v isfinite(v) r(:,3) ok(:,3) d]) && size(r,1)==s.holdout.frames);

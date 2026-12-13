@@ -5,6 +5,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 old=fullfile(project,'research','three_angle_observation_20261115');
 addpath(old,fullfile(project,'research','three_mode_split_20261113'),fullfile(project,'research','split_estimation_20261119'));
 model='hrg_same_head_pause';
@@ -30,7 +32,7 @@ for mode=["tdm_shared","tdm_separate"]
                 end
                 simIn=simIn.setVariable(char(var),val,'Workspace',model);
             end
-            out=sim(simIn); a=out.liftTrace; n=c.stateCount; t=(0:size(a,1)-1)'*L.T;
+            out=wa82_sim(simIn); a=out.liftTrace; n=c.stateCount; t=(0:size(a,1)-1)'*L.T;
             assert(size(a,1)==round(5/L.T)); u=a(:,n+(1:4)); cv=a(:,n+(5:8));
             iq=complex(cv(:,1:2),cv(:,3:4)); e=sum(abs(iq).^2,2);
             h=abs(iq(:,1)).^2-abs(iq(:,2)).^2+1i*2*real(iq(:,1).*conj(iq(:,2)));
@@ -80,52 +82,8 @@ closer=onCleanup(@()fclose(fid)); %#ok<NASGU>
 fprintf(fid,'%s\n',jsonencode(report,'PrettyPrint',true));
 end
 
-function build_model(model,old,folder)
-% 复用已经对拍的原生提升模型；在所有驱动到机电/读出的路径上插入同一个实际命令开关。
-template='hrg_lift_tdm_shared';
-assert(~bdIsLoaded(template),'请关闭已打开的模板后重建。');
-load_system(fullfile(old,'lift_models',[template '.slx']));
-save_system(template,fullfile(folder,[model '.slx']));
-if bdIsLoaded(template), close_system(template,0); end
-ws=get_param(model,'ModelWorkspace'); c=ws.getVariable('c'); c.duration=5; ws.assignin('c',c);
-ws.assignin('pauseStart',1); ws.assignin('pauseWidth',.5); ws.assignin('useLimiter',1);
-add_block('simulink/Sources/Step',[model '/Pause start'],'Time','pauseStart','Before','0','After','1','SampleTime','L.T');
-add_block('simulink/Sources/Step',[model '/Pause end'],'Time','pauseStart+pauseWidth','Before','0','After','1','SampleTime','L.T');
-add_block('simulink/Math Operations/Sum',[model '/During pause'],'Inputs','+-');
-add_block('simulink/Sources/Constant',[model '/Zero command'],'Value','zeros(4,1)');
-add_block('simulink/Signal Routing/Switch',[model '/Applied drive'],'Threshold','0.5');
-for target=["Gu/1","Jc/1","Jm/1","Trace/2"]
-    delete_line(model,'Control/1',char(target));
-    add_line(model,'Applied drive/1',char(target),'autorouting','on');
-end
-% 用四分量向量范数约束两路载波包络，统一缩放保留命令相位和通道比例。
-add_block('simulink/Math Operations/Dot Product',[model '/Squared command']);
-add_block('simulink/Math Operations/Sqrt',[model '/Command norm']);
-add_block('simulink/Sources/Constant',[model '/Envelope budget'],'Value','0.9*min(c.dacMax,-c.dacMin)');
-add_block('simulink/Math Operations/MinMax',[model '/Denominator'],'Function','max','Inputs','2');
-add_block('simulink/Math Operations/Product',[model '/Scale'],'Inputs','*/');
-add_block('simulink/Math Operations/Product',[model '/Scaled drive']);
-add_block('simulink/Sources/Constant',[model '/Limit enabled'],'Value','useLimiter');
-add_block('simulink/Math Operations/Product',[model '/Limit after event']);
-add_block('simulink/Signal Routing/Switch',[model '/Restore drive'],'Threshold','0.5');
-w('Control/1','Squared command/1'); w('Control/1','Squared command/2'); w('Squared command/1','Command norm/1');
-w('Envelope budget/1','Denominator/1'); w('Command norm/1','Denominator/2');
-w('Envelope budget/1','Scale/1'); w('Denominator/1','Scale/2');
-w('Control/1','Scaled drive/1'); w('Scale/1','Scaled drive/2');
-w('Limit enabled/1','Limit after event/1'); w('Pause start/1','Limit after event/2');
-w('Scaled drive/1','Restore drive/1'); w('Limit after event/1','Restore drive/2');
-w('Control/1','Restore drive/3'); w('Restore drive/1','Applied drive/3');
-add_line(model,'Zero command/1','Applied drive/1','autorouting','on');
-add_line(model,'Pause start/1','During pause/1','autorouting','on');
-add_line(model,'Pause end/1','During pause/2','autorouting','on');
-add_line(model,'During pause/1','Applied drive/2','autorouting','on');
-add_block('simulink/Sinks/Scope',[model '/CV and pause'],'NumInputPorts','2');
-add_line(model,'Estimate/1','CV and pause/1','autorouting','on');
-add_line(model,'During pause/1','CV and pause/2','autorouting','on');
-set_param([model '/Applied drive'],'Description','停驱窗内施加四路零命令；反馈继续更新。停止窗口以外使用当前反馈命令。');
-Simulink.BlockDiagram.arrangeSystem(model);
-save_system(model);
-    function w(src,dst)
-        add_line(model,src,dst,'autorouting','on');
-    end
+function build_model(model,~,folder)
+% 模型已包含停驱开关，避免通过临时拼接改变控制时序。
+file=wa82_parameters(model,folder,struct('pauseStart',1,'pauseWidth',.5,'useLimiter',1));
+load_system(file);
 end

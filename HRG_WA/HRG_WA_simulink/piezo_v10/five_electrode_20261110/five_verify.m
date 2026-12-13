@@ -10,6 +10,8 @@ arguments
     modelDir (1,:) char = fullfile(fileparts(mfilename('fullpath')),'models')
     receiptPath (1,:) char = fullfile(fileparts(mfilename('fullpath')),'verification.json')
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 
 modes = {'continuous','tdm_shared'};
 result = struct('release',version('-release'), ...
@@ -197,7 +199,7 @@ function out = runModel(model,c)
 in = Simulink.SimulationInput(model);
 in = in.setVariable('c',c,'Workspace',model);
 in = in.setModelParameter('SaveTime','off');
-out = sim(in);
+out = wa82_sim(in);
 assert(all(isfinite(out.trace),'all') && all(isfinite(out.frames),'all'));
 end
 

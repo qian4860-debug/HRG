@@ -1,4 +1,6 @@
 function receipt = split_reference_native_replay(cache, project, numpy_file)
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 % 原生 Simulink 测频包处理与积分回放。先用 prepare_rate_replay(cache,project)
 % 生成闭环轨迹，并运行 score_rate_replay.py 生成 NumPy 对照回执，再调用本函数。
 % 模型工作区内保存完整标称输入，直接打开 SLX 可重放；真值只在离线评分中使用。
@@ -77,7 +79,7 @@ end
 function score = run_case(model,data,ref,t)
 in=Simulink.SimulationInput(model);
 in=in.setVariable('replayData',data,'Workspace',model);
-out=sim(in); y=out.referenceTrace;
+out=wa82_sim(in); y=out.referenceTrace;
 assert(isequal(size(y),[numel(t),4]));
 maxima=max(abs(y-ref(:,1:4)),[],1);
 assert(maxima(1)==0 && all(maxima(2:4)<1e-11));
@@ -98,69 +100,7 @@ score=struct('frames',numel(t),'good_frames',nnz(y(:,1)), ...
 end
 
 function build(m,folder,data,W,dt)
-load_system('simulink'); new_system(m);
-set_param(m,'SolverType','Fixed-step','Solver','FixedStepDiscrete','FixedStep','frameDt', ...
-    'StopTime','(size(replayData,1)-1)*frameDt','ReturnWorkspaceOutputs','on');
-ws=get_param(m,'ModelWorkspace');
-ws.assignin('frameDt',dt); ws.assignin('replayData',data); ws.assignin('weights',W);
-add('Input frames','Sources/From Workspace','VariableName','replayData','Interpolate','off', ...
-    'OutputAfterFinalValue','Holding final value','SampleTime','frameDt');
-add('Channels','Signal Routing/Demux','Outputs','6'); wire('Input frames',1,'Channels',1);
-% 频差、有效位和失效时刻由同一个到达脉冲载入，未到包时维持上一次状态。
-for i=1:3
-    names={'Frequency','PacketValid','Expiry'}; name=names{i}; hold=[name ' register'];
-    add(hold,'Discrete/Unit Delay','SampleTime','frameDt','InitialCondition','0');
-    add(name,'Signal Routing/Switch','Criteria','u2 >= Threshold','Threshold','0.5');
-    wire('Channels',i+3,name,1); wire('Channels',3,name,2); wire(hold,1,name,3); wire(name,1,hold,1);
-end
-add('Abs frequency','Math Operations/Abs'); wire('Frequency',1,'Abs frequency',1);
-add('Limit','Sources/Constant','Value','50'); add('In range','Logic and Bit Operations/Relational Operator','Operator','<=');
-wire('Abs frequency',1,'In range',1); wire('Limit',1,'In range',2);
-add('Clock','Sources/Digital Clock','SampleTime','frameDt');
-add('Expiry tolerance','Math Operations/Bias','Bias','-1e-12'); wire('Expiry',1,'Expiry tolerance',1);
-add('Fresh','Logic and Bit Operations/Relational Operator','Operator','<');
-wire('Clock',1,'Fresh',1); wire('Expiry tolerance',1,'Fresh',2);
-add('Can use','Logic and Bit Operations/Logical Operator','Operator','AND','Inputs','3');
-wire('Fresh',1,'Can use',1); wire('In range',1,'Can use',2); wire('PacketValid',1,'Can use',3);
-add('Gate double','Signal Attributes/Data Type Conversion','OutDataTypeStr','double'); wire('Can use',1,'Gate double',1);
-add('Zero','Sources/Constant','Value','0'); add('Use frequency','Signal Routing/Switch','Threshold','0.5');
-wire('Frequency',1,'Use frequency',1); wire('Can use',1,'Use frequency',2); wire('Zero',1,'Use frequency',3);
-gain('Normalize','1/50'); wire('Use frequency',1,'Normalize',1);
-add('Fraction squared','Math Operations/Math Function','Operator','square'); wire('Normalize',1,'Fraction squared',1);
-% 四倍驻波角 z 直接来自闭环观测。0/50mHz 冻结端点给出每帧机体等效漂移 rad/s。
-gain('Twice z','2'); wire('Channels',1,'Twice z',1);
-add('One','Sources/Constant','Value','1'); add('Harmonics','Signal Routing/Mux','Inputs','5');
-wire('One',1,'Harmonics',1);
-names={'cos z','sin z','cos 2z','sin 2z'}; op={'cos','sin','cos','sin'};
-for i=1:4
-    n=names{i}; add(n,'Math Operations/Trigonometric Function','Operator',op{i});
-    if i<=2, wire('Channels',1,n,1); else, wire('Twice z',1,n,1); end
-    wire(n,1,'Harmonics',i+1);
-end
-gain('Base drift','weights(:,1)'''); gain('Endpoint difference','(weights(:,2)-weights(:,1))''');
-wire('Harmonics',1,'Base drift',1); wire('Harmonics',1,'Endpoint difference',1);
-add('Interpolated delta','Math Operations/Product'); wire('Endpoint difference',1,'Interpolated delta',1); wire('Fraction squared',1,'Interpolated delta',2);
-add('Bias rate','Math Operations/Sum','Inputs','++'); wire('Base drift',1,'Bias rate',1); wire('Interpolated delta',1,'Bias rate',2);
-% 积分仅用先前帧，上电为零。缺口中输出角只供诊断，外部评分须整窗有效。
-gain('Frame increment','frameDt'); wire('Bias rate',1,'Frame increment',1);
-add('Accumulated drift','Discrete/Unit Delay','SampleTime','frameDt','InitialCondition','0');
-add('Next drift','Math Operations/Sum','Inputs','++'); wire('Accumulated drift',1,'Next drift',1);
-wire('Frame increment',1,'Next drift',2); wire('Next drift',1,'Accumulated drift',1);
-add('Diagnostic angle','Math Operations/Sum','Inputs','+-'); wire('Channels',2,'Diagnostic angle',1); wire('Accumulated drift',1,'Diagnostic angle',2);
-add('Scoreboard','Signal Routing/Mux','Inputs','4');
-ns={'Gate double','Bias rate','Accumulated drift','Diagnostic angle'};
-for i=1:4, wire(ns{i},1,'Scoreboard',i); end
-add('Trace','Sinks/To Workspace','VariableName','referenceTrace','SaveFormat','Array','MaxDataPoints','inf');
-wire('Scoreboard',1,'Trace',1);
-add('View','Sinks/Scope'); wire('Scoreboard',1,'View',1);
-Simulink.BlockDiagram.arrangeSystem(m);
-note=Simulink.Annotation(m,'测频读数回放。Scoreboard 输出依次为有效位、漂移速率 rad/s、累计漂移 rad、诊断角 rad。整窗有效才评分。');
-note.Position=[10 -90 790 -32];
-set_param([m '/Channels'],'Description','依次为四倍驻波角、原机体角、新包事件、频差 mHz、包有效位、到期绝对时刻 s。');
-set_param([m '/Can use'],'Description','包有效、未到期且频差不超过 50 mHz 时允许使用；上电和新无效包立即拒绝。');
-set_param([m '/Diagnostic angle'],'Description','仅整段有效区间的相对角或局部斜率可评分。跨缺口绝对角连续性未经验证。');
-save_system(m,fullfile(folder,[m '.slx']));
-    function add(n,path,varargin), add_block(['simulink/' path],[m '/' n],varargin{:}); end
-    function gain(n,g), add(n,'Math Operations/Gain','Gain',g,'Multiplication','Matrix(K*u)'); end
-    function wire(a,i,b,j), add_line(m,sprintf('%s/%d',a,i),sprintf('%s/%d',b,j),'autorouting','on'); end
+% 回放矩阵仅作工作区数据，各物理端口独立取列，真值留在离线判据。
+file=wa82_parameters(m,folder,struct('frameDt',dt,'replayData',data,'weights',W));
+load_system(file);
 end

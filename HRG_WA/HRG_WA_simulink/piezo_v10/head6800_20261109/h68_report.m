@@ -1,4 +1,6 @@
 function h68_report
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 here=fileparts(mfilename('fullpath'));addpath(here);
 for mode={'continuous','tdm_shared'}
  m=['hrg_6800_' mode{1}];load_system(fullfile(here,'models',[m '.slx']));
@@ -6,7 +8,7 @@ for mode={'continuous','tdm_shared'}
  set_param(m,'PaperOrientation','landscape');
  print(['-s' m],'-dpng','-r120',fullfile(here,[m '_blocks.png']));
  c=h68_config(mode{1},.5,struct('duration',.004,'log_decimation',10));
- assignin(get_param(m,'ModelWorkspace'),'c',c);out=sim(m);y=out.trace;
+ assignin(get_param(m,'ModelWorkspace'),'c',c);out=wa82_sim(m);y=out.trace;
  t=(0:size(y,1)-1)'*c.logDecimation*c.Ts*1e6;
  fig=figure('Visible','off','Position',[80 80 1200 800]);
  tiledlayout(4,1,'TileSpacing','compact');

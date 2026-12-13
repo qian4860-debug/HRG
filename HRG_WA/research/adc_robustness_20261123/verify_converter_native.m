@@ -5,6 +5,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(project,'research','three_angle_observation_20261115'), ...
     fullfile(project,'research','adc_robustness_20261123'));
 cal=jsondecode(fileread(fullfile(project,'research','three_angle_observation_20261115','split_bias_verification.json')));
@@ -13,14 +15,6 @@ model='hrg_adc_robustness_native';
 c=adc55_config(12,28.125,.3,'both',1,project,.24); c.logDecimation=64;
 h68_build(folder,{model},{c},false,true,true);
 load_system(fullfile(folder,[model '.slx'])); closer=onCleanup(@() close_system(model,0)); %#ok<NASGU>
-sub=[model '/Converters'];
-% 左到右四个通道组均为 X/Y 向量，便于分辨 LSB 电压抖动与采样时刻的变化。
-node={'ADC input','ADC noise RMS','ADC dither voltage','ADC input with dither'};
-add_block('simulink/Sinks/Scope',[sub '/ADC perturbations'],'NumInputPorts','4','Position',[1650 90 1720 190]);
-for k=1:numel(node),add_line(sub,[node{k} '/1'],sprintf('ADC perturbations/%d',k),'autorouting','on');end
-set_param([sub '/ADC perturbations'],'Description','依次为干净 C/V、ADC 端电压噪声、非减法均匀抖动、最终量化前电压，单位 V。');
-set_param(model,'Description','配阻分时复用，第55号原生闭环。默认 12 位、共同增益 10、噪声与电压抖动并用。');
-save_system(model);
 blocks=find_system(model,'FollowLinks','on','LookUnderMasks','all','Type','Block');
 assert(~any(ismember(get_param(blocks,'BlockType'),{'MATLABFcn','InterpretedMATLABFcn','MATLABSystem','S-Function','FromWorkspace'})));
 assert(isempty(find_system(model,'SFBlockType','MATLAB Function')));
@@ -58,7 +52,7 @@ function row=runCase(model,c,arm,rate,W,windows)
 % 短轨遍历全部码值；长轨仅抽取每64拍的转换器信号，同时检查所有发布帧。
 [~,mat,~,~,ref]=five_reference(c,false);
 in=Simulink.SimulationInput(model); in=in.setVariable('c',c,'Workspace',model);
-in=in.setModelParameter('SaveTime','off'); output=sim(in); native=output.angleCandidates;
+in=in.setModelParameter('SaveTime','off'); output=wa82_sim(in); native=output.angleCandidates;
 trace=output.trace;assert(isequal(size(mat),size(trace)) && isequal(size(ref),size(native)));
 codeDiff=nnz(mat(:,5:8)~=trace(:,5:8));
 eventsMatch=isequal(mat(:,[1:4 9 15 20:22]),trace(:,[1:4 9 15 20:22])) && isequal(ref(:,[5:8 10]),native(:,[5:8 10]));

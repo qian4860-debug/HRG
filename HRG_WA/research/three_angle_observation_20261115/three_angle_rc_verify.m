@@ -4,6 +4,8 @@ function result=three_angle_rc_verify(outDir)
 arguments
     outDir (1,:) char = fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 here=fileparts(mfilename('fullpath'));
 addpath(here,fullfile(here,'..','three_mode_split_20261113'), ...
     fullfile(here,'..','..','HRG_WA_simulink','piezo_v10','head6800_20261109'));
@@ -135,7 +137,7 @@ end
 function score=parity(model,c,trace,frames,angles,scenario,label,exact)
 % 验收事件逐拍相等；长仿真允许量化阈值附近少量码差，但角度残差要有界。
 input=Simulink.SimulationInput(model); input=input.setVariable('c',c,'Workspace',model);
-input=input.setModelParameter('SaveTime','off'); out=sim(input);
+input=input.setModelParameter('SaveTime','off'); out=wa82_sim(input);
 assert(isequal(size(trace),size(out.trace)) && isequal(size(frames),size(out.frames)));
 events=[1:4 9 15 20:22];
 assert(isequal(trace(:,events),out.trace(:,events)));

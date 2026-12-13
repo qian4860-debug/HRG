@@ -3,11 +3,13 @@ function verify_timing62_saved(project)
 arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 folder=fullfile(project,'research','matched_direction_windows_20261130');addpath(folder);
 m='hrg_matched_direction_windows_native';assert(~bdIsLoaded(m),'请先保存并关闭同名模型。');load_system(fullfile(folder,[m '.slx']));
 guard=onCleanup(@()close_system(m,0)); %#ok<NASGU>
 c=getVariable(get_param(m,'ModelWorkspace'),'c');assert(isequal(c.windowFrames,[136 408 816]));
-i=Simulink.SimulationInput(m);i=i.setModelParameter('StopTime','0.52');o=sim(i);
+i=Simulink.SimulationInput(m);i=i.setModelParameter('StopTime','0.52');o=wa82_sim(i);
 log=o.direction62;old=o.causalScore;r=[old(:,[3 5]) log(:,3)];ok=logical([old(:,[4 6]) log(:,4)]);
 [v,d]=timing62_release(r,ok,c.dirD,c.dirZ);
 assert(isequaln(log,[v isfinite(v) r(:,3) ok(:,3) d]) && size(log,1)>816);

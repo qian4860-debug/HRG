@@ -4,6 +4,8 @@ function result = five_tdm_timing_study(modelDir)
 arguments
     modelDir (1,:) char = fullfile(fileparts(mfilename('fullpath')),'models')
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 result = struct('scope','Behavioral model, constant rate and fixed score interval', ...
     'duration_s',0.18,'score_start_s',0.06,'phase_deg',[0 17 45 90 135], ...
     'adc_bits',[10 16],'rate_rad_s',[0 0.5], ...
@@ -77,7 +79,7 @@ load_system(fullfile(modelDir,[name '.slx']));
 cleanup = onCleanup(@() close_system(name,0));
 in = Simulink.SimulationInput(name);
 in = in.setVariable('c',c,'Workspace',name);
-out = sim(in.setModelParameter('SignalLogging','off'));
+out = wa82_sim(in.setModelParameter('SignalLogging','off'));
 [~,trace,frames] = five_reference(c);
 flags = [1:4,9,15,20:22];
 assert(isequal(trace(:,flags),out.trace(:,flags)) && ...

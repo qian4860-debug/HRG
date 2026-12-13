@@ -3,6 +3,8 @@ function result=three_angle_lift_long_native(folder)
 arguments
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(folder,'..','three_mode_split_20261113'));
 modes={'tdm_separate','tdm_shared'}; rows={};
 for k=1:2
@@ -11,7 +13,7 @@ for k=1:2
     workspace=get_param(model,'ModelWorkspace');c=workspace.getVariable('c');L=workspace.getVariable('L');
     c.duration=20;expected=three_angle_lift_run(c,L);
     input=Simulink.SimulationInput(model);input=input.setVariable('c',c,'Workspace',model);
-    tic;actual=sim(input);elapsed=toc;
+    tic;actual=wa82_sim(input);elapsed=toc;
     delta=max(abs(expected.trace-actual.liftTrace),[],'all');
     assert(delta<1e-7 && all(expected.angleCandidates(:,5:8)==1,'all') && expected.rail_free);
     blocks=find_system(model,'LookUnderMasks','all','FollowLinks','on','Type','Block');

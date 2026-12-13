@@ -3,6 +3,8 @@ function result=three_angle_boundary_probe(folder)
 arguments
     folder (1,:) char = fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 addpath(fullfile(folder,'..','three_mode_split_20261113'));
 modes={'continuous','tdm_separate'};
 models={'hrg_dq_continuous','hrg_dq_separate'};
@@ -15,11 +17,23 @@ for k=1:2
     model=models{k}; load_system(fullfile(folder,'drift_quant_models',[model '.slx']));
     closeModel=onCleanup(@() close_system(model,0));
     tap(model,'Carrier/Cosine NCO','probeCos'); tap(model,'Carrier/Sine NCO','probeSin');
-    tap(model,'Converters/Startup or feedback drive','probeDAC');
-    tap(model,'Converters/ADC input with dither','probeADC');
-    tap(model,'Four electrode groups and COM/State vector','probeState');
+    for axis=1:2
+        tap(model,sprintf('Converters/Startup or feedback drive %02d',axis),sprintf('probeDAC__%02d',axis));
+        tap(model,sprintf('Converters/ADC input with dither %02d',axis),sprintf('probeADC__%02d',axis));
+    end
+    % 逐个观测机电、驱动、端子及模拟滤波状态，以原物理顺序离线对照。
+    kstate=0;
+    for group={'Mechanical charge and velocity','Driver voltage','A B C D terminal voltages','Analog CV and anti-alias filter'}
+        parent=['Four electrode groups and COM/' group{1}];
+        pins=get_param([model '/' parent],'PortHandles');
+        for axis=1:numel(pins.Outport)
+            kstate=kstate+1;
+            tap(model,parent,sprintf('probeState__%02d',kstate),axis);
+        end
+    end
+    assert(kstate==c.stateCount);
     input=Simulink.SimulationInput(model);input=input.setVariable('c',c,'Workspace',model);
-    out=sim(input);
+    out=wa82_sim(input);
     actual=[out.probeCos,out.probeSin,out.probeDAC,out.probeADC,out.probeState];
     assert(isequal(size(actual),size(probe)));
     mismatch=trace(:,5:8)~=out.trace(:,5:8);
@@ -64,11 +78,12 @@ cleanup=onCleanup(@() fclose(fid)); %#ok<NASGU>
 fprintf(fid,'%s\n',jsonencode(result,'PrettyPrint',true));
 end
 
-function tap(model,relative,name)
+function tap(model,relative,name,index)
+if nargin<4,index=1;end
 % 只读 To Workspace 支路不馈回模型，保持原有原生元件及采样时刻。
 src=[model '/' relative]; parent=get_param(src,'Parent');
 dst=[parent '/' name]; add_block('simulink/Sinks/To Workspace',dst, ...
     'VariableName',name,'SaveFormat','Array','MaxDataPoints','inf','Decimation','1');
 a=get_param(src,'PortHandles');b=get_param(dst,'PortHandles');
-add_line(parent,a.Outport(1),b.Inport(1),'autorouting','on');
+add_line(parent,a.Outport(index),b.Inport(1),'autorouting','on');
 end

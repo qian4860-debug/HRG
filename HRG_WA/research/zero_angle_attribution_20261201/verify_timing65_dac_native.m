@@ -4,6 +4,8 @@ arguments
     project (1,:) char=fileparts(fileparts(fileparts(mfilename('fullpath'))))
     folder (1,:) char=fileparts(mfilename('fullpath'))
 end
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(mfilename('fullpath')))),'tools','wa82'));
 m='hrg_zero_angle_attribution_native';assert(~bdIsLoaded(m),'请先保存并关闭同名模型。');
 load_system(fullfile(folder,[m '.slx']));guard=onCleanup(@()close_system(m,0)); %#ok<NASGU>
 saved=getVariable(get_param(m,'ModelWorkspace'),'c');s=jsondecode(fileread(fullfile(folder,'timing65_protocol.json')));
@@ -18,7 +20,7 @@ end
 rows=cell(1,2);bits=[14 16];dt=1/s.frame_rate_Hz;
 for i=1:2
     c=base;c.dacStep=base.dacStep/2^(bits(i)-14);
-    si=Simulink.SimulationInput(m);si=si.setVariable('c',c,'Workspace',m);o=sim(si);f=o.angleCandidates;
+    si=Simulink.SimulationInput(m);si=si.setVariable('c',c,'Workspace',m);o=wa82_sim(si);f=o.angleCandidates;
     old=o.causalScore;status=o.direction62;r=[old(:,[3 5]) status(:,3)];ok=isfinite(r);
     [v,d]=timing62_release(r,ok,c.dirD,c.dirZ);assert(isequaln(v,status(:,1)) && isequal(d,status(:,5:8)));
     good=all(f(:,[5:8 10])==1,2);ang=split_bias_angle(f(:,4),f(:,9),dt,c.splitCalibration,.05);

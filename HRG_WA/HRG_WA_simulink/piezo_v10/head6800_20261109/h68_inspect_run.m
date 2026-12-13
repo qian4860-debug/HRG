@@ -1,4 +1,6 @@
 function [report, data] = h68_inspect_run(c, engine, modelPath, reference, label, opts, keepNodes)
+% 独立标量 SLX 为拓扑源，仿真完成后再按编号恢复离线评分表。
+addpath(fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))),'tools','wa82'));
 % 两种列协议共用的仿真、计分和绘图入口，由各自的 inspect 函数传入配置。
 assert(opts.WaveWindow_s(1)<opts.WaveWindow_s(2),'波形窗的起止时间必须递增。');
 settle = opts.SettleTime_s;
@@ -26,7 +28,7 @@ else
     if ~keepNodes
         in = in.setModelParameter('SignalLogging','off');
     end
-    out = sim(in);
+    out = wa82_sim(in);
     data.trace = out.trace;
     data.frames = out.frames;
     data.t = (0:size(out.trace,1)-1)'*(c.logDecimation*c.Ts);
