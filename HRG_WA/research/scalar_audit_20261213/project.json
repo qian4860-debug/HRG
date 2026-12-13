@@ -1,0 +1,1099 @@
+{
+  "slx": 120,
+  "compiled_models": 118,
+  "linked_libraries": 2,
+  "compiled_ports": 533200,
+  "forbidden_xml_blocks": 0,
+  "level2_files": 35,
+  "scalar_tag_files": 21,
+  "main_tests": 39,
+  "transient_builders": [
+    "HRG_WA_simulink/layered/wl_build.m",
+    "HRG_WA_simulink/layered/wl_build_envelope.m",
+    "HRG_WA_simulink/literature_v7/w7_build.m",
+    "HRG_WA_simulink/literature_v7/w7_envelope.m",
+    "HRG_WA_simulink/literature_v8_research/w8_build.m"
+  ],
+  "models": [
+    {
+      "file": "HRG_WA_simulink/Heading/wa82_Resonator.slx",
+      "sha256": "425a6b2701783c1be9f13e96801e2fd5a2dafd63367a1c973ca44f1aa77d3b7c",
+      "xml_blocks": 57,
+      "scalar_ports": 134,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/drive/wa82_Drive.slx",
+      "sha256": "9c1fd2bf1ccf1228d976843c87fa88a2938bb960d19d4c413a8d9cc97b62f790",
+      "xml_blocks": 55,
+      "scalar_ports": 134,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/drive/wa82_EnergyPI.slx",
+      "sha256": "5fa41cd8f66f912d09c816f6f5c5f9a51c8d8097badebe04fcbf88383982d032",
+      "xml_blocks": 15,
+      "scalar_ports": 32,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/drive/wa82_PLL.slx",
+      "sha256": "d36be07bcc96ee0491f930750507aac749b9c805c678f3a434c40923e5c2051a",
+      "xml_blocks": 15,
+      "scalar_ports": 32,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/final/wa82_Navigation.slx",
+      "sha256": "bdec23c5799a30f829f9873cf3e0cc25d84310df7b242bc4c852aafd5d49d50e",
+      "xml_blocks": 43,
+      "scalar_ports": 96,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/hrg_wa_carrier.slx",
+      "sha256": "8b7234646359263ee4f28826b8772f5d0303ab221c34b5446fca03cb2c3d0afd",
+      "xml_blocks": 50,
+      "scalar_ports": 102,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/hrg_wa_envelope.slx",
+      "sha256": "04d22fefd2f0bfe7a9d9f7b0a6365b341d020036c239cbc2f8cc44ef0bc756ad",
+      "xml_blocks": 387,
+      "scalar_ports": 887,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/identifiability_v9/models/hrg_wa_v9_bias_reference.slx",
+      "sha256": "189db3bb68d20153f2377b5dbcb77740c8bd5377e706241737db6244afccb993",
+      "xml_blocks": 67,
+      "scalar_ports": 136,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/identifiability_v9/models/hrg_wa_v9_frozen_calibration.slx",
+      "sha256": "be1e849afd60683b7ac463f4b9b9a8023a2475e01f97aabecee7bd65087f0f58",
+      "xml_blocks": 552,
+      "scalar_ports": 1188,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 14,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/identifiability_v9/models/hrg_wa_v9_identification.slx",
+      "sha256": "b5c08fc202f8a8b05dea6d0ba6cafeeede949d8131da57345b69e5bd720af3bc",
+      "xml_blocks": 46,
+      "scalar_ports": 86,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v2.slx",
+      "sha256": "32dcef4e2401680ef3b5b90f98b76219d557e921d8f40222207eae37011e67a7",
+      "xml_blocks": 464,
+      "scalar_ports": 977,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v2_free.slx",
+      "sha256": "46d39d6b606bd091953b80e59ad81e36fe9ee1ffa381c2ee6417f9e6036d907d",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v3.slx",
+      "sha256": "4a514baa6d56b1c36cb50f525c3fdaef4961ec174af1c6e0bc453dffc035a885",
+      "xml_blocks": 464,
+      "scalar_ports": 977,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v4.slx",
+      "sha256": "7858b91875742638ac7b23255901f1b055118bccecd217eb9cb748fd282e2472",
+      "xml_blocks": 464,
+      "scalar_ports": 977,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v4_bitstream.slx",
+      "sha256": "773a5e86f119e09fb3cecebec7712a96cd825c4904dc590c1301fc65a3232d35",
+      "xml_blocks": 461,
+      "scalar_ports": 953,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 9,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v4_overrange.slx",
+      "sha256": "7b1775671791b10795e7b11a591ddb0240a42bc4caf2e870131b9e42b66c60f8",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5.slx",
+      "sha256": "24c48bcf27b3056eb59eaf08c4a4a44501e39688fdb202ba910c9222dbdc548e",
+      "xml_blocks": 464,
+      "scalar_ports": 977,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5_demo_skew_test.slx",
+      "sha256": "9029d27be1ff746e6fd909bd11d1f9bf75c6ac7079a60b27f51c55fae64fb8f7",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5_envelope.slx",
+      "sha256": "6168d2ab4f2f47893e8d98a956c0528618e0106ac9598c21d7269debe54517a8",
+      "xml_blocks": 154,
+      "scalar_ports": 407,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 8,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5_joint.slx",
+      "sha256": "1097f6a08a2f2a2f82d8151e806380d271b2e23502dd606358690d844801b400",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5_spectrum_fixed.slx",
+      "sha256": "6f2025aa71544006c2d29fa9b4f317db593433fc9f6c34bcb228e576b8a2aba9",
+      "xml_blocks": 504,
+      "scalar_ports": 1057,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v5_sweep.slx",
+      "sha256": "a5a35f445924bb0ee1795e45a07a5942d6b4dc08c689cf744728e59e91ca0cb5",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v6.slx",
+      "sha256": "7cb8d385ad8eb475af1c49fae7098906e35f5534df7e4697205402f799e612c2",
+      "xml_blocks": 464,
+      "scalar_ports": 977,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/layered/models/hrg_wa_v6_architecture.slx",
+      "sha256": "a2016f091b99703f135a56d0c61feac773e967e2f5f10f703760e933bb96367b",
+      "xml_blocks": 429,
+      "scalar_ports": 893,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 11,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_continuous.slx",
+      "sha256": "196c2ef764d8fbdf2ce4ab6b93dc6f40471e7bfd5d6a70c4aa193c96719e845d",
+      "xml_blocks": 533,
+      "scalar_ports": 1138,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 12,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_electrostatic.slx",
+      "sha256": "f8d09b4629b7942bce7aa792c7da02fa88839b112a4106784b6d21a1afaf195d",
+      "xml_blocks": 533,
+      "scalar_ports": 1138,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 12,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_pir.slx",
+      "sha256": "ab3f3772a7b771ea1a46f8fd38ba8e6299916747fa96e2fe6487d4abc868ccf2",
+      "xml_blocks": 533,
+      "scalar_ports": 1138,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 12,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_pir_study_envelope.slx",
+      "sha256": "b0fe495ae3b6402d51a4a2d64217462d03887e34a727ac6846eed0956b348f56",
+      "xml_blocks": 70,
+      "scalar_ports": 237,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 7,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_switched.slx",
+      "sha256": "288b65bf5a411ea314192b48acc2b92effc3b51ab61e066f5094e700e4f98dd0",
+      "xml_blocks": 594,
+      "scalar_ports": 1257,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 13,
+      "tags": 16
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_tia.slx",
+      "sha256": "08fcfd544e0679a24ecc5faaed28788bf43fd07d7a2b03ffb8c4651be9c914bf",
+      "xml_blocks": 533,
+      "scalar_ports": 1138,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 12,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v8_research/models/hrg_wa_v8_calibrated.slx",
+      "sha256": "41f49f07b5dd79934fa7149a344ced0f997784fb2dcaa786c20d5ab882242163",
+      "xml_blocks": 546,
+      "scalar_ports": 1170,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 13,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_v8_research/models/hrg_wa_v8_carrier_2.slx",
+      "sha256": "053efcfad573557e8c44518695183a47df9ad40fc47121ec5a925037ce74bb6f",
+      "xml_blocks": 470,
+      "scalar_ports": 998,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 13,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/literature_zotero_research/models/hrg_wa_wz_calibrated.slx",
+      "sha256": "d6a2406dd37acdf91b7d3f947537cb42cbbed878843d9bdc25b1eb82a03d8caf",
+      "xml_blocks": 552,
+      "scalar_ports": 1188,
+      "report": "HRG_WA_simulink/evidence/wa82/layers.json",
+      "level2": 14,
+      "tags": 4
+    },
+    {
+      "file": "HRG_WA_simulink/orthogonal/wa82_QuadPI.slx",
+      "sha256": "bd0acdffb05f686d10bcee172eddf7bdc478d94cee7fb12c7d715af308b93bc4",
+      "xml_blocks": 15,
+      "scalar_ports": 32,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/compensation_research/models/hrg_wa_compensation_research.slx",
+      "sha256": "bf6c8e11f9953fc92ecca725ba86caf0e3bd2b11bf3bd5f130621b115a161139",
+      "xml_blocks": 190,
+      "scalar_ports": 1282,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 3,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/electrical/models/hrg_v10_electrical_only.slx",
+      "sha256": "9393f0130c65838cff9f47fcf4ae9f734601e9e57b8aceb5fa6478dbf0851bfb",
+      "xml_blocks": 675,
+      "scalar_ports": 1158,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 2,
+      "tags": 322
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous.slx",
+      "sha256": "83195f683ad43111bb876d09babe9852c4665e00a878b2c425d510ca063ad048",
+      "xml_blocks": 2194,
+      "scalar_ports": 5468,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_dither_inspect.slx",
+      "sha256": "23c9ea1bb41210098fb7556d8237fe5fadf4b23a3ac30544c2b710f6664a8dad",
+      "xml_blocks": 2235,
+      "scalar_ports": 5550,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_inspect.slx",
+      "sha256": "b0dec65ed64f1e57d40f0264396370e0b9f1d6c85bbc4f3635a25f6d3235e5ea",
+      "xml_blocks": 2216,
+      "scalar_ports": 5507,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_readout_mismatch.slx",
+      "sha256": "e3bb4d631e12f1c30583cf5f0f22bdfe20f8e90dbf41c383e112c4795cddb6d0",
+      "xml_blocks": 2470,
+      "scalar_ports": 6197,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared.slx",
+      "sha256": "14a660f43354697f3161424ba3dec2004a55c2f0325d993fffed3071b72178a5",
+      "xml_blocks": 3754,
+      "scalar_ports": 9990,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_dither_inspect.slx",
+      "sha256": "8f9c86313c0f6fbf69c62f42d978164bb35f1320000434b2ef12c933202126cb",
+      "xml_blocks": 3795,
+      "scalar_ports": 10072,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_inspect.slx",
+      "sha256": "8051d7e344c020cb2096e16069d6a1500337d2a44c327b111728a89311e59037",
+      "xml_blocks": 3776,
+      "scalar_ports": 10029,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_readout_mismatch.slx",
+      "sha256": "4c760cd5713575ebac4a7540b53fb14d81f13ae5042b43f0511ac818b482aede",
+      "xml_blocks": 4262,
+      "scalar_ports": 11403,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_timing_study.slx",
+      "sha256": "6af36cd654c8da51e9d7d70cd2279d01c949b1ddb7ae9069cfb8fd65e35dca44",
+      "xml_blocks": 3780,
+      "scalar_ports": 10036,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_continuous.slx",
+      "sha256": "bd8236dc15bb6f4335d7019b82f17c79951e495603f050e4b83713d540c73277",
+      "xml_blocks": 1448,
+      "scalar_ports": 3424,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_continuous_inspect.slx",
+      "sha256": "56d253e399d72a49e6a2f7199681082f6520f10b6b5fd2a68ae9df6f3fea5bbe",
+      "xml_blocks": 1470,
+      "scalar_ports": 3463,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_separate.slx",
+      "sha256": "0022a16ddd480fecd0d636c3b746516fbb98acb49ecd461ebea008f614c98464",
+      "xml_blocks": 1448,
+      "scalar_ports": 3424,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_separate_inspect.slx",
+      "sha256": "e349ab2929731e7d637fdbdde8f8bfad01559faca526592f2e808f9044050d56",
+      "xml_blocks": 1470,
+      "scalar_ports": 3463,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_shared.slx",
+      "sha256": "a1b9a881abda56ba66ac93269804462d939e92f82147f277d48d04479c40a422",
+      "xml_blocks": 2240,
+      "scalar_ports": 5690,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_shared_inspect.slx",
+      "sha256": "ffaa69077725aaa636f85cd89ceb7ad03da5fb77ef60750a21ad234f0de73a83",
+      "xml_blocks": 2262,
+      "scalar_ports": 5729,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/models/hrg_wa_v10_piezo.slx",
+      "sha256": "fefae72ed6958bbd882f578b5f7664f2ce857f3b3a5c53348e00006b96a118d3",
+      "xml_blocks": 678,
+      "scalar_ports": 1163,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 2,
+      "tags": 322
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/noise_research/models/hrg_wa_noise_research.slx",
+      "sha256": "8668841408e2bd0e1a5f5bec75ed0411cf252f84f5b0ba33feef624fbc98c209",
+      "xml_blocks": 200,
+      "scalar_ports": 1307,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 3,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/quality_dashboard/models/hrg_wa_quality_monitor.slx",
+      "sha256": "36132fdf33aaeb85698502b782fa567fae360f52a9d27a80f6c366998edb491b",
+      "xml_blocks": 190,
+      "scalar_ports": 1282,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 3,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_1/models/hrg_wa_v10_1_low_rate.slx",
+      "sha256": "d2fed5d3ad4f4b5bd2eccee4dd32ee40cf8986ba8e8c7e00d1837efd2e13a137",
+      "xml_blocks": 8,
+      "scalar_ports": 18,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 1,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_1/models/hrg_wa_v10_1_piezo.slx",
+      "sha256": "9de4ac0b2897455514c68f92311dd7a86aaeaf1403adc752db6c2bb226ff5611",
+      "xml_blocks": 698,
+      "scalar_ports": 1206,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 2,
+      "tags": 322
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2/models/hrg_wa_v10_2_modular.slx",
+      "sha256": "1fad257de51c485269c198d8282f22ced7241330236def57d18bd32d464d4d25",
+      "xml_blocks": 162,
+      "scalar_ports": 1206,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 2,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2/models/hrg_wa_v10_2_modules.slx",
+      "sha256": "3ecff617294b9b7f941f980908f910be26f0e01784bf50e7e4cc62497e59f403",
+      "xml_blocks": 541,
+      "scalar_ports": null,
+      "report": "linked library / piezo_v10",
+      "level2": 0,
+      "tags": 238
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2/models/hrg_wa_v10_2_port_bench.slx",
+      "sha256": "5da13dcfd6d3f3a3a54391491fcec2c70108a5185a2fca9baa65842e3ddaf33d",
+      "xml_blocks": 116,
+      "scalar_ports": 1110,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 0,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2_cn/models/hrg_wa_v10_2_cn_modular.slx",
+      "sha256": "075fb77ddea92b6d94a2b2108ae5b3608784298e17ec547c23f90e1c541aff3b",
+      "xml_blocks": 162,
+      "scalar_ports": 1206,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 2,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2_cn/models/hrg_wa_v10_2_cn_modules.slx",
+      "sha256": "04b8d4e7f083c5b5194ea61fe1590174cc98250daef3b000a4548c88501f64d1",
+      "xml_blocks": 541,
+      "scalar_ports": null,
+      "report": "linked library / piezo_v10",
+      "level2": 0,
+      "tags": 238
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/revision_v10_2_cn/models/hrg_wa_v10_2_cn_port_bench.slx",
+      "sha256": "6b2361f93aa4b2b4ec0c3045bda7a5ae0cc5db74d7cfcd7a56a40b21416d1af7",
+      "xml_blocks": 116,
+      "scalar_ports": 1110,
+      "report": "HRG_WA_simulink/piezo_v10/evidence/scalar82.json",
+      "level2": 0,
+      "tags": 84
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/tdm_20261109/models/hrg_tdm_separate.slx",
+      "sha256": "fd3912a363fb6289470f1fac868c70e7092ed8fea7d8074c10ea8ec6ee2bccb9",
+      "xml_blocks": 952,
+      "scalar_ports": 2231,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/piezo_v10/tdm_20261109/models/hrg_tdm_shared.slx",
+      "sha256": "76a7e9f9cb23fac7b7d45a5d18e2679308a590be79dfe6192812f507b8bdaa15",
+      "xml_blocks": 1336,
+      "scalar_ports": 3309,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/readout/hrg_wa82_readout.slx",
+      "sha256": "3836c3b68fa0901904a19bccf6fe953973dfc7a8b53dbaf9ef323699a90ad1fb",
+      "xml_blocks": 780,
+      "scalar_ports": 2197,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/sense/wa82_SenseIQ.slx",
+      "sha256": "12aa0bebb80909bbe807ce56880d529bb1ce6eba0c1b5b39f41fba466d17624a",
+      "xml_blocks": 96,
+      "scalar_ports": 206,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "HRG_WA_simulink/sense/wa82_Stokes.slx",
+      "sha256": "fa4256e74773e12313a2136fc2f17b05c3e78b2fd215978357aa4a9753e434fd",
+      "xml_blocks": 37,
+      "scalar_ports": 81,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/adc_robustness_20261123/hrg_adc_robustness_native.slx",
+      "sha256": "21d90440934625a372739a5eb86aca0aaf793150b59c620ce9846219b728c55f",
+      "xml_blocks": 4195,
+      "scalar_ports": 10941,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/adc_timing_calibration_20261126/hrg_timing_calibration_native.slx",
+      "sha256": "5d16ab076142f01811305fa5558d4f702293e4e486f5c85051111cbd7a7ce346",
+      "xml_blocks": 4397,
+      "scalar_ports": 11454,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/bp_nsd_drive_20261203/hrg_bp_nsd_native.slx",
+      "sha256": "4fc7db5f8eea4fe71ed22074da30e78f3576e9cf070071fe58db31607d9e99e3",
+      "xml_blocks": 38,
+      "scalar_ports": 85,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/causal_deembedding_20261103/models/hrg_wa_a2_causal_frontend.slx",
+      "sha256": "ae1d687688986845aa2dcd219384416df1e31edad23d3939688bcb27d08a51ae",
+      "xml_blocks": 117,
+      "scalar_ports": 233,
+      "report": "research/causal_deembedding_20261103/evidence/scalar82/simulink_scoreboard.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/causal_rate_windows_20261128/hrg_causal_rate_native.slx",
+      "sha256": "5b4c8eb7c3f99addd7e5f9b28384b258645419a8830437cef22aca6b7cb5bc9d",
+      "xml_blocks": 6682,
+      "scalar_ports": 18208,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/dac_drive_trace_20261202/hrg_dac_drive_trace_native.slx",
+      "sha256": "b6ae762cf07bc4cb480fe9c28299dd987fccce90d702bd6ed046f6f42a19d928",
+      "xml_blocks": 6924,
+      "scalar_ports": 18748,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx",
+      "sha256": "c61a2b022bd8560f313f7a5450412dccf6ec1c103cfa7039b75475d71320fbf0",
+      "xml_blocks": 7176,
+      "scalar_ports": 19302,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/dac_inl_cal_20261207/hrg_dac_cal70_native.slx",
+      "sha256": "b07e3be8ed3fb43ffa6150d9ce2a1bc58d05a00089f472be320abf3445e56038",
+      "xml_blocks": 7086,
+      "scalar_ports": 19090,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/dac_memory_20261207/hrg_drive72_native.slx",
+      "sha256": "122c3383cafc4f193e925eaa1e244a21b52e5269df7e2a19310acfa4dd3c1922",
+      "xml_blocks": 172,
+      "scalar_ports": 402,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/direction_status_blind_20261130/hrg_direction_status_native.slx",
+      "sha256": "dac0b32892686fb0ccc0cf85ed3fe3637de25197a878bcfa468850e2e83e930f",
+      "xml_blocks": 6759,
+      "scalar_ports": 18377,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/dual_window_blind_20261129/hrg_dual_window_blind_native.slx",
+      "sha256": "f64e6983bb2c9b42498c07a07df4ac3acf96085bd3ff62c131ca65946571824c",
+      "xml_blocks": 6725,
+      "scalar_ports": 18304,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/feedback_episode_replay_20261202/hrg_feedback_episode_native.slx",
+      "sha256": "ed106a7ceb1283f562c1a3efc0ddee16a676e06e04d1b61c68b7dc3613494efa",
+      "xml_blocks": 7022,
+      "scalar_ports": 18952,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/guard_joint_rtl_20261210/hrg_wa80_native.slx",
+      "sha256": "bf4f4985af47457307f42b4b15172e6a4a5df3fe6848e867609feea344c3cb7e",
+      "xml_blocks": 456,
+      "scalar_ports": 1275,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/matched_direction_windows_20261130/hrg_matched_direction_windows_native.slx",
+      "sha256": "3f8e1a9fed3ecddceb3ec3845fdb25a63f33a741a81807d0ac823b094f18b8f3",
+      "xml_blocks": 6790,
+      "scalar_ports": 18453,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/obs_split_comp_20261208/hrg_split74_native.slx",
+      "sha256": "b20a0cc70c882593ca05d15e5dfd8a901099381fe8f4c257822613782cea90a8",
+      "xml_blocks": 169,
+      "scalar_ports": 440,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/physical_adapter_a4_20261105/models/hrg_wa_a4_physical_adapter.slx",
+      "sha256": "af8804eb0347afaa029a3bedaf68a111fc0547c9c775329a14d7c19c61266beb",
+      "xml_blocks": 66,
+      "scalar_ports": 128,
+      "report": "research/physical_adapter_a4_20261105/evidence/scalar82/simulink_scoreboard.json",
+      "level2": 3,
+      "tags": 0
+    },
+    {
+      "file": "research/port_deembedding_20261103/models/hrg_wa_a1_port_deembedding.slx",
+      "sha256": "ff4b4fedecb1de447601adaf99f1fc427090c2df6f318c3c74b2ac58dc92aceb",
+      "xml_blocks": 130,
+      "scalar_ports": 254,
+      "report": "research/port_deembedding_20261103/evidence/scalar82/simulink_scoreboard.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/prl_route_20261208/hrg_wa77_native.slx",
+      "sha256": "0c74b3447bb002743da87942fa2655d404b14b76eb0016c0c8e26cfa00892e00",
+      "xml_blocks": 262,
+      "scalar_ports": 635,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/prl_serial_soc_20261208/hrg_def12_76_busfree.slx",
+      "sha256": "a585a318afef83169a4edeced10894c7eac82cf56532e4bdb6b5ec93b33824c4",
+      "xml_blocks": 156,
+      "scalar_ports": 374,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/prl_serial_soc_20261208/hrg_wa76_native.slx",
+      "sha256": "042e795200d248019acb7486f51bb51de2a0fbf0df95125794eb380ee21a8a40",
+      "xml_blocks": 255,
+      "scalar_ports": 617,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/ramp_full_rtl_20261208/hrg_ramp75_native.slx",
+      "sha256": "67757648d186c5e42cc05a0d102f5ee04a62838bce213125ece341cbf577a089",
+      "xml_blocks": 176,
+      "scalar_ports": 454,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/readout_drive_budget_20261204/hrg_budget69_native.slx",
+      "sha256": "bfab6764d282f7e712a64efc95c000542126143ca21fa19d1a62b4c00716fdcc",
+      "xml_blocks": 7046,
+      "scalar_ports": 19012,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/reference_covariance_20261103/models/hrg_wa_a3_reference_manager.slx",
+      "sha256": "1cff12fd27c980d4dd2ff32e13a4188f043451001050b5b9160de482d4ab30ff",
+      "xml_blocks": 64,
+      "scalar_ports": 148,
+      "report": "research/reference_covariance_20261103/evidence/scalar82/simulink_scoreboard.json",
+      "level2": 4,
+      "tags": 0
+    },
+    {
+      "file": "research/reference_event_20261212/hrg_wa81_native.slx",
+      "sha256": "d47bdfff128c02dd182345cea6e2c2dd4a8a94310a2c4b614a9490e158678e22",
+      "xml_blocks": 739,
+      "scalar_ports": 2111,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/reference_guard_20261209/hrg_wa79_native.slx",
+      "sha256": "d2993175231b7f88e07051bd778bad6604d15e1e57c4e8f8086c8e32af3b0b1c",
+      "xml_blocks": 331,
+      "scalar_ports": 838,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/reference_margin_20261209/hrg_wa78_native.slx",
+      "sha256": "52580b0cdc1d6db25341e51a078ec4c364be39919f0777a18c6fedaaaff2e8fd",
+      "xml_blocks": 283,
+      "scalar_ports": 693,
+      "report": "HRG_WA_simulink/tests/check_wa82_ports.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/same_head_pause_20261120/hrg_same_head_pause.slx",
+      "sha256": "924c465a06298d538711612191942b521c029998f94d4396c9e64d63780db609",
+      "xml_blocks": 1580,
+      "scalar_ports": 4186,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/split_estimation_20261119/hrg_split_reference_replay.slx",
+      "sha256": "9398ae8897287bed5271102b58cb4bcb0d1a394d7cf95d9b2dc6c8bfb1cdf7dc",
+      "xml_blocks": 67,
+      "scalar_ports": 142,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/split_tracking_20261207/hrg_split73_native.slx",
+      "sha256": "8d551291eb10455b9a98c84ff8a54eacb0cd02dc6489a4f9690ae48c1a378229",
+      "xml_blocks": 100,
+      "scalar_ports": 240,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/tdm_residual_20261112/models/hrg_tdm_residual_observer.slx",
+      "sha256": "8d2d9b833aae5bb1d5479b55c93e5f89e67953d30d97490e25547bd6443acd60",
+      "xml_blocks": 1830,
+      "scalar_ports": 5183,
+      "report": "research/scalar_audit_20261213/tdm_residual_serial.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_continuous.slx",
+      "sha256": "b7611b5a0298afc04a9b05fd6a930c54710a4284e32b700a8a0c6414bf8c4473",
+      "xml_blocks": 2623,
+      "scalar_ports": 6386,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_separate.slx",
+      "sha256": "2523f01df0fc283effdfd1442b6d49640659355f9b42b21395e568d4bc5feff8",
+      "xml_blocks": 2623,
+      "scalar_ports": 6386,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_shared.slx",
+      "sha256": "eab99562957d4c35fa473a47844778a5b5a460f12fb545de0e09bb66e8a7c71d",
+      "xml_blocks": 4183,
+      "scalar_ports": 10908,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/joint_models/hrg_joint_dedicated.slx",
+      "sha256": "7abac21fb20eaf848ada5eb7a9a6740aa23243c1470b774916c0c2a0d73a41c4",
+      "xml_blocks": 2604,
+      "scalar_ports": 6343,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/joint_models/hrg_joint_shared_baseline.slx",
+      "sha256": "93eebd284c812b98a5e682e368e8511933e796957ac93088d51414cd5d0cfc7c",
+      "xml_blocks": 4164,
+      "scalar_ports": 10865,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/joint_models/hrg_joint_shared_shape.slx",
+      "sha256": "3dc90fe665bca080e6b49df5b83fd3795924953351b97f95a475529e85a7506d",
+      "xml_blocks": 4217,
+      "scalar_ports": 10983,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/lift_models/hrg_lift_tdm_separate.slx",
+      "sha256": "0efe72fcd5eb29661c084670c810834fb254f8d7767bf36423342b5ef60ea1e6",
+      "xml_blocks": 1539,
+      "scalar_ports": 4080,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/lift_models/hrg_lift_tdm_shared.slx",
+      "sha256": "4a2b19d62639b01c0bbd0c6d9379796090d5f92866bd25db3a3bafc7ce49de0a",
+      "xml_blocks": 1539,
+      "scalar_ports": 4080,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/models/hrg_5e_continuous_matched_angles.slx",
+      "sha256": "565afdc3db8d2e1c03df3c79b0eaf281c1c0dae3491fb869e4bb0a155c7c96ad",
+      "xml_blocks": 2626,
+      "scalar_ports": 6382,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/models/hrg_5e_tdm_separate_matched_angles.slx",
+      "sha256": "0396da6d8c3acd73eb046e4d75271d36387847260465bd3c687817edbfa49f8a",
+      "xml_blocks": 2626,
+      "scalar_ports": 6382,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/models/hrg_5e_tdm_shared_matched_angles.slx",
+      "sha256": "4e7f42ce52fe205a81f1eed5332b5940fc0612f76ddec2ff8af90bb1c04eaeb4",
+      "xml_blocks": 4186,
+      "scalar_ports": 10904,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/periodic_models/hrg_periodic_continuous.slx",
+      "sha256": "ea096cce1adbd76f5cca0e094a1a8508619a56dbf28d06d71df43e2de80e2932",
+      "xml_blocks": 2634,
+      "scalar_ports": 6411,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/periodic_models/hrg_periodic_separate.slx",
+      "sha256": "6faf627e281aeb80c19ddc8b4395d6d493fffa96e22e2d3dc859b553d5be24cd",
+      "xml_blocks": 2634,
+      "scalar_ports": 6411,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/periodic_models/hrg_periodic_shared.slx",
+      "sha256": "f565661b63d9b3e441168fac76a4885d9107a96d007932b79fedd67f8ed1ce61",
+      "xml_blocks": 4194,
+      "scalar_ports": 10933,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/rc_models/hrg_rc_continuous.slx",
+      "sha256": "e2d3a2f676817dcf5fc6967ba387a508f416ff1eb3f62e4f6d5f50aba6cab403",
+      "xml_blocks": 2604,
+      "scalar_ports": 6343,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/rc_models/hrg_rc_separate.slx",
+      "sha256": "a0f9900c8f5fd6ec0f325aa3b6e4fa298ff040909701040def0d35b2b5aed934",
+      "xml_blocks": 2604,
+      "scalar_ports": 6343,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/rc_models/hrg_rc_shared.slx",
+      "sha256": "b0845b43d5ca2be3130e6f5954837603ea07989e5cbc58f92743bfcc695e4d65",
+      "xml_blocks": 4164,
+      "scalar_ports": 10865,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/split_bias_models/hrg_bias_tdm_separate.slx",
+      "sha256": "769d726de4464e5a08b873601209a51187520b979220900104638532f7e7a7ea",
+      "xml_blocks": 1663,
+      "scalar_ports": 4364,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_angle_observation_20261115/split_bias_models/hrg_bias_tdm_shared.slx",
+      "sha256": "393038d6756dae297a606eda75e7b4247646973c4d27aecb6a5facafecc40218",
+      "xml_blocks": 1663,
+      "scalar_ports": 4364,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_mode_split_20261113/models/hrg_5e_continuous_matched_split.slx",
+      "sha256": "6d3b3cc040ab4e9198219fc91b8bce564c829db1fe1e825ba971b0639b5d5b66",
+      "xml_blocks": 2216,
+      "scalar_ports": 5507,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_mode_split_20261113/models/hrg_5e_tdm_separate_matched_split.slx",
+      "sha256": "3ce37e3538e41dff80137f6405ac3d630f51dbf339146364721a71786b3588cb",
+      "xml_blocks": 2216,
+      "scalar_ports": 5507,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/three_mode_split_20261113/models/hrg_5e_tdm_shared_matched_split.slx",
+      "sha256": "406965d1e79d93568e3cae00c440b3596847ef023ece81be783d5ed64a9d43c3",
+      "xml_blocks": 3776,
+      "scalar_ports": 10029,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    },
+    {
+      "file": "research/zero_angle_attribution_20261201/hrg_zero_angle_attribution_native.slx",
+      "sha256": "cfffd8e07fbad2d7f3104d95e3462ff1a0cd580189b3b2b1fbc55f7730786e98",
+      "xml_blocks": 6904,
+      "scalar_ports": 18707,
+      "report": "research/scalar_audit_20261213/native58.json",
+      "level2": 0,
+      "tags": 0
+    }
+  ]
+}
