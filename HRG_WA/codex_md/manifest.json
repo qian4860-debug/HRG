@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-12-12",
-  "source_base_commit": "10b503927c750c0f6eb9a2d5272c04b415f8942d",
+  "date": "2026-12-14",
+  "source_base_commit": "a45f8c9064361cc8bb16093628d8e73e2f3025e6",
   "mode": "central_archive_with_original_paths_preserved",
   "entries": [
     {
@@ -1378,20 +1378,100 @@
       "source": "HRG_WA_simulink/README.md",
       "archive": "codex_md/历史文档/HRG_WA_simulink/README.md",
       "category": "MATLAB与Simulink建模",
-      "source_commit": "61ea27a8016a2a76ea8d728ee408883cb3437b4c",
+      "source_commit": "a45f8c9064361cc8bb16093628d8e73e2f3025e6",
       "source_mode": "committed_snapshot",
       "source_encoding": "utf-8",
       "source_dirty_at_archive": false,
-      "source_sha256": "47b2dbab5c02d1adc219fc57e50b6a859c7c07fa8d0f0408d9df2ae1f2ee584a",
-      "archive_sha256": "2e58b04e3fa4f0dc48d1a49d6d073096a954e92ff6588d4be3b61a27cb20a251",
+      "source_sha256": "2ec0cd590ac5a2de96b043e515f5f8cee660821b0f363a9143b6ef2d0f56f801",
+      "archive_sha256": "20ffd5899383277bafae85caaaa5010a973c881d0c281dee8cda9e3d1cf581fa",
       "rewritten_local_links": [
         {
           "source_href": "envelope_diagram.png",
           "resolved_target": "HRG_WA_simulink/envelope_diagram.png"
         },
         {
+          "source_href": "hrg_wa_envelope.slx",
+          "resolved_target": "HRG_WA_simulink/hrg_wa_envelope.slx"
+        },
+        {
+          "source_href": "envelope_diagram.png",
+          "resolved_target": "HRG_WA_simulink/envelope_diagram.png"
+        },
+        {
+          "source_href": "Heading",
+          "resolved_target": "HRG_WA_simulink/Heading"
+        },
+        {
+          "source_href": "sense",
+          "resolved_target": "HRG_WA_simulink/sense"
+        },
+        {
+          "source_href": "drive",
+          "resolved_target": "HRG_WA_simulink/drive"
+        },
+        {
+          "source_href": "orthogonal",
+          "resolved_target": "HRG_WA_simulink/orthogonal"
+        },
+        {
+          "source_href": "Parameter",
+          "resolved_target": "HRG_WA_simulink/Parameter"
+        },
+        {
+          "source_href": "final",
+          "resolved_target": "HRG_WA_simulink/final"
+        },
+        {
+          "source_href": "hrg_wa_carrier.slx",
+          "resolved_target": "HRG_WA_simulink/hrg_wa_carrier.slx"
+        },
+        {
+          "source_href": "carrier_diagram.png",
+          "resolved_target": "HRG_WA_simulink/carrier_diagram.png"
+        },
+        {
+          "source_href": "readout/hrg_wa82_readout.slx",
+          "resolved_target": "HRG_WA_simulink/readout/hrg_wa82_readout.slx"
+        },
+        {
+          "source_href": "原工程分析与建模依据.md",
+          "resolved_target": "codex_md/历史文档/HRG_WA_simulink/原工程分析与建模依据.md"
+        },
+        {
+          "source_href": "final/build_envelope82.m",
+          "resolved_target": "HRG_WA_simulink/final/build_envelope82.m"
+        },
+        {
+          "source_href": "tests/check_wa_carrier_wave.json",
+          "resolved_target": "HRG_WA_simulink/tests/check_wa_carrier_wave.json"
+        },
+        {
+          "source_href": "../codex_md/README.md",
+          "resolved_target": "codex_md/README.md"
+        },
+        {
+          "source_href": "evidence/wa82/validation_results.json",
+          "resolved_target": "HRG_WA_simulink/evidence/wa82/validation_results.json"
+        },
+        {
+          "source_href": "evidence/wa82/closed_loop_trace.csv",
+          "resolved_target": "HRG_WA_simulink/evidence/wa82/closed_loop_trace.csv"
+        },
+        {
           "source_href": "validation_plot.png",
           "resolved_target": "HRG_WA_simulink/validation_plot.png"
+        },
+        {
+          "source_href": "tests/check_wa_carrier.json",
+          "resolved_target": "HRG_WA_simulink/tests/check_wa_carrier.json"
+        },
+        {
+          "source_href": "readout/evidence/window82.json",
+          "resolved_target": "HRG_WA_simulink/readout/evidence/window82.json"
+        },
+        {
+          "source_href": "evidence/wa82/layers.json",
+          "resolved_target": "HRG_WA_simulink/evidence/wa82/layers.json"
         }
       ]
     },
@@ -3257,12 +3337,12 @@
       "source": "全角陀螺/HRG_WA_codex.md",
       "archive": "codex_md/00_用户提问记录.md",
       "category": "资料与文献管理",
-      "source_commit": "10b503927c750c0f6eb9a2d5272c04b415f8942d",
+      "source_commit": "a45f8c9064361cc8bb16093628d8e73e2f3025e6",
       "source_mode": "working_question_append",
       "source_encoding": "utf-8",
       "source_dirty_at_archive": false,
-      "source_sha256": "520814f71f173654f0ffc9a662c3d5c404a3f1069e3951812d328958b0674766",
-      "archive_sha256": "80ae000df6dd3517dab106d77b8c7c541b12f85e48d016e12d22f86e6f74542b",
+      "source_sha256": "3359a1fa061ce71a80a90dfad56b354255d57b82bba67bebda24fcfd631c2a54",
+      "archive_sha256": "eab968a0aa80a7fa105a0d04687d294535e766cca70f4aa05406c4afc989d966",
       "rewritten_local_links": []
     },
     {
@@ -4052,6 +4132,10 @@
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
     {
+      "path": "google_md/24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md",
+      "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
+    },
+    {
       "path": "google_md/HRG_WA_google.md",
       "reason": "活动规则、DSH/Google独立文档或外部参考，保留原入口"
     },
@@ -4065,13 +4149,13 @@
     }
   ],
   "history_counts": {
-    "source_records": 503,
-    "kept": 189
+    "source_records": 509,
+    "kept": 194
   },
   "generated_index_sha256": {
-    "README.md": "9a3af998cb5781dd1abb18524e4567669a862c2dbae27423975335d2ed0b677c",
-    "00_文档索引.md": "68a8260e8142c0168bb48232db89f1d711e53cdb7c852db0983c1840e04f00a9",
-    "history_filter_audit.json": "35953f78df7f0cbfdae5d186fa9e101243ed437e3e86ae82af38aa5a63eff8ab"
+    "README.md": "c8a6519b64fabc94e6492277ff2d9f7f066775b612e51e03649728a61c765ecf",
+    "00_文档索引.md": "60642a10c37770d375ec1ee6eb967366bebde08f24b1fa6c87d79cdc0fb5818c",
+    "history_filter_audit.json": "bd1012705aad72a0b61b5b0d5ed8c76ef64d6afc60057c2bca030549b0ed87f4"
   },
   "current_document_sha256": {
     "01_五个创新点_复核后改良V3_20261102.md": "40e1c0b5f27d63ef8179d53a8ff156cf4016631573ed29df4703326a7cb4518e",
@@ -4152,6 +4236,7 @@
     "81_参考到达审核与全角读出实验_20261212.md": "8ce727ac6a3c76c443eee8e2b213ad42f635b54eb2057e708231b5459561e14f",
     "81_建模实验协议草案_20261212.md": "a5197c52bd48c85d75f9e2adeff2fdfc46f43205f6d98e983c57bb9f35426b30",
     "81_文献对照与创新实验_20261212.md": "7f09c28370a06b3db29284cbf9d3a5b6a16f843ed325ca2f8ac7dba1d34e6364",
+    "82_全工程标量建模与回归_20261213.md": "f0f313ba4561c23443aec03abd63547ee0dbbf8e1ef32cef6f511acb086e57cb",
     "附录A_原生模型与实验复核.md": "402c2ed2980df8bc06a7d0e4ecba099cbaa4f3240fa049b2a5a56efd1dd87e1f",
     "附录B_PipelineADC.md": "d1fbea2783181f719dd681da1e3c6d020305d3abee4a50797c7af755d1d7bb91",
     "附录C_全角与力平衡PCB.md": "98dabb050eb1be95cf3ad541afa2337cdf46a304c8879d88d03eb68c8954d922"
