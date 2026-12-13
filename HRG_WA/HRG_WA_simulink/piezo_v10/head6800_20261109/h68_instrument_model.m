@@ -28,38 +28,38 @@ trace = [model '/Trace'];
 % 在原生节点的输出端记录完整波形，并沿用原来的 trace 和 frames。
 % Dataset 自带时间轴，可直接在 Simulation Data Inspector 中分组比较。
 set_param(model,'SignalLogging','on','SignalLoggingName','logsout');
-ports = {
-    timing, 2, 'timing_drive'
-    timing, 3, 'timing_sense'
-    timing, 4, 'timing_valid'
-    alignment, 2, 'capture_aligned'
-    plant, 1, 'afe_xy_V'
-    plant, 2, 'motion_charge'
-    plant, voltagePort, voltageName
-    [plant '/Filtered equivalent CV input'], 1, 'cv_input_filtered'
-    [plant '/THX2024 matched CV gain'], 1, 'cv_output_V'
-    [converters '/ADC input with dither'], 1, 'adc_input_V'
-    [converters '/ADC input and noise'], 1, 'adc_input_pre_dither_V'
-    [converters '/ADC dither voltage'], 1, 'adc_dither_V'
-    converters, 1, 'dac_output_V'
-    converters, 2, 'adc_output_V'
-    converters, 3, 'adc_clip'
-    converters, 4, 'dac_clip'
-    [demod '/Mixed IQ'], 1, 'iq_mixed'
-    [demod '/IQ and channel calibration'], 1, 'iq_calibrated'
-    demod, 2, 'frame_usable'
-    demod, 4, 'energy'
-    control, 1, 'control_command'
-    angle, 2, 'frame_pulse'
-    angle, 3, 'angle_rad'
-    angle, 4, 'angle_valid'
-    angle, 5, 'tracking_lost'
-    };
-% 旧图没有抖动节点，仍可以用同一入口追加原有波形标记。
-if getSimulinkBlockHandle([converters '/ADC input with dither']) < 0
-    newPorts = cellfun(@(name) startsWith(name,'adc_input_') || strcmp(name,'adc_dither_V'),ports(:,3));
-    ports(newPorts,:) = [];
-    ports(end+1,:) = {[converters '/ADC input and noise'],1,'adc_input_V'};
+% 所有计数位和物理量均直接从其标量输出端口旁路。按 X、Y 和端子顺序分别命名。
+if getSimulinkBlockHandle([model '/Scoreboard monitor'])>0,return;end
+ports={timing,2,'timing_drive';timing,3,'timing_sense';timing,4,'timing_valid'; ...
+    alignment,2,'capture_aligned';converters,5,'adc_clip';converters,6,'dac_clip'; ...
+    demod,5,'frame_usable';demod,7,'energy';angle,2,'frame_pulse';angle,3,'angle_rad'; ...
+    angle,4,'angle_valid';angle,5,'tracking_lost'};
+dither=getSimulinkBlockHandle([converters '/ADC input with dither 01'])>0;
+for k=1:2
+    key=sprintf('__%02d',k);number=sprintf(' %02d',k);
+    ports(end+1,:)={plant,k,['afe_xy_V' key]};
+    ports(end+1,:)={plant,k+2,['motion_charge' key]};
+    ports(end+1,:)={converters,k,['dac_output_V' key]};
+    ports(end+1,:)={converters,k+2,['adc_output_V' key]};
+    ports(end+1,:)={[demod '/Cosine mixing' number],1,['iq_mixed' key]};
+    ports(end+1,:)={[demod '/Sine mixing' number],1,sprintf('iq_mixed__%02d',k+2)};
+    if dither
+        ports(end+1,:)={[converters '/ADC input with dither' number],1,['adc_input_V' key]};
+        ports(end+1,:)={[converters '/ADC input and noise' number],1,['adc_input_pre_dither_V' key]};
+        ports(end+1,:)={[converters '/ADC dither voltage' number],1,['adc_dither_V' key]};
+    else
+        ports(end+1,:)={[converters '/ADC input and noise' number],1,['adc_input_V' key]};
+    end
+end
+for k=1:4
+    key=sprintf('__%02d',k);
+    ports(end+1,:)={[demod '/IQ and channel calibration'],k,['iq_calibrated' key]};
+    ports(end+1,:)={control,k,['control_command' key]};
+    if fiveElectrode || k<=2
+        ports(end+1,:)={plant,2*(voltagePort-1)+k,[voltageName key]};
+        ports(end+1,:)={[plant '/Filtered equivalent CV input'],k,['cv_input_filtered' key]};
+        ports(end+1,:)={[plant '/THX2024 matched CV gain' sprintf(' %02d',k)],1,['cv_output_V' key]};
+    end
 end
 for k = 1:size(ports,1)
     handles = get_param(ports{k,1},'PortHandles');
@@ -139,8 +139,8 @@ tracePosition = get_param([model '/Trace'],'Position');
 xy = tracePosition(3:4) + [95 45];
 add_block('built-in/Subsystem',system,'Position',[xy xy+[170 130]]);
 channels = {
-    'ADC clipping samples','Converters/3','ADC 越界采样拍数'
-    'DAC clipping samples','Converters/4','DAC 限幅采样拍数'
+    'ADC clipping samples','Converters/5','ADC 越界采样拍数'
+    'DAC clipping samples','Converters/6','DAC 限幅采样拍数'
     'Published frames','Whole angle/2','已发布帧数'
     'Angle valid','Whole angle/4','角度有效'
     'Tracking lost','Whole angle/5','跟踪丢失'
