@@ -1,0 +1,119 @@
+{
+  "model": "hrg_tdm_residual_observer",
+  "blocks": 1830,
+  "ports": 5183,
+  "samples_per_frame": 1600,
+  "cases": [
+    {
+      "name": "joint",
+      "mode": 2,
+      "status": "joint",
+      "reason": "none",
+      "iq": [
+        [
+          4.4423306281435885e-06,
+          1.900534285195554e-06
+        ],
+        [
+          -1.6214676293961307e-06,
+          -2.6510481325464487e-06
+        ]
+      ],
+      "holdout_rms_V": [
+        4.284076007170084e-05,
+        4.2249068947649444e-05
+      ],
+      "max_iq_difference_V": 6.3527471044072525e-21,
+      "max_holdout_difference_V": 6.776263578034403e-21
+    },
+    {
+      "name": "early clip",
+      "mode": 1,
+      "status": "late_fallback",
+      "reason": "clip",
+      "iq": [
+        [
+          7.328801663577298e-07,
+          4.4528167196807655e-07
+        ],
+        [
+          -1.494196945641622e-06,
+          -2.6003996271318514e-06
+        ]
+      ],
+      "holdout_rms_V": [
+        null,
+        null
+      ],
+      "max_iq_difference_V": 2.2234614865425384e-21,
+      "max_holdout_difference_V": 0
+    },
+    {
+      "name": "late clip",
+      "mode": 0,
+      "status": "invalid",
+      "reason": "clip",
+      "iq": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "holdout_rms_V": [
+        null,
+        null
+      ],
+      "max_iq_difference_V": 0,
+      "max_holdout_difference_V": 0
+    },
+    {
+      "name": "X RMS",
+      "mode": 1,
+      "status": "late_fallback",
+      "reason": "template_mismatch",
+      "iq": [
+        [
+          -0.1895942468700676,
+          -1.3780458596124895e-06
+        ],
+        [
+          -0.06537564946587289,
+          -1.8714012646682558e-06
+        ]
+      ],
+      "holdout_rms_V": [
+        2.3187390755984127,
+        4.5399550790521e-05
+      ],
+      "max_iq_difference_V": 1.3877787807814457e-16,
+      "max_holdout_difference_V": 4.440892098500626e-16
+    },
+    {
+      "name": "joint",
+      "mode": 2,
+      "status": "joint",
+      "reason": "none",
+      "iq": [
+        [
+          4.4423306281435885e-06,
+          1.900534285195554e-06
+        ],
+        [
+          -1.6214676293961307e-06,
+          -2.6510481325464487e-06
+        ]
+      ],
+      "holdout_rms_V": [
+        4.284076007170084e-05,
+        4.2249068947649444e-05
+      ],
+      "max_iq_difference_V": 6.3527471044072525e-21,
+      "max_holdout_difference_V": 6.776263578034403e-21
+    }
+  ],
+  "passed": true
+}

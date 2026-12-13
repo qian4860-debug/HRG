@@ -1,7 +1,7 @@
 function modelPath = tdm_residual_build_observer(d, holdoutLimit_V, outDir, model)
 % 生成独立的原生 Simulink 分时窗口残差观测器。
-% 每拍输入一帧对齐到物理采样时刻的 X/Y 数据与聚合过载标志。
-% 相位、模板和投影矩阵在离线标定时确定，运行时只用原生矩阵乘法和门控。
+% 每拍输入一个 X 样本、一个 Y 样本和当拍过载标志。帧末 FrameEnd 有效时才读取各估计量。
+% 相位、模板和投影矩阵在离线标定时确定，运行时只用逐拍 FIR 和门控。
 arguments
     d (1,1) struct
     holdoutLimit_V (1,1) double {mustBePositive}
@@ -38,67 +38,69 @@ new_system(model);
 cleanup = onCleanup(@() close_system(model,0));
 assignin(get_param(model,'ModelWorkspace'),'obs',obs);
 set_param(model,'Solver','FixedStepDiscrete','SolverType','Fixed-step','FixedStep','1', ...
-    'StopTime','0','SaveTime','off','SaveOutput','on','OutputSaveName','yout', ...
+    'StopTime','obs.sampleCount-1','SaveTime','off','SaveOutput','on','OutputSaveName','yout', ...
     'SaveFormat','Dataset','SignalLogging','on','SignalLoggingName','logsout', ...
     'ReturnWorkspaceOutputs','on');
 set_param(model,'Description',sprintf('原生分时残差观测器，%d 个样本/帧，留出 RMS 门限 %.6g V。', ...
     obs.sampleCount,obs.holdoutLimit));
 
-% 每个模型时间单位代表一帧，帧内样本相位由离线投影包含。
-% 两路同用一个采样门禁。clipped 为 ADC 流水线前的逐拍合并标志。
-add(model,'Frame samples V','Ports & Subsystems/In1','Port','1', ...
-    'PortDimensions','[obs.sampleCount 2]','SampleTime','1','OutDataTypeStr','double');
-add(model,'Clipped samples','Ports & Subsystems/In1','Port','2', ...
-    'PortDimensions','obs.sampleCount','SampleTime','1','OutDataTypeStr','boolean');
-samples = 'Frame samples V';
-clipped = unary(model,'Clips to numbers','Signal Attributes/Data Type Conversion', ...
-    'Clipped samples','OutDataTypeStr','double');
-
-% 联合解与晚窗基线都直接投影原始双通道输入。
-% 留出误差投影来自仅使用训练点拟合的联合模型。
-joint = matrix(model,'Joint carrier estimate','obs.jointCarrierMap',samples);
-late = matrix(model,'Late carrier estimate','obs.lateCarrierMap',samples);
-errorVoltage = matrix(model,'Held-out prediction error','obs.holdoutErrorMap',samples);
-squared = connect(model,'Squared held-out error','Math Operations/Product', ...
-    {errorVoltage,errorVoltage},'Inputs','**','Multiplication','Element-wise(.*)');
-meanSquare = matrix(model,'Held-out mean square','obs.holdoutMean',squared);
-rms = unary(model,'Held-out RMS by channel','Math Operations/Math Function',meanSquare,'Operator','sqrt');
+% 逐拍 FIR 系数按时间逆序，帧末时刻点积与整帧离线投影完全同义。
+axesName={'X','Y'}; iqName={'I','Q'};
 limit = constant(model,'Held-out limit V','obs.holdoutLimit');
-goodHoldout = compare(model,'Within held-out limit','<=',rms,limit);
-goodHoldout = unary(model,'Holdout flags to numbers','Signal Attributes/Data Type Conversion', ...
-    goodHoldout,'OutDataTypeStr','double');
-goodHoldoutCount = unary(model,'Number of passing channels','Math Operations/Gain', ...
-    goodHoldout,'Gain','[1;1]','Multiplication','Matrix(u*K)');
-holdoutOK = compare(model,'Both channels predict held-out samples','==', ...
-    goodHoldoutCount,constant(model,'Two channels','2'));
-
-% 过载点不会被静默修补。早窗过载仅阻断联合解，晚窗过载同时阻断两路。
-anyClip = matrix(model,'Full window clip count','obs.allMask',clipped);
-lateClip = matrix(model,'Late window clip count','obs.lateMask',clipped);
+for k=1:2
+    ax=axesName{k};
+    frame=add(model,[ax ' voltage V'],'Ports & Subsystems/In1','Port',num2str(k), ...
+        'PortDimensions','1','SampleTime','1','OutDataTypeStr','double');
+    ms = residualPower(model,ax,frame,size(obs.holdoutErrorMap,1));
+    rms{k} = unary(model,[ax ' RMS'],'Math Operations/Math Function',ms,'Operator','sqrt');
+    good{k} = compare(model,[ax ' holdout OK'],'<=',rms{k},limit);
+    for q=1:2
+        n=[ax iqName{q}];
+        joint{k,q}=projection(model,[n ' joint'],sprintf('obs.jointCarrierMap(%d,:)',q),frame);
+        late{k,q}=projection(model,[n ' late'],sprintf('obs.lateCarrierMap(%d,:)',q),frame);
+        logNode(model,joint{k,q},['joint_' n]);
+        logNode(model,late{k,q},['late_' n]);
+    end
+end
+holdoutOK=logic(model,'Both axes valid','AND',good);
+add(model,'Clipped','Ports & Subsystems/In1','Port','3', ...
+    'PortDimensions','1','SampleTime','1','OutDataTypeStr','boolean');
+clipped = unary(model,'Clips to numbers','Signal Attributes/Data Type Conversion', ...
+    'Clipped','OutDataTypeStr','double');
+anyClip = projection(model,'Full window clip count','obs.allMask',clipped);
+lateClip = projection(model,'Late window clip count','obs.lateMask',clipped);
 zero = constant(model,'Zero clips','0');
 eligible = logic(model,'Joint candidate eligible','AND', ...
     {compare(model,'Full window clear','==',anyClip,zero), ...
     constant(model,'Joint rank and information valid','obs.jointDesignOK')});
 jointOK = logic(model,'Joint candidate valid','AND',{eligible,holdoutOK});
-reportedRms = pick(model,'Held-out RMS or unavailable',rms,eligible, ...
-    constant(model,'Unavailable RMS','NaN(1,2)'));
 lateOK = logic(model,'Late candidate valid','AND', ...
     {compare(model,'Late window clear','==',lateClip,zero), ...
     constant(model,'Late carrier rank valid','obs.lateDesignOK')});
-safeLate = pick(model,'Late estimate or invalid',late,lateOK, ...
-    constant(model,'Invalid I Q','NaN(2,2)'));
-chosen = pick(model,'Selected I Q',joint,jointOK,safeLate);
 fallback = pick(model,'Late or invalid mode',constant(model,'Late mode','1'), ...
     lateOK,constant(model,'Invalid mode','0'));
 mode = pick(model,'Selected mode',constant(model,'Joint mode','2'),jointOK,fallback);
 
-outputs = {
-    'IQ', chosen
-    'Mode', mode
-    'HoldoutRMS_V', reportedRms
-    'JointOK', jointOK
-    'LateOK', lateOK
-    };
+unavailable=constant(model,'Unavailable','NaN');
+% 稳定的末拍脉冲与输入同步。前 N-1 拍只供观察，禁止当作完整帧发布。
+clock=add(model,'Sample index','Sources/Digital Clock','SampleTime','1');
+last=constant(model,'Final index','obs.sampleCount-1');
+width=constant(model,'Frame length','obs.sampleCount');
+slot=connect(model,'Frame position','Math Operations/Math Function',{clock,width},'Operator','mod');
+outputs=cell(10,2);
+outputs(10,:)={'FrameEnd',compare(model,'Last sample','==',slot,last)};
+for k=1:2
+    ax=axesName{k};
+    rmsOut=pick(model,[ax ' RMS available'],rms{k},eligible,unavailable);
+    outputs(4+k,:)={['HoldoutRMS_' ax '_V'],rmsOut};
+    logNode(model,rmsOut,['holdout_rms_' ax '_V']);
+    for q=1:2
+        n=[ax iqName{q}];
+        safe=pick(model,[n ' late valid'],late{k,q},lateOK,unavailable);
+        outputs(2*(k-1)+q,:)={n,pick(model,[n ' selected'],joint{k,q},jointOK,safe)};
+    end
+end
+outputs(7:9,:)={'Mode',mode;'JointOK',jointOK;'LateOK',lateOK};
 for k = 1:size(outputs,1)
     name = outputs{k,1};
     add(model,name,'Ports & Subsystems/Out1','Port',num2str(k));
@@ -107,9 +109,6 @@ for k = 1:size(outputs,1)
 end
 add(model,'Estimate mode display','Sinks/Display');
 wire(model,mode,'Estimate mode display',1);
-logNode(model,joint,'joint_iq');
-logNode(model,late,'late_iq');
-logNode(model,reportedRms,'holdout_rms_V');
 logNode(model,mode,'observer_mode');
 logNode(model,anyClip,'full_clip_count');
 logNode(model,lateClip,'late_clip_count');
@@ -127,7 +126,7 @@ left = min(positions(:,1));
 top = min(positions(:,2))-110;
 lines = {
     '分时窗口残差观测器'
-    '输入为按 ADC 物理时刻对齐的整帧 X/Y 电压，模型时间单位为帧。'
+    '每拍输入 X/Y 标量电压和过载标志，仅在 FrameEnd 置位时判读九项输出。'
     '留出检验使用独立训练拟合，过关后用全窗联合估计。'
     'Mode 2 使用联合估计，Mode 1 使用晚窗基线，Mode 0 表示当前帧无效。'
     };
@@ -157,8 +156,47 @@ name = connect(model,name,'Logic and Bit Operations/Logical Operator',sources, .
     'Operator',operator,'Inputs',num2str(numel(sources)));
 end
 
-function name = matrix(model, name, gain, source)
-name = unary(model,name,'Math Operations/Gain',source,'Gain',gain,'Multiplication','Matrix(K*u)');
+function name = projection(model,name,gain,source)
+% 设计矩阵每行以新样本在前的 FIR 系数表示，不合并多轴输入。
+name=unary(model,name,'Discrete/Discrete FIR Filter',source,'Coefficients',['fliplr(' gain ')']);
+end
+
+function name=residualPower(model,ax,frame,count)
+% 留出矩阵的每行独立做点积和平方。每组最多二十项，维持标量互联。
+name=[ax ' holdout power'];outer=[model '/' name];
+add_block('built-in/Subsystem',outer,'Position',[40 450 200 510]);
+add(outer,'V','Ports & Subsystems/In1','PortDimensions','1');
+nGroup=ceil(count/20);
+partials=cell(1,nGroup);
+for g=1:nGroup
+    partials{g}=sprintf('Rows %03d to %03d',20*g-19,min(20*g,count));
+    cellName=[outer '/' partials{g}];
+    y=120*g;
+    add_block('built-in/Subsystem',cellName,'Position',[230 y 400 y+60]);
+    add_block('built-in/Inport',[cellName '/V'],'PortDimensions','1','Position',[30 60 60 74]);
+    rows=(20*g-19):min(20*g,count);n=numel(rows);
+    signs=repmat('+',1,n);if n==1,signs='1';end
+    add_block('built-in/Sum',[cellName '/Sum'],'Inputs',signs,'IconShape','rectangular','Position',[550 40 600 40+60*n]);
+    for i=1:n
+        label=sprintf('Residual %03d',rows(i));sq=sprintf('Square %03d',rows(i));top=60*i;
+        add_block('simulink/Discrete/Discrete FIR Filter',[cellName '/' label], ...
+            'Coefficients',sprintf('fliplr(obs.holdoutErrorMap(%d,:))',rows(i)), ...
+            'Position',[180 top 330 top+30]);
+        add_block('built-in/Product',[cellName '/' sq],'Inputs','**','Position',[400 top 445 top+30]);
+        add_line(cellName,'V/1',[label '/1'],'autorouting','on');
+        add_line(cellName,[label '/1'],[sq '/1'],'autorouting','on');
+        add_line(cellName,[label '/1'],[sq '/2'],'autorouting','on');
+        add_line(cellName,[sq '/1'],sprintf('Sum/%d',i),'autorouting','on');
+    end
+    add_block('built-in/Outport',[cellName '/Power'],'Position',[690 60 720 74]);
+    add_line(cellName,'Sum/1','Power/1','autorouting','on');
+    wire(outer,'V',partials{g},1);
+end
+total=connect(outer,'Sum squares','Math Operations/Sum',partials,'Inputs',repmat('+',1,nGroup));
+mean=unary(outer,'Mean square','Math Operations/Gain',total,'Gain','1/max(1,obs.holdoutCount)');
+add(outer,'V2','Ports & Subsystems/Out1');wire(outer,mean,'V2',1);
+Simulink.BlockDiagram.arrangeSystem(outer);
+wire(model,frame,name,1);
 end
 
 function name = constant(model, name, value)
