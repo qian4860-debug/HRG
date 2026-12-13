@@ -1,0 +1,337 @@
+{
+  "matlab": "2025a",
+  "hrg_wa_v10_piezo": {
+    "blocks": 678,
+    "ports": 1163,
+    "gains": 169,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 5543,
+    "errors": {
+      "p10_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p10_control": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p10_iq": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p10_states": {
+        "max_abs": 9.0205620750793969E-17,
+        "normalized": 1.6177576291302847E-15,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_v10_electrical_only": {
+    "blocks": 675,
+    "ports": 1158,
+    "gains": 169,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 0,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 5061,
+    "errors": {
+      "e_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "e_iq": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "e_state": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_1_piezo": {
+    "blocks": 698,
+    "ports": 1206,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 8676,
+    "errors": {
+      "p101_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p101_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p101_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p101_states": {
+        "max_abs": 1.3704315460216776E-16,
+        "normalized": 2.4632465930570022E-15,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_1_low_rate": {
+    "blocks": 8,
+    "ports": 18,
+    "gains": 0,
+    "unit_delays": 0,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 0,
+    "samples": 241,
+    "values": 1446,
+    "errors": {
+      "p101_envelope": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_2_modular": {
+    "blocks": 698,
+    "ports": 1206,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 8676,
+    "errors": {
+      "p102_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p102_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p102_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p102_states": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_2_port_bench": {
+    "blocks": 652,
+    "ports": 1110,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 0,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 2892,
+    "errors": {
+      "p102_states": {
+        "max_abs": 2.6367796834847468E-16,
+        "normalized": 1.2645763395748673E-14,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_2_cn_modular": {
+    "blocks": 698,
+    "ports": 1206,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 8676,
+    "errors": {
+      "p103_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_states": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_v10_2_cn_port_bench": {
+    "blocks": 652,
+    "ports": 1110,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 0,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 2892,
+    "errors": {
+      "p103_states": {
+        "max_abs": 2.6367796834847468E-16,
+        "normalized": 1.2645763395748673E-14,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_quality_monitor": {
+    "blocks": 726,
+    "ports": 1282,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 8676,
+    "errors": {
+      "p103_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_states": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_compensation_research": {
+    "blocks": 726,
+    "ports": 1282,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 8676,
+    "errors": {
+      "p103_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_states": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "hrg_wa_noise_research": {
+    "blocks": 736,
+    "ports": 1307,
+    "gains": 168,
+    "unit_delays": 12,
+    "forbidden": 0,
+    "non_scalar": 0,
+    "spectra": 2,
+    "frozen_discretization": true,
+    "samples": 241,
+    "values": 9881,
+    "errors": {
+      "p103_adc": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_dac": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_diagnostics": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      },
+      "p103_states": {
+        "max_abs": 0,
+        "normalized": 0,
+        "ok": true
+      }
+    },
+    "passed": true
+  }
+}

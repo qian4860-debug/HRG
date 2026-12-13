@@ -1,11 +1,12 @@
 function result=p102_verify()
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=p102_setup;p=p101_config;c=p101_calibration;checks=struct;cases=struct;
 mdl=p102_build(p,c);modelpath=fullfile(root,'models',[mdl '.slx']);
 addpath(fullfile(root,'models'));
 for k=1:3
  q=p;if k==2,q.noise_rms_V=5e-6;elseif k==3,q.split_hz=.01;q.damping_half_difference=.002;q.stiffness_axis=.61;q.damping_axis=-.29;end
  mw=get_param(mdl,'ModelWorkspace');assignin(mw,'p',q);[Ad,Bd,x0]=p101_plant(q);assignin(mw,'Ad',Ad);assignin(mw,'Bd',Bd);assignin(mw,'x0',x0);
- r=p101_reference(q,c);out=sim(mdl);actual=out.p102_states.Data;
+ r=p101_reference(q,c);out=p82_collect(sim(mdl));actual=out.p102_states.Data;
  scale=max(max(abs(r.x),[],1),1e-15);xe=max(abs(actual-r.x)./scale,[],'all');
  ue=max(abs(out.p102_dac.Data-r.u),[],'all');ae=max(abs(out.p102_adc.Data-r.adc),[],'all');
  d=out.p102_diagnostics.Data;finite=isfinite(d)&isfinite(r.d);
@@ -23,7 +24,7 @@ checks.five_linked_physical_partitions=numel(parts)==5&&all(cellfun(@(s)startsWi
 checks.no_monolithic_state_space=isempty(find_system(mdl,'LookUnderMasks','all','BlockType','DiscreteStateSpace'));
 checks.fourteen_scopes=numel(find_system(mdl,'LookUnderMasks','all','BlockType','Scope'))==14;
 close_system(mdl,0);
-bp=p;bp.duration=.03;bench=p102_build(bp,c,true);out=sim(bench);mw=get_param(bench,'ModelWorkspace');u=evalin(mw,'bench_input');
+bp=p;bp.duration=.03;bench=p102_build(bp,c,true);out=p82_collect(sim(bench));t=(0:round(bp.duration/bp.Ts))'*bp.Ts;u=[t .03*sin(2*pi*900*t) .02*cos(2*pi*1100*t)];
 [Ad,Bd,x]=p101_plant(bp);expected=zeros(size(u,1),12);
 for k=1:size(u,1),expected(k,:)=x';x=Ad*x+Bd*u(k,2:3)';end
 err=max(abs(out.p102_states.Data-expected)./max(max(abs(expected),[],1),1e-15),[],'all');

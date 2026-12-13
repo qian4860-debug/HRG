@@ -1,4 +1,5 @@
 function result=p101_verify_research()
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=fileparts(mfilename('fullpath'));ev=fullfile(root,'evidence');addpath(root);
 ident=p101_verify_identification();check=ident.checks;p=p101_envelope_config;
 wa=p101_envelope_reference(p);[mwa,thetaWA]=p101_low_metrics(wa,p);
@@ -12,9 +13,9 @@ rr=p101_envelope_reference(rot);[~,tt]=p101_low_metrics(rr,rot);
 check.arbitrary_axes_rotation_covariance=max(abs((tt-tt(1))-(thetaWA-thetaWA(1))))<1e-8;
 half=pp;half.envTs=pp.envTs/2;hh=p101_envelope_reference(half);mh=p101_low_metrics(hh,half);
 check.low_rate_step_convergence=abs(mh.estimated_rate_rad_s-mvr.estimated_rate_rad_s)<1e-5;
-mdl=p101_build_low_rate(p);out=sim(mdl);y=out.p101_envelope.Data;
+mdl=p101_build_low_rate(p);out=p82_collect(sim(mdl));y=out.p101_envelope.Data;
 check.low_rate_simulink_scoreboard=max(abs(y-wa.y),[],'all')<1e-9;
-mw=get_param(mdl,'ModelWorkspace');assignin(mw,'p',pp);out=sim(mdl);
+mw=get_param(mdl,'ModelWorkspace');assignin(mw,'p',pp);out=p82_collect(sim(mdl));
 check.virtual_simulink_scoreboard=max(abs(out.p101_envelope.Data-vr.y),[],'all')<1e-9;
 assignin(mw,'p',p);save_system(mdl);close_system(mdl,0);load_system(fullfile(root,'models',[mdl '.slx']));set_param(mdl,'SimulationCommand','update');check.low_rate_model_reopens=true;
 % Carry arbitrary axes and virtual command through the full fast carrier too.

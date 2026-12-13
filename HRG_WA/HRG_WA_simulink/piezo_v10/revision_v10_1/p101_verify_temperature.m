@@ -1,5 +1,6 @@
 function result=p101_verify_temperature()
-root=fileparts(mfilename('fullpath'));ev=fullfile(root,'evidence');
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
+root=fileparts(mfilename('fullpath'));addpath(root,fileparts(root));ev=fullfile(root,'evidence');
 fixture=jsondecode(fileread(fullfile(ev,'temperature_holdout_fixture.json')));
 base=p101_config;base.duration=.5;c0=p101_calibration;check=struct;cases=struct;
 errors=[];goodError=[];badError=[];
@@ -21,7 +22,7 @@ for k=[1 3 4]
   % fitted controller parameters into the accepted baseline SLX.
   mdl='hrg_wa_v10_1_piezo';load_system(fullfile(root,'models',[mdl '.slx']));mw=get_param(mdl,'ModelWorkspace');
   assignin(mw,'p',p);assignin(mw,'c',c);assignin(mw,'plant_p',actual);[Ad,Bd,x0]=p101_plant(actual);
-  assignin(mw,'Ad',Ad);assignin(mw,'Bd',Bd);assignin(mw,'x0',x0);out=sim(mdl,'StopTime',num2str(p.duration));
+  assignin(mw,'Ad',Ad);assignin(mw,'Bd',Bd);assignin(mw,'x0',x0);out=p82_collect(sim(mdl,'StopTime',num2str(p.duration)));
   check.temperature_simulink_vs_mismatched_replay=max(abs(out.p101_states.Data-r.x),[],'all')<1e-10;
   close_system(mdl,0);
  end

@@ -1,6 +1,7 @@
 function result=p10_run
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=fileparts(mfilename('fullpath'));addpath(root);ev=fullfile(root,'evidence');if ~exist(ev,'dir'),mkdir(ev);end
-p=p10_config;mdl=p10_build(p);out=sim(mdl);
+p=p10_config;mdl=p10_build(p);out=p82_collect(sim(mdl));
 t=out.p10_states.Time;x=out.p10_states.Data;u=out.p10_control.Data;iq=out.p10_iq.Data;
 r=p10_reference(p);check=struct;
 check.time_grid=isequal(size(t),size(r.t))&&max(abs(t-r.t))<1e-10;

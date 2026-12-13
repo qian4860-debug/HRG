@@ -1,5 +1,6 @@
 function result=quality_verify()
-root=quality_setup;p=pcn_config;c=pcn_calibration;mdl=quality_build;out=sim(mdl);r=pcn_reference(p,c);
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
+root=quality_setup;p=pcn_config;c=pcn_calibration;mdl=quality_build;out=p82_collect(sim(mdl));r=pcn_reference(p,c);
 checks.observer_preserves_states=max(abs(out.p103_states.Data-r.x),[],'all')<1e-12;
 checks.observer_preserves_DAC=isequal(out.p103_dac.Data,r.u);
 report=quality_report(out,p,false);checks.baseline_quality_pass=all(structfun(@logical,report.checks));

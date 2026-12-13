@@ -1,4 +1,5 @@
 function results=stress_run()
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=stress_setup;cases=stress_cases;folder=fullfile(root,'evidence');if ~exist(folder,'dir'),mkdir(folder);end
 % 仅加载封存模型，不重建、不保存原SLX；质量观察SF与控制路径不变。
 path=fullfile(fileparts(root),'quality_dashboard','models','hrg_wa_quality_monitor.slx');load_system(path);mdl='hrg_wa_quality_monitor';mw=get_param(mdl,'ModelWorkspace');
@@ -6,7 +7,7 @@ results=struct;rows=cell(numel(cases),12);verify=struct;
 for k=1:numel(cases)
  v=cases(k);p=v.p;c=v.c;pcn_validate(p,c);[Ad,Bd,x0]=pcn_plant(p);
  assignin(mw,'p',p);assignin(mw,'c',c);assignin(mw,'Ad',Ad);assignin(mw,'Bd',Bd);assignin(mw,'x0',x0);
- out=sim(mdl,'StopTime',num2str(p.duration));r=stress_report(out,p,false,v.id);
+ out=p82_collect(sim(mdl,'StopTime',num2str(p.duration)));r=stress_report(out,p,false,v.id);
  fail=fieldnames(r.checks);fail=fail(~structfun(@logical,r.checks));passed=isempty(fail);
  % 每个工况都保存配置和各项结果；允许质量门限失败，绝不把失败点丢弃。
  record=stress_case_record(v);dst=fullfile(folder,v.id);pcn_json(fullfile(dst,'parameters.json'),record);pcn_json(fullfile(dst,'failures.json'),fail);

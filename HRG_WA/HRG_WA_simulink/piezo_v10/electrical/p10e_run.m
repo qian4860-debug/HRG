@@ -1,7 +1,8 @@
 function result=p10e_run
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=fileparts(mfilename('fullpath'));addpath(root);addpath(fileparts(root));ev=fullfile(root,'evidence');if ~exist(ev,'dir'),mkdir(ev);end
 p=p10e_config(fullfile(fileparts(root),'identification/identified_profile.json'));p.Rs=1000;
-mdl=p10e_build(p);o=sim(mdl);t=o.e_state.Time;x=o.e_state.Data;u=o.e_dac.Data;iq=o.e_iq.Data;
+mdl=p10e_build(p);o=p82_collect(sim(mdl));t=o.e_state.Time;x=o.e_state.Data;u=o.e_dac.Data;iq=o.e_iq.Data;
 [Ad,Bd,xx,H,A,B]=p10e_plant(p);s=[];xr=zeros(size(x));ur=zeros(size(u));
 for k=1:numel(t)
  y=xx(11:12).*[1;p.gain_y];lsb=p.adc_span/2^p.adc_bits;y=round(max(-p.adc_span/2,min(p.adc_span/2-lsb,y))/lsb)*lsb;

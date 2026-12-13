@@ -1,4 +1,5 @@
 function results=sn_run()
+% 标量接线的日志只在仿真完成后重新整理，用于原有报告和逐通道比对。
 root=sn_setup;folder=fullfile(root,'evidence');if ~exist(folder,'dir'),mkdir(folder);end
 profiles=jsondecode(fileread(fullfile(fileparts(root),'compensation_research','independent_profiles.json')));
 p=comp_config;cases=struct('id',{},'p',{},'profile',{});p.enable_iq_estimator=true;
@@ -7,14 +8,11 @@ for seed=[20261030 20261110:20261114],q=p;q.noise_rms_V=500e-6;q.noise_seed=seed
 for rate=[0 -.5 2],q=p;q.noise_rms_V=500e-6;q.Omega=rate;q.noise_seed=20261200;add(['rate_' strrep(num2str(rate),'-','m')],q,profiles.noise_500u);end
 q=p;q.noise_rms_V=500e-6;q.split_hz=.01;q.damping_half_difference=.002;q.stiffness_axis=.61;q.damping_axis=-.29;q.noise_seed=20261201;add('combined500',q,profiles.combined_2);
 q=p;q.noise_rms_V=1000e-6;add('noise1000_boundary',q,profiles.noise_500u);
-old=fullfile(fileparts(root),'compensation_research','models','hrg_wa_compensation_research.slx');dst=fullfile(root,'models');if ~exist(dst,'dir'),mkdir(dst);end
-mdl='hrg_wa_noise_research';copyfile(old,fullfile(dst,[mdl '.slx']));load_system(fullfile(dst,[mdl '.slx']));
-set_param([mdl '/Digital_Control_and_DAC/Validated_Kernel'],'FunctionName','sn_sfun');
-set_param([mdl '/Quality_Monitor/Read_Only_Quality'],'FunctionName','sn_quality_sfun');
-selectors={'Tap_IQ','Tap_PLL_Hz','Tap_Energy_Linearity_Validity','Tap_Source_Timestamps'};
-for k=1:numel(selectors),set_param([mdl '/Instrumentation/' selectors{k}],'InputPortWidth','23');end
+% 直接建立 23 路独立诊断，保留原质量观察逻辑和计分参数。
+dst=fullfile(root,'models');
+mdl=p82_carrier(root,'hrg_wa_noise_research',p,pcn_calibration,p,'sn',false);
 set_param([mdl '/Digital_Control_and_DAC'],'Description','32帧因果端点IQ估计；23维诊断，19:22为未平滑IQ，23为原始有效性。目标时刻仍为当前源窗口中心，不能将估计值误称为直接单窗测量。');
-a=Simulink.Annotation([mdl '/Quality_Monitor'],sprintf('降噪研究：面板显示当前源中心对应的因果估计。\n支持历史最多32帧；重叠与相关性不用于增加统计样本数。\n原始IQ与有效性保存在诊断19:23列，不隐藏原始噪声。\n独立机械真值仅离线核对，不进入控制或估计。'));a.Position=[20 500];
+a=Simulink.Annotation([mdl '/Digital_Control_and_DAC/Quality_Monitor'],sprintf('降噪研究：面板显示当前源中心对应的因果估计。\n支持历史最多32帧；重叠与相关性不用于增加统计样本数。\n原始IQ与有效性保存在诊断19:23列，不隐藏原始噪声。\n独立机械真值仅离线核对，不进入控制或估计。'));a.Position=[20 -85];
 mw=get_param(mdl,'ModelWorkspace');results=struct;score=struct;rows=cell(numel(cases),9);
 for k=1:numel(cases)
  v=cases(k);q=v.p;q.enable_tensor_ff=true;q.identified_dK=v.profile.dK;q.identified_dD=v.profile.dD;
@@ -29,7 +27,7 @@ for k=1:numel(cases)
  rows(k,:)={v.id,q.noise_rms_V,q.Omega,before.angle_rms_deg,report.metrics.angle_rms_deg,report.quadrature_RMS,report.PLL_detector_RMS,truthm.angle_rms_deg,passed};
  if ismember(k,[2 7 10 11 12])
   assignin(mw,'p',q);assignin(mw,'c',c);[Ad,Bd,x0]=pcn_plant(q);assignin(mw,'Ad',Ad);assignin(mw,'Bd',Bd);assignin(mw,'x0',x0);
-  out=sim(mdl,'StopTime',num2str(q.duration));scale=max(max(abs(r.x),[],1),1e-15);
+  out=p82_collect(sim(mdl,'StopTime',num2str(q.duration)));scale=max(max(abs(r.x),[],1),1e-15);
   score.(name)=max(abs(out.p103_states.Data-r.x)./scale,[],'all')<1e-7&&isequal(out.p103_dac.Data,r.u);
  end
  idx=find(r.d(:,9)>0&[true;diff(r.d(:,9))~=0]);f=r.d(idx,:);clean=r.clean(idx,:);
