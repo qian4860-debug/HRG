@@ -1,4 +1,5 @@
 function report=w8_run_studies()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Synthetic fixture -> freeze -> held-out closed loops. No V7 evidence writes.
 r=fileparts(mfilename('fullpath'));addpath(r);c=w8_setup(w8_config());
 folder=fullfile(r,'evidence');if ~isfolder(folder),mkdir(folder);end
@@ -71,7 +72,7 @@ for group=1:3
  end
  for on=0:1
   t.v8.enabled=logical(on);t.name=sprintf('hrg_wa_v8_%s_%d',label,on);
-  name=w8_build(t,'envelope',false);w8_setup(t);out=sim(name);
+  name=w8_build(t,'envelope',false);w8_setup(t);out=wl82_sim(name);
   m=envelope_metrics(out,t,fullfile(folder,[label '_' num2str(on) '.csv']));
   cases(end+1)=struct('name',[label '_' num2str(on)],'metrics',m);
   fprintf('%s: angle=%g deg energy=%g Q=%g\n',cases(end).name,m.angleRmsDeg,m.mechanicalEnergyRms,m.quadratureRms);
@@ -91,7 +92,7 @@ rf=struct('name',{},'metrics',{});saved='';
 for on=0:2
  carrier.v8.enabled=on==2;carrier.v8.filterWarmupS=.012*double(on>0);
  carrier.name=sprintf('hrg_wa_v8_carrier_%d',on);
- name=w8_build(carrier,'carrier',on==2);w8_setup(carrier);out=sim(name);
+ name=w8_build(carrier,'carrier',on==2);w8_setup(carrier);out=wl82_sim(name);
  m=w7_metrics(out,carrier);rf(end+1)=struct('name',name,'metrics',m);
  wl_write_json(fullfile(folder,[name '_configuration.json']),jsonable(rmfield(carrier,'legacyP')));
  iq=out.tap_iq;writematrix([iq.Time squeeze(iq.Data)],fullfile(folder,[name '_iq.csv']));

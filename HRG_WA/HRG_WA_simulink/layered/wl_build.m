@@ -1,4 +1,5 @@
-function name=wl_build(c,saveArtifacts)
+function name=wl_build(c,saveArtifacts,defer)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Progressive carrier closed-loop models assembled from MATLAB library blocks.
 if nargin<1,c=wl_config(5);end
 if nargin<2,saveArtifacts=true;end
@@ -54,6 +55,7 @@ set_param(name,'Location',[20 40 1470 850]);
 % Keep each delivered test/architecture model's exact clock and scenario.
 assignin(get_param(name,'ModelWorkspace'),'wl_saved_configuration',rmfield(c,'legacyP'));
 set_param(name,'PostLoadFcn',sprintf('addpath(fileparts(fileparts(get_param(''%s'',''FileName'')))); wl_setup(getVariable(get_param(''%s'',''ModelWorkspace''),''wl_saved_configuration''));',name,name));
+if nargin<3 || ~defer,wl82_finalize(name);end
 if saveArtifacts
  folder=fullfile(root,'models');if ~isfolder(folder),mkdir(folder);end
  save_system(name,fullfile(folder,[name '.slx']));
@@ -202,11 +204,10 @@ blk(s,'simulink/Signal Routing/Demux','Outputs','Outputs','[10 4 21]','Position'
 for k=1:3,wire(s,sprintf('Outputs/%d',k),sprintf('Out%d/1',k));end
 end
 function controller(s)
-mux(s,'Tick_Input',4,[180 70 185 240]);
+mux(s,'Tick_Input',3,[180 70 185 240]);
 blk(s,'simulink/Discrete/Unit Delay','Controller_State','InitialCondition','zeros(6,1)','SampleTime','wl_Tc','Position',[270 300 440 350]);
-blk(s,'simulink/Sources/Constant','Head_Parameters','Value','wl_p','Position',[30 300 150 350]);
 mf(s,'Legacy_PI_Slew_Adapter','wl_control_tick(u,wl_c)',14,[250 100 480 160]);
-wire(s,'In1/1','Tick_Input/1');wire(s,'Controller_State/1','Tick_Input/2');wire(s,'In2/1','Tick_Input/3');wire(s,'Head_Parameters/1','Tick_Input/4');wire(s,'Tick_Input/1','Legacy_PI_Slew_Adapter/1');
+wire(s,'In1/1','Tick_Input/1');wire(s,'Controller_State/1','Tick_Input/2');wire(s,'In2/1','Tick_Input/3');wire(s,'Tick_Input/1','Legacy_PI_Slew_Adapter/1');
 blk(s,'simulink/Signal Routing/Demux','Tick_Outputs','Outputs','[6 4 1 3]','Position',[540 80 545 240]);wire(s,'Legacy_PI_Slew_Adapter/1','Tick_Outputs/1');wire(s,'Tick_Outputs/1','Controller_State/1');
 wire(s,'Tick_Outputs/2','Out1/1');wire(s,'Tick_Outputs/3','Out2/1');wire(s,'Tick_Outputs/4','Out3/1');
 end

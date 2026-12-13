@@ -1,4 +1,5 @@
 function wl_save_evidence(out,c,label)
+% 评分和导出使用离线列视图，原始单通道日志仍可单独查看。
 root=fileparts(mfilename('fullpath'));folder=fullfile(root,'evidence',label);
 if ~isfolder(folder),mkdir(folder);end
 m=wl_metrics(out,c);wl_write_json(fullfile(folder,'metrics.json'),m);
@@ -6,7 +7,7 @@ cfg=c;if isfield(cfg,'legacyP'),cfg=rmfield(cfg,'legacyP');end
 wl_write_json(fullfile(folder,'configuration.json'),cfg);
 names=who(out);nodes={};
 for k=1:numel(names)
- n=names{k};if ~startsWith(n,'tap_'),continue;end
+ n=names{k};if ~startsWith(n,'tap_')||contains(n,'__'),continue;end
  data=out.(n);t=data.Time;x=data.Data;
  if ndims(x)>2,x=squeeze(x);end
  if size(x,1)~=numel(t),x=x.';end

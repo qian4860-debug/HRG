@@ -1,4 +1,5 @@
 function out=wl_demo(stage,duration)
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Open live library observers before simulation; retain a logged-data viewer.
 if nargin<1,stage=5;end
 if nargin<2,duration=2;end
@@ -18,7 +19,7 @@ for label={'adc','iq','driver'}
 end
 drawnow;
 fprintf('Running %s (%.6g s). Live library windows: %d.\n',c.name,c.duration,live);
-out=sim(c.name,'StopTime',num2str(c.duration,17));
+out=wl82_sim(c.name,'StopTime',num2str(c.duration,17));
 assignin('base','out_layered',out);assignin('base','wl_demo_configuration',c);
 fprintf('Simulation data saved; opening persistent logged-data replay.\n');
 fig=wl_view_results(out,c);assignin('base','hrg_wa_viewer',fig);

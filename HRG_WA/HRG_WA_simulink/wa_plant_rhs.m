@@ -1,13 +1,17 @@
-function dx = wa_plant_rhs(u)
-% u = [Re(z)(2); Im(z)(2); h(4); Omega; temperature; parameters(41)]
-z = u(1:2)+1i*u(3:4); h = u(5:6)+1i*u(7:8);
-omega = u(9); temperature = u(10); p = u(11:end);
-J = [0 -1;1 0];
-Ad = [cos(4*p(4)) sin(4*p(4));sin(4*p(4)) -cos(4*p(4))];
-Ak = [cos(4*p(6)) sin(4*p(6));sin(4*p(6)) -cos(4*p(6))];
-Gamma = p(2)*eye(2)+.5*p(3)*Ad;
-df = p(8)+p(1)*p(10)*(temperature-p(11))+p(9)*sum(abs(z).^2);
-H = 2*pi*df*eye(2)-pi*p(5)*Ak;
-dz = -Gamma*z+1i*H*z-2*p(7)*omega*J*z+h;
-dx = [real(dz);imag(dz)];
+function [dXI,dYI,dXQ,dYQ]=wa_plant_rhs(xI,yI,xQ,yQ,hXI,hYI,hXQ,hYQ,omega,temp,p)
+% 双模态慢包络，指令为四个电极固定分量，转速单位 rad/s，温度单位 ℃。
+% 阻尼与刚度方向用四倍物理角，科氏项的转向和 Bryan 解算互逆。
+r=2*p.bryan*omega;
+f=p.detuningHz+p.f0*p.temperatureCoeff*(temp-p.referenceTemperature) ...
+    +p.duffingHz*(xI*xI+yI*yI+xQ*xQ+yQ*yQ);
+dx=-p.gamma-.5*p.dgamma*cos(4*p.dampingAxis);
+dy=-p.gamma+.5*p.dgamma*cos(4*p.dampingAxis);
+cross=-.5*p.dgamma*sin(4*p.dampingAxis);
+hx=2*pi*f-pi*p.splitHz*cos(4*p.stiffnessAxis);
+hy=2*pi*f+pi*p.splitHz*cos(4*p.stiffnessAxis);
+hc=-pi*p.splitHz*sin(4*p.stiffnessAxis);
+dXI=dx*xI+(cross+r)*yI-hx*xQ-hc*yQ+hXI;
+dYI=dy*yI+(cross-r)*xI-hy*yQ-hc*xQ+hYI;
+dXQ=dx*xQ+(cross+r)*yQ+hx*xI+hc*yI+hXQ;
+dYQ=dy*yQ+(cross-r)*xQ+hy*yI+hc*xI+hYQ;
 end

@@ -1,4 +1,5 @@
 function report=wl_validate_acceptance()
+% 评分和导出使用离线列视图，原始单通道日志仍可单独查看。
 % Analytic independent metric oracles + actual Simulink regressions.
 root=fileparts(mfilename('fullpath'));addpath(root);checks=struct('name',{},'value',{},'limit',{},'pass',{});
 c=wl_config(4);c.duration=.2;c.noiseEnable=false;c.head.splitHz=0;c.head.dgamma=0;c.head.duffingHz=0;
@@ -52,7 +53,7 @@ end
 % Native closed-loop run: absence of switches vs explicit all-on must agree.
 c=wl_config(4);c.duration=.08;[a,c]=wl_acceptance_sim(c);
 c.noiseSourceEnable=struct('cv',true,'pga',true,'driver',true,'jitter',true,'brownian',true);
-[d,~]=wl_acceptance_sim(c);names=who(a);names=names(startsWith(names,'tap_'));
+[d,~]=wl_acceptance_sim(c);names=who(a);names=names(startsWith(names,'tap_')&~contains(names,'__'));
 for k=1:numel(names),check([names{k} '_default_noise_compatibility'],max(abs(a.(names{k}).Data(:)-d.(names{k}).Data(:))),1e-10);end
 for source={'cv','pga','driver','jitter','brownian'},c.noiseSourceEnable.(source{1})=false;end
 wl_setup(c);vars={'wl_cvNoiseVariance','wl_pgaNoiseVariance','wl_driverNoiseVariance','wl_jitterVariance','wl_brownVariance'};

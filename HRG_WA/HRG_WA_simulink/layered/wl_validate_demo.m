@@ -1,10 +1,11 @@
 function report=wl_validate_demo()
+% 评分和导出使用离线列视图，原始单通道日志仍可单独查看。
 % Regression: original zero-delay graph vs wire bypass; persistent UI lifetime.
 root=fileparts(mfilename('fullpath'));addpath(root);
 folder=fullfile(root,'evidence','demo_window_fix');if ~isfolder(folder),mkdir(folder);end
 c=wl_config(5);c.duration=.08;
 load_system(fullfile(root,'models','hrg_wa_v5.slx'));wl_setup(c);
-baseline=sim('hrg_wa_v5','StopTime','.08');close_system('hrg_wa_v5',0);
+baseline=wl82_sim('hrg_wa_v5','StopTime','.08');close_system('hrg_wa_v5',0);
 paths={fullfile(root,'models','hrg_wa_v5_demo.slx'),fullfile(root,'models','hrg_wa_v5_demo.png')};
 before=cellfun(@bytes,paths,'UniformOutput',false);
 lastwarn('');out=wl_demo(5,.08);[message,~]=lastwarn;

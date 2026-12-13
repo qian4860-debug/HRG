@@ -1,4 +1,5 @@
 function report=w7_run_validation()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Actual runs; no fitting away angle drift and no inherited paper performance.
 r=fileparts(mfilename('fullpath'));addpath(r);folder=fullfile(r,'evidence');
 if ~isfolder(folder),mkdir(folder);end
@@ -29,7 +30,7 @@ for mode={'PI','PIR'}
  c=w7_config([],struct('controlMode',mode{1},'startupEnable',false));
  c.duration=40;c.noiseEnable=false;c.adcBits=0;c.dacBits=0;c.iqFractionBits=0;c.controlFractionBits=0;
  c.head.detect=eye(2);c.head.drive=eye(2);c.head.dgamma=.004;c.head.splitHz=.08;c.head.duffingHz=0;
- c.name=['hrg_wa_v7_' lower(mode{1})];name=w7_envelope(c,false);out=sim(name);
+ c.name=['hrg_wa_v7_' lower(mode{1})];name=w7_envelope(c,false);out=wl82_sim(name);
  iq=out.tap_iq;z=iq.Data(:,1:2)+1i*iq.Data(:,3:4);E=sum(abs(z).^2,2);Q=2*imag(conj(z(:,1)).*z(:,2));
  sel=iq.Time>=20;rr=Q./max(E,eps);errE=E/c.head.energyTarget-1;
  pair.(mode{1})=struct('energyRms',sqrt(mean(errE(sel).^2)),'quadratureRms',sqrt(mean(rr(sel).^2)), ...

@@ -1,4 +1,5 @@
 function report=wl_validate_spectrum()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Observer-only regression against immutable 04050e4 model, not user files.
 root=fileparts(mfilename('fullpath'));addpath(root);
 folder=fullfile(root,'evidence','spectrum_fix');if ~isfolder(folder),mkdir(folder);end
@@ -13,7 +14,7 @@ spectra=find_system(c.name,'LookUnderMasks','all','RegExp','on','Name','^Spectru
 check('spectrum_count',abs(numel(spectra)-16),0);settings=struct([]);
 for k=1:numel(spectra)
  b=spectra{k};label=erase(get_param(b,'Name'),'Spectrum_');parent=get_param(b,'Parent');
- selector=[parent '/Spectrum_Channel_' label];Ts=get_param(selector,'CompiledSampleTime');
+ Ts=get_param(b,'CompiledSampleTime');
  if iscell(Ts),Ts=Ts{1};end
  expected=1/str2double(get_param(b,'SampleRate'));
  check([label '_actual_sampling'],abs(Ts(1)-expected),expected*1e-10);
@@ -23,7 +24,7 @@ for k=1:numel(spectra)
  settings(k).node=label;settings(k).compiledSampleTimeS=Ts(1);settings(k).unit=unit;
 end
 feval(c.name,[],[],[],'term');
-out=sim(c.name,'StopTime','.08');names=who(out);names=names(startsWith(names,'tap_'));
+out=wl82_sim(c.name,'StopTime','.08');names=who(out);names=names(startsWith(names,'tap_')&~contains(names,'__'));
 for k=1:numel(names)
  a=out.(names{k});b=baseline.(names{k});
  check([names{k} '_observer_nonintrusive'],max(abs(a.Data(:)-b.Data(:))),1e-10);

@@ -1,4 +1,5 @@
 function report=w9_run_rf()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 r=fileparts(mfilename('fullpath'));addpath(r);p=w9_setup();e=fullfile(r,'evidence');
 if ~isfolder(e),mkdir(e);end
 c=w8_config();c.noiseEnable=false;c.observers=false;c.spectra=false;
@@ -32,7 +33,7 @@ assert(rejected,'A single amplitude cannot separate linear gain and cubic coeffi
 cases=struct('name',{},'calibrationEnabled',{},'directAngle',{},'metrics',{});
 for on=0:1
  c.name=sprintf('hrg_wa_v9_rf_%d',on);c.v8.enabled=logical(on);
- c=w9_setup(c);name=wz_build(c,false);w9_setup(c);out=sim(name);
+ c=w9_setup(c);name=wz_build(c,false);w9_setup(c);out=wl82_sim(name);
  m=w7_metrics(out,c);nav=out.tap_direct_navigation;iq=out.tap_iq;
  t=nav.Time;d=squeeze(nav.Data);valid=d(:,3)>.5;first=find(valid,1);use=valid&t>=.5;
  error=(d(:,1)-d(first,1))-c.inputRate*(t-t(first));
@@ -63,7 +64,7 @@ feval(name,[],[],[],'compile');scopes=numel(find_system(name,'BlockType','Scope'
 blocks=find_system(name,'LookUnderMasks','all','RegExp','on','Name','^Spectrum_(?!Channel_|Sample_).*');rateError=0;
 for k=1:numel(blocks)
  label=erase(get_param(blocks{k},'Name'),'Spectrum_');parent=get_param(blocks{k},'Parent');
- ts=get_param([parent '/Spectrum_Channel_' label],'CompiledSampleTime');if iscell(ts),ts=ts{1};end
+ ts=get_param(blocks{k},'CompiledSampleTime');if iscell(ts),ts=ts{1};end
  rateError=max(rateError,abs(ts(1)*str2double(get_param(blocks{k},'SampleRate'))-1));
 end
 feval(name,[],[],[],'term');close_system(name,0);

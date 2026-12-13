@@ -1,4 +1,5 @@
-function name=w7_envelope(c,saveArtifacts)
+function name=w7_envelope(c,saveArtifacts,defer)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Separate fast PI/PIR research model. No switched-carrier equivalence claims.
 assert(strcmp(c.v7.tdmMode,'continuous')&&strcmp(c.v7.actuationMode,'linear'), ...
  'Envelope harness cannot validate switched acquisition or nonlinear electrostatic RF force');
@@ -13,10 +14,9 @@ add_block('simulink/Continuous/Integrator',[name '/NCO_Offset'],'Position',[1100
 add_block('simulink/Sources/Clock',[name '/Clock'],'Position',[20 260 60 290]);
 f('Scenario','wl_input(u,wl_c)',4,[110 250 300 300]);wire('Clock/1','Scenario/1');
 add_block('simulink/Signal Routing/Demux',[name '/Inputs'],'Outputs','[1 1 1 1]','Position',[340 220 345 360]);wire('Scenario/1','Inputs/1');
-add_block('simulink/Sources/Constant',[name '/Parameters'],'Value','wl_p','Position',[20 390 160 430]);
-mux('Plant_Input',5,[230 50 235 190]);f('Averaged_Mechanics','wa_plant_rhs(u)',4,[280 70 400 130]);
+mux('Plant_Input',4,[230 50 235 190]);f('Averaged_Mechanics','wl82_ode(u,wl_c)',4,[280 70 400 130]);
 wire('Mechanical_Envelope/1','Plant_Input/1');
-wire('Inputs/1','Plant_Input/3');wire('Inputs/3','Plant_Input/4');wire('Parameters/1','Plant_Input/5');
+wire('Inputs/1','Plant_Input/3');wire('Inputs/3','Plant_Input/4');
 wire('Plant_Input/1','Averaged_Mechanics/1');wire('Averaged_Mechanics/1','Mechanical_Envelope/1');
 mux('Sense_Input',2,[560 60 565 150]);wire('Mechanical_Envelope/1','Sense_Input/1');wire('NCO_Offset/1','Sense_Input/2');
 f('Nominal_AFE_ADC','wl_env_sense(u,wl_c)',4,[610 70 790 120]);wire('Sense_Input/1','Nominal_AFE_ADC/1');
@@ -40,6 +40,7 @@ tap('Mechanical_Envelope/1','envelope',4);tap('Pipeline/1','iq',4);tap('Control_
 ann=Simulink.Annotation(name,'V7 averaged PI/PIR harness: no RF quantization, alias, TDM, SINAD or zero-state carrier signoff. Filter approximates low-frequency delay only.');ann.Position=[20 850 1700 910];
 assignin(get_param(name,'ModelWorkspace'),'v7_saved_configuration',rmfield(c,'legacyP'));
 set_param(name,'PostLoadFcn',sprintf('addpath(fileparts(fileparts(get_param(''%s'',''FileName'')))); w7_setup(getVariable(get_param(''%s'',''ModelWorkspace''),''v7_saved_configuration''));',name,name));
+if nargin<3 || ~defer,wl82_finalize(name);end
 if saveArtifacts
  folder=fullfile(r,'models');if ~isfolder(folder),mkdir(folder);end
  save_system(name,fullfile(folder,[name '.slx']));print(['-s' name],'-dpng','-r100',fullfile(folder,[name '.png']));

@@ -1,4 +1,5 @@
 function [out,c]=wl_sim(c,rebuild)
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 if nargin<2,rebuild=false;end
 root=fileparts(mfilename('fullpath'));addpath(root);
 path=fullfile(root,'models',[c.name '.slx']);
@@ -12,5 +13,5 @@ end
 saved=getVariable(get_param(c.name,'ModelWorkspace'),'wl_saved_configuration');
 if sign(saved.channelSkewS)~=sign(c.channelSkewS),wl_build(c);end
 c=wl_setup(c); % Apply scenario AFTER loading the interactive default callback.
-out=sim(c.name,'StopTime',num2str(c.duration,17));
+out=wl82_sim(c.name,'StopTime',num2str(c.duration,17));
 end

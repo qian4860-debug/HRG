@@ -1,4 +1,5 @@
 function report=w9_run_core()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 r=fileparts(mfilename('fullpath'));addpath(r);p=w9_setup();
 e=fullfile(r,'evidence');if ~isfolder(e),mkdir(e);end
 checks=struct('name',{},'error',{},'limit',{},'pass',{});rng(20261026);
@@ -19,7 +20,7 @@ cases=struct('name',{},'rateDegS',{},'stepS',{},'raw',{},'corrected',{},'angleRm
 for rate=p.holdout_rates_deg_s(:)'
  for refinement=0:1
   step=p.envelope_step_s/2^refinement;name=w9_build_envelope(p,fit.inverse,rate*pi/180,step,rate==80&&refinement==1);
-  out=sim(name);t=out.tap_truth.Time;z=squeeze(out.tap_truth.Data);raw=squeeze(out.tap_raw.Data);cal=squeeze(out.tap_calibrated.Data);
+  out=wl82_sim(name);t=out.tap_truth.Time;z=squeeze(out.tap_truth.Data);raw=squeeze(out.tap_raw.Data);cal=squeeze(out.tap_calibrated.Data);
   a=w9_fit_damping(t,raw);b=w9_fit_damping(t,cal);
   angle=@(x)unwrap(atan2(2*x(:,1).*x(:,2),x(:,1).^2-x(:,2).^2))/4;
   target=angle(z);eraw=(angle(raw)-angle(raw(1,:)))-(target-target(1));
@@ -44,7 +45,7 @@ for V=[p.reference_bias_v,p.bias_holdout_v]
   for refinement=0:1
    step=p.carrier_reference_step_s/2^refinement;
    name=w9_build_bias(p,mode{1},V,step,strcmp(mode{1},'reference')&&V==p.reference_bias_v&&refinement==1);
-   out=sim(name);t=out.tap_q.Time;q=squeeze(out.tap_q.Data);velocity=squeeze(out.tap_p.Data);
+   out=wl82_sim(name);t=out.tap_q.Time;q=squeeze(out.tap_q.Data);velocity=squeeze(out.tap_p.Data);
    freq=zeros(1,2);
    for j=1:2
     ind=find(q(1:end-1,j)>0&q(2:end,j)<=0);

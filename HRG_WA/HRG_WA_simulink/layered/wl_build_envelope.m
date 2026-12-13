@@ -1,11 +1,15 @@
 function name=wl_build_envelope(c)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Fast long-run algorithm harness, with explicit equivalent-interface labeling.
 assert(strcmp(c.adcArchitecture,'nyquist') && strcmp(c.dacArchitecture,'nyquist'), ...
  'Bitstream architectures require the carrier model, not envelope equivalence.');
 root=fileparts(mfilename('fullpath'));addpath(root);source=sprintf('hrg_wa_v%d',c.stage);
-path=fullfile(root,'models',[source '.slx']);
-if ~isfile(path),raw=c;raw.name=source;wl_build(raw);end
-if ~bdIsLoaded(source),load_system(path);end
+if bdIsLoaded(source)
+    assert(strcmp(get_param(source,'Dirty'),'off'),'请先保存表头模型');
+    close_system(source,0);
+end
+raw=c;raw.name=source;wl_build(raw,false,true);
+unloadSource=onCleanup(@()close_system(source,0));
 c=wl_setup(c);name=[source '_envelope'];
 if bdIsLoaded(name),close_system(name,0);end
 new_system(name);set_param(name,'Solver','ode4','SolverType','Fixed-step','FixedStep','wl_Tc', ...
@@ -16,10 +20,9 @@ b('simulink/Signal Routing/Demux','Inputs',[290 20 295 130],'Outputs','[1 1 1 1]
 z=wa_initial(c.head);assignin('base','wl_env_z0',[real(z);imag(z)]);
 b('simulink/Continuous/Integrator','Modal_State',[500 180 550 230],'InitialCondition','wl_env_z0');
 b('simulink/Continuous/Integrator','Reference_Offset',[600 390 650 440]);
-b('simulink/Sources/Constant','Parameters',[20 230 150 270],'Value','wl_p');
-mx('Plant_Inputs',5,[210 150 215 320]);
-f('Envelope_ODE','wa_plant_rhs(u)',4,[300 170 440 230]);
-w('Modal_State/1','Plant_Inputs/1');w('Inputs/1','Plant_Inputs/3');w('Inputs/3','Plant_Inputs/4');w('Parameters/1','Plant_Inputs/5');
+mx('Plant_Inputs',4,[210 150 215 320]);
+f('Envelope_ODE','wl82_ode(u,wl_c)',4,[300 170 440 230]);
+w('Modal_State/1','Plant_Inputs/1');w('Inputs/1','Plant_Inputs/3');w('Inputs/3','Plant_Inputs/4');
 w('Plant_Inputs/1','Envelope_ODE/1');w('Envelope_ODE/1','Modal_State/1');
 mx('Sense_Inputs',2,[620 150 625 250]);w('Modal_State/1','Sense_Inputs/1');w('Reference_Offset/1','Sense_Inputs/2');
 f('Narrowband_CV_ADC_Equivalent','wl_env_sense(u,wl_c)',4,[680 170 930 230]);w('Sense_Inputs/1','Narrowband_CV_ADC_Equivalent/1');
@@ -52,6 +55,7 @@ ann=Simulink.Annotation(name,sprintf(['FAST ALGORITHM HARNESS: ENVELOPE EQUIVALE
  'No carrier aliasing, SDM bitstreams or converter SINAD claims from this model.']));ann.Position=[20 800 1200 900];
 assignin(get_param(name,'ModelWorkspace'),'wl_saved_configuration',rmfield(c,'legacyP'));
 set_param(name,'PostLoadFcn',sprintf('addpath(fileparts(fileparts(get_param(''%s'',''FileName'')))); wl_setup(getVariable(get_param(''%s'',''ModelWorkspace''),''wl_saved_configuration''));',name,name));
+wl82_finalize(name);
 save_system(name,fullfile(root,'models',[name '.slx']));
 print(['-s' name],'-dpng','-r100',fullfile(root,'models',[name '.png']));
     function b(src,n,pos,varargin),add_block(src,[name '/' n],'Position',pos,varargin{:});end

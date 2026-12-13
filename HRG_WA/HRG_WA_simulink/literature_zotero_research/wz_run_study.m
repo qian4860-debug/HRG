@@ -1,4 +1,5 @@
 function report=wz_run_study(reuseCarrier)
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 if nargin<1,reuseCarrier=false;end
 r=fileparts(mfilename('fullpath'));addpath(r,fullfile(fileparts(r),'literature_v8_research'));
 folder=fullfile(r,'evidence');if ~isfolder(folder),mkdir(folder);end
@@ -52,7 +53,7 @@ if reuseCarrier&&isfile(cache)
  assert(isequal(record.configuration,rmfield(c,'legacyP'))&&strcmp(record.sourceText,sourceText), ...
   'Carrier replay cache does not match the current configuration and algorithms');
 else
- name=wz_build(c,false);wz_setup(c);out=sim(name);legacy=w7_metrics(out,c);
+ name=wz_build(c,false);wz_setup(c);out=wl82_sim(name);legacy=w7_metrics(out,c);
  q=out.tap_iq;n=out.tap_direct_navigation;o=out.tap_navigation;
  record=struct('configuration',rmfield(c,'legacyP'),'sourceText',sourceText,'legacy',legacy, ...
   'iq',struct('Time',q.Time,'Data',squeeze(q.Data)), ...
@@ -84,7 +85,7 @@ blocks=find_system(name,'LookUnderMasks','all','RegExp','on','Name','^Spectrum_(
 spectra=numel(blocks);rates=struct('name',{},'sampleTimeS',{},'sampleRateHz',{},'units',{});rateError=0;
 for k=1:spectra
  label=erase(get_param(blocks{k},'Name'),'Spectrum_');parent=get_param(blocks{k},'Parent');
- ts=get_param([parent '/Spectrum_Channel_' label],'CompiledSampleTime');if iscell(ts),ts=ts{1};end
+ ts=get_param(blocks{k},'CompiledSampleTime');if iscell(ts),ts=ts{1};end
  fs=str2double(get_param(blocks{k},'SampleRate'));rateError=max(rateError,abs(ts(1)*fs-1));
  rates(end+1)=struct('name',label,'sampleTimeS',ts(1),'sampleRateHz',fs,'units',get_param(blocks{k},'SpectrumUnits'));
 end

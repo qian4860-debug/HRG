@@ -1,4 +1,6 @@
 function name=w9_build_envelope(p,inverse,omega,step,saveModel)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
+addpath(fileparts(fileparts(mfilename('fullpath'))));
 name='hrg_wa_v9_identification';if bdIsLoaded(name),close_system(name,0);end
 new_system(name);set_param(name,'SolverType','Fixed-step','Solver','ode4','FixedStep',num2str(step,17), ...
  'StopTime',num2str(p.envelope_duration_s),'ReturnWorkspaceOutputs','on');
@@ -26,6 +28,7 @@ tap('Measured_Baseband_Resolution/1','raw',[500 350 680 390]);
 tap('Frozen_Fixture_Calibration/1','calibrated',[780 350 960 390]);
 note=Simulink.Annotation(name,['V9 H1: continuous real slow envelope; no quadrature/PLL/RF claim. ' ...
  'Truth tap is verification only. Estimator reads public measured/corrected traces.']);note.Position=[50 470 1000 540];
+wl82_finalize(name);
 if saveModel
  folder=fullfile(fileparts(mfilename('fullpath')),'models');if ~isfolder(folder),mkdir(folder);end
  save_system(name,fullfile(folder,[name '.slx']));print(['-s' name],'-dpng','-r110',fullfile(folder,[name '.png']));

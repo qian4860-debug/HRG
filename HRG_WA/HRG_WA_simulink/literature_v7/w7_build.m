@@ -1,14 +1,14 @@
-function name=w7_build(c,saveArtifacts)
+function name=w7_build(c,saveArtifacts,defer)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Extend a fresh in-memory library model; never load/overwrite accepted SLX files.
 if nargin<1,c=w7_config();end
 if nargin<2,saveArtifacts=true;end
-c=w7_setup(c);name=wl_build(c,false);r=fileparts(mfilename('fullpath'));
+c=w7_setup(c);name=wl_build(c,false,true);r=fileparts(mfilename('fullpath'));
 annotations=find_system(name,'FindAll','on','Type','annotation');
 for h=annotations(:)',delete(get_param(h,'Object'));end
 % Public controller interface remains envelope4, NCO Hz, commands3.
 s=[name '/Discrete_PI_AntiWindup'];
 set_param([s '/Controller_State'],'InitialCondition','zeros(17,1)');
-delete_line(s,'Head_Parameters/1','Tick_Input/4');delete_block([s '/Head_Parameters']);
 set_param([s '/Tick_Input'],'Inputs','3');
 set_param([s '/Legacy_PI_Slew_Adapter'],'MATLABFcn','w7_control_tick(u,wl_c)','OutputDimensions','33');
 set_param([s '/Tick_Outputs'],'Outputs','[17 4 1 3 8]');
@@ -67,6 +67,7 @@ if strcmp(c.v7.tdmMode,'switched')
 end
 assignin(get_param(name,'ModelWorkspace'),'v7_saved_configuration',rmfield(c,'legacyP'));
 set_param(name,'PostLoadFcn',sprintf('addpath(fileparts(fileparts(get_param(''%s'',''FileName'')))); w7_setup(getVariable(get_param(''%s'',''ModelWorkspace''),''v7_saved_configuration''));',name,name));
+if nargin<3 || ~defer,wl82_finalize(name);end
 if saveArtifacts
  folder=fullfile(r,'models');if ~isfolder(folder),mkdir(folder);end
  save_system(name,fullfile(folder,[name '.slx']));

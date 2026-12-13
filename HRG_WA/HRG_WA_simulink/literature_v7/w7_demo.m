@@ -1,4 +1,5 @@
 function [out,c]=w7_demo(scenario)
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Desktop replay keeps ordinary Figures alive after the simulation stops.
 if nargin<1,scenario='continuous';end
 opt=struct;
@@ -23,6 +24,6 @@ if usejava('desktop')
   for j=1:numel(blocks),set_param(blocks{j},'OpenAtSimulationStart','on');end
  end
 end
-c=w7_setup(c);out=sim(name);fig=wl_view_results(out,c);set(fig,'Name',['HRG WA V7 - ' scenario]);
+c=w7_setup(c);out=wl82_sim(name);fig=wl_view_results(out,c);set(fig,'Name',['HRG WA V7 - ' scenario]);
 assignin('base','out_v7',out);assignin('base','v7_configuration',c);
 end

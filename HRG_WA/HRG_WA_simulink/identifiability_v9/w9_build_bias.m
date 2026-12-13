@@ -1,4 +1,6 @@
 function name=w9_build_bias(p,mode,voltage,step,saveModel)
+% 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
+addpath(fileparts(fileparts(mfilename('fullpath'))));
 % Native integrators explicitly expose the two equivalent spring descriptions.
 name='hrg_wa_v9_bias_reference';if bdIsLoaded(name),close_system(name,0);end
 assert(ismember(mode,{'bare','reference','double_count'}));new_system(name);
@@ -31,6 +33,7 @@ tap('Displacement/1','q',[800 80 980 120]);tap('Velocity_Over_Omega0/1','p',[800
 note=Simulink.Annotation(name,sprintf(['V9 H2: normalized physical carrier; state=[q,v/omega0]. Mode=%s; V=%g V.\n' ...
  'P is a synthetic mass-normalized small-signal electrostatic coefficient, not a measured head.'],mode,voltage));
 note.Position=[60 560 1050 640];
+wl82_finalize(name);
 if saveModel
  folder=fullfile(fileparts(mfilename('fullpath')),'models');if ~isfolder(folder),mkdir(folder);end
  save_system(name,fullfile(folder,[name '.slx']));print(['-s' name],'-dpng','-r110',fullfile(folder,[name '.png']));

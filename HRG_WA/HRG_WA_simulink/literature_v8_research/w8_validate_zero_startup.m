@@ -1,4 +1,5 @@
 function report=w8_validate_zero_startup()
+% 仅在仿真结束后按旧评分器列号读取已分离的标量记录。
 % Explicit actual zero mechanical state after adding filter/excitation warmup.
 r=fileparts(mfilename('fullpath'));addpath(r);w8_config();
 load_system(fullfile(r,'models','hrg_wa_v8_carrier_2.slx'));
@@ -7,7 +8,7 @@ close_system('hrg_wa_v8_carrier_2',0);c=w8_setup(c);
 c.name='hrg_wa_v8_zero_startup';c.head.initialEnergy=0;c.head.initialQuadRatio=0;
 c.inputRate=0;c.inputRateAmplitude=0;c.duration=2;
 c.maxLogPoints=ceil(c.duration*c.fsPlant)+1;c.observers=false;c.spectra=false;
-name=w8_build(c,'carrier',false);w8_setup(c);out=sim(name);
+name=w8_build(c,'carrier',false);w8_setup(c);out=wl82_sim(name);
 b=wl_acceptance_budget(c);b.buildTolerance=.05;b.holdS=.05;
 m=w7_metrics(out,c,b);q=out.tap_head_displacement;v=out.tap_head_velocity;
 energy=sum(q.Data.^2+(v.Data/(2*pi*c.head.f0)).^2,2);
