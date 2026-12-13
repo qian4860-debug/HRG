@@ -1,4 +1,6 @@
 function name=w7_build(c,saveArtifacts,defer)
+% 延后展开仅供上层构造器接续修改，禁止在该阶段把中间图写到项目。
+if nargin>=3 && defer && saveArtifacts,error('WA82:UnfinishedGraph','保存模型前必须先展开标量接口。');end
 % 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Extend a fresh in-memory library model; never load/overwrite accepted SLX files.
 if nargin<1,c=w7_config();end

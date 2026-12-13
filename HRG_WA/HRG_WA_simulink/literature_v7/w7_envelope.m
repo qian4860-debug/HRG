@@ -1,4 +1,6 @@
 function name=w7_envelope(c,saveArtifacts,defer)
+% 延后展开仅供上层构造器接续修改，禁止在该阶段把中间图写到项目。
+if nargin>=3 && defer && saveArtifacts,error('WA82:UnfinishedGraph','保存模型前必须先展开标量接口。');end
 % 历史拓扑先在内部构造，公开返回、仿真及持久化前统一展开实标量端口。
 % Separate fast PI/PIR research model. No switched-carrier equivalence claims.
 assert(strcmp(c.v7.tdmMode,'continuous')&&strcmp(c.v7.actuationMode,'linear'), ...
