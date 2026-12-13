@@ -1,7 +1,7 @@
 function report = run_wa_validation()
-% 沿用原 22 个判据。使用分离实标量的 MATLAB RK4、原生包络和独立载波参考。
+% 沿用原 23 个判据。使用分离实标量的 MATLAB RK4、原生包络和独立载波参考。
 % 只在离线评分器里做复数及矩阵运算，不向模型传递拼接时序。
-root=fileparts(mfilename('fullpath'));wa_setup();
+root=fileparts(mfilename('fullpath'));addpath(fullfile(root,'Parameter'));
 if ~isfile(fullfile(root,'hrg_wa_envelope.slx')),build_wa_models();end
 load_system(fullfile(root,'hrg_wa_envelope.slx'));
 load_system(fullfile(root,'hrg_wa_carrier.slx'));
@@ -106,6 +106,15 @@ for bits=[0 15]
     check(sprintf('scalar_RK4_pll_%d',bits),max(abs(f-o.cmd_pll.Data)),1e-8);
     check(sprintf('scalar_RK4_valid_%d',bits),nnz(ok~=o.yout.getElement(3).Values.Data),0);
 end
+% 非等间距温变、虚拟速率和反向转动，检查三路逐时输入未串线。
+p=wa_parameters();p.duration=.4;p.profileTime=[0 .033 .126 .315 .4];
+p.rateTrace=[-.2 .6 -.1 .8 -.3];p.tempTrace=[25 25.3 24.8 25 25.1];
+p.virtualTrace=[0 .3 .1 -.2 .05];
+o=runenv(p);[~,angle,rate,energy,~,pll]=wa_simulate(p);
+check('profile_angle_rad',max(abs(o.yout.getElement(1).Values.Data-angle)),1e-8);
+check('profile_speed_rad_s',max(abs(o.yout.getElement(2).Values.Data-rate)),1e-7);
+check('profile_energy',max(abs(o.obsEnergy.Data-energy)),1e-8);
+check('profile_pll_Hz',max(abs(o.cmd_pll.Data-pll)),1e-8);
 report.tests=tests;report.pass=all([tests.pass]);
 report.referenceNote='Analytic/expm checks are independent of plant RHS; all tolerances fixed in source.';
 outdir=fullfile(root,'evidence','wa82');if ~isfolder(outdir),mkdir(outdir);end

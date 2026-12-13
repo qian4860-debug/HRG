@@ -276,7 +276,15 @@ function con(s,n,v)
 op(s,'Sources/Constant',n,{},'Value',v);
 end
 function constAt(s,n,v,x,y)
-place(s,'Sources/Constant',n,[x y x+110 y+38],'Value',v);
+% 独立的一维曲线源。公共时间只作为静态断点，每个子系统始终输出一个实数。
+part(s,n,[x y x+110 y+38],@(p)curve(p,v));
+end
+function curve(s,v)
+place(s,'Sources/Clock','Seconds',[40 62 70 92]);
+place(s,'Lookup Tables/1-D Lookup Table','Profile',[140 48 255 106],...
+    'BreakpointsForDimension1','wa_profileTime','Table',[v '_table'],'ExtrapMethod','Clip');
+place(s,'built-in/Outport','value',[320 70 350 84]);
+line82(s,'Seconds','Profile',1);line82(s,'Profile','value',1);
 end
 function mul(s,n,a,b)
 op(s,'Math Operations/Product',n,{a,b},'Inputs','**');
