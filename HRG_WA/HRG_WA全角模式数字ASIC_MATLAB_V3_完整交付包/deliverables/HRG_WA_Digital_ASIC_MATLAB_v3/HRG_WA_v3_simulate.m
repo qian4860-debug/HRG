@@ -1,4 +1,6 @@
 function result = HRG_WA_v3_simulate(p) % 运行半球谐振陀螺全角模式与数字ASIC的多速率闭环行为仿真。
+% 控制拍内明列 X/Y 同相、正交、各不变量和三路驱动。状态与日志仅用于存储。
+% 记录导航角和滤波速率时，取本拍补偿后的状态，单位分别为 rad 和 rad/s。
 if nargin < 1 || isempty(p) % 判断调用者是否提供参数结构体。
     p = HRG_WA_v3_params(); % 未提供参数时加载标称参数。
 end % 结束默认参数判断。
@@ -43,16 +45,22 @@ for k = 1:count % 逐个执行控制周期的闭环仿真。
     tk = t(k); % 读取当前控制周期的时间。
     temperature = p.env.temperatureFcn(tk); % 计算当前环境温度。
     inputRate = p.input.rateFcn(tk); % 计算当前外部角速度输入。
-    [demod, st, x, adcDiag] = local_frontend_block(tk, x, st, p, samplesPerCtrl, TsAdc, temperature); % 生成原始载波并完成AFE、ADC、NCO和正交解调。
-    [inv, fixedSat] = local_invariants(demod, p); % 由四路正交分量计算E、Q、R、S和相位误差信号L。
+    [Cx, Sx, Cy, Sy, st, x, frontendSaturated] = ...
+        local_frontend_block(tk, x, st, p, samplesPerCtrl, TsAdc, temperature); % 生成原始载波并完成AFE、ADC、NCO和正交解调。
+    [measE, measQ, measR, measS, measL, fixedSat] = local_invariants(Cx, Sx, Cy, Sy, p); % 由四路正交分量计算E、Q、R、S和相位误差信号L。
     st.fixedSaturationCount = st.fixedSaturationCount + double(fixedSat); % 累加不变量定点饱和次数。
-    [cmd, nav, st] = local_asic_control(tk, inv, st, p, temperature); % 执行DPLL、能量环、正交环、角度解算和状态机。
-    [act, st, dacDiag] = local_dac_driver(cmd, st, p); % 执行控制字流水线、DAC量化和驱动非理想模型。
-    st.adcSaturationCount = st.adcSaturationCount + double(adcDiag.saturated); % 累加ADC或AFE饱和次数。
-    st.dacSaturationCount = st.dacSaturationCount + double(dacDiag.saturated); % 累加DAC或驱动饱和次数。
-    log = local_log_sample(log, k, x, inv, demod, nav, cmd, act, st, temperature, inputRate); % 将当前拍的关键中间量写入预分配日志。
+    [energyCommand, quadCommand, virtualRateCommand, ...
+        phaseError, statusWord, st] = ...
+        local_asic_control(tk, measE, measQ, measR, measS, measL, st, p, temperature); % 执行DPLL、能量环、正交环、角度解算和状态机。
+    [energyAct, quadAct, virtualAct, st, dacSaturated] = local_dac_driver(energyCommand, quadCommand, virtualRateCommand, st, p); % 执行控制字流水线、DAC量化和驱动非理想模型。
+    st.adcSaturationCount = st.adcSaturationCount + double(frontendSaturated); % 累加ADC或AFE饱和次数。
+    st.dacSaturationCount = st.dacSaturationCount + double(dacSaturated); % 累加DAC或驱动饱和次数。
+    log = local_log_sample(log, k, x, measE, measQ, measR, measS, measL, ...
+        Cx, Sx, Cy, Sy, ...
+        phaseError, statusWord, ...
+        energyCommand, quadCommand, virtualRateCommand, energyAct, quadAct, virtualAct, st, temperature, inputRate); % 将当前拍的关键中间量写入预分配日志。
     if k < count % 判断当前拍之后是否还需要更新机械慢变量。
-        x = local_plant_step(tk, x, act, inputRate, temperature, p, TsCtrl); % 以执行器实际输出推进谐振子慢变量。
+        x = local_plant_step(tk, x, energyAct, quadAct, virtualAct, inputRate, temperature, p, TsCtrl); % 以执行器实际输出推进谐振子慢变量。
     end % 结束机械状态更新判断。
 end % 结束控制周期主循环。
 log.inputAngle = cumtrapz(log.t, log.inputRate); % 对输入角速度积分得到参考输入角度。
@@ -72,7 +80,8 @@ end % 结束日志字段预分配循环。
 log.locked = false(count, 1); % 单独预分配逻辑型锁定标志。
 end % 结束日志预分配函数。
 
-function [demod, st, x, diag] = local_frontend_block(t0, x, st, p, samplesPerCtrl, TsAdc, temperature) % 生成一个控制周期的原始载波并完成数字正交解调。
+function [Cx, Sx, Cy, Sy, st, x, saturated] = ...
+    local_frontend_block(t0, x, st, p, samplesPerCtrl, TsAdc, temperature) % 生成一个控制周期的原始载波并完成数字正交解调。
 sumCx = 0; % 初始化X通道同相累加器。
 sumSx = 0; % 初始化X通道正交累加器。
 sumCy = 0; % 初始化Y通道同相累加器。
@@ -102,77 +111,78 @@ for n = 1:samplesPerCtrl % 遍历本控制周期内的全部ADC采样点。
     jitterGain = 2 * pi * resonanceHz * p.adc.jitterRms; % 计算采样抖动折算的相对幅度系数。
     analog = analog + jitterGain * abs(analog) .* randn(2, 1); % 以小信号近似加入采样时钟抖动噪声。
     [analog, satAfe] = local_clip(analog, -p.afe.fullScale, p.afe.fullScale); % 执行AFE输出满量程限幅。
-    [adc, satAdc] = local_adc_quantize(analog, p); % 执行ADC故障、量化和满量程限制。
+    [adcX, adcY, satAdc] = local_adc_quantize(analog(1), analog(2), p); % 执行ADC故障、量化和满量程限制。
     if p.fault.enable && tn >= p.fault.time && strcmpi(p.fault.type, 'adc_stuck') % 判断是否到达ADC卡死故障注入时刻。
-        adc = p.fault.magnitude * ones(2, 1); % 将两路ADC输出固定到指定故障码。
+        adcX = p.fault.magnitude; adcY = adcX; % 将两路ADC输出固定到指定故障码。
         satAdc = true; % 把ADC卡死标记为接口异常。
     end % 结束ADC卡死故障注入判断。
     saturated = saturated || satAfe || satAdc; % 合并本采样点的AFE和ADC饱和标志。
     ncoCos = cos(st.ncoPhase); % 生成当前NCO余弦参考载波。
     ncoSin = sin(st.ncoPhase); % 生成当前NCO正弦参考载波。
-    sumCx = sumCx + 2 * adc(1) * ncoCos; % 累加X通道同相混频结果。
-    sumSx = sumSx + 2 * adc(1) * ncoSin; % 累加X通道正交混频结果。
-    sumCy = sumCy + 2 * adc(2) * ncoCos; % 累加Y通道同相混频结果。
-    sumSy = sumSy + 2 * adc(2) * ncoSin; % 累加Y通道正交混频结果。
+    sumCx = sumCx + 2 * adcX * ncoCos; % 累加X通道同相混频结果。
+    sumSx = sumSx + 2 * adcX * ncoSin; % 累加X通道正交混频结果。
+    sumCy = sumCy + 2 * adcY * ncoCos; % 累加Y通道同相混频结果。
+    sumSy = sumSy + 2 * adcY * ncoSin; % 累加Y通道正交混频结果。
     st.ncoPhase = local_wrap_2pi(st.ncoPhase + 2 * pi * st.ncoFrequencyHz * TsAdc); % 按当前频率控制字推进NCO相位累加器。
 end % 结束ADC采样块循环。
-demod.Cx = sumCx / samplesPerCtrl; % 对X通道同相累加结果做块平均抽取。
-demod.Sx = sumSx / samplesPerCtrl; % 对X通道正交累加结果做块平均抽取。
-demod.Cy = sumCy / samplesPerCtrl; % 对Y通道同相累加结果做块平均抽取。
-demod.Sy = sumSy / samplesPerCtrl; % 对Y通道正交累加结果做块平均抽取。
+Cx = sumCx / samplesPerCtrl; % 对X通道同相累加结果做块平均抽取。
+Sx = sumSx / samplesPerCtrl; % 对X通道正交累加结果做块平均抽取。
+Cy = sumCy / samplesPerCtrl; % 对Y通道同相累加结果做块平均抽取。
+Sy = sumSy / samplesPerCtrl; % 对Y通道正交累加结果做块平均抽取。
 if p.asic.fixedEnable % 判断是否对解调结果施加ASIC定点字长约束。
-    [demod.Cx, sat1] = local_fixed(demod.Cx, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化X同相分量。
-    [demod.Sx, sat2] = local_fixed(demod.Sx, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化X正交分量。
-    [demod.Cy, sat3] = local_fixed(demod.Cy, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化Y同相分量。
-    [demod.Sy, sat4] = local_fixed(demod.Sy, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化Y正交分量。
+    [Cx, sat1] = local_fixed(Cx, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化X同相分量。
+    [Sx, sat2] = local_fixed(Sx, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化X正交分量。
+    [Cy, sat3] = local_fixed(Cy, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化Y同相分量。
+    [Sy, sat4] = local_fixed(Sy, p.asic.demodWordLength, p.asic.demodFractionLength); % 量化Y正交分量。
     st.fixedSaturationCount = st.fixedSaturationCount + double(sat1 || sat2 || sat3 || sat4); % 统计解调数据路径的定点饱和。
 end % 结束解调定点量化判断。
-diag.saturated = saturated; % 输出本控制周期的模拟与ADC饱和诊断。
 end % 结束原始载波与数字前端函数。
 
-function [adc, saturated] = local_adc_quantize(analog, p) % 执行双极性ADC的抖动、限幅和量化。
+function [adcX, adcY, saturated] = local_adc_quantize(analogX, analogY, p)
+analog = [analogX; analogY]; % 执行双极性ADC的抖动、限幅和量化。
 lsb = 2 * p.adc.fullScale / 2 ^ p.adc.bits; % 计算ADC最小量化步长。
 if p.adc.enableDither % 判断是否启用半LSB均匀抖动。
     analog = analog + lsb * (rand(size(analog)) - 0.5); % 在量化前加入均匀抖动以抑制极限环。
 end % 结束ADC抖动判断。
 [limited, saturated] = local_clip(analog, -p.adc.fullScale, p.adc.fullScale - lsb); % 将输入限制在可表示的双极性码范围内。
-adc = round(limited / lsb) * lsb; % 把模拟量舍入到最近的ADC码。
+adc = round(limited / lsb) * lsb;
+adcX = adc(1); adcY = adc(2); % 把模拟量舍入到最近的ADC码。
 end % 结束ADC量化函数。
 
-function [inv, saturated] = local_invariants(demod, p) % 由Cx、Sx、Cy和Sy构造全角控制需要的五个不变量。
-Cx = demod.Cx; % 读取X通道同相分量。
-Sx = demod.Sx; % 读取X通道正交分量。
-Cy = demod.Cy; % 读取Y通道同相分量。
-Sy = demod.Sy; % 读取Y通道正交分量。
-inv.E = Cx ^ 2 + Sx ^ 2 + Cy ^ 2 + Sy ^ 2; % 计算主驻波与正交波总能量不变量。
-inv.Q = 2 * (Cx * Sy - Cy * Sx); % 计算主驻波与正交波耦合不变量。
-inv.R = Cx ^ 2 + Sx ^ 2 - Cy ^ 2 - Sy ^ 2; % 计算包含cos(4theta)的驻波方位不变量。
-inv.S = 2 * (Cx * Cy + Sx * Sy); % 计算包含sin(4theta)的驻波方位不变量。
-inv.L = 2 * (Cx * Sx + Cy * Sy); % 计算谐振载波与NCO之间的频率相位误差信号。
+function [measE, measQ, measR, measS, measL, saturated] = local_invariants(Cx, Sx, Cy, Sy, p) % 由Cx、Sx、Cy和Sy构造全角控制需要的五个不变量。
+
+measE = Cx ^ 2 + Sx ^ 2 + Cy ^ 2 + Sy ^ 2; % 计算主驻波与正交波总能量不变量。
+measQ = 2 * (Cx * Sy - Cy * Sx); % 计算主驻波与正交波耦合不变量。
+measR = Cx ^ 2 + Sx ^ 2 - Cy ^ 2 - Sy ^ 2; % 计算包含cos(4theta)的驻波方位不变量。
+measS = 2 * (Cx * Cy + Sx * Sy); % 计算包含sin(4theta)的驻波方位不变量。
+measL = 2 * (Cx * Sx + Cy * Sy); % 计算谐振载波与NCO之间的频率相位误差信号。
 saturated = false; % 初始化不变量定点饱和标志。
 if p.asic.fixedEnable % 判断是否启用不变量数据路径的定点约束。
-    [inv.E, sat1] = local_fixed(inv.E, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化能量不变量。
-    [inv.Q, sat2] = local_fixed(inv.Q, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化正交不变量。
-    [inv.R, sat3] = local_fixed(inv.R, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化余弦方位不变量。
-    [inv.S, sat4] = local_fixed(inv.S, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化正弦方位不变量。
-    [inv.L, sat5] = local_fixed(inv.L, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化相位误差信号。
+    [measE, sat1] = local_fixed(measE, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化能量不变量。
+    [measQ, sat2] = local_fixed(measQ, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化正交不变量。
+    [measR, sat3] = local_fixed(measR, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化余弦方位不变量。
+    [measS, sat4] = local_fixed(measS, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化正弦方位不变量。
+    [measL, sat5] = local_fixed(measL, p.asic.invariantWordLength, p.asic.invariantFractionLength); % 量化相位误差信号。
     saturated = sat1 || sat2 || sat3 || sat4 || sat5; % 合并五条数据路径的定点饱和标志。
 end % 结束不变量定点量化判断。
 end % 结束不变量计算函数。
 
-function [cmd, nav, st] = local_asic_control(tk, inv, st, p, temperature) % 执行数字ASIC的DPLL、控制环、全角解算、补偿和状态管理。
+function [energyCommand, quadCommand, virtualRateCommand, ...
+        phaseError, statusWord, st] = ...
+        local_asic_control(tk, measE, measQ, measR, measS, measL, ...
+    st, p, temperature) % 执行数字ASIC的DPLL、控制环、全角解算、补偿和状态管理。
 Ts = p.sim.TsCtrl; % 读取数字控制周期。
-phaseDenominator = max(inv.E, p.asic.phaseValidThreshold); % 构造归一化相位误差的安全分母。
-phaseError = -inv.L / phaseDenominator; % 按相位鉴别器极性得到归一化频率相位误差。
+phaseDenominator = max(measE, p.asic.phaseValidThreshold); % 构造归一化相位误差的安全分母。
+phaseError = -measL / phaseDenominator; % 按相位鉴别器极性得到归一化频率相位误差。
 st.pllIntegratorHz = st.pllIntegratorHz + phaseError * Ts; % 对相位误差进行离散积分。
 [st.pllIntegratorHz, pllIntSat] = local_clip(st.pllIntegratorHz, -p.pll.integratorLimitHz / max(p.pll.kiHz, eps), p.pll.integratorLimitHz / max(p.pll.kiHz, eps)); % 限制锁相环积分器防止失锁时累积过大。
 frequencyCorrection = p.pll.kpHz * phaseError + p.pll.kiHz * st.pllIntegratorHz; % 计算NCO频率校正量。
 [frequencyCorrection, pllOutSat] = local_clip(frequencyCorrection, -p.pll.frequencyLimitHz, p.pll.frequencyLimitHz); % 限制NCO频率校正范围。
 st.ncoFrequencyHz = p.res.f0 + frequencyCorrection; % 更新下一个采样块使用的NCO频率控制字。
 st.fixedSaturationCount = st.fixedSaturationCount + double(pllIntSat || pllOutSat); % 统计锁相环内部限幅事件。
-phaseMagnitude = hypot(inv.R, inv.S); % 计算四倍角矢量幅值。
+phaseMagnitude = hypot(measR, measS); % 计算四倍角矢量幅值。
 phaseValid = phaseMagnitude > p.asic.phaseValidThreshold; % 根据矢量幅值判断CORDIC输入是否有效。
-phi = atan2(inv.S, inv.R); % 用反正切等效CORDIC得到范围为负pi到正pi的四倍角相位。
+phi = atan2(measS, measR); % 用反正切等效CORDIC得到范围为负pi到正pi的四倍角相位。
 angleQuantum = 2 * pi / 2 ^ p.asic.angleBits; % 计算CORDIC相位输出的量化步长。
 phi = round(phi / angleQuantum) * angleQuantum; % 对CORDIC相位结果施加有限位宽量化。
 if phaseValid % 判断本拍相位是否可用于连续展开。
@@ -197,7 +207,7 @@ rawRate = -(thetaRate - virtualRateCommand) / p.res.bryan; % 根据Bryan关系�
 harmonicCorrection = 0; % 初始化角位置相关谐波补偿量。
 if p.comp.enableHarmonic % 判断是否启用角位置相关漂移补偿。
     driftHat = 0.5 * p.comp.dampingAnisotropyHat * sin(4 * (st.thetaEstimate - p.comp.dampingAxisHat)); % 估计阻尼不均匀引起的驻波角漂移。
-    driftHat = driftHat + pi * p.comp.frequencySplitHatHz * cos(4 * (st.thetaEstimate - p.comp.stiffnessAxisHat)) * inv.Q / max(inv.E, eps); % 估计频率裂解与残余正交耦合产生的驻波角漂移。
+    driftHat = driftHat + pi * p.comp.frequencySplitHatHz * cos(4 * (st.thetaEstimate - p.comp.stiffnessAxisHat)) * measQ / max(measE, eps); % 估计频率裂解与残余正交耦合产生的驻波角漂移。
     extra = p.comp.extraHarmonicsDps * pi / 180; % 将附加谐波补偿系数从度每秒转换为弧度每秒。
     harmonicCorrection = driftHat / p.res.bryan + extra(1) * sin(4 * st.thetaEstimate) + extra(2) * cos(4 * st.thetaEstimate) + extra(3) * sin(8 * st.thetaEstimate) + extra(4) * cos(8 * st.thetaEstimate); % 合成四次与八次角位置谐波补偿。
 end % 结束谐波补偿判断。
@@ -215,8 +225,8 @@ if st.mode == 1 && st.modeTime >= p.ctrl.startupTime % 判断起振阶段是否�
     st.mode = uint8(2); % 从STARTUP切换到ACQUIRE。
     st.modeTime = 0; % 清零新状态驻留计时器。
 end % 结束STARTUP状态转移判断。
-energyLocked = abs(inv.E - p.res.energyTarget) <= p.ctrl.energyLockTolerance * p.res.energyTarget; % 判断能量是否进入锁定窗口。
-quadLocked = abs(inv.Q) <= p.ctrl.quadLockTolerance; % 判断正交量是否进入锁定窗口。
+energyLocked = abs(measE - p.res.energyTarget) <= p.ctrl.energyLockTolerance * p.res.energyTarget; % 判断能量是否进入锁定窗口。
+quadLocked = abs(measQ) <= p.ctrl.quadLockTolerance; % 判断正交量是否进入锁定窗口。
 phaseLocked = abs(phaseError) <= p.pll.lockPhaseError; % 判断频率相位误差是否进入锁定窗口。
 if st.mode == 2 && st.modeTime >= p.ctrl.acquireTime && energyLocked && quadLocked && phaseLocked % 判断捕获阶段是否满足进入运行态的全部条件。
     st.mode = uint8(3); % 从ACQUIRE切换到RUN。
@@ -225,8 +235,8 @@ if st.mode == 2 && st.modeTime >= p.ctrl.acquireTime && energyLocked && quadLock
     st.angleOutput = 0; % 在进入RUN时清零导航角度参考。
     st.rateOutput = 0; % 在进入RUN时清零速率滤波残差。
 end % 结束ACQUIRE到RUN的状态转移判断。
-energyError = p.res.energyTarget - inv.E; % 计算能量控制误差。
-quadError = -inv.Q; % 计算正交控制误差。
+energyError = p.res.energyTarget - measE; % 计算能量控制误差。
+quadError = -measQ; % 计算正交控制误差。
 energyCommand = 0; % 初始化能量控制命令。
 quadCommand = 0; % 初始化正交控制命令。
 if st.mode == 1 % 判断当前是否处于开环起振阶段。
@@ -252,7 +262,7 @@ if p.asic.fixedEnable % 判断是否对控制输出施加定点字长限制。
     [virtualRateCommand, sat3] = local_fixed(virtualRateCommand, p.asic.controlWordLength, p.asic.controlFractionLength); % 量化虚拟进动命令。
     st.fixedSaturationCount = st.fixedSaturationCount + double(sat1 || sat2 || sat3); % 统计控制字定点饱和次数。
 end % 结束控制字定点量化判断。
-instantFault = st.mode == 3 && (inv.E < p.protect.energyMin || inv.E > p.protect.energyMax || abs(inv.Q) > p.protect.quadMax || unwrapFault); % 汇总RUN状态下的能量、正交和展开异常。
+instantFault = st.mode == 3 && (measE < p.protect.energyMin || measE > p.protect.energyMax || abs(measQ) > p.protect.quadMax || unwrapFault); % 汇总RUN状态下的能量、正交和展开异常。
 if instantFault % 判断本拍是否存在瞬时故障。
     st.consecutiveFaultCount = st.consecutiveFaultCount + 1; % 累加连续故障拍数。
 else % 处理本拍没有瞬时故障的情况。
@@ -267,7 +277,7 @@ if st.mode == 6 % 判断当前是否处于FAULT状态。
     quadCommand = 0; % FAULT状态强制关闭正交控制输出。
     virtualRateCommand = 0; % FAULT状态强制关闭虚拟进动输出。
 end % 结束FAULT状态安全输出处理。
-cmd = [energyCommand; quadCommand; virtualRateCommand]; % 组成三路ASIC控制字向量。
+
 statusWord = uint32(0); % 初始化32位状态字。
 statusWord = bitset(statusWord, 1, mod(round(tk / Ts), p.asic.outputDecimation) == 0); % 设置bit0数据就绪标志。
 statusWord = bitset(statusWord, 2, st.locked); % 设置bit1闭环锁定标志。
@@ -277,16 +287,10 @@ statusWord = bitset(statusWord, 5, st.fixedSaturationCount > 0); % 设置bit4定
 statusWord = bitset(statusWord, 6, st.unwrapFaultCount > 0); % 设置bit5四倍角展开异常历史标志。
 statusWord = bitset(statusWord, 7, phaseValid); % 设置bit6相位矢量有效标志。
 statusWord = bitset(statusWord, 8, st.faultLatched); % 设置bit7故障锁存标志。
-nav.theta = st.thetaEstimate; % 输出连续驻波角估计。
-nav.angle = st.angleOutput; % 输出连续导航角度。
-nav.rate = st.rateOutput; % 输出滤波后的导航角速度。
-nav.rawRate = rawRate; % 输出补偿前角速度供诊断。
-nav.phaseError = phaseError; % 输出归一化频率相位误差。
-nav.statusWord = statusWord; % 输出32位数字接口状态字。
 end % 结束数字ASIC控制与导航解算函数。
 
-function [act, st, diag] = local_dac_driver(cmd, st, p) % 模拟控制流水线、DAC量化、驱动增益和饱和。
-st.controlDelay = [cmd, st.controlDelay(:, 1:end - 1)]; % 将本拍控制字推入ASIC到DAC的流水线。
+function [energyAct, quadAct, virtualAct, st, dacSaturated] = local_dac_driver(energyCommand, quadCommand, virtualRateCommand, st, p) % 模拟控制流水线、DAC量化、驱动增益和饱和。
+st.controlDelay = [[energyCommand; quadCommand; virtualRateCommand], st.controlDelay(:, 1:end - 1)]; % 将本拍控制字推入ASIC到DAC的流水线。
 delayed = st.controlDelay(:, end); % 读取到达流水线末端的控制字。
 if p.fault.enable && strcmpi(p.fault.type, 'dac_clip') % 判断是否配置DAC满量程故障。
     effectiveFullScale = max(p.dac.fullScale * p.fault.magnitude, eps); % 按故障幅值缩小三路DAC有效满量程。
@@ -302,14 +306,15 @@ for i = 1:3 % 遍历三路DAC或等效数模执行接口。
     saturated = saturated || sat; % 合并三路DAC饱和状态。
 end % 结束三路DAC量化循环。
 act = p.dac.gain .* quantized + p.dac.offset + p.dac.noiseSigma .* randn(3, 1); % 加入驱动通道增益、偏置和输出噪声。
-[act, satDriver] = local_clip(act, -p.dac.fullScale, p.dac.fullScale); % 对驱动级实际输出再次执行物理满量程限制。
-diag.saturated = saturated || satDriver; % 输出DAC与驱动级综合饱和标志。
+[act, satDriver] = local_clip(act, -p.dac.fullScale, p.dac.fullScale);
+energyAct = act(1); quadAct = act(2); virtualAct = act(3); % 对驱动级实际输出再次执行物理满量程限制。
+dacSaturated = saturated || satDriver; % 输出DAC与驱动级综合饱和标志。
 end % 结束DAC与驱动行为模型函数。
 
-function x = local_plant_step(tk, x, act, inputRate, temperature, p, Ts) % 以慢变量平均方程推进HRG谐振子状态。
-energyDrive = act(1); % 读取能量执行通道实际作用量。
-quadDrive = act(2); % 读取正交执行通道实际作用量。
-virtualRate = act(3); % 读取虚拟进动执行通道实际作用量。
+function x = local_plant_step(tk, x, energyAct, quadAct, virtualAct, inputRate, temperature, p, Ts) % 以慢变量平均方程推进HRG谐振子状态。
+energyDrive = energyAct; % 读取能量执行通道实际作用量。
+quadDrive = quadAct; % 读取正交执行通道实际作用量。
+virtualRate = virtualAct; % 读取虚拟进动执行通道实际作用量。
 deltaT = temperature - p.env.referenceTemperature; % 计算环境温差。
 rateBias = p.env.rateBiasAtRef + p.env.rateBiasTemp1 * deltaT + p.env.rateBiasTemp2 * deltaT ^ 2; % 计算温度相关的等效输入角速度零偏。
 splitRad = 2 * pi * p.res.frequencySplitHz; % 将频率裂解从赫兹转换为弧度每秒。
@@ -326,35 +331,38 @@ x.theta = x.theta + Ts * thetaDot; % 采用前向欧拉法更新连续驻波角�
 x.thetaVirtual = x.thetaVirtual + Ts * virtualRate; % 积分虚拟进动速率供诊断与理论角度核对。
 end % 结束HRG慢变量状态更新函数。
 
-function log = local_log_sample(log, k, x, inv, demod, nav, cmd, act, st, temperature, inputRate) % 记录单个控制周期的状态、接口与诊断量。
+function log = local_log_sample(log, k, x, measE, measQ, measR, measS, measL, ...
+    Cx, Sx, Cy, Sy, ...
+        phaseError, statusWord, ...
+    energyCommand, quadCommand, virtualRateCommand, energyAct, quadAct, virtualAct, st, temperature, inputRate) % 记录单个控制周期的状态、接口与诊断量。
 log.energy(k) = x.energy; % 记录真实能量慢变量。
 log.quad(k) = x.quad; % 记录真实正交慢变量。
 log.thetaTrue(k) = x.theta; % 记录真实连续驻波角。
-log.thetaEstimate(k) = nav.theta; % 记录数字ASIC连续驻波角估计。
-log.Cx(k) = demod.Cx; % 记录X通道同相解调量。
-log.Sx(k) = demod.Sx; % 记录X通道正交解调量。
-log.Cy(k) = demod.Cy; % 记录Y通道同相解调量。
-log.Sy(k) = demod.Sy; % 记录Y通道正交解调量。
-log.E(k) = inv.E; % 记录数字解调能量不变量。
-log.Q(k) = inv.Q; % 记录数字解调正交不变量。
-log.R(k) = inv.R; % 记录数字解调余弦方位不变量。
-log.S(k) = inv.S; % 记录数字解调正弦方位不变量。
-log.L(k) = inv.L; % 记录数字频率相位误差信号。
-log.phaseError(k) = nav.phaseError; % 记录归一化频率相位误差。
+log.thetaEstimate(k) = st.thetaEstimate; % 记录数字ASIC连续驻波角估计。
+log.Cx(k) = Cx; % 记录X通道同相解调量。
+log.Sx(k) = Sx; % 记录X通道正交解调量。
+log.Cy(k) = Cy; % 记录Y通道同相解调量。
+log.Sy(k) = Sy; % 记录Y通道正交解调量。
+log.E(k) = measE; % 记录数字解调能量不变量。
+log.Q(k) = measQ; % 记录数字解调正交不变量。
+log.R(k) = measR; % 记录数字解调余弦方位不变量。
+log.S(k) = measS; % 记录数字解调正弦方位不变量。
+log.L(k) = measL; % 记录数字频率相位误差信号。
+log.phaseError(k) = phaseError; % 记录归一化频率相位误差。
 log.ncoFrequencyHz(k) = st.ncoFrequencyHz; % 记录NCO频率控制字。
-log.angleOutput(k) = nav.angle; % 记录导航角度输出。
-log.rateOutput(k) = nav.rate; % 记录导航角速度输出。
+log.angleOutput(k) = st.angleOutput; % 记录导航角度输出。
+log.rateOutput(k) = st.rateOutput; % 记录导航角速度输出。
 log.inputRate(k) = inputRate; % 记录外部真实角速度输入。
-log.energyCmd(k) = cmd(1); % 记录能量数字控制字。
-log.quadCmd(k) = cmd(2); % 记录正交数字控制字。
-log.virtualCmd(k) = cmd(3); % 记录虚拟进动数字控制字。
-log.energyAct(k) = act(1); % 记录能量执行通道实际输出。
-log.quadAct(k) = act(2); % 记录正交执行通道实际输出。
-log.virtualAct(k) = act(3); % 记录虚拟进动执行通道实际输出。
+log.energyCmd(k) = energyCommand; % 记录能量数字控制字。
+log.quadCmd(k) = quadCommand; % 记录正交数字控制字。
+log.virtualCmd(k) = virtualRateCommand; % 记录虚拟进动数字控制字。
+log.energyAct(k) = energyAct; % 记录能量执行通道实际输出。
+log.quadAct(k) = quadAct; % 记录正交执行通道实际输出。
+log.virtualAct(k) = virtualAct; % 记录虚拟进动执行通道实际输出。
 log.temperature(k) = temperature; % 记录当前温度。
 log.mode(k) = double(st.mode); % 记录状态机编码。
 log.locked(k) = st.locked; % 记录闭环锁定标志。
-log.statusWord(k) = double(nav.statusWord); % 记录32位状态字的数值形式。
+log.statusWord(k) = double(statusWord); % 记录32位状态字的数值形式。
 log.adcSatCount(k) = st.adcSaturationCount; % 记录累计ADC饱和次数。
 log.dacSatCount(k) = st.dacSaturationCount; % 记录累计DAC饱和次数。
 log.fixedSatCount(k) = st.fixedSaturationCount; % 记录累计定点饱和或控制限幅次数。
@@ -381,4 +389,3 @@ end % 结束对称相位包裹函数。
 function y = local_wrap_2pi(x) % 将任意相位包裹到零至二pi区间。
 y = mod(x, 2 * pi); % 利用模运算完成非负相位包裹。
 end % 结束非负相位包裹函数。
-

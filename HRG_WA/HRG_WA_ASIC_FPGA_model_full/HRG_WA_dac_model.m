@@ -1,4 +1,4 @@
-function [uAct, st, diag] = HRG_WA_dac_model(uCmd, p, st)
+function [faAct, fqAct, virtAct, st, dacSat, diag] = HRG_WA_dac_model(faCmd, fqCmd, virtCmd, p, st)
 % HRG_WA_DAC_MODEL  DAC/driver behavioral model for fa/fq/virtual-rate commands.
 %
 % 功能说明：
@@ -6,7 +6,7 @@ function [uAct, st, diag] = HRG_WA_dac_model(uCmd, p, st)
 %   PWM 或 ΣΔ 调制接口转换为模拟驱动量。本函数模拟位宽、满量程、流水线延迟、
 %   零阶保持、通道增益/偏置、输出噪声和饱和。
 
-uCmd = uCmd(:);
+uCmd = [faCmd; fqCmd; virtCmd]; % 模块内部按三路量程做并行运算
 fs = [p.dac.fullScaleFa; p.dac.fullScaleFq; p.dac.fullScaleVirt];
 diag = struct('sat',false,'qstep',zeros(3,1),'cmdQ',zeros(3,1));
 
@@ -44,4 +44,6 @@ uAct = p.dac.gain(:).*uDelay + p.dac.offset(:) + p.dac.noiseSigma(:).*randn(3,1)
 % 输出级再次限幅。
 [uAct, sat1] = HRG_WA_clip(uAct, -fs, fs);
 diag.sat = diag.sat || sat1;
+faAct = uAct(1); fqAct = uAct(2); virtAct = uAct(3);
+dacSat = diag.sat; % 传递饱和位，diag 仅用于离线诊断。
 end

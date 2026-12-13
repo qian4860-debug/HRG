@@ -128,6 +128,7 @@ def generate_ctrl():
     return len(rows)
 
 def matlab_adapter():
+    # 从当前 MATLAB 模型提取同名算法，适配器按四路实标量连接，保持旧计分文件列序。
     source=(MODEL/'HRG_WA_v46_simulate.m').read_text(encoding='utf-8-sig')
     names=['local_integer_nco_step','local_cic_update','local_fir_update','local_invariants','local_fixed_vector','local_fixed','local_clip','local_pi_aw']
     chunks=[]
@@ -139,7 +140,8 @@ def matlab_adapter():
         stop=matches[0].end()+end.start() if end else len(source)
         chunks.append(source[start:stop])
     header='''function export_model_vectors()
-% Generated adapter: below helper functions are copied verbatim from current model.
+% 按独立 X/Y 的 I/Q 通道逐拍重放 ADC 输入，复位、有效位和抽取相位与旧版一致。
+% 以下局部函数直接从当前模型提取。只在写文件时按原有 Q22 和 Q24 列序输出。
 addpath(fullfile(pwd,'..','..','..'));
 p=HRG_WA_v46_params();
 a=readmatrix('dsp_vectors.txt','FileType','text');
@@ -154,18 +156,20 @@ for k=1:size(a,1)
  elseif a(k,2)
   st.ncoFrequencyHz=a(k,5)*p.sim.fsAdc/2^32;
   [co,si,st]=local_integer_nco_step(st,p,1/p.sim.fsAdc);
-  adc=a(k,3:4)/2^16;
-  mix=[2*adc(1)*co;2*adc(1)*si;2*adc(2)*co;2*adc(2)*si];
-  [mix,~]=local_fixed_vector(mix,p.asic.mixerWordLength,p.asic.mixerFractionLength);
+  x=a(k,3)/2^16; y=a(k,4)/2^16;
+  wl=p.asic.mixerWordLength; fl=p.asic.mixerFractionLength;
+  xi=local_fixed(2*x*co,wl,fl); xq=local_fixed(2*x*si,wl,fl);
+  yi=local_fixed(2*y*co,wl,fl); yq=local_fixed(2*y*si,wl,fl);
   count=count+1;
-  [c,valid,st,~]=local_cic_update(mix,st,p,mod(count,40)==0,40);
+  [ci,cq,di,dq,valid,st,~]=local_cic_update(xi,xq,yi,yq,st,p,mod(count,40)==0,40);
   if valid
-   [d,~,st]=local_fir_update(c,st,p);
-   [d,~]=local_fixed_vector(d,p.asic.demodWordLength,p.asic.demodFractionLength);
-   demod=struct('Cx',d(1),'Sx',d(2),'Cy',d(3),'Sy',d(4));
-   [inv,~]=local_invariants(demod,p);
+   [Cx,Sx,Cy,Sy,~,st]=local_fir_update(ci,cq,di,dq,st,p);
+   wl=p.asic.demodWordLength; fl=p.asic.demodFractionLength;
+   Cx=local_fixed(Cx,wl,fl); Sx=local_fixed(Sx,wl,fl);
+   Cy=local_fixed(Cy,wl,fl); Sy=local_fixed(Sy,wl,fl);
+   [E,Q,R,S,L,~]=local_invariants(Cx,Sx,Cy,Sy,p);
    fprintf(f,'%.0f %.0f %.0f %.0f %.0f %.0f %.0f %.0f %.0f\\n',...
-    d*2^22, [inv.E;inv.Q;inv.R;inv.S;inv.L]*2^24);
+    Cx*2^22,Sx*2^22,Cy*2^22,Sy*2^22,E*2^24,Q*2^24,R*2^24,S*2^24,L*2^24);
    outputs=outputs+1;
   end
  end

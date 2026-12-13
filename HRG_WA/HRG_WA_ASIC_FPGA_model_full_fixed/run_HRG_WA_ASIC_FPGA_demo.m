@@ -59,7 +59,7 @@ log.diag.QFaultCount = zeros(N,1);
 log.diag.dataReadyCount = zeros(N,1);
 
 % 初始 DAC 输出为 0。
-uAct = [0;0;0];
+faAct = 0; fqAct = 0; virtAct = 0;
 
 % -------------------------------------------------------------------------
 % 3. 固定采样周期闭环仿真
@@ -75,34 +75,35 @@ for k = 1:N
     D = sqrt(max(Etrue^2 - Qtrue^2, 0));
     Strue = D*sin(4*thetatrue);
     Rtrue = D*cos(4*thetatrue);
-    idealMeas = [Etrue; Qtrue; Strue; Rtrue];
+    % Etrue、Qtrue、Strue、Rtrue 分路进入 ADC。
 
     % 3.2 AFE + ADC 行为模型。
-    [adc, st, adcDiag] = HRG_WA_adc_model(idealMeas, p, st);
-    if adcDiag.sat
+    [adcE, adcQ, adcS, adcR, st, adcSat] = HRG_WA_adc_model(Etrue, Qtrue, Strue, Rtrue, p, st);
+    if adcSat
         st.diag.adcSatCount = st.diag.adcSatCount + 1;
     end
 
     % 3.3 数字控制器：标定、定点、CORDIC、状态机、PI 控制、状态字。
-    [uCmd, dout, st] = HRG_WA_digital_controller_step(adc, p, st);
+    [faCmd, fqCmd, virtCmd, angleOut, rateOut, modeWord, lockedFlag, statusWord, tempNow, st] = ...
+        HRG_WA_digital_controller_step(adcE, adcQ, adcS, adcR, p, st);
 
     % 3.4 DAC + 驱动接口模型。
-    [uAct, st, dacDiag] = HRG_WA_dac_model(uCmd, p, st);
-    if dacDiag.sat
+    [faAct, fqAct, virtAct, st, dacSat] = HRG_WA_dac_model(faCmd, fqCmd, virtCmd, p, st);
+    if dacSat
         st.diag.dacSatCount = st.diag.dacSatCount + 1;
     end
 
     % 3.5 记录当前采样点。
     log.x(k,:) = x.';
     log.E(k) = Etrue; log.Q(k) = Qtrue; log.S(k) = Strue; log.R(k) = Rtrue;
-    log.adcE(k) = adc(1); log.adcQ(k) = adc(2); log.adcS(k) = adc(3); log.adcR(k) = adc(4);
-    log.angleOut(k) = dout.angle;
-    log.rateOut(k) = dout.rate;
+    log.adcE(k) = adcE; log.adcQ(k) = adcQ; log.adcS(k) = adcS; log.adcR(k) = adcR;
+    log.angleOut(k) = angleOut;
+    log.rateOut(k) = rateOut;
     log.inputRate(k) = p.inputOmegaFcn(tk);
-    log.faCmd(k) = uCmd(1); log.fqCmd(k) = uCmd(2); log.virtCmd(k) = uCmd(3);
-    log.faAct(k) = uAct(1); log.fqAct(k) = uAct(2); log.virtAct(k) = uAct(3);
-    log.mode(k) = dout.mode; log.locked(k) = dout.locked; log.statusWord(k) = dout.statusWord;
-    log.temperature(k) = dout.temperature;
+    log.faCmd(k) = faCmd; log.fqCmd(k) = fqCmd; log.virtCmd(k) = virtCmd;
+    log.faAct(k) = faAct; log.fqAct(k) = fqAct; log.virtAct(k) = virtAct;
+    log.mode(k) = modeWord; log.locked(k) = lockedFlag; log.statusWord(k) = statusWord;
+    log.temperature(k) = tempNow;
     log.diag.adcSatCount(k) = st.diag.adcSatCount;
     log.diag.dacSatCount(k) = st.diag.dacSatCount;
     log.diag.fxSatCount(k) = st.diag.fxSatCount;
@@ -113,7 +114,7 @@ for k = 1:N
 
     % 3.6 用 DAC 实际输出驱动 HRG 慢变量 plant。
     if k < N
-        rhs = @(tt,xx) HRG_WA_rhs_digital(tt, xx, p, uAct);
+        rhs = @(tt,xx) HRG_WA_rhs_digital(tt, xx, p, faAct, fqAct, virtAct);
         x = HRG_WA_rk4_step(rhs, tk, x, Ts);
         x(1) = max(x(1), p.epsE); % 数值保护：能量不能为负。
     end

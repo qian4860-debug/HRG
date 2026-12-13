@@ -1,4 +1,4 @@
-function xdot = HRG_WA_rhs_digital(t, x, p, uAct)
+function xdot = HRG_WA_rhs_digital(t, x, p, fa, fq, virtRate)
 % HRG_WA_RHS_DIGITAL  Plant slow-variable RHS driven by external digital controls.
 %
 % 功能说明：
@@ -9,22 +9,20 @@ function xdot = HRG_WA_rhs_digital(t, x, p, uAct)
 %   x = [E; Q; theta; iE; iQ; thetaVirt]
 % 其中 iE/iQ 在本函数中不再作为控制积分器使用，仅保留以兼容原数据结构。
 %
-% 输入 uAct：
-%   uAct(1) = fa_act      DAC/驱动实际作用到能量通道的控制量。
-%   uAct(2) = fq_act      DAC/驱动实际作用到正交通道的控制量。
-%   uAct(3) = virtRateAct 实际虚拟进动角速度，单位 rad/s。
+% 独立标量输入：
+%   fa      DAC/驱动实际作用到能量通道的控制量。
+%   fq      DAC/驱动实际作用到正交通道的控制量。
+%   virtRate 实际虚拟进动角速度，单位 rad/s。
 
-if nargin < 4 || isempty(uAct)
-    uAct = [0;0;0];
-end
+if nargin < 4 || isempty(fa), fa = 0; end
+if nargin < 5 || isempty(fq), fq = 0; end
+if nargin < 6 || isempty(virtRate), virtRate = 0; end
 
 E     = x(1);
 Q     = x(2);
 theta = x(3);
 
-fa = uAct(1);
-fq = uAct(2);
-virtRate = uAct(3);
+
 
 Omega = p.inputOmegaFcn(t);
 

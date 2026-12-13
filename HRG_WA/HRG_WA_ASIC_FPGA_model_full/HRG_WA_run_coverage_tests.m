@@ -87,7 +87,7 @@ t = (0:Ts:p.sim.T).';
 N = length(t);
 x = [p.E0; 0.01; p.theta0; 0; 0; 0];
 st = HRG_WA_digital_init(p);
-uAct = [0;0;0];
+faAct = 0; fqAct = 0; virtAct = 0;
 
 log.t = t;
 log.E = zeros(N,1); log.Q = zeros(N,1); log.S = zeros(N,1); log.R = zeros(N,1);
@@ -104,16 +104,17 @@ for k = 1:N
     st.t = tk;
     Etrue = x(1); Qtrue = x(2); theta = x(3);
     D = sqrt(max(Etrue^2 - Qtrue^2,0));
-    idealMeas = [Etrue; Qtrue; D*sin(4*theta); D*cos(4*theta)];
-    [adc, st, adcDiag] = HRG_WA_adc_model(idealMeas, p, st);
-    if adcDiag.sat, st.diag.adcSatCount = st.diag.adcSatCount + 1; end
-    [uCmd, dout, st] = HRG_WA_digital_controller_step(adc, p, st);
-    [uAct, st, dacDiag] = HRG_WA_dac_model(uCmd, p, st);
-    if dacDiag.sat, st.diag.dacSatCount = st.diag.dacSatCount + 1; end
+    Strue = D*sin(4*theta); Rtrue = D*cos(4*theta);
+    [adcE, adcQ, adcS, adcR, st, adcSat] = HRG_WA_adc_model(Etrue, Qtrue, Strue, Rtrue, p, st);
+    if adcSat, st.diag.adcSatCount = st.diag.adcSatCount + 1; end
+    [faCmd, fqCmd, virtCmd, angleOut, rateOut, modeWord, lockedFlag, statusWord, tempNow, st] = ...
+        HRG_WA_digital_controller_step(adcE, adcQ, adcS, adcR, p, st);
+    [faAct, fqAct, virtAct, st, dacSat] = HRG_WA_dac_model(faCmd, fqCmd, virtCmd, p, st);
+    if dacSat, st.diag.dacSatCount = st.diag.dacSatCount + 1; end
 
-    log.E(k)=Etrue; log.Q(k)=Qtrue; log.S(k)=idealMeas(3); log.R(k)=idealMeas(4);
-    log.angleOut(k)=dout.angle; log.rateOut(k)=dout.rate;
-    log.inputRate(k)=p.inputOmegaFcn(tk); log.locked(k)=dout.locked; log.statusWord(k)=dout.statusWord;
+    log.E(k)=Etrue; log.Q(k)=Qtrue; log.S(k)=Strue; log.R(k)=Rtrue;
+    log.angleOut(k)=angleOut; log.rateOut(k)=rateOut;
+    log.inputRate(k)=p.inputOmegaFcn(tk); log.locked(k)=lockedFlag; log.statusWord(k)=statusWord;
     log.diag.adcSatCount(k)=st.diag.adcSatCount;
     log.diag.dacSatCount(k)=st.diag.dacSatCount;
     log.diag.fxSatCount(k)=st.diag.fxSatCount;
@@ -123,7 +124,7 @@ for k = 1:N
     log.diag.dataReadyCount(k)=st.diag.dataReadyCount;
 
     if k < N
-        rhs = @(tt,xx) HRG_WA_rhs_digital(tt, xx, p, uAct);
+        rhs = @(tt,xx) HRG_WA_rhs_digital(tt, xx, p, faAct, fqAct, virtAct);
         x = HRG_WA_rk4_step(rhs, tk, x, Ts);
         x(1) = max(x(1), p.epsE);
     end

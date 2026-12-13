@@ -1,4 +1,4 @@
-function [uCmd, out, st] = HRG_WA_digital_controller_step(adc, p, st)
+function [faCmd, fqCmd, virtCmd, angleOut, rateOut, mode, locked, status, Tnow, st, out] = HRG_WA_digital_controller_step(E, Q, S, R, p, st)
 % HRG_WA_DIGITAL_CONTROLLER_STEP  One-sample FPGA/ASIC digital control algorithm.
 %
 % 功能说明：
@@ -14,13 +14,14 @@ function [uCmd, out, st] = HRG_WA_digital_controller_step(adc, p, st)
 %     9. 输出 fa/fq/virtualRate 控制字。
 %
 % 输入：
-%   adc   4x1 ADC 数字输出浮点等效值 [E;Q;S;R]。
+%   E, Q, S, R 为四路 ADC 数字输出浮点等效值。
 %   p     参数结构体。
 %   st    数字控制状态。
 %
 % 输出：
-%   uCmd  3x1 数字控制命令 [fa; fq; virtualRate]。
-%   out   输出结构体，含测量值、角度、角速度、状态字和诊断。
+%   faCmd, fqCmd, virtCmd 为能量、正交和虚拟速率指令。
+%   angleOut、rateOut 以 rad 和 rad/s 输出。模式、锁定、状态字与温度各自独立。
+%   out 仅供按需查看内部诊断，闭环不使用。
 %   st    更新后的数字控制状态。
 
 Ts = p.iface.Ts;
@@ -41,7 +42,7 @@ end
 % -------------------------------------------------------------------------
 % 2. 数字标定补偿
 % -------------------------------------------------------------------------
-E = adc(1); Q = adc(2); S = adc(3); R = adc(4);
+% 四路标量直接进入标定。
 if p.cal.enable
     E = p.cal.Egain*(E + p.cal.Eoffset);
     Q = p.cal.Qgain*(Q + p.cal.Qoffset);
@@ -182,7 +183,7 @@ end
 st.ctrl.fa = fa;
 st.ctrl.fq = fq;
 st.ctrl.virtRate = virtRate;
-uCmd = [fa; fq; virtRate];
+faCmd = fa; fqCmd = fq; virtCmd = virtRate;
 
 % -------------------------------------------------------------------------
 % 7. 故障检测与状态字
@@ -218,6 +219,9 @@ if angleJump, status = bitor(status, bitshift(uint32(1),6)); end
 if st.mode==5, status = bitor(status, bitshift(uint32(1),7)); end
 st.diag.statusWord = status;
 
+angleOut = st.angleOut; rateOut = st.rateOut;
+mode = st.mode; locked = st.locked;
+if nargout < 11, return; end
 out = struct();
 out.E = E; out.Q = Q; out.S = S; out.R = R;
 out.phi = phi; out.theta = st.thetaMeas;

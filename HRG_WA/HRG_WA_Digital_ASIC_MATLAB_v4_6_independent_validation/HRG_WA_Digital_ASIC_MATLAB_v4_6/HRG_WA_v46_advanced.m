@@ -1,5 +1,7 @@
 function varargout = HRG_WA_v46_advanced(action, varargin)
 % HRG_WA V4.6三个独立可开关模块：物理源级FRP、检测相位自校准、驱动非线性实时校正。
+% 相位校准逐路传入 Cx/Sx/Cy/Sy，速率单位为 rad/s。模型更新用前一拍能量和正交驱动。
+% command 返回三个独立驱动标量和内部辨识状态。仅局部矩阵运算使用列向量。
 switch lower(action)
     case 'init'
         p = varargin{1};
@@ -22,36 +24,36 @@ switch lower(action)
         s.previousTheta = NaN;
         varargout{1} = s;
     case 'apply_rate'
-        nav = varargin{1}; o = varargin{2}; s = varargin{3}; p = varargin{4}; correction = 0;
+        [compensatedRate, angleEstimate, measuredE, measuredQ, s, p] = deal(varargin{:}); correction = 0;
         if p.advanced.physicalFrp.enable && s.physical.updateCount >= p.advanced.physicalFrp.minimumUpdatesForCorrection
-            v = s.physical.mechanicalTheta; th = o.theta;
+            v = s.physical.mechanicalTheta; th = angleEstimate;
             dampingDrift = 0.5 * (v(1)*sin(4*th)-v(2)*cos(4*th));
-            splitDrift = pi * (v(3)*cos(4*th)+v(4)*sin(4*th)) * o.inv.Q/max(o.inv.E,eps);
+            splitDrift = pi * (v(3)*cos(4*th)+v(4)*sin(4*th)) * measuredQ/max(measuredE,eps);
             correction = (dampingDrift+splitDrift)/p.res.bryan;
             lim = p.advanced.physicalFrp.maxCorrectionDps*pi/180;
             if abs(correction)>lim
                 correction=min(max(correction,-lim),lim); s.physical.correctionClipCount=s.physical.correctionClipCount+1;
             end
-            nav.compensatedRate = nav.compensatedRate + correction;
+            compensatedRate = compensatedRate + correction;
         end
         s.physical.lastCorrection = correction;
-        varargout{1}=nav; varargout{2}=correction; varargout{3}=s;
+        varargout{1}=compensatedRate; varargout{2}=correction; varargout{3}=s;
     case 'apply_phase'
-        demod = varargin{1}; s = varargin{2}; p = varargin{3};
+        [Cx, Sx, Cy, Sy, s, p] = deal(varargin{:});
         if p.advanced.phaseSelfCal.enable
             c = cos(s.phase.hat); q = sin(s.phase.hat);
-            x = [demod.Cx; demod.Cy]; y = [demod.Sx; demod.Sy];
+            x = [Cx; Cy]; y = [Sx; Sy];
             xc = c * x + q * y; yc = -q * x + c * y;
-            demod.Cx = xc(1); demod.Cy = xc(2); demod.Sx = yc(1); demod.Sy = yc(2);
+            Cx = xc(1); Cy = xc(2); Sx = yc(1); Sy = yc(2);
         end
-        varargout{1} = demod; varargout{2} = s;
+        varargout = {Cx, Sx, Cy, Sy, s};
     case 'update'
-        o = varargin{1}; s = varargin{2}; p = varargin{3};
+        [tk, mode, angleEstimate, measuredE, measuredQ, rawCx, rawSx, rawCy, rawSy, prevE, prevQ, s, p] = deal(varargin{:});
         s.sampleCount = s.sampleCount + 1;
-        runValid = o.mode == 3 && isfinite(o.inv.E) && o.inv.E > p.pll.energyValidThreshold;
-        ideal = sqrt(max(o.inv.E, eps)) * [cos(2 * o.theta); sin(2 * o.theta)];
-        rawI = [o.rawDemod.Cx; o.rawDemod.Cy]; rawQ = [o.rawDemod.Sx; o.rawDemod.Sy];
-        if p.advanced.phaseSelfCal.enable && runValid && o.t >= p.advanced.phaseSelfCal.startTime
+        runValid = mode == 3 && isfinite(measuredE) && measuredE > p.pll.energyValidThreshold;
+        ideal = sqrt(max(measuredE, eps)) * [cos(2 * angleEstimate); sin(2 * angleEstimate)];
+        rawI = [rawCx; rawCy]; rawQ = [rawSx; rawSy];
+        if p.advanced.phaseSelfCal.enable && runValid && tk >= p.advanced.phaseSelfCal.startTime
             den = dot(rawI, ideal); num = dot(rawQ, ideal);
             innovation = atan2(num, den) - s.phase.hat;
             innovation = atan2(sin(innovation), cos(innovation));
@@ -61,7 +63,7 @@ switch lower(action)
             s.phase.lastInnovation = innovation; s.phase.updateCount = s.phase.updateCount + 1;
         end
         due = mod(s.sampleCount - 1, max(round(p.advanced.physicalFrp.updateDecimation), 1)) == 0;
-        if p.advanced.physicalFrp.enable && runValid && due && o.t >= p.advanced.physicalFrp.startTime
+        if p.advanced.physicalFrp.enable && runValid && due && tk >= p.advanced.physicalFrp.startTime
             for ch = 1:2
                 P = s.physical.detP(:, :, ch); th = s.physical.detTheta(ch, :)';
                 g = P * ideal / max(p.advanced.physicalFrp.lambda + ideal' * P * ideal, eps);
@@ -71,9 +73,9 @@ switch lower(action)
             end
             if isfinite(s.previousE)
                 dt = max(p.sim.TsCtrl * p.advanced.physicalFrp.updateDecimation, eps);
-                eDot = (o.inv.E - s.previousE) / dt; qDot = (o.inv.Q - s.previousQ) / dt;
+                eDot = (measuredE - s.previousE) / dt; qDot = (measuredQ - s.previousQ) / dt;
                 th = s.previousTheta; E = max(s.previousE, eps); Q = s.previousQ;
-                y = [eDot + 2 * p.res.meanDamping * E - o.previousAct(1); qDot + 2 * p.res.meanDamping * Q - o.previousAct(2)];
+                y = [eDot + 2 * p.res.meanDamping * E - prevE; qDot + 2 * p.res.meanDamping * Q - prevQ];
                 H = [-E*cos(4*th), -E*sin(4*th), 0, 0; 0, 0, -4*pi*E*sin(4*th), 4*pi*E*cos(4*th)];
                 P = s.physical.mechanicalP; R = 1e-4 * eye(2);
                 K = P * H' / (H * P * H' + R);
@@ -84,10 +86,10 @@ switch lower(action)
             s.physical.updateCount = s.physical.updateCount + 1;
         end
         nonlinearDue = mod(s.sampleCount - 1, max(round(p.advanced.nonlinearityCorrection.updateDecimation), 1)) == 0;
-        if p.advanced.nonlinearityCorrection.enable && runValid && nonlinearDue && isfinite(s.nonlinear.previousE) && o.t >= p.advanced.nonlinearityCorrection.startTime
-            dt = max(p.sim.TsCtrl * p.advanced.nonlinearityCorrection.updateDecimation, eps); u = o.previousAct(:);
+        if p.advanced.nonlinearityCorrection.enable && runValid && nonlinearDue && isfinite(s.nonlinear.previousE) && tk >= p.advanced.nonlinearityCorrection.startTime
+            dt = max(p.sim.TsCtrl * p.advanced.nonlinearityCorrection.updateDecimation, eps); u = [prevE; prevQ];
             model = [-2*p.res.meanDamping*s.nonlinear.previousE; -2*p.res.meanDamping*s.nonlinear.previousQ];
-            residual = [(o.inv.E-s.nonlinear.previousE)/dt; (o.inv.Q-s.nonlinear.previousQ)/dt] - model - u;
+            residual = [(measuredE-s.nonlinear.previousE)/dt; (measuredQ-s.nonlinear.previousQ)/dt] - model - u;
             for ch = 1:2
                 phi = [u(ch)^2; u(ch)^3];
                 mu = p.advanced.nonlinearityCorrection.adaptationGain / max(1 + phi' * phi, 1);
@@ -98,24 +100,25 @@ switch lower(action)
             s.nonlinear.updateCount = s.nonlinear.updateCount + 1;
         end
         if due
-            s.previousE = o.inv.E; s.previousQ = o.inv.Q; s.previousTheta = o.theta;
+            s.previousE = measuredE; s.previousQ = measuredQ; s.previousTheta = angleEstimate;
         end
         if nonlinearDue
-            s.nonlinear.previousE = o.inv.E; s.nonlinear.previousQ = o.inv.Q;
+            s.nonlinear.previousE = measuredE; s.nonlinear.previousQ = measuredQ;
         end
         varargout{1} = s;
     case 'command'
-        tk = varargin{1}; cmd = varargin{2}; s = varargin{3}; p = varargin{4};
+        [tk, energyCmd, quadCmd, virtualCmd, s, p] = deal(varargin{:});
         if p.advanced.phaseSelfCal.enable && tk >= p.advanced.phaseSelfCal.startTime
-            cmd(2) = cmd(2) + p.advanced.phaseSelfCal.probeAmplitude * sin(2*pi*p.advanced.phaseSelfCal.probeFrequencyHz*tk);
+            quadCmd = quadCmd + p.advanced.phaseSelfCal.probeAmplitude * sin(2*pi*p.advanced.phaseSelfCal.probeFrequencyHz*tk);
         end
         if p.advanced.nonlinearityCorrection.enable && tk >= p.advanced.nonlinearityCorrection.startTime
-            u = cmd(1:2); delta = -(s.nonlinear.theta(:,1).*u.^2 + s.nonlinear.theta(:,2).*u.^3);
+            u = [energyCmd; quadCmd]; delta = -(s.nonlinear.theta(:,1).*u.^2 + s.nonlinear.theta(:,2).*u.^3);
             lim = p.advanced.nonlinearityCorrection.maxPredistortionFraction * max(abs(u), 1e-3);
             clipped = abs(delta) > lim; delta = min(max(delta, -lim), lim);
-            s.nonlinear.clipCount = s.nonlinear.clipCount + sum(clipped); cmd(1:2) = u + delta;
+            s.nonlinear.clipCount = s.nonlinear.clipCount + sum(clipped); corrected = u + delta;
+            energyCmd = corrected(1); quadCmd = corrected(2);
         end
-        varargout{1} = cmd; varargout{2} = s;
+        varargout = {energyCmd, quadCmd, virtualCmd, s};
     case 'metrics'
         s = varargin{1}; p = varargin{2};
         a = 2 * p.afe.assemblyAngleRad; R = [cos(a) -sin(a); sin(a) cos(a)];
