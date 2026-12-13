@@ -54,6 +54,20 @@ carrier = sim(wa_carrier_input(p,0,0,0)); % 角加速度、Fx/m、Fy/m
 
 包络 `out.yout` 的 1 至 4 号端口依次为相对机体角、滤波角速率、观测有效标志和主值驻波角。直接用 `out.obsEnergy`、`out.obsQuadrature`、`out.cmd_pll` 分别读能量、正交和频率修正。载波输出依次为 x、y、vx、vy。Dataset 仅在仿真外记录结果。缺测期间导航冻结，恢复时建立相位锚点，缺失转角无法自动补回。
 
+五路载波输入也可以各自使用常数或独立的两列时间曲线，第一列为秒，第二列为该通道的值。以下入口将变速模型写进独立临时目录，原载波文件不变。角速度和角加速度由调用者分别提供，物理试验应保证二者一致。
+
+```matlab
+p = wa_parameters();
+p.duration = 5000*p.fullStep;
+T = p.duration;
+file = build_wa_carrier([],p,[0 -7; T 7],14/T,[0 25; T 26],0,0);
+load_system(file)
+wave = sim('hrg_wa_carrier_wave');
+close_system('hrg_wa_carrier_wave',0)
+```
+
+[变速载波的独立 RK4 检查](tests/check_wa_carrier_wave.json)覆盖 5,001 个采样点。全工程记录见 [Codex 文档入口](../codex_md/README.md) 中的第 82 号。
+
 ## 验证和重建
 
 ```matlab
