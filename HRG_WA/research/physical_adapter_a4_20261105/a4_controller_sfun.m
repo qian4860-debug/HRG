@@ -1,7 +1,15 @@
 function a4_controller_sfun(b)
-b.NumDialogPrms=2;b.NumInputPorts=1;b.NumOutputPorts=2;
-b.InputPort(1).Dimensions=4;b.InputPort(1).DirectFeedthrough=false;
-b.OutputPort(1).Dimensions=2;b.OutputPort(2).Dimensions=23;p=b.DialogPrm(1).Data;b.SampleTimes=[p.Ts 0];
+% 控制器按旧状态先发布独立 DAC 电压和诊断，本拍 ADC 只在 Update 消费。所有跨模块物理口均为独立标量，DWork 仅存本模块状态。
+b.NumDialogPrms=2;b.NumInputPorts=4;b.NumOutputPorts=25;
+b.SetPreCompInpPortInfoToDynamic;b.SetPreCompOutPortInfoToDynamic;
+for j=1:4
+    b.InputPort(j).Dimensions=1;b.InputPort(j).DatatypeID=0;
+    b.InputPort(j).Complexity='Real';b.InputPort(j).DirectFeedthrough=false;
+end
+for j=1:25
+    b.OutputPort(j).Dimensions=1;b.OutputPort(j).DatatypeID=0;b.OutputPort(j).Complexity='Real';
+end
+p=b.DialogPrm(1).Data;b.SampleTimes=[p.Ts 0];
 b.RegBlockMethod('PostPropagationSetup',@alloc);b.RegBlockMethod('InitializeConditions',@init);
 b.RegBlockMethod('Outputs',@out);b.RegBlockMethod('Update',@update);
 end
@@ -12,9 +20,12 @@ end
 function init(b),b.Dwork(1).Data=sn_state('init',b.DialogPrm(1).Data);end
 function out(b)
 s=sn_state('unpack',b.Dwork(1).Data);p=b.DialogPrm(1).Data;c=b.DialogPrm(2).Data;
-b.OutputPort(1).Data=a4_drive(s,p,c);b.OutputPort(2).Data=a4_observe(s,p);
+u=a4_drive(s,p,c); d=a4_observe(s,p);
+b.OutputPort(1).Data=u(1);b.OutputPort(2).Data=u(2);
+for j=1:23, b.OutputPort(j+2).Data=d(j); end
 end
 function update(b)
-s=a4_control_tick(sn_state('unpack',b.Dwork(1).Data),b.InputPort(1).Data,b.DialogPrm(1).Data,b.DialogPrm(2).Data);
+s=a4_tick_scalar(sn_state('unpack',b.Dwork(1).Data),b.InputPort(1).Data,b.InputPort(2).Data,...
+    b.InputPort(3).Data,b.InputPort(4).Data,b.DialogPrm(1).Data,b.DialogPrm(2).Data);
 b.Dwork(1).Data=sn_state('pack',s);
 end

@@ -34,13 +34,10 @@ for k=1:numel(names)
  if strcmp(names{k},'sign_step')
   if ~exist(fullfile(root,'data'),'dir'),mkdir(fullfile(root,'data'));end
   writematrix(ri.interface,fullfile(root,'data','rtl_replay.csv'));
-  mdl=a4_build(q,c,z);out=sim(mdl);scale=max(max(abs(ri.x),[],1),1e-15);
-  compare=struct('plant_relative_max',max(abs(out.a4_plant.Data-ri.x)./scale,[],'all'),...
-   'DAC_bit_identical',isequal(out.a4_dac.Data,ri.u),'ADC_bit_identical',isequal(out.a4_adc.Data,ri.adc),...
-   'diagnostics_NaN_masks',isequal(isnan(out.a4_diagnostics.Data),isnan(ri.d)));
-  aa=out.a4_diagnostics.Data-ri.d;aa(isnan(aa))=0;compare.diagnostic_max=max(abs(aa),[],'all');
-  pcn_json(fullfile(root,'evidence','simulink_scoreboard.json'),compare);
-  assert(compare.DAC_bit_identical&&compare.ADC_bit_identical&&compare.plant_relative_max<1e-8&&compare.diagnostic_max<1e-8);
+  % 标量模型按各日志名称离线比对。每路 ADC/DAC 必须逐位相同。
+  mdl=a4_build(q,c,z);compare=a4_scalar_score(mdl,ri);
+  scalarDir=fullfile(root,'evidence','scalar82'); if ~isfolder(scalarDir),mkdir(scalarDir);end
+  pcn_json(fullfile(scalarDir,'simulink_scoreboard.json'),compare);
   ode=a4_ode_check(ri,q,z,cfg);pcn_json(fullfile(root,'evidence','ODE_checks.json'),ode);assert(ode.passed);
   close_system(mdl,0);
  end

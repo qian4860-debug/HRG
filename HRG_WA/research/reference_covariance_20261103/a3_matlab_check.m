@@ -1,6 +1,17 @@
-function report=a3_matlab_check()
+function report=a3_matlab_check(project)
 % 独立MATLAB白噪声线性试验，以及原生有状态S函数对Python参考管理器。
-root=fileparts(mfilename('fullpath'));addpath(root);input=jsondecode(fileread(fullfile(root,'evidence','matlab_covariance_input.json')));
+root=fileparts(mfilename('fullpath'));
+if nargin<1
+    project=root;
+    while ~isfolder(fullfile(project,'HRG_WA_simulink','piezo_v10'))
+        upper=fileparts(project); assert(~strcmp(project,upper),'请传入 HRG_WA 根目录'); project=upper;
+    end
+end
+src=fullfile(project,'research','reference_covariance_20261103');
+for folder={'models',fullfile('evidence','scalar82')}
+    if ~isfolder(fullfile(root,folder{1})), mkdir(fullfile(root,folder{1})); end
+end
+addpath(root);input=jsondecode(fileread(fullfile(src,'evidence','matlab_covariance_input.json')));
 if ~isfolder(fullfile(root,'models')),mkdir(fullfile(root,'models'));end
 reports=[];
 for c=1:numel(input.cases)
@@ -29,9 +40,9 @@ for c=1:numel(input.cases)
   'covariance_relative_difference',covariance_difference,'relative_variance_observed_to_predicted',ratio',...
   'scope','独立filter/cumsum对白噪声线性投影协方差；非非线性角度或硬件统计认证')]; %#ok<AGROW>
 end
-writej(fullfile(root,'evidence','matlab_noise_scoreboard.json'),struct('cases',reports));
+writej(fullfile(root,'evidence','scalar82','matlab_noise_scoreboard.json'),struct('cases',reports));
 % 原生状态机模型：质量/协方差输入来自处理器，S函数实际执行分支、偏置和状态更新。
-cfg=jsondecode(fileread(fullfile(root,'config.json')));a2=jsondecode(fileread(fullfile(fileparts(root),'causal_deembedding_20261103','config.json')));
+cfg=jsondecode(fileread(fullfile(src,'config.json')));a2=jsondecode(fileread(fullfile(fileparts(src),'causal_deembedding_20261103','config.json')));
 names=fieldnames(a2);for k=1:numel(names),if ~isfield(cfg,names{k}),cfg.(names{k})=a2.(names{k});end,end
 cfg.demod_window_samples=240;
 cases={'case_005','case_016','case_017','case_019'};labels={'Noise500u','ShortGap','LongGap','InitialGap'};
@@ -40,40 +51,72 @@ load_system('simulink');new_system(name);mws=get_param(name,'ModelWorkspace');as
 set_param(name,'SolverType','Fixed-step','Solver','FixedStepDiscrete','FixedStep','.001','StopTime','1.999',...
  'ReturnWorkspaceOutputs','on','InitFcn','addpath(fileparts(fileparts(get_param(bdroot,''FileName''))));');
 expected=[];
+signals={'tick','angle','healthy','quality','latency'};
+channels={'global','published','valid','count','lost','segment','local','event','retained'};
 for k=1:numel(cases)
- v=readmatrix(fullfile(root,'evidence','window_240',[cases{k} '_manager_scoreboard.csv']));
- source=v(:,1:5);
- % From Workspace要求有限输入：仅把未就绪quality的NaN编码为超预算哨兵。
- % 健康标志仍为0，原始CSV和期望输出NaN保留；不把无效角度改成零。
- source(~isfinite(source(:,4)),4)=1e9;assert(all(isfinite(source),'all'));
- assignin(mws,['input_' labels{k}],[(0:size(v,1)-1)'*.001 source]);expected=[expected v(:,6:14)]; %#ok<AGROW>
- add_block('simulink/Sources/From Workspace',[name '/Input_' labels{k}],'VariableName',['input_' labels{k}],...
-  'SampleTime','.001','Interpolate','off','OutputAfterFinalValue','Holding final value','Position',[30 140*k 190 140*k+40]);
- add_block('simulink/User-Defined Functions/Level-2 MATLAB S-Function',[name '/Manager_' labels{k}],...
-  'FunctionName','a3_reference_sfun','Parameters','a3_cfg','Position',[310 140*k 520 140*k+50]);
- add_line(name,['Input_' labels{k} '/1'],['Manager_' labels{k} '/1'],'autorouting','on');
- add_block('simulink/Sinks/Scope',[name '/Scope_' labels{k}],'OpenAtSimulationStart','off','Position',[870 140*k 1030 140*k+40]);
- add_line(name,['Manager_' labels{k} '/1'],['Scope_' labels{k} '/1'],'autorouting','on');
+    v=readmatrix(fullfile(src,'evidence','window_240',[cases{k} '_manager_scoreboard.csv']));
+    source=v(:,1:5);
+    % 未就绪质量 NaN 使用超预算码，期待值的 NaN 掩码保持不变。
+    source(~isfinite(source(:,4)),4)=1e9; assert(all(isfinite(source),'all'));
+    expected=[expected v(:,6:14)]; %#ok<AGROW>
+    offset=mod(k-1,2)*950; y=floor((k-1)/2)*525;
+    tag=labels{k}; mgr=['Manager_' tag];
+    add_block('simulink/User-Defined Functions/Level-2 MATLAB S-Function',[name '/' mgr],...
+        'FunctionName','a3_reference_sfun','Parameters','a3_cfg',...
+        'Position',[offset+270 y+60 offset+470 y+420]);
+    for i=1:5
+        id=[tag '_' signals{i}]; yy=y+85+(i-1)*70;
+        assignin(mws,id,timeseries(source(:,i),(0:size(v,1)-1)'*.001));
+        add_block('simulink/Sources/From Workspace',[name '/' id],'VariableName',id,...
+            'SampleTime','.001','Interpolate','off','ShowName','off',...
+            'OutputAfterFinalValue','Holding final value','Position',[offset+10 yy offset+180 yy+30]);
+        ln=add_line(name,[id '/1'],[mgr '/' num2str(i)],'autorouting','on'); set_param(ln,'Name',signals{i});
+    end
+    sk=['Scope_' tag];
+    add_block('simulink/Sinks/Scope',[name '/' sk],'NumInputPorts','9','OpenAtSimulationStart','off',...
+        'Position',[offset+790 y+58 offset+848 y+425]);
+    for i=1:9
+        id=[tag '_' channels{i}]; yy=y+44+i*41;
+        add_block('simulink/Sinks/To Workspace',[name '/' id],'VariableName',id,...
+            'ShowName','off','SaveFormat','Timeseries','Position',[offset+552 yy offset+722 yy+23]);
+        add_line(name,[mgr '/' num2str(i)],[id '/1'],'autorouting','on');
+        add_line(name,[mgr '/' num2str(i)],[sk '/' num2str(i)],'autorouting','on');
+    end
 end
-add_block('simulink/Signal Routing/Mux',[name '/All_Managers'],'Inputs','4','ShowName','off','Position',[660 155 665 600]);
-for k=1:4,add_line(name,['Manager_' labels{k} '/1'],['All_Managers/' num2str(k)],'autorouting','on');end
-add_block('simulink/Sinks/To Workspace',[name '/Log_Managers'],'VariableName','a3_managers','SaveFormat','Timeseries','Position',[870 700 1030 740]);
-add_line(name,'All_Managers/1','Log_Managers/1','autorouting','on');
-note=Simulink.Annotation(name,sprintf(['A3 参考管理器｜真实DWork状态更新｜非期望结果回放\n'...
- '输入：绝对发布时间、模π角、健康状态、联合噪声预算、延迟通过标志。\n'...
- '输出：全局角、发布角、有效性、锚点数、需外部参考、段号、局部角、重锚事件、原点保留。\n'...
- '协方差由Python处理器计算并另用MATLAB白噪声试验核对，不在S函数内部重算。\n'...
- '模型横轴以首帧发布时间为零；输入的绝对时间保留25us原点偏移。未接AGC/PLL闭环。']));
-note.Position=[25 -40];model=fullfile(root,'models',[name '.slx']);save_system(name,model);
-out=sim(name);actual=out.a3_managers.Data;
+set_param(name,'ZoomFactor','FitSystem');
+model=fullfile(root,'models',[name '.slx']);save_system(name,model);
+audit=scalar_audit(name);out=sim(name);actual=zeros(size(expected));
+for k=1:numel(cases)
+    for i=1:9
+        y=out.get([labels{k} '_' channels{i}]);
+        actual(:,9*(k-1)+i)=y.Data(:);
+    end
+end
 assert(isequal(size(actual),size(expected)) && isequal(isnan(actual),isnan(expected)));
 mask=isfinite(expected);difference=max(abs(actual(mask)-expected(mask)));assert(difference<1e-10);
-report=struct('frames',size(actual,1),'cases',4,'outputs_per_case',9,'maximum_absolute_difference',difference,'NaN_masks_match',true,...
+report=struct('audit',audit,'frames',size(actual,1),'cases',4,'outputs_per_case',9,'maximum_absolute_difference',difference,'NaN_masks_match',true,...
  'scope','S函数状态机独立实现；不含完整前端/协方差实时成本或控制闭环');
-writej(fullfile(root,'evidence','simulink_scoreboard.json'),report);
-print(['-s' name],'-dpng','-r120',fullfile(root,'models','a3_structure.png'));close_system(name,0);
+writej(fullfile(root,'evidence','scalar82','simulink_scoreboard.json'),report);
+print(['-s' name],'-dpng','-r120',fullfile(root,'models','a3_structure82.png'));close_system(name,0);
 fprintf('A3 MATLAB noise covariance and Simulink reference state checks passed; max difference %.5g\n',difference);
 end
 function writej(path,v)
 fid=fopen(path,'w','n','UTF-8');assert(fid>0);cleanup=onCleanup(@()fclose(fid));fprintf(fid,'%s\n',jsonencode(v));
+end
+
+
+function audit=scalar_audit(m)
+% 逐层审查可见端口，诊断与时序输出也必须为单个实数。
+blocks=find_system(m,'LookUnderMasks','all','FollowLinks','off','Type','Block');
+types=get_param(blocks,'BlockType');
+assert(~any(ismember(types,{'Mux','Demux','BusCreator','BusSelector','BusAssignment','Selector','StateSpace','MATLABFcn'})));
+feval(m,[],[],[],'compile');
+cleanup=onCleanup(@()feval(m,[],[],[],'term')); ports=0;
+for j=1:numel(blocks)
+    b=blocks{j}; w=get_param(b,'CompiledPortWidths'); q=[w.Inport(:);w.Outport(:)];
+    assert(all(q==1),'检测到非标量端口 %s',b); ports=ports+numel(q);
+    t=get_param(b,'CompiledPortDataTypes');
+    assert(~any(startsWith([t.Inport(:);t.Outport(:)],'Bus:')));
+end
+audit=struct('blocks',numel(blocks),'scalar_ports',ports,'non_scalar',0);
 end
