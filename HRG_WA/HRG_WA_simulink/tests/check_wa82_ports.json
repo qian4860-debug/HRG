@@ -1,0 +1,193 @@
+{
+  "release": "2025a",
+  "model_count": 18,
+  "passed_count": 18,
+  "blocks": 4763,
+  "ports": 10464,
+  "non_scalar": 0,
+  "bus_ports": 0,
+  "forbidden_blocks": 0,
+  "models": {
+    "hrg_def12_76_busfree": {
+      "blocks": 164,
+      "ports": 374,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/prl_serial_soc_20261208/hrg_def12_76_busfree.slx"
+    },
+    "hrg_wa76_native": {
+      "blocks": 291,
+      "ports": 617,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/prl_serial_soc_20261208/hrg_wa76_native.slx"
+    },
+    "hrg_wa77_native": {
+      "blocks": 298,
+      "ports": 635,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/prl_route_20261208/hrg_wa77_native.slx"
+    },
+    "hrg_wa78_native": {
+      "blocks": 327,
+      "ports": 693,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/reference_margin_20261209/hrg_wa78_native.slx"
+    },
+    "hrg_wa79_native": {
+      "blocks": 403,
+      "ports": 838,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/reference_guard_20261209/hrg_wa79_native.slx"
+    },
+    "hrg_wa80_native": {
+      "blocks": 588,
+      "ports": 1275,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/guard_joint_rtl_20261210/hrg_wa80_native.slx"
+    },
+    "hrg_wa81_native": {
+      "blocks": 943,
+      "ports": 2111,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "research/reference_event_20261212/hrg_wa81_native.slx"
+    },
+    "hrg_wa_envelope": {
+      "blocks": 378,
+      "ports": 875,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/hrg_wa_envelope.slx"
+    },
+    "wa82_Resonator": {
+      "blocks": 57,
+      "ports": 134,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/Heading/wa82_Resonator.slx"
+    },
+    "wa82_SenseIQ": {
+      "blocks": 96,
+      "ports": 206,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/sense/wa82_SenseIQ.slx"
+    },
+    "wa82_Stokes": {
+      "blocks": 37,
+      "ports": 81,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/sense/wa82_Stokes.slx"
+    },
+    "wa82_Drive": {
+      "blocks": 55,
+      "ports": 134,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/drive/wa82_Drive.slx"
+    },
+    "wa82_EnergyPI": {
+      "blocks": 15,
+      "ports": 32,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/drive/wa82_EnergyPI.slx"
+    },
+    "wa82_PLL": {
+      "blocks": 15,
+      "ports": 32,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/drive/wa82_PLL.slx"
+    },
+    "wa82_QuadPI": {
+      "blocks": 15,
+      "ports": 32,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/orthogonal/wa82_QuadPI.slx"
+    },
+    "wa82_Navigation": {
+      "blocks": 43,
+      "ports": 96,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/final/wa82_Navigation.slx"
+    },
+    "hrg_wa82_readout": {
+      "blocks": 988,
+      "ports": 2197,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/readout/hrg_wa82_readout.slx"
+    },
+    "hrg_wa_carrier": {
+      "blocks": 50,
+      "ports": 102,
+      "non_scalar": 0,
+      "bus_ports": 0,
+      "forbidden_blocks": 0,
+      "offenders": [],
+      "passed": true,
+      "file": "HRG_WA_simulink/hrg_wa_carrier.slx"
+    }
+  },
+  "passed": true
+}

@@ -1,12 +1,11 @@
-function dx = wa_full_rhs(u)
-% Carrier plant: u=[q(2); v(2); Omega; Omega_dot; temperature; F/m(2); p].
-q=u(1:2);v=u(3:4);rate=u(5);acc=u(6);temp=u(7);force=u(8:9);p=u(10:end);
-w=2*pi*(p(1)+p(8)+p(1)*p(10)*(temp-p(11)));
-Ad=[cos(4*p(4)) sin(4*p(4));sin(4*p(4)) -cos(4*p(4))];
-Ak=[cos(4*p(6)) sin(4*p(6));sin(4*p(6)) -cos(4*p(6))];
-D=2*p(2)*eye(2)+p(3)*Ad;
-K=w*w*eye(2)-w*2*pi*p(5)*Ak;
-J=[0 -1;1 0];
-dv=force-(D+4*p(7)*rate*J)*v-(K+2*p(7)*acc*J)*q;
-dx=[v;dv];
+function [dx,dy,dvx,dvy]=wa_full_rhs(x,y,vx,vy,omega,acc,temp,fx,fy,p)
+% 双模态载波瞬时导数。位移与速度逐标量传递，p 只保存静态表头参数。
+% omega 为 rad/s，acc 为 rad/s^2，温度为摄氏度，fx、fy 为单位模态质量上的力。
+w=2*pi*(p.f0+p.detuningHz+p.f0*p.temperatureCoeff*(temp-p.referenceTemperature));
+d0=2*p.gamma; dc=p.dgamma*cos(4*p.dampingAxis); ds=p.dgamma*sin(4*p.dampingAxis);
+k0=w*w; kc=2*pi*w*p.splitHz*cos(4*p.stiffnessAxis); ks=2*pi*w*p.splitHz*sin(4*p.stiffnessAxis);
+% J 的两条非对角元符号相反。速度和位移上的旋转系数分别为 4B 和 2B。
+dx=vx; dy=vy;
+dvx=fx-(d0+dc)*vx-(k0-kc)*x+(4*p.bryan*omega-ds)*vy+(2*p.bryan*acc+ks)*y;
+dvy=fy-(d0-dc)*vy-(k0+kc)*y+(-4*p.bryan*omega-ds)*vx+(-2*p.bryan*acc+ks)*x;
 end

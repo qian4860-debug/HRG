@@ -1,18 +1,22 @@
-function y = wa_controller(u)
-% u=[measurement(10); PI integrals(3); reference phase; virtual rate; p(41)]
-d = u(1:2)+1i*u(3:4); E=u(5); Q=u(6); phi=u(10);
-ints=u(11:13); psi=u(14); virtual=u(15); p=u(16:end);
-errors = [p(26)-E;-Q/max(E,p(40));phi];
-raw = [p(27);p(29);p(31)].*errors+ints;
-limits = p(33:35);
-ctrl = max(-limits,min(limits,raw));
-di = [p(28);p(30);p(32)].*errors+p(36)*(ctrl-raw);
-if E<p(40) || hypot(u(7),u(8))<p(41) || p(37)==0
-    ctrl=zeros(3,1);di=zeros(3,1);
+function [hXI,hYI,hXQ,hYQ,dE,dQ,dP,dPsi,uE,uQ,uP]=wa_controller( ...
+    iX,iY,qX,qY,E,Q,R,S,phi,intE,intQ,intP,psi,virtual,p)
+% 三个独立 PI，抗饱和反馈是限幅后减去限幅前。PLL 输出 Hz，积分相位用 rad。
+ok=E>=p.energyThreshold && hypot(R,S)>=p.angleThreshold && p.loopEnable~=0;
+[uE,dE]=loop(p.energyTarget-E,intE,p.energyKp,p.energyKi,p.energyLimit,p.antiWindup,ok);
+[uQ,dQ]=loop(-Q/max(E,p.energyThreshold),intQ,p.quadKp,p.quadKi,p.quadLimit,p.antiWindup,ok);
+[uP,dP]=loop(phi,intP,p.pllKp,p.pllKi,p.pllLimitHz,p.antiWindup,ok);
+dPsi=2*pi*uP;
+r=2*p.bryan*virtual;
+xi=uE*iX+uQ*qY+r*iY; yi=uE*iY-uQ*qX-r*iX;
+xq=uE*qX-uQ*iY+r*qY; yq=uE*qY+uQ*iX-r*qX;
+[hXI,hXQ]=rotate(p.drive(1,1)*xi+p.drive(1,2)*yi,p.drive(1,1)*xq+p.drive(1,2)*yq,psi);
+[hYI,hYQ]=rotate(p.drive(2,1)*xi+p.drive(2,2)*yi,p.drive(2,1)*xq+p.drive(2,2)*yq,psi);
 end
-sigma2 = [0 -1i;1i 0]; J=[0 -1;1 0];
-href = ctrl(1)*d+ctrl(2)*sigma2*d-2*p(7)*virtual*J*d;
-% Reconstruct electrode-fixed force envelope; actuator mismatch is independent.
-h = reshape(p(18:21),2,2)*href*exp(1i*psi);
-y = [real(h);imag(h);di;2*pi*ctrl(3);ctrl];
+function [y,di]=loop(e,i,kp,ki,lim,kaw,ok)
+raw=kp*e+i; y=max(-lim,min(lim,raw));
+di=ki*e+kaw*(y-raw);
+if ~ok, y=0; di=0; end
+end
+function [i,q]=rotate(x,y,a)
+i=x*cos(a)-y*sin(a); q=x*sin(a)+y*cos(a);
 end

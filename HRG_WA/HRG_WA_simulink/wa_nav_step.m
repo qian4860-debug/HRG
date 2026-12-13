@@ -1,19 +1,15 @@
-function y = wa_nav_step(u)
-% u=[measurement(10); previous(phi4, angle, rate, anchored)(4); virtual; p]
-E=u(5); R=u(7);S=u(8); old=u(11:14);virtual=u(15);p=u(16:end);
-valid=E>p(40) && hypot(R,S)>p(41);
-phase=atan2(S,R); state=old;
-if valid
-    if old(4)>0
-        delta=atan2(sin(phase-old(1)),cos(phase-old(1)));
-        deltaAngle=-delta/(4*p(7))-virtual*p(38);
-        state(2)=old(2)+deltaAngle;
-        a=1-exp(-p(38)/p(39));
-        state(3)=old(3)+a*(deltaAngle/p(38)-old(3));
-    end
-    state(1)=phase;state(4)=1;
-else
-    state(4)=0; % Re-anchor after dropout; never bridge an unobserved interval.
+function [last,angle,rate,anchor,valid,rim]=wa_nav_step(E,R,S,oldPhase,oldAngle,oldRate,wasLocked,virtual,p)
+% 单拍导航。相位解缠后按 Bryan 系数换算机体角，虚拟进动只扣除一次。
+% 缺测时冻结，重获仅建立新相位锚点，不追补缺失段的转角。
+phase=atan2(S,R); rim=phase/4;
+valid=E>p.energyThreshold && hypot(R,S)>p.angleThreshold; anchor=valid;
+angle=oldAngle; rate=oldRate; last=oldPhase;
+if ~valid, return; end
+last=phase;
+if wasLocked
+    change=phase-oldPhase;
+    step=-atan2(sin(change),cos(change))/(4*p.bryan)-virtual*p.Ts;
+    angle=oldAngle+step;
+    rate=oldRate+(1-exp(-p.Ts/p.rateTau))*(step/p.Ts-oldRate);
 end
-y=[state;state(2);state(3);double(valid);phase/4];
 end

@@ -1,20 +1,17 @@
-function y = wa_measure(u)
-% Complex synchronous fundamental detection; no carrier or ADC bitstream here.
-% u=[state(4); reference phase; parameters(41)].
-z = u(1:2)+1i*u(3:4); p = u(6:end);
-M = reshape(p(12:15),2,2);
-d = (M*z).*exp(-1i*(u(5)+p(16:17)));
-d = d.*(1+.75*p(22)*abs(d).^2); % Cubic fundamental projection.
-if p(23)>0
-    scale = (2^(p(23)-1)-1)/p(24);
-    d = complex(round(max(-p(24),min(p(24),real(d)))*scale)/scale, ...
-        round(max(-p(24),min(p(24),imag(d)))*scale)/scale);
+function [iX,iY,qX,qY,E,Q,R,S,L,phi]=wa_measure(xI,yI,xQ,yQ,psi,p)
+% X、Y 同步检测。每路独立混频和基波压缩，后续不变量仅取实标量。
+[iX,qX]=axisIQ(p.detect(1,1)*xI+p.detect(1,2)*yI,p.detect(1,1)*xQ+p.detect(1,2)*yQ,psi+p.detectPhase(1),p);
+[iY,qY]=axisIQ(p.detect(2,1)*xI+p.detect(2,2)*yI,p.detect(2,1)*xQ+p.detect(2,2)*yQ,psi+p.detectPhase(2),p);
+ex=iX*iX+qX*qX; ey=iY*iY+qY*qY;
+E=ex+ey; Q=2*(iX*qY-qX*iY); R=ex-ey; S=2*(iX*iY+qX*qY);
+L=2*(iX*qX+iY*qY); phi=.5*atan2(L,iX*iX-qX*qX+iY*iY-qY*qY);
 end
-E = sum(abs(d).^2);
-Q = 2*imag(conj(d(1))*d(2));
-R = abs(d(1))^2-abs(d(2))^2;
-S = 2*real(conj(d(1))*d(2));
-L = imag(sum(d.^2));
-phi = .5*atan2(L,real(sum(d.^2)));
-y = [real(d);imag(d);E;Q;R;S;L;phi];
+function [i,q]=axisIQ(x,y,phase,p)
+i=x*cos(phase)+y*sin(phase); q=y*cos(phase)-x*sin(phase);
+k=1+.75*p.detectCubic*(i*i+q*q); i=k*i; q=k*q;
+if p.iqBits>0
+    s=(2^(p.iqBits-1)-1)/p.iqFullScale;
+    i=round(max(-p.iqFullScale,min(p.iqFullScale,i))*s)/s;
+    q=round(max(-p.iqFullScale,min(p.iqFullScale,q))*s)/s;
+end
 end

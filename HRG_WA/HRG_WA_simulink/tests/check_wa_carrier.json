@@ -1,0 +1,41 @@
+{
+  "release": "2025a",
+  "blocks": 50,
+  "scalar_ports": 102,
+  "forbidden_blocks": 0,
+  "samples": 30003,
+  "RK4_limit": 1E-9,
+  "expm_limit": 0.0003,
+  "cases": [
+    {
+      "omega": 1.3962634015954636,
+      "acc": 0,
+      "temperature": 25,
+      "fx": 0,
+      "fy": 0,
+      "samples": 10001,
+      "max_RK4_error": 1.823888262642015E-14,
+      "end_expm_rel_error": 8.1602446838921E-5
+    },
+    {
+      "omega": -4.3,
+      "acc": 250,
+      "temperature": 52,
+      "fx": 4.0E+6,
+      "fy": -900000,
+      "samples": 10001,
+      "max_RK4_error": 1.0401401961956935E-14,
+      "end_expm_rel_error": 8.1318797546652631E-5
+    },
+    {
+      "omega": 0,
+      "acc": -90,
+      "temperature": -15,
+      "fx": 0,
+      "fy": 0,
+      "samples": 10001,
+      "max_RK4_error": 1.5629443605891902E-14,
+      "end_expm_rel_error": 8.1934802523416636E-5
+    }
+  ]
+}

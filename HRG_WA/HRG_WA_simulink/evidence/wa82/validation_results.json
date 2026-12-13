@@ -1,0 +1,218 @@
+{
+  "matlab": "25.1.0.2943329 (R2025a)",
+  "model": "WA scalar v82",
+  "tests": [
+    {
+      "name": "free_decay_relative_error",
+      "metric": 2.3314683517128287E-14,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "zero_input_angle_rad",
+      "metric": 2.5050158497860051E-15,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "ideal_-300_angle_rad",
+      "metric": 1.4036771744940779E-11,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "ideal_-300_rate_rad_s",
+      "metric": 3.0944136142352363E-12,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "ideal_+300_angle_rad",
+      "metric": 1.4093615163801587E-11,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "ideal_+300_rate_rad_s",
+      "metric": 3.0899727221367357E-12,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "split_damping_expm_state_error",
+      "metric": 1.3092278833360677E-15,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "closed_energy_error",
+      "metric": 3.0209338630626803E-7,
+      "limit": 0.005,
+      "pass": true
+    },
+    {
+      "name": "closed_quadrature_ratio",
+      "metric": 5.1186138348148806E-7,
+      "limit": 0.002,
+      "pass": true
+    },
+    {
+      "name": "pll_frequency_error_hz",
+      "metric": 3.0675462170393075E-13,
+      "limit": 0.005,
+      "pass": true
+    },
+    {
+      "name": "closed_rate_error_deg_s",
+      "metric": 1.5152162502492194E-11,
+      "limit": 0.02,
+      "pass": true
+    },
+    {
+      "name": "virtual_cancel_angle_rad",
+      "metric": 1.1240661179634515E-13,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "virtual_cancel_rate_rad_s",
+      "metric": 2.9601955261539238E-14,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "temperature_pll_error_hz",
+      "metric": 1.459110610113612E-13,
+      "limit": 0.005,
+      "pass": true
+    },
+    {
+      "name": "gain_error_observable_inverse_rad",
+      "metric": 7.34103991037458,
+      "limit": 572.95779513082323,
+      "pass": true
+    },
+    {
+      "name": "dropout_reanchor_jump_rad",
+      "metric": 0,
+      "limit": 2.2204460492503131E-16,
+      "pass": true
+    },
+    {
+      "name": "carrier_matrix_expm_normalized_error",
+      "metric": 8.160349997830695E-5,
+      "limit": 0.0002,
+      "pass": true
+    },
+    {
+      "name": "carrier_vs_envelope_error",
+      "metric": 8.1411853608089036E-5,
+      "limit": 0.002,
+      "pass": true
+    },
+    {
+      "name": "wrong_bryan_negative_control_missed",
+      "metric": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "rate_reversal_angle_error_rad",
+      "metric": 3.5527136788005009E-14,
+      "limit": 1E-6,
+      "pass": true
+    },
+    {
+      "name": "nominal_profile_energy_error",
+      "metric": 0.000976601297721258,
+      "limit": 0.02,
+      "pass": true
+    },
+    {
+      "name": "nominal_profile_quadrature_ratio",
+      "metric": 0.012541332050916041,
+      "limit": 0.03,
+      "pass": true
+    },
+    {
+      "name": "nominal_profile_rate_error_deg_s",
+      "metric": 0.096848188404289812,
+      "limit": 1,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_angle_0",
+      "metric": 2.2204460492503131E-16,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_rate_0",
+      "metric": 4.8849813083506888E-15,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_energy_0",
+      "metric": 0,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_quad_0",
+      "metric": 6.9388939039072284E-18,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_pll_0",
+      "metric": 2.7755575615628914E-17,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_valid_0",
+      "metric": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_angle_15",
+      "metric": 4.4408920985006262E-16,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_rate_15",
+      "metric": 9.3258734068513149E-15,
+      "limit": 1E-7,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_energy_15",
+      "metric": 1.1102230246251565E-16,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_quad_15",
+      "metric": 3.4694469519536142E-18,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_pll_15",
+      "metric": 2.7755575615628914E-17,
+      "limit": 1E-8,
+      "pass": true
+    },
+    {
+      "name": "scalar_RK4_valid_15",
+      "metric": 0,
+      "limit": 0,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "referenceNote": "Analytic/expm checks are independent of plant RHS; all tolerances fixed in source."
+}
