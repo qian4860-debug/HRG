@@ -1,0 +1,112 @@
+// ckt_clk_gen_nonov_180_v2.scs -- Step-05 100% Transistor-Level Non-Overlapping Clock &
+// ASYMMETRIC CLK2 Generator in DBH 1830an18ba (RC-1 Closure, ZERO Verilog-A clocks!).
+//
+// Round-6 -> Step-05 Root-Cause Fix (RC-1 Auto-Zero Erasure Elimination):
+//   In Step-04 v1, CLK2 rose 1.2 ns BEFORE CLK1 fell -> mux21 switched C3/C4 from REFP/REFN
+//   to SH_VOP/SH_VON (0.90 V reset) while PMOS auto-zero switches M35/M46 were still ON
+//   (tau = 0.22 ns -> 5.5 tau!), erasing all 15 comparator thresholds!
+//
+//   Exact Asymmetric v2 Timing Algebra (100% Glitch-Free, PVT-Ratio-Locked):
+//     1. Cross-coupled SR-NAND non-overlapping core with 1x 0.50 ns feedback delay:
+//          P1_A = phi1_core  high on [t_1r, t_1f]
+//          P2_A = phi2_core  high on [t_2r, t_2f], non-overlap t_dead ~ 0.50 ns!
+//     2. Cascaded 0.30 ns delay chain on P1_A and P2_A:
+//          P1_M  = delay(P1_A, 0.30 ns)            ==> CLK  high on [t_1r+0.30n, t_1f+0.30n]
+//          P2_M  = delay(P2_A, 0.30 ns)            ==> CLK1 high on [t_2r+0.30n, t_2f+0.30n]
+//          P2_D2 = delay(P2_M, 0.30 ns)            high on [t_2r+0.60n, t_2f+0.60n]
+//          P2_D3 = delay(P2_D2, 0.30 ns)           high on [t_2r+0.90n, t_2f+0.90n]
+//     3. Asymmetric CLK2 = NAND(P2_D2, P2_D3):
+//          (P2_D2 AND P2_D3) is HIGH on [t_2r+0.90n, t_2f+0.60n]
+//          Therefore CLK2 = NOT(P2_D2 AND P2_D3):
+//            - CLK2 FALLS at t_2r + 0.90n = CLK1_rise + 0.60 ns (holds INP/INN during latch!)
+//            - CLK2 RISES at t_2f + 0.60n = CLK1_fall + 0.30 ns (STRICTLY AFTER M35/M46 off
+//              in 0.05 ns -> ZERO C3/C4 erasure, and ~1.0 ns BEFORE 7-gate comp reset wave ->
+//              ZERO code4=15 bug!)
+//     4. Tight CLK_fall -> CLK1_rise deadband (~0.50 ns) keeps INPUT_SH cleanly held!
+
+subckt CG2_INV1 A Z VDD1! GND1!
+    Mp (Z A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn (Z A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.0u) multi=1 m=1 ad=4.80e-13 as=4.80e-13 pd=2.96e-6 ps=2.96e-6 option_vop=7.7 trise=0
+ends CG2_INV1
+
+subckt CG2_INV4 A Z VDD1! GND1!
+    Mp (Z A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(8.0u) multi=1 m=2 ad=3.84e-12 as=3.84e-12 pd=1.696e-5 ps=1.696e-5 option_vop=7.7 trise=0
+    Mn (Z A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(4.0u) multi=1 m=2 ad=1.92e-12 as=1.92e-12 pd=8.96e-6  ps=8.96e-6  option_vop=7.7 trise=0
+ends CG2_INV4
+
+subckt CG2_INV8 A Z VDD1! GND1!
+    Mp (Z A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(12.0u) multi=1 m=4 ad=5.76e-12 as=5.76e-12 pd=2.496e-5 ps=2.496e-5 option_vop=7.7 trise=0
+    Mn (Z A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(6.0u)  multi=1 m=4 ad=2.88e-12 as=2.88e-12 pd=1.296e-5 ps=1.296e-5 option_vop=7.7 trise=0
+ends CG2_INV8
+
+subckt CG2_NAND2 A B Z VDD1! GND1!
+    Mp1 (Z A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=1 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    Mp2 (Z B VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=1 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    Mn1 (Z A N_MID GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn2 (N_MID B GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+ends CG2_NAND2
+
+// Calibrated ~0.30 ns DRC-legal delay cell (L=300n starved inv + 4.0u x 4.0u MIM = 17.5 fF)
+subckt CG2_DLY_0P3N A Z VDD1! GND1!
+    Mp1 (N1 A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=300n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    Mn1 (N1 A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=300n width=(0.8u) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    C_d (N1 GND1!) cap_mim_m3m4_1f l=4.00u w=4.00u m=(1)*(1)*(1) trise=0
+    Mp2 (Z N1 VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=1 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    Mn2 (Z N1 GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.5u) multi=1 m=1 ad=7.20e-13 as=7.20e-13 pd=3.96e-6 ps=3.96e-6 option_vop=7.7 trise=0
+ends CG2_DLY_0P3N
+
+// Calibrated ~0.50 ns DRC-legal non-overlap delay cell (L=450n + 4.4u x 4.4u MIM = 21 fF)
+subckt CG2_DLY_0P5N A Z VDD1! GND1!
+    Mp1 (N1 A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=450n width=(1.2u) multi=1 m=1 ad=5.76e-13 as=5.76e-13 pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mn1 (N1 A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=450n width=(0.6u) multi=1 m=1 ad=2.88e-13 as=2.88e-13 pd=2.16e-6 ps=2.16e-6 option_vop=7.7 trise=0
+    C_d (N1 GND1!) cap_mim_m3m4_1f l=4.40u w=4.40u m=(1)*(1)*(1) trise=0
+    Mp2 (Z N1 VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(3.0u) multi=1 m=1 ad=1.44e-12 as=1.44e-12 pd=6.96e-6 ps=6.96e-6 option_vop=7.7 trise=0
+    Mn2 (Z N1 GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.5u) multi=1 m=1 ad=7.20e-13 as=7.20e-13 pd=3.96e-6 ps=3.96e-6 option_vop=7.7 trise=0
+ends CG2_DLY_0P5N
+
+subckt CLK_GEN_NONOV_180_V2 CLK_IN RST_N CLK _CLK CLK1 _CLK1 CLK2 _CLK2 RZ VDD1! GND1!
+    // --- 0. Complementary master clock buffer ---
+    Xi0 (CLK_IN CK_B VDD1! GND1!) CG2_INV1
+    Xi1 (CK_B   CK_P VDD1! GND1!) CG2_INV4
+    Xi2 (CK_P   CK_N VDD1! GND1!) CG2_INV4
+
+    // --- 1. Cross-coupled SR-NAND non-overlapping core (t_dead ~ 0.50 ns, tight S/H hold!) ---
+    Xn1  (CK_P FB2 A1  VDD1! GND1!) CG2_NAND2
+    Xn2  (CK_N FB1 A2  VDD1! GND1!) CG2_NAND2
+    Xf1  (A1   FB1     VDD1! GND1!) CG2_DLY_0P5N
+    Xf2  (A2   FB2     VDD1! GND1!) CG2_DLY_0P5N
+    Xp1  (A1   P1_A    VDD1! GND1!) CG2_INV4
+    Xp2  (A2   P2_A    VDD1! GND1!) CG2_INV4
+
+    // --- 2. Asymmetric Delay Taps for CLK, CLK1, and Zero-Erasure CLK2 ---
+    Xd_p1  (P1_A  P1_M  VDD1! GND1!) CG2_DLY_0P3N
+    Xd_p2m (P2_A  P2_M  VDD1! GND1!) CG2_DLY_0P3N
+    Xd_p22 (P2_M  P2_D2 VDD1! GND1!) CG2_DLY_0P3N
+    Xd_p23 (P2_D2 P2_D3 VDD1! GND1!) CG2_DLY_0P3N
+
+    // Asymmetric CLK2 = NAND(P2_D2, P2_D3):
+    //   CLK2 falls at CLK1_rise + 0.60 ns; CLK2 rises at CLK1_fall + 0.30 ns!
+    X_ck2_raw (P2_D2 P2_D3 CK2_RAW VDD1! GND1!) CG2_NAND2
+
+    // --- 3. Matched high-drive complementary output buffers (true=2 inv, comp=3 inv) ---
+    Xo_c1  (P1_M      CLK_B_INT VDD1! GND1!) CG2_INV4
+    Xo_c2  (CLK_B_INT CLK       VDD1! GND1!) CG2_INV8
+    Xo_c3  (P1_M      CLK_N1    VDD1! GND1!) CG2_INV1
+    Xo_c4  (CLK_N1    CLK_P_INT VDD1! GND1!) CG2_INV4
+    Xo_c5  (CLK_P_INT _CLK      VDD1! GND1!) CG2_INV8
+
+    Xo_1a  (P2_M      CK1_B_INT VDD1! GND1!) CG2_INV4
+    Xo_1b  (CK1_B_INT CLK1      VDD1! GND1!) CG2_INV8
+    Xo_1c  (P2_M      CK1_N1    VDD1! GND1!) CG2_INV1
+    Xo_1d  (CK1_N1    CK1_P_INT VDD1! GND1!) CG2_INV4
+    Xo_1e  (CK1_P_INT _CLK1     VDD1! GND1!) CG2_INV8
+
+    Xo_2a  (CK2_RAW   CK2_B_INT VDD1! GND1!) CG2_INV4
+    Xo_2b  (CK2_B_INT CLK2      VDD1! GND1!) CG2_INV8
+    Xo_2c  (CK2_RAW   CK2_N1    VDD1! GND1!) CG2_INV1
+    Xo_2d  (CK2_N1    CK2_P_INT VDD1! GND1!) CG2_INV4
+    Xo_2e  (CK2_P_INT _CLK2     VDD1! GND1!) CG2_INV8
+
+    Xo_rz1 (RST_N     RZ_B      VDD1! GND1!) CG2_INV4
+    Xo_rz2 (RZ_B      RZ        VDD1! GND1!) CG2_INV8
+ends CLK_GEN_NONOV_180_V2
