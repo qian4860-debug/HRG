@@ -44,7 +44,8 @@
 | 28 | 2026-12-10 19:57 | 执行（落地第 80 号双线实验：有界斜率箱式双源参考保护、真实物理频差脉冲/阶跃 26 状态闭环对照、无总线原生 Simulink 及 Track B DRC-0 880 帧 Artix-7 闭环验收） | 第 80 号事前冻结协议 + 全量 26 状态闭环 + 无总线原生 Simulink + DRC-0 Artix-7 RTL 闭环 | 事前冻结协议（`13f5820`，零 `.bin` 入库、零接触 `#79` 留出）：① 建成 [`guard80.py`](../research/guard_joint_rtl_20261210/guard80.py) / [`split80_estimate.m`](../research/guard_joint_rtl_20261210/split80_estimate.m) 并在零接触 `#79` 1,296 次留出上将总额外误判暴降 **`80.4%`**（`14,858→2,905`、`19.125° 6,629→0`、`9.125° 7,673→2,741`、`0` 反向、评分区干净退化 `0/48`），如实记录 `v1` `dt=2` 容差膨胀缺陷与 `v2` 修复；② 新跑 36 轨 / 734,400 帧 26 状态闭环（`b1_base`/`b2_real_pulse`/`b3_real_step`）：镜像参考故障误发 **`1,599→0`**（`+:0/-:0`），真实 `±1.5 mHz` 物理脉冲/阶跃在可观测角误隔离 **`7,650→0` / `5,100→0`** 且清零 **`99→0` 反转**，盲角 `12/12` 持续阶跃自动重同步（`≤2` 区间、`0` 锁死）；③ 零总线 `Gyro/` 风格 [`hrg_wa80_native.slx`](../research/guard_joint_rtl_20261210/hrg_wa80_native.slx)（588 块 / 1,275 全标量端口 `100% CompiledPortWidths==1`）与 MATLAB/Python 24 夹具 `489,600` 帧全 5 路离散标志 **`0` 差**；④ Track B 同步复位 BRAM 改造（`e76b1fd`）将 Artix-7 OOC `REQP-1839/1840` 由 **`40→0`**（`WNS +70.634 ns`、`WHS +0.071 ns`、`28,747/28,747` 网 `0` 错），并首次跑通 **880 帧（`2,817,200` 拍）跨 408/816 双门禁实时 26 状态闭环 `xsim` 全 `0` 比特差**，产出报告 [`22`](22_第80号实验_有界斜率箱式双源参考保护_真实频差脉冲阶跃对照_无总线原生模型与DRC清零RTL闭环验证_20261210.md) | `13f5820`、`e76b1fd`、`b1923d1`、`3870b5f` |
 | 29 | 2026-12-10 22:01 | `mypipe2217`、`2255` 的 tb 和结果已更新，盘点我们已经完成了什么，之后需要做什么仿真可以确定电路已经正确 | `MEMS_md` 2026-12-10 同步穿透核验 + Step-03 附录 A–C 关键勘误 + Step-04 Runner 加固 + S1–S6 签核清单 | 逐文件比对 `2026-12-10 22:00` 同步内容，确认 **尚无 Step-04（`step04_signoff`）新仿真结果**（仍为 Step-03 `9/9` 原输出 `8 PASS / 13 FAIL`），本次新增的是 `RESULT_step03_closure_20261209.md` 附录 A/B/C（`369→573` 行）、Step-02 正式勘误附录 B + `GATE_REAUDIT_step03`（`2 PASS / 6 FAIL`）、Phase-6 `B1–B9` 回灌补丁与全量 OA 落盘日志（`h2=3,355 s`）；紧急纠偏附录 C.2 三处危险误诊（`D9 ENC1._EN←CLK1` 反相会锁死、`D13 2217 AMP4` 真因系 `I_IBNI=100 µA` 欠流而非旧 deck、`D1 Banba` 真因系 `M_op L=0.5u→2.0u` 12× 镜像失配）；提前加固 `mems_ctrl/04/run_step04_signoff.sh` 在 `EXPORT_NL=1` 时自动经 `tb_deck_v3.py` 补全 `B/ISO/SUB` 与 `2217 power_map` 并复验 **8/8 PASS**；汇总已完成里程碑与无时间轴 `S1→S6` 电路正确性签核矩阵，产出报告 [`23`](23_MEMS_md_20261210同步核验_Step03附录ABC勘误与电路正确性签核清单_20261210.md) | `32b0713`、`4b09e71` |
 | 30 | 2026-12-11 12:37 | `mypipe2217`、`2255` 的 tb 和结果已更新，进行评审 | 第六轮 Step-04（S1–S5）全量签核实测穿透评审 + 七大根因（RC-1～RC-7）破案 | 独立穿透审计服务器 Step-04 全部 22 组 S1–S5 日志、波形 CSV、重导双库 OA 网表与 `B10–B17` 修复，编写 [`audit_step04_r6.py`](../research/mems_md_audit_20261211_r6/audit_step04_r6.py) 固化证据（12-11 落盘阶段因服务重启中断，于 12-13 沟通 31 核对无新增变更后连同详细 Step-05 计划一并收口交付） | 同沟通 31 |
-| 31 | 2026-12-13 22:43 | `mypipe2217`、`2255` 的 tb 和结果已更新，继续进行评审；并给出下一步计划 | Round-6 Step-04 完整评审收口 + `Batch 0 → A → B → C → D` 无时间轴精确门禁计划 | 复核 2026-12-13 21:33 同步副本与 12-11 Round-6 审计逐字节一致（`audit_step04_r6.py` SHA-256 `93b31c457782` 全同，仍为 Step-04 第二轮 `22/22 0 err/0 SOA`、`18 PASS / 20 FAIL`）；完整交付报告 [`24`](24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md)：肯定 6 项真实突破，穿透破案 20 项 FAIL 为 **7 大根因（RC-1～RC-7）** 并纠偏服务端 5 处误诊（RC-1 `CLK2↑` 提前 `1.2 ns = 5.5τ` 擦毁 `C3/C4` 自归零 + `s1_pol=-1.0`/`vfs_diff=2.0` 放大跃变至 `+768 LSB`；RC-2 `SL_DFF_S` 三级反相 `Q=~D` + `SAR11_BOOT_SW_5V_180/M_ng2` 欠驱 + `S3 X_OBS` 采错 `CLK1↑`；RC-3 `S4 X_CAP` 误采 `INPUT_SH` 复位 `0.299 µV`；RC-5 `AMP3=50.50°/AMP4=82.33°` 实为稳定假 FAIL；RC-4/6/7 + `2217_b1` 77 颗 `>50 kΩ` 未缩放电阻与 4 颗 DLIB）；给出详细到逐管/逐沿/退出门禁的 **`Batch 0 → Batch A (S1) → Batch B (S2/S3/S4) → Batch C (S5 MVG-Sch) → Batch D (2217 K3 & 2255 Stage O / S6 PEX)`** 下一步计划 | 本次 |
+| 31 | 2026-12-13 22:43 | `mypipe2217`、`2255` 的 tb 和结果已更新，继续进行评审；并给出下一步计划 | Round-6 Step-04 完整评审收口 + `Batch 0 → A → B → C → D` 无时间轴精确门禁计划 | 复核 2026-12-13 21:33 同步副本与 12-11 Round-6 审计逐字节一致（`audit_step04_r6.py` SHA-256 `93b31c457782` 全同，仍为 Step-04 第二轮 `22/22 0 err/0 SOA`、`18 PASS / 20 FAIL`）；完整交付报告 [`24`](24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md)：肯定 6 项真实突破，穿透破案 20 项 FAIL 为 **7 大根因（RC-1～RC-7）** 并纠偏服务端 5 处误诊（RC-1 `CLK2↑` 提前 `1.2 ns = 5.5τ` 擦毁 `C3/C4` 自归零 + `s1_pol=-1.0`/`vfs_diff=2.0` 放大跃变至 `+768 LSB`；RC-2 `SL_DFF_S` 三级反相 `Q=~D` + `SAR11_BOOT_SW_5V_180/M_ng2` 欠驱 + `S3 X_OBS` 采错 `CLK1↑`；RC-3 `S4 X_CAP` 误采 `INPUT_SH` 复位 `0.299 µV`；RC-5 `AMP3=50.50°/AMP4=82.33°` 实为稳定假 FAIL；RC-4/6/7 + `2217_b1` 77 颗 `>50 kΩ` 未缩放电阻与 4 颗 DLIB）；给出详细到逐管/逐沿/退出门禁的 **`Batch 0 → Batch A (S1) → Batch B (S2/S3/S4) → Batch C (S5 MVG-Sch) → Batch D (2217 K3 & 2255 Stage O / S6 PEX)`** 下一步计划 | `b09d842`、`843fa51` |
+| 32 | 2026-12-14 10:27 | 确认按 Step-05 方案推进，在 `mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/` 编写并本地 8/8 验真整套 Step-05 一键服务器收口包 | Step-05 MVG-Sch 19 文件服务器收口包构建 + 8/8 本地预验真（含 13 级 SAR11 门级状态机仿真） | 建成 19 文件全自包含收口包 [`mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/`](../mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/README.md)，完整内嵌 `B1–B17` 与 `RC-1..RC-7` + `2217_b1` Stage K2b 清理，并额外提前捕获修复 3 处硅片级隐蔽缺陷（`SL2_DFF_R` 复位反相 + `SL2_DFF_S` `CLK=1` 释放毛刺 + `X_dn0` 抢跑杀 Bit 0、`S4-2` 半周期 `0.1125°` S/H 群延时偏置、Banba v3 自动 2-pass 零温漂闭环）；编写 [`verify_step05_local.py`](../research/mems_md_audit_20261211_r6/verify_step05_local.py) 对真实服务器 Step-04 双库网表完成 **8/8 PASS（FAIL=0，22/22 幂等生成）** 并固化 [`step05_local_verification.json`](../research/mems_md_audit_20261211_r6/step05_local_verification.json)，产出手册报告 [`25`](25_Step05_MVG_Sch收口包与全晶体管定标操作手册_2255_2217_20261214.md) | 本次 |
 
 ---
 
@@ -878,13 +879,36 @@
 
 - Round-6 审计脚本与机读证据：[`research/mems_md_audit_20261211_r6/audit_step04_r6.py`](../research/mems_md_audit_20261211_r6/audit_step04_r6.py)、[`mems_md_r6_forensic_audit.json`](../research/mems_md_audit_20261211_r6/mems_md_r6_forensic_audit.json)
 - 专题评审与下一步计划报告：[`google_md/24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md`](24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md)
-- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双仓镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub。
+- 同步更新 [`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)，双仓镜像至 `G:\HRG_WA\google_md\` 并经代理推送至 GitHub（审计提交 `b09d842`、文档提交 `843fa51`）。
 
+---
 
+### 沟通 32 · 编写并本地 8/8 验真 Step-05 MVG-Sch 一键服务器收口包（2026-12-14 10:27）
 
+**用户原文**
 
+> 如确认按以上方案推进，我可以直接在 mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/ 编写并本地 8/8 验真整套 Step-05 一键服务器收口包
 
+**做了什么**
 
+1. **复核服务器 Step-04 实装补丁与双库网表**：读入服务端 `step04_cdsenv.sh`、`step04_env.sh`、`va_cmfb_ideal_v3.va`、`tb_export_netlists_step04.il`、`tb_post_signoff_step04.py` 与真实 OA 网表 `deck_2255v1_step04.scs` / `deck_2217_b1_step04.scs`（核实 `AMPLIFIER1/VCMFB1/FUNCTION_schematic`、`COMPARATOR/laez_s1_1` 及 `2217_b1` 77 颗超大电阻与 4 颗 10u DLIB 单元细节）。
+2. **建成 19 文件全自包含 Step-05 收口包 [`mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/`](../mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/README.md)**：
+   - 固化自愈环境 `step05_cdsenv.sh` / `step05_env.sh`（B3/B5/E0）与 `step05_helpers.scs`（B6）；
+   - 3 套 `1830an18ba` 晶体管级电路：`ckt_bandgap_sub1v_180_v3.scs`（统一 `segW=1.000u` + `R_ptat=5.00u` + 高摆幅 PMOS Cascode `PSRR < -70 dB`）、`ckt_clk_gen_nonov_180_v2.scs`（非对称 `CLK2↓=CLK1↑+0.60n / CLK2↑=CLK1↓+0.30n`）、`ckt_sar11_full_180_v2.scs`（修 `SL2_DFF_R/S` 释放毛刺 + 第 13 级 `X_tdone` + Abo–Gray 5 V 自举开关）；
+   - 6 套 Verilog-A 模型：`va_clk_stim_v4.va`、`va_cmfb_ideal_v4.va`、`va_sar11_backend_v3.va`、`va_xtor_bus_capture_v2.va`、`va_adc_capture_v3.va`、`va_hrg_piezo_afe_src_v2.va`；
+   - 3 套 OA SKILL 脚本：`tb_fix_2255_step05_oa.il`（`SHA M170/178 L=350n m=12` + 双库 `CHECK_ALL=1`）、`tb_fix_2217_k2b_res_dlib.il`（只读 `LTC2217` 幂等重定标三类电阻 + 4 DLIB 缩容 + `CHECK_ALL=1`）、`tb_export_netlists_step05.il`（B14 隔离）；
+   - 22 台架生成器 `tb_signoff_step05.py`、纯 Python 签核评估器 `tb_post_signoff_step05.py`（`VALUE` 切片 STB + 零重复门禁 + `--extract-banba-trim`）、分批总控 `run_step05_closure.sh`（内置 Banba 2-pass 自动零温漂闭环）与操作手册 `README.md`。
+3. **编写并跑通本地 8/8 预验真（捕获并现场清零 1 处 SKILL 括号错误）**：运行 [`verify_step05_local.py`](../research/mems_md_audit_20261211_r6/verify_step05_local.py) 验证编码/LF、Python 自测、SKILL 括号与安全护栏、26 子电路 DRC + 13 级 SAR11 门级状态机仿真、6 套 VA 规范、对真实服务器双库网表生成 22/22 台架且 100% 幂等、深度端口/参数/RC-1..RC-7 核查与 Shell 自愈，取得 **8/8 PASS（FAIL=0）** 并落盘 [`step05_local_verification.json`](../research/mems_md_audit_20261211_r6/step05_local_verification.json)。
+4. **撰写手册报告 25、更新双索引、双仓镜像并分步提交推送 GitHub**。
 
+**核心结论要点**
 
+- 整套 Step-05 收口包已就绪并经 **8/8 本地全验真（0 FAIL）**，可直接同步至 Linux 服务器按 `Batch 0 → Batch A (S1) → Batch B (S2/S3/S4) → Batch C (S5)` 门禁顺序一键冲刺 **MVG-Sch**。
+- 除闭环 Round-6 全部 `RC-1..RC-7` 与 `B1–B17` 外，本地深度设计与门级仿真还提前消除了 3 处极易在首轮上机暴露的隐蔽缺陷：① `SL2_DFF_R` 复位反相、`SL2_DFF_S` 在 `SHIFT_CLK=1` 时的释放毛刺及 `X_dn0` 抢跑抹杀 Bit 0；② `S4-2` 6.8 kHz `INPUT_SH` 半周期 `0.1125°` 群延时偏置（以 `va_adc_capture_v3` 双沿配对清零）；③ `BANBA_V3` 两遍自动零温漂校准并持久化 `banba_trim_opt.env` 贯通全批次。
+
+**产出文件与提交**
+
+- 服务器收口交付包（19 文件）：[`mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/`](../mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/README.md)
+- 本地 8/8 验真脚本与证据：[`verify_step05_local.py`](../research/mems_md_audit_20261211_r6/verify_step05_local.py)、[`step05_local_verification.json`](../research/mems_md_audit_20261211_r6/step05_local_verification.json)
+- 专题手册报告与索引更新：[`google_md/25_Step05_MVG_Sch收口包与全晶体管定标操作手册_2255_2217_20261214.md`](25_Step05_MVG_Sch收口包与全晶体管定标操作手册_2255_2217_20261214.md)、[`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
 
