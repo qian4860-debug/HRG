@@ -1,0 +1,94 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\06_step06_mvg_sch_final_2255_2217_20261214",
+  "n_total": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "checks": {
+    "1_encoding_utf8_no_bom_pure_lf": {
+      "status": "PASS",
+      "file_count": 19,
+      "expected_count": 19,
+      "bad_bom": [],
+      "bad_crlf": [],
+      "bad_utf8": []
+    },
+    "2_syntax_b18_b19_b20_guards": {
+      "status": "PASS",
+      "py_compile_errors": [],
+      "il_issues": [],
+      "b19_projectDir_isolated": true,
+      "b20_res_guard_present": true
+    },
+    "3_banba_v4_monticelli_classAB_drc": {
+      "status": "PASS",
+      "forbidden_ideal_elements": [],
+      "n_mim_caps": 3,
+      "drc_bad_caps": [],
+      "core_ladder_unified_1u": true,
+      "monticelli_classAB_body_tied_cascoded": true
+    },
+    "4_clk_gen_v3_zero_erasure_zero_race": {
+      "status": "PASS",
+      "has_v3_asymmetric_cells": true,
+      "est_clk2_fall_after_clk1_rise_ns": 0.615,
+      "est_clk2_rise_after_clk1_fall_ns": 0.115,
+      "margin_after_az_pmos_off_ns": 0.13,
+      "setup_margin_before_5gate_reset_ns": 0.145
+    },
+    "5_sar11_v3_exact_bridge_cap_33pt_sim": {
+      "status": "PASS",
+      "Cu_um": 4.6,
+      "C_brg_Cu": 2.1668,
+      "M_main_m": 2,
+      "bit_weights_norm": [
+        1024.0,
+        512.0,
+        256.0,
+        128.0,
+        64.0,
+        64.0,
+        32.002,
+        16.001,
+        8.001,
+        4.0,
+        2.0
+      ],
+      "lsb_sum_vs_62": 62.0,
+      "sim_33pt_span": 1943.0,
+      "sim_33pt_inl_lsb11": 0.485,
+      "sim_33pt_rev": 0,
+      "sim_33pt_lsb_active_of_33": 31,
+      "has_tdone_and_v3": true
+    },
+    "6_real_deck_22_bench_generation": {
+      "status": "PASS",
+      "rc": 0,
+      "n_benches": 22,
+      "expected_n": 22,
+      "used_real_deck2217": "G:\\HRG_WA\\MEMS_md\\mypipe2255_tb\\results\\step04_signoff\\deck_2217_b1_step04.scs",
+      "adc1_rescaled_2k_b20_safe": true,
+      "sha_r7_4_tuned": true,
+      "amp1_r7_5_tuned": true,
+      "sfe106_zero_probe": true,
+      "clk2_rise_0p08ns": true,
+      "s14_33pt_v3": true,
+      "s11_loaded_classAB_v4": true,
+      "s31_all_v4_v3_skip24": true,
+      "residual_old_subckt_refs": false
+    },
+    "7_post_signoff_selftest_and_b19_s14_s11b": {
+      "status": "PASS",
+      "self_test_rc": 0,
+      "self_test_out": "SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IQ_err=0.0deg",
+      "s11_load_reg_gate_pass": true,
+      "s14_warmup_dedup_pass": true,
+      "b19_catches_stale_2217": true,
+      "b19_passes_fresh_2217": true
+    },
+    "8_generator_idempotency": {
+      "status": "PASS",
+      "n_benches_compared": 20,
+      "byte_identical": true
+    }
+  }
+}

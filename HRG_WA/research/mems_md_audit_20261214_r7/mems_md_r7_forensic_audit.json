@@ -1,0 +1,589 @@
+{
+  "audit_round": "R7",
+  "date": "2026-12-14",
+  "verdict_mvg_sch_reached": false,
+  "scorecard": {
+    "n_gates_total": 29,
+    "n_gates_pass": 13,
+    "n_gates_fail": 16,
+    "n_benches_verified": 22,
+    "all_benches_0_errors": true,
+    "all_benches_0_soa": true,
+    "sfe106_noise_probe_warning_benches": [
+      "log_s1_2a_sha_ol_noise"
+    ]
+  },
+  "step05_breakthroughs": {
+    "banba_tc_ppmC": 2.92,
+    "banba_I_mA": 0.3372,
+    "banba_mc200_3sig_pct": 1.644,
+    "banba_mc200_yield_pct": 100.0,
+    "amp1_A0_dB": 113.71,
+    "amp1_fu_MHz": 146.5,
+    "sha_amp3_pm_deg": 55.32,
+    "sha_amp4_pm_deg": 60.47,
+    "cmfb_I_uA": 966.3,
+    "cmfb_cm_V": 0.88176,
+    "cmfb_ripple_mVpp": 21.24,
+    "stage1_max_gap_mV": 63.3,
+    "stage1_median_G1": -3.9585,
+    "stage1_jumps": 15,
+    "sar11_done_all_tt_and_5pvt": true
+  },
+  "root_causes": {
+    "R7_1_banba_v3_classA_starvation_and_sh_cm_collapse": {
+      "adc1_res_count": 32,
+      "adc1_seg_ohm": 400.0,
+      "adc1_ladder_R_ohm": 3200.0,
+      "adc1_const_dc_load_uA": 156.25,
+      "banba_v3_buf_classA_pmos_max_uA": 58.0,
+      "refh_estimated_collapse_V": 0.836,
+      "s4_sh_cm_initial_V": 0.0716,
+      "s4_sh_cm_sense_min_max_mean_V": [
+        0.4667,
+        0.5428,
+        0.4948
+      ],
+      "s4_sh_gain_median_vs_ideal_neg1": -0.2291,
+      "refutes_server_section6": "Server RESULT §6 wrongly attributed all 9 top-level FAILs to 'single-cycle settling'. Ground truth: ADC1 draws 156.25 uA DC from REFH->REFL and INPUT_SH+CMFB+STAGE1 draw 84-165 uA transient SC load from VCM, starving Banba v3's 58 uA-capped Class-A PMOS buffer. REFH collapsed to ~0.836 V and VCM/SH_cm self-locked at 0.47-0.53 V for all 294 cycles, pushing SHA NMOS cascode M181/M242 into triode (SH gain -0.23, phase -80 deg)."
+    },
+    "R7_2_s1_3b_clk2_rise_reset_race_seg13": {
+      "n_unique_vin": 129,
+      "n_analog_segments": 16,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "expected_code": 15,
+          "n_pts": 2,
+          "vin_range_V": [
+            -0.45,
+            -0.44297
+          ],
+          "vres_range_V": [
+            -0.07492,
+            -0.10301
+          ],
+          "observed_codes": [
+            15
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "expected_code": 14,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.43594,
+            -0.37969
+          ],
+          "vres_range_V": [
+            0.11817,
+            -0.10556
+          ],
+          "observed_codes": [
+            14
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "expected_code": 13,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.37266,
+            -0.31641
+          ],
+          "vres_range_V": [
+            0.11478,
+            -0.10944
+          ],
+          "observed_codes": [
+            15
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "expected_code": 12,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.30938,
+            -0.25312
+          ],
+          "vres_range_V": [
+            0.11062,
+            -0.11138
+          ],
+          "observed_codes": [
+            12
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "expected_code": 11,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.24609,
+            -0.18984
+          ],
+          "vres_range_V": [
+            0.10817,
+            -0.11484
+          ],
+          "observed_codes": [
+            11
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "expected_code": 10,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.18281,
+            -0.12656
+          ],
+          "vres_range_V": [
+            0.10527,
+            -0.11745
+          ],
+          "observed_codes": [
+            10
+          ]
+        },
+        {
+          "seg_idx": 6,
+          "expected_code": 9,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.11953,
+            -0.06328
+          ],
+          "vres_range_V": [
+            0.10181,
+            -0.12017
+          ],
+          "observed_codes": [
+            9
+          ]
+        },
+        {
+          "seg_idx": 7,
+          "expected_code": 8,
+          "n_pts": 9,
+          "vin_range_V": [
+            -0.05625,
+            0.0
+          ],
+          "vres_range_V": [
+            0.09857,
+            -0.12473
+          ],
+          "observed_codes": [
+            8,
+            15
+          ]
+        },
+        {
+          "seg_idx": 8,
+          "expected_code": 7,
+          "n_pts": 8,
+          "vin_range_V": [
+            0.00703,
+            0.05625
+          ],
+          "vres_range_V": [
+            0.09544,
+            -0.09845
+          ],
+          "observed_codes": [
+            7
+          ]
+        },
+        {
+          "seg_idx": 9,
+          "expected_code": 6,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.06328,
+            0.11953
+          ],
+          "vres_range_V": [
+            0.12022,
+            -0.10182
+          ],
+          "observed_codes": [
+            6
+          ]
+        },
+        {
+          "seg_idx": 10,
+          "expected_code": 5,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.12656,
+            0.18281
+          ],
+          "vres_range_V": [
+            0.11766,
+            -0.10491
+          ],
+          "observed_codes": [
+            5
+          ]
+        },
+        {
+          "seg_idx": 11,
+          "expected_code": 4,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.18984,
+            0.24609
+          ],
+          "vres_range_V": [
+            0.11446,
+            -0.10844
+          ],
+          "observed_codes": [
+            4
+          ]
+        },
+        {
+          "seg_idx": 12,
+          "expected_code": 3,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.25312,
+            0.30938
+          ],
+          "vres_range_V": [
+            0.11265,
+            -0.11126
+          ],
+          "observed_codes": [
+            3
+          ]
+        },
+        {
+          "seg_idx": 13,
+          "expected_code": 2,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.31641,
+            0.37266
+          ],
+          "vres_range_V": [
+            0.10878,
+            -0.11461
+          ],
+          "observed_codes": [
+            2
+          ]
+        },
+        {
+          "seg_idx": 14,
+          "expected_code": 1,
+          "n_pts": 9,
+          "vin_range_V": [
+            0.37969,
+            0.43594
+          ],
+          "vres_range_V": [
+            0.10582,
+            -0.11797
+          ],
+          "observed_codes": [
+            1
+          ]
+        },
+        {
+          "seg_idx": 15,
+          "expected_code": 0,
+          "n_pts": 2,
+          "vin_range_V": [
+            0.44297,
+            0.45
+          ],
+          "vres_range_V": [
+            0.1019,
+            0.07467
+          ],
+          "observed_codes": [
+            0
+          ]
+        }
+      ],
+      "missing_in_s1_3b": [
+        13
+      ],
+      "code13_count_in_other_benches": {
+        "s2_1a_hybrid14_fft_mid.csv": 8,
+        "s2_3_hybrid14_inl_dnl.csv": 10,
+        "s3_1_full_xtor_top.csv": 3,
+        "s4_1_hrg_tdm_fullchain.csv": 8
+      },
+      "root_cause": "ENC1 logic is 100% bug-free (code 13 appears cleanly in S2/S3/S4). With 180 nm stdcells (L=180n, ~50 ps/gate), the 5-gate comparator reset wave from CLK1_fall (I53->I55->I48->I155->I184) reaches ENC1_1ST in ~0.25-0.28 ns, beating CLK2_rise at +0.30 ns and triggering I185 (Y16=I14&I15&I77_ZN -> code 15) on Segment 2 (code 13) and metastable vin=0.000V. Fix: t_ck2_rise_dly = +0.08 ns."
+    },
+    "R7_3_s1_4_sar11_bridge_cap_2x_bug_and_warmup_rev": {
+      "n_rows": 21,
+      "n_unique_vin": 17,
+      "done_all": true,
+      "raw_rev_count": 1,
+      "unique_settled_rev_count": 0,
+      "warmup_pair_vin0": [
+        {
+          "vin": -0.45,
+          "u12": 12,
+          "wsum2": -2087
+        },
+        {
+          "vin": -0.45,
+          "u12": 10,
+          "wsum2": -2091
+        }
+      ],
+      "unique_vin_rows_with_B5_B0_all_zero": 11,
+      "v2_cdac_weights_norm": [
+        1024.0,
+        512.0,
+        256.0,
+        128.0,
+        64.0,
+        64.0,
+        15.758,
+        7.879,
+        3.939,
+        1.97,
+        0.985
+      ],
+      "v2_lsb_sum_vs_ideal62": 30.53,
+      "v3_cdac_weights_norm": [
+        1024.0,
+        512.0,
+        256.0,
+        128.0,
+        64.0,
+        64.0,
+        31.864,
+        15.932,
+        7.966,
+        3.983,
+        1.991
+      ],
+      "v3_lsb_sum_vs_ideal62": 61.74,
+      "root_cause": "1) False rev=1 caused by 2 repeated warmup rows at identical vin=-0.4500V (u12=12->10); all 17 distinct ramp points had 0 reversals. 2) Real 2x bridge-cap bug in SAR11_CDAC_V2: C_brg=1.032 Cu behind 32 Cu LSB bank gave B5=15.76 (vs 32.0 ideal) and LSB_sum=30.53 (vs 62.0 ideal), leaving a 32-code missing gap below C_red=2 Cu (64) that clamped B5..B0=000000 on 11/17 steps. Fix: C_brg=2.19 Cu (2*(32/31) + C_par_lsb comp) + Cu=4.60u + M_main m=2."
+    },
+    "R7_4_sha_pm_and_rti_noise": {
+      "step05_PM_deg": 46.25,
+      "step05_fu_MHz": 107.25,
+      "step05_RTI_uVrms": 41.53,
+      "step05_PVT_PM_range_deg": [
+        42.54,
+        50.06
+      ],
+      "inferred_fp2_MHz": 112.0,
+      "step06_fix": "OA SHA: M170/M178 L=220n m=8 (2.4x lower C_gs/C_sb, same W/L), M171/M420 m=24 (cuts folding-node C_db 25%), R90/R137=400 ohm (segL=4.0u segW=5.0u m=2, V_drop=57.6 mV, 3.8x M180/M240 noise power cut) + M180/M240 L=700n. Target: fu~93 MHz, PM~65 deg (PVT >=56 deg), RTI~34-36 uVrms."
+    },
+    "R7_5_amp1_pm_stage2_cgs_pole": {
+      "step05_A0_dB": 113.71,
+      "step05_fu_MHz": 146.5,
+      "step05_PM_deg": 37.71,
+      "inferred_fp2_MHz": 113.3,
+      "step06_fix": "OA AMPLIFIER1: M710/M700 L=220n m=16 (2.78x lower C_gs2, W/L 72.7 vs 80), M708/M679 L=240n m=18 (2.2x lower cascode C), M749/M746 m=12. Target: A0>=105 dB, fu~124 MHz (>=100), PM~67 deg (>=60)."
+    },
+    "R7_6_banba_psrr_50p63dB": {
+      "step05_PSRR_dB": -50.63,
+      "gap_dB": 4.37,
+      "step06_fix": "Banba v4: tie isolated N-well bulks of M_in1/M_in2 -> V_OP_TAIL and M_i1/M_i2 -> TAIL (eliminates g_mb VDD coupling), cascode M_s2p with M_s2pc, lengthen M_p1..M_p4 L=2.0u W=21.3u, and replace Class-A buffer with true Monticelli Class-AB push-pull (>6 mA source/sink, Iq~0.38 mA). Target PSRR < -68 dB."
+    }
+  },
+  "server_bugs_B18_B19": {
+    "B18_skill_double_paren_if": {
+      "fixed_on_server_copy": false,
+      "k2b_res_fixed_rows": 767,
+      "k2b_status": {
+        "FIXED": 767
+      }
+    },
+    "B19_silent_2217_export_failure": {
+      "osshnl_158_found": true,
+      "export_netlist_path_nil": true,
+      "deck_2217_b1_step05_exists": false,
+      "impact": "CRITICAL SILENT FAILURE missed by RESULT_step05_closure_20261214.md! deck_2217_b1_step05.scs was NEVER created because OCEAN incremental netlister hit ihnl/cds300 collision; S1-5a & S1-5b silently fell back to Step-04's OLD pre-K2b deck_2217_b1_step04.scs!"
+    }
+  },
+  "bench_logs": {
+    "log_s1_1_banba_signoff": {
+      "bytes": 87694,
+      "errors": 0,
+      "warnings": 9,
+      "notices": 55,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_2a_sha_ol_noise": {
+      "bytes": 27788,
+      "errors": 0,
+      "warnings": 12,
+      "notices": 21,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 2
+    },
+    "log_s1_2b_sha_cmfb_128cyc": {
+      "bytes": 26320,
+      "errors": 0,
+      "warnings": 10,
+      "notices": 9,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_3a_amp1_ol_stb": {
+      "bytes": 26811,
+      "errors": 0,
+      "warnings": 11,
+      "notices": 16,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_3b_stage1_129pt": {
+      "bytes": 34043,
+      "errors": 0,
+      "warnings": 12,
+      "notices": 16,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_4_sar11_full_tran": {
+      "bytes": 30265,
+      "errors": 0,
+      "warnings": 12,
+      "notices": 13,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_5a_2217_b1_greal": {
+      "bytes": 22519,
+      "errors": 0,
+      "warnings": 23,
+      "notices": 10,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s1_5b_2217_amp4": {
+      "bytes": 20222,
+      "errors": 0,
+      "warnings": 10,
+      "notices": 11,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s2_1a_hybrid14_fft_mid": {
+      "bytes": 36000,
+      "errors": 0,
+      "warnings": 15,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s2_1b_hybrid14_fft_nyq": {
+      "bytes": 35683,
+      "errors": 0,
+      "warnings": 15,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s2_2_hybrid14_imd3": {
+      "bytes": 36566,
+      "errors": 0,
+      "warnings": 15,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s2_3_hybrid14_inl_dnl": {
+      "bytes": 36527,
+      "errors": 0,
+      "warnings": 15,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s3_1_full_xtor_top_fft": {
+      "bytes": 36779,
+      "errors": 0,
+      "warnings": 16,
+      "notices": 21,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s3_2_full_xtor_pkg_pwr": {
+      "bytes": 37922,
+      "errors": 0,
+      "warnings": 18,
+      "notices": 14,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s4_1_hrg_tdm_fullchain": {
+      "bytes": 40494,
+      "errors": 0,
+      "warnings": 16,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_1_pvt_ff_m40_1p98": {
+      "bytes": 41744,
+      "errors": 0,
+      "warnings": 21,
+      "notices": 21,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_1_pvt_fs_27_1p80": {
+      "bytes": 35650,
+      "errors": 0,
+      "warnings": 19,
+      "notices": 18,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_1_pvt_sf_27_1p80": {
+      "bytes": 36419,
+      "errors": 0,
+      "warnings": 20,
+      "notices": 20,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_1_pvt_ss_85_1p62": {
+      "bytes": 35498,
+      "errors": 0,
+      "warnings": 19,
+      "notices": 13,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_1_pvt_tt_27_1p80": {
+      "bytes": 35887,
+      "errors": 0,
+      "warnings": 20,
+      "notices": 13,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_2_trannoise_fft": {
+      "bytes": 35065,
+      "errors": 0,
+      "warnings": 15,
+      "notices": 21,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    },
+    "log_s5_3_mc200_mismatch": {
+      "bytes": 269566,
+      "errors": 0,
+      "warnings": 10,
+      "notices": 352,
+      "soa_real": 0,
+      "sfe106_probe_ignored": 0
+    }
+  }
+}
