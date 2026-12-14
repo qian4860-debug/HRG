@@ -46,7 +46,8 @@
 | 30 | 2026-12-11 12:37 | `mypipe2217`、`2255` 的 tb 和结果已更新，进行评审 | 第六轮 Step-04（S1–S5）全量签核实测穿透评审 + 七大根因（RC-1～RC-7）破案 | 独立穿透审计服务器 Step-04 全部 22 组 S1–S5 日志、波形 CSV、重导双库 OA 网表与 `B10–B17` 修复，编写 [`audit_step04_r6.py`](../research/mems_md_audit_20261211_r6/audit_step04_r6.py) 固化证据（12-11 落盘阶段因服务重启中断，于 12-13 沟通 31 核对无新增变更后连同详细 Step-05 计划一并收口交付） | 同沟通 31 |
 | 31 | 2026-12-13 22:43 | `mypipe2217`、`2255` 的 tb 和结果已更新，继续进行评审；并给出下一步计划 | Round-6 Step-04 完整评审收口 + `Batch 0 → A → B → C → D` 无时间轴精确门禁计划 | 复核 2026-12-13 21:33 同步副本与 12-11 Round-6 审计逐字节一致（`audit_step04_r6.py` SHA-256 `93b31c457782` 全同，仍为 Step-04 第二轮 `22/22 0 err/0 SOA`、`18 PASS / 20 FAIL`）；完整交付报告 [`24`](24_MEMS_md_Step04签核仿真Round6穿透评审_七大根因破案与Step05收口方案_20261211.md)：肯定 6 项真实突破，穿透破案 20 项 FAIL 为 **7 大根因（RC-1～RC-7）** 并纠偏服务端 5 处误诊（RC-1 `CLK2↑` 提前 `1.2 ns = 5.5τ` 擦毁 `C3/C4` 自归零 + `s1_pol=-1.0`/`vfs_diff=2.0` 放大跃变至 `+768 LSB`；RC-2 `SL_DFF_S` 三级反相 `Q=~D` + `SAR11_BOOT_SW_5V_180/M_ng2` 欠驱 + `S3 X_OBS` 采错 `CLK1↑`；RC-3 `S4 X_CAP` 误采 `INPUT_SH` 复位 `0.299 µV`；RC-5 `AMP3=50.50°/AMP4=82.33°` 实为稳定假 FAIL；RC-4/6/7 + `2217_b1` 77 颗 `>50 kΩ` 未缩放电阻与 4 颗 DLIB）；给出详细到逐管/逐沿/退出门禁的 **`Batch 0 → Batch A (S1) → Batch B (S2/S3/S4) → Batch C (S5 MVG-Sch) → Batch D (2217 K3 & 2255 Stage O / S6 PEX)`** 下一步计划 | `b09d842`、`843fa51` |
 | 32 | 2026-12-14 10:27 | 确认按 Step-05 方案推进，在 `mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/` 编写并本地 8/8 验真整套 Step-05 一键服务器收口包 | Step-05 MVG-Sch 19 文件服务器收口包构建 + 8/8 本地预验真（含 13 级 SAR11 门级状态机仿真） | 建成 19 文件全自包含收口包 [`mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/`](../mems_ctrl/05_step05_mvg_sch_closure_2255_2217_20261213/README.md)，完整内嵌 `B1–B17` 与 `RC-1..RC-7` + `2217_b1` Stage K2b 清理，并额外提前捕获修复 3 处硅片级隐蔽缺陷（`SL2_DFF_R` 复位反相 + `SL2_DFF_S` `CLK=1` 释放毛刺 + `X_dn0` 抢跑杀 Bit 0、`S4-2` 半周期 `0.1125°` S/H 群延时偏置、Banba v3 自动 2-pass 零温漂闭环）；编写 [`verify_step05_local.py`](../research/mems_md_audit_20261211_r6/verify_step05_local.py) 对真实服务器 Step-04 双库网表完成 **8/8 PASS（FAIL=0，22/22 幂等生成）** 并固化 [`step05_local_verification.json`](../research/mems_md_audit_20261211_r6/step05_local_verification.json)，产出手册报告 [`25`](25_Step05_MVG_Sch收口包与全晶体管定标操作手册_2255_2217_20261214.md) | `d0cb042`、`04d6e08` |
-| 33 | 2026-12-14 19:31 | `mypipe2217、2255的tb和结果已更新，继续进行评审，是否达到要求，并给出下一步执行计划与操作包` | Round-7 Step-05 实测结果穿透审计（`audit_step05_r7.py`）+ Step-06 最终 30/30 MVG-Sch 收口包构建与 8/8 本地预验真 | 逐文件穿透核验服务器 Step-05 全 22 组日志、波形 CSV 与网表，结论：**尚未达 MVG-Sch**（`13/29 PASS, 16/29 FAIL`, 22/22 `0 err/0 SOA`）；肯定单元级重大突破（Banba **`TC=2.92 ppm/°C, I=0.337 mA, MC200 100%`**、`AMPLIFIER1 113.71 dB/146.5 MHz`、`STAGE1` 15 跳变无死区、`SAR11_V2` TT+5PVT `DONE=100%`、`AMP3/4` 双稳、`2217 K2b 767 res+80 DLIB`）；彻底纠偏服务端 §6–§7 误判并破案全部 16 项 FAIL 为 **6 个物理根因 (`R7-1..R7-6`) + 3 项静默漏洞 (`B18/B19/B20`)**（含 **`B19` `OSSHNL-158` 致 `2217` 新网表根本未导出** 与 **`B20` `tb_deck_v3.py` 二次 `/5` 压垮 `ADC1` 成 `400 Ω / 156.25 µA` 击穿 Banba v3 `58 µA` Class-A 缓冲器**）；建成 19 文件 [`mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/`](../mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/README.md)（Monticelli Class-AB `>3.8 mA` 推挽 + `C_brg=2.167Cu` + `CLK2↑=+0.08n` + OA 逐管定标 + B18/B19/B20 护栏）并通过 [`verify_step06_local.py`](../research/mems_md_audit_20261214_r7/verify_step06_local.py) 本地 **8/8 PASS（FAIL=0）**，产出报告 [`26`](26_MEMS_md_Step05穿透评审与Step06最终MVG_Sch收口包_2255_2217_20261214.md) | 本次 |
+| 33 | 2026-12-14 19:31 | `mypipe2217、2255的tb和结果已更新，继续进行评审，是否达到要求，并给出下一步执行计划与操作包` | Round-7 Step-05 实测结果穿透审计（`audit_step05_r7.py`）+ Step-06 最终 30/30 MVG-Sch 收口包构建与 8/8 本地预验真 | 逐文件穿透核验服务器 Step-05 全 22 组日志、波形 CSV 与网表，结论：**尚未达 MVG-Sch**（`13/29 PASS, 16/29 FAIL`, 22/22 `0 err/0 SOA`）；肯定单元级重大突破（Banba **`TC=2.92 ppm/°C, I=0.337 mA, MC200 100%`**、`AMPLIFIER1 113.71 dB/146.5 MHz`、`STAGE1` 15 跳变无死区、`SAR11_V2` TT+5PVT `DONE=100%`、`AMP3/4` 双稳、`2217 K2b 767 res+80 DLIB`）；彻底纠偏服务端 §6–§7 误判并破案全部 16 项 FAIL 为 **6 个物理根因 (`R7-1..R7-6`) + 3 项静默漏洞 (`B18/B19/B20`)**（含 **`B19` `OSSHNL-158` 致 `2217` 新网表根本未导出** 与 **`B20` `tb_deck_v3.py` 二次 `/5` 压垮 `ADC1` 成 `400 Ω / 156.25 µA` 击穿 Banba v3 `58 µA` Class-A 缓冲器**）；建成 19 文件 [`mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/`](../mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/README.md)（Monticelli Class-AB `>3.8 mA` 推挽 + `C_brg=2.167Cu` + `CLK2↑=+0.08n` + OA 逐管定标 + B18/B19/B20 护栏）并通过 [`verify_step06_local.py`](../research/mems_md_audit_20261214_r7/verify_step06_local.py) 本地 **8/8 PASS（FAIL=0）**，产出报告 [`26`](26_MEMS_md_Step05穿透评审与Step06最终MVG_Sch收口包_2255_2217_20261214.md) | `ffdc8f4`、`084762a` |
+| 34 | 2026-12-14 22:24 | `审核codex_md进行的81号实验，@[g:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf] 以后的matlab及原生simulink模型将沿用gyro@[g:\HRG_WA\Gyro] 和thx_gyro_simulink2024@[g:\学习资料\资料\thx_gyro_simulink2024] 以及这两篇PDF的建模风格，制定下一步的详细计划，有价值的创新点以及仿真实验`（附上传 `开题报告.pdf`） | 第 81 号实验独立穿透审计 + 四源（`Gyro`/`thx_gyro`/张欢 2025/詹笑焜 2026）原生 Simulink 建模规范定案 + 五大跨源创新点与 `#83–#87` 仿真/RTL 执行计划 | 编写 [`audit_wa81_forensic.py`](../research/wa81_audit_20261214/audit_wa81_forensic.py) 对 `#81`（`reference_event_20261212`）做全量 SHA-256、XML、CSV/JSON 验真：确认 0 `.bin` 入库、`943` 块/`2,111` 标量口 `1,101,600` 帧 `0` 离散差、`jitter81/probe81/timing81` 全数真实；首次定量破案 `#81` 遗留两大悬案（`15°/19.125°/60°` 差值 `+16.59/+10.82/+16.60 µrad` 与 `30.375°` 符号偶合假退步 `+1.50 µrad` 100% 源自 425 帧箱式均值+ZOH 保持引入的 `-0.125 mHz` 滞后偏差，理论与实测全角吻合）并查明 5 项深层缺口；深度解剖四源（`Gyro`、`thx_gyro_simulink2024`、张欢 2025 博士论文图 2-10/2-12/3-10/6-5/6-6/6-10、詹笑焜 2026 开题报告图 4-5～4-34），固化《HRG_WA 四源统一原生 Simulink & MATLAB 建模规范（v2026.12）》，批判性排除电容式/1-bit/单轴自时钟不适配项并凝练 **I1–I5 五大创新点**与 **`#83→#87`** 详细仿真及 RTL 签核计划，产出报告 [`27`](27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md) | `a1c6e9d`、本次 |
 
 ---
 
@@ -943,4 +944,39 @@
 - Round-7 穿透审计与 Step-06 本地 8/8 验真证据：[`audit_step05_r7.py`](../research/mems_md_audit_20261214_r7/audit_step05_r7.py)、[`mems_md_r7_forensic_audit.json`](../research/mems_md_audit_20261214_r7/mems_md_r7_forensic_audit.json)、[`verify_step06_local.py`](../research/mems_md_audit_20261214_r7/verify_step06_local.py)、[`step06_local_verification.json`](../research/mems_md_audit_20261214_r7/step06_local_verification.json)
 - Step-06 最终收口包（19 文件）：[`mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/`](../mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/README.md)
 - 专题评审报告与索引更新：[`google_md/26_MEMS_md_Step05穿透评审与Step06最终MVG_Sch收口包_2255_2217_20261214.md`](26_MEMS_md_Step05穿透评审与Step06最终MVG_Sch收口包_2255_2217_20261214.md)、[`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
+
+---
+
+### 沟通 34 · 第 81 号实验穿透审核、四源原生 Simulink 建模规范与后续创新仿真计划（2026-12-14 22:24）
+
+**用户原文**
+
+> 审核codex_md进行的81号实验，@[g:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf] 以后的matlab及原生simulink模型将沿用gyro@[g:\HRG_WA\Gyro] 和thx_gyro_simulink2024@[g:\学习资料\资料\thx_gyro_simulink2024] 以及这两篇PDF的建模风格，制定下一步的详细计划，有价值的创新点以及仿真实验
+> （附上传 PDF：`开题报告.pdf` — 哈尔滨工业大学 2026 年博士开题报告《高集成高环境适应性 MEMS 陀螺接口 ASIC 芯片关键技术研究》）
+
+**做了什么**
+
+1. **独立穿透审计 `codex_md` 第 81 号实验（含联动核查 `#82`）**：通读 [`81_参考到达审核与全角读出实验_20261212.md`](../codex_md/81_参考到达审核与全角读出实验_20261212.md) 等 4 份 `#81` 文档、[`附录A_原生模型与实验复核.md`](../codex_md/附录A_原生模型与实验复核.md)、[`82_全工程标量建模与回归_20261213.md`](../codex_md/82_全工程标量建模与回归_20261213.md) 以及 `research/reference_event_20261212/` 全部 `.m` 源码、JSON、CSV 与 `.slx`；编写并运行 [`audit_wa81_forensic.py`](../research/wa81_audit_20261214/audit_wa81_forensic.py) 生成机读证据 [`wa81_forensic_audit.json`](../research/wa81_audit_20261214/wa81_forensic_audit.json)，完成 Git 零 `.bin` 卫生校验、4 份核心 SHA-256 校验、XML 零禁用块检查、`jitter81/probe81/timing81` 全表核对，并从第一性原理定量破案 `#81` 遗留悬案。
+2. **深度解构四套指定建模参考源**：
+   - 逐文件扫描并剖析 `G:\HRG_WA\Gyro`（`Heading/drive/sense/orthogonal/SDM/Parameter/tool/final` 与 `double→int32→int24` 2 的幂移位增益体系）；
+   - 逐模型剖析 `G:\学习资料\资料\thx_gyro_simulink2024`（`analog_gyro` vs `digital_gyro`、`REAL_CIFF4_1bitSDM`、`32bitPI`、`tools/paramSweep.m` `parsim` 自动化扫参/频扫/PSD 工具链）；
+   - 全文检索并逐图目视核验张欢（2025）153 页博士论文（`G:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf` 图 2-10、2-12、3-10、4-23、5-10、5-14/15、6-1、6-5/6-6、6-10）；
+   - 结合已通读的詹笑焜（2026）59 页博士开题报告（`开题报告.pdf` 图 4-5～4-8、4-18～4-22、4-27～4-34），与 `#82` 现役 `hrg_wa_envelope.slx` / `hrg_wa_carrier.slx` 逐项对标。
+3. **确立统一建模规范、筛选五大创新点并制定 `#83–#87` 执行计划**：形成报告 [`27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md`](27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md)，更新双索引、完成编码/链接核验与双工作区镜像并分步提交推送 GitHub。
+
+**核心结论要点**
+
+- **第 81 号审核结论**：全部数据、SHA-256、`943` 块 / `2,111` 标量口 `1,101,600` 帧 `0` 离散差与时序重放表 **100% 真实可复现**，“到达事件驱动 + 20 抽头历史回看”彻底修复了 `#80` 晚 1 帧漏审 250 ms 的漏洞（`22,168 → 2,934`），分离 `ready / angle_valid / dir_valid / gap_latched` 亦具工程价值。但穿透查明 5 项深层缺口：
+  1. **【首次定量破案】** `#81` 悬案（`15°/19.125°/60°` 上离线去噪无效而 `preferIQ` 误差暴降 `58%–72%`，且 `30.375°` 看似“退步 `1.5 µrad`”）**100% 源自 425 帧箱式均值再 ZOH 保持引入的 `-0.125 mHz` 滞后偏差**（理论 `+18.65/+11.91/+1.74/+18.59 µrad` 精确吻合实测 `+16.59/+10.82/+1.50/+16.60 µrad`；`30.375°` 仅因正滞后与 `-8.38 µrad` 负校准残差偶然抵消，降温反斜坡下将反向恶化）；
+  2. `Packet_Receiver_81` 硬编码 `212+425q` 且含浮点除法，难以兼容异步相位与定点 RTL；
+  3. `gapLatched` 一经触发永久锁死相对角（`smoke81` `6/12` 轨 `t=3.125 s` 后永久瘫痪），未落地协议 P2 的误差包络；
+  4. `#81/#82` 仍缺四源风格的“双轴 `1/s→1/s` 五电极压电本体 + 直通 $C_c$ + C/V + ADC/DAC + CIC/IIR + 闭环控制”全物理原生整机；
+  5. 缺 RTL 落地、`rec80` 旧时限未过、`0–44 mHz` 覆盖断层。
+- **四源统一建模规范（v2026.12）与五大创新点（I1–I5）**：在严格保留我方**压电五电极、全角自由进动、多比特快 DAC + `D-EF12` 与 100% 标量端口（0 Bus/Mux/MATLABFcn）**边界的前提下，提出 **I1**（趋势外推无滞后融合 + 无除法增量协议 + 分段纪元有界导航 + 无迹刚度全域化）、**I2**（五电极 4 槽 TDM 边带解耦在线直通/泄放抵消 `TDM-SB-FC`）、**I3**（双源内生虚拟测温 $\dot{\phi}_2 + u_E$ 解耦 $Q$ 老化并驱动一阶数字全通 $H_{\text{AP}}(z)$ 全温相移自补偿）、**I4**（双轴能量不变自激 + `D-EF12` 带内激励抗直通快起振）与 **I5**（`24-bit/Q24` 定点原生 Simulink 与 DRC-0 RTL 端到端闭环），并按 **`#83 → #87`** 制定带硬验收门禁的分阶段仿真与 RTL 计划。
+
+**产出文件与提交**
+
+- 第 81 号独立穿透审计脚本与机读证据（提交 `a1c6e9d`）：[`audit_wa81_forensic.py`](../research/wa81_audit_20261214/audit_wa81_forensic.py)、[`wa81_forensic_audit.json`](../research/wa81_audit_20261214/wa81_forensic_audit.json)
+- 专题审核与建模/创新计划报告与索引更新：[`google_md/27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md`](27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
+
 
