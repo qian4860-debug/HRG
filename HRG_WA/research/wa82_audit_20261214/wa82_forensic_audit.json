@@ -1,0 +1,305 @@
+{
+  "audit_date": "2026-12-14",
+  "target_experiment": 82,
+  "wa82_commits": [
+    "b431be0 docs(wa82): 汇总全工程标量模型、回归证据和 425 帧试验，更新提问与索引 2026-12-14",
+    "a45f8c9 docs(wa82): 补充变速载波的五路曲线调用方式 2026-12-14",
+    "3cb04da fix(wa82): 阻止分层生成器在端口展开前保存中间图 2026-12-14",
+    "3476f4f feat(wa82): 为载波双模态增加五路独立时变激励与逐子步对照 2026-12-14",
+    "8b44bb6 docs(wa82): 更新 MATLAB、原生模型和分通道回归入口 2026-12-13",
+    "1de5285 test(wa82): 对照 120 个模型的结构、端口报告和逐文件哈希 2026-12-13",
+    "ca44109 feat(wa82): 展开 V2 至 V9 的 26 份标量模型、分层布线与评分工具 2026-12-13",
+    "b1ec1cc feat(wa82): 保留三条独立时间曲线并验证非等间隔插值 2026-12-13",
+    "2648b4f fix(wa82): 用独立监测引脚适配 6800 与五电极观测工具 2026-12-13",
+    "00eca88 feat(wa82): 分时残差观测器改为逐采样电压和过载输入 2026-12-13",
+    "7c9b491 feat(wa82): 分离各代 MATLAB 与 FPGA 算法接口并验证 69 例及黄金向量 2026-12-13",
+    "58a0036 feat(wa82): 展开 58 个原生研究模型及日志接口并复核独立端口 2026-12-13",
+    "5d7f4bb feat(wa82): 拆分表头、三环和导航，加入 425 帧审核与 35 项闭环回归 2026-12-13",
+    "73d0fea feat(wa82): 逐路展开 V10 表头、压电接口和诊断并核对冻结样本 2026-12-13",
+    "fc2a7aa feat(wa82): 拆分 A1–A4 仿真接口并核对波形 2026-12-13"
+  ],
+  "git_zero_bin_tracked": true,
+  "slx_count_disk": 120,
+  "slx_count_project_json": 120,
+  "compiled_ports_project_json": 533200,
+  "sha256_mismatch_count": 0,
+  "sha256_mismatches": [],
+  "ban82_xml_violations": [],
+  "frozen_model_integrity": {
+    "hrg_wa80_native_untouched": true,
+    "hrg_wa81_native_untouched": true,
+    "hrg_wa82_readout_sha_match": true
+  },
+  "strict_80_81_hidden_blocks": {
+    "M-S-Function_files": 35,
+    "M-S-Function_total_blocks": 298,
+    "M-S-Function_breakdown": {
+      "piezo_v10": 9,
+      "layered_v2_v9": 24,
+      "research_a3_a4_etc": 2
+    },
+    "S-Function_files": 0,
+    "MATLABSystem_files": 0,
+    "FromWorkspace_files": 3,
+    "DiscreteFir_files": 14,
+    "DiscreteFir_total_blocks": 861,
+    "DiscreteFir_details": [
+      {
+        "file": "research/causal_rate_windows_20261128/hrg_causal_rate_native.slx",
+        "count": 2
+      },
+      {
+        "file": "research/dac_drive_trace_20261202/hrg_dac_drive_trace_native.slx",
+        "count": 5
+      },
+      {
+        "file": "research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx",
+        "count": 5
+      },
+      {
+        "file": "research/dac_inl_cal_20261207/hrg_dac_cal70_native.slx",
+        "count": 5
+      },
+      {
+        "file": "research/direction_status_blind_20261130/hrg_direction_status_native.slx",
+        "count": 2
+      },
+      {
+        "file": "research/dual_window_blind_20261129/hrg_dual_window_blind_native.slx",
+        "count": 2
+      },
+      {
+        "file": "research/feedback_episode_replay_20261202/hrg_feedback_episode_native.slx",
+        "count": 5
+      },
+      {
+        "file": "research/matched_direction_windows_20261130/hrg_matched_direction_windows_native.slx",
+        "count": 3
+      },
+      {
+        "file": "research/obs_split_comp_20261208/hrg_split74_native.slx",
+        "count": 4
+      },
+      {
+        "file": "research/ramp_full_rtl_20261208/hrg_ramp75_native.slx",
+        "count": 4
+      },
+      {
+        "file": "research/readout_drive_budget_20261204/hrg_budget69_native.slx",
+        "count": 5
+      },
+      {
+        "file": "research/split_tracking_20261207/hrg_split73_native.slx",
+        "count": 4
+      },
+      {
+        "file": "research/tdm_residual_20261112/models/hrg_tdm_residual_observer.slx",
+        "count": 810
+      },
+      {
+        "file": "research/zero_angle_attribution_20261201/hrg_zero_angle_attribution_native.slx",
+        "count": 5
+      }
+    ],
+    "matrix_gain_files": [
+      "HRG_WA_simulink/identifiability_v9/models/hrg_wa_v9_frozen_calibration.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v2.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v2_free.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v3.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v4.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v4_bitstream.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v4_overrange.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v5.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v5_demo_skew_test.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v5_joint.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v5_spectrum_fixed.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v5_sweep.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v6.slx",
+      "HRG_WA_simulink/layered/models/hrg_wa_v6_architecture.slx",
+      "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_continuous.slx",
+      "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_electrostatic.slx",
+      "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_pir.slx",
+      "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_switched.slx",
+      "HRG_WA_simulink/literature_v7/models/hrg_wa_v7_tia.slx",
+      "HRG_WA_simulink/literature_v8_research/models/hrg_wa_v8_calibrated.slx",
+      "HRG_WA_simulink/literature_v8_research/models/hrg_wa_v8_carrier_2.slx",
+      "HRG_WA_simulink/literature_zotero_research/models/hrg_wa_wz_calibrated.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_dither_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_continuous_readout_mismatch.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_dither_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_shared_readout_mismatch.slx",
+      "HRG_WA_simulink/piezo_v10/five_electrode_20261110/models/hrg_5e_tdm_timing_study.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_continuous.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_continuous_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_separate.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_separate_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_shared.slx",
+      "HRG_WA_simulink/piezo_v10/head6800_20261109/models/hrg_6800_tdm_shared_inspect.slx",
+      "HRG_WA_simulink/piezo_v10/tdm_20261109/models/hrg_tdm_separate.slx",
+      "HRG_WA_simulink/piezo_v10/tdm_20261109/models/hrg_tdm_shared.slx",
+      "research/adc_robustness_20261123/hrg_adc_robustness_native.slx",
+      "research/adc_timing_calibration_20261126/hrg_timing_calibration_native.slx",
+      "research/causal_rate_windows_20261128/hrg_causal_rate_native.slx",
+      "research/dac_drive_trace_20261202/hrg_dac_drive_trace_native.slx",
+      "research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx",
+      "research/dac_inl_cal_20261207/hrg_dac_cal70_native.slx",
+      "research/direction_status_blind_20261130/hrg_direction_status_native.slx",
+      "research/dual_window_blind_20261129/hrg_dual_window_blind_native.slx",
+      "research/feedback_episode_replay_20261202/hrg_feedback_episode_native.slx",
+      "research/matched_direction_windows_20261130/hrg_matched_direction_windows_native.slx",
+      "research/readout_drive_budget_20261204/hrg_budget69_native.slx",
+      "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_continuous.slx",
+      "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_separate.slx",
+      "research/three_angle_observation_20261115/drift_quant_models/hrg_dq_shared.slx",
+      "research/three_angle_observation_20261115/joint_models/hrg_joint_dedicated.slx",
+      "research/three_angle_observation_20261115/joint_models/hrg_joint_shared_baseline.slx",
+      "research/three_angle_observation_20261115/joint_models/hrg_joint_shared_shape.slx",
+      "research/three_angle_observation_20261115/models/hrg_5e_continuous_matched_angles.slx",
+      "research/three_angle_observation_20261115/models/hrg_5e_tdm_separate_matched_angles.slx",
+      "research/three_angle_observation_20261115/models/hrg_5e_tdm_shared_matched_angles.slx",
+      "research/three_angle_observation_20261115/periodic_models/hrg_periodic_continuous.slx",
+      "research/three_angle_observation_20261115/periodic_models/hrg_periodic_separate.slx",
+      "research/three_angle_observation_20261115/periodic_models/hrg_periodic_shared.slx",
+      "research/three_angle_observation_20261115/rc_models/hrg_rc_continuous.slx",
+      "research/three_angle_observation_20261115/rc_models/hrg_rc_separate.slx",
+      "research/three_angle_observation_20261115/rc_models/hrg_rc_shared.slx",
+      "research/three_mode_split_20261113/models/hrg_5e_continuous_matched_split.slx",
+      "research/three_mode_split_20261113/models/hrg_5e_tdm_separate_matched_split.slx",
+      "research/three_mode_split_20261113/models/hrg_5e_tdm_shared_matched_split.slx",
+      "research/zero_angle_attribution_20261201/hrg_zero_angle_attribution_native.slx"
+    ],
+    "Goto_From_total_blocks": 2078,
+    "LookupNDDirect_total_blocks": 21852
+  },
+  "top_10_largest_slx_by_ports": [
+    {
+      "file": "research/dac_dyn_rtl_20261207/hrg_def12_71_native.slx",
+      "xml_blocks": 7176,
+      "scalar_ports": 19302
+    },
+    {
+      "file": "research/dac_inl_cal_20261207/hrg_dac_cal70_native.slx",
+      "xml_blocks": 7086,
+      "scalar_ports": 19090
+    },
+    {
+      "file": "research/readout_drive_budget_20261204/hrg_budget69_native.slx",
+      "xml_blocks": 7046,
+      "scalar_ports": 19012
+    },
+    {
+      "file": "research/feedback_episode_replay_20261202/hrg_feedback_episode_native.slx",
+      "xml_blocks": 7022,
+      "scalar_ports": 18952
+    },
+    {
+      "file": "research/dac_drive_trace_20261202/hrg_dac_drive_trace_native.slx",
+      "xml_blocks": 6924,
+      "scalar_ports": 18748
+    },
+    {
+      "file": "research/zero_angle_attribution_20261201/hrg_zero_angle_attribution_native.slx",
+      "xml_blocks": 6904,
+      "scalar_ports": 18707
+    },
+    {
+      "file": "research/matched_direction_windows_20261130/hrg_matched_direction_windows_native.slx",
+      "xml_blocks": 6790,
+      "scalar_ports": 18453
+    },
+    {
+      "file": "research/direction_status_blind_20261130/hrg_direction_status_native.slx",
+      "xml_blocks": 6759,
+      "scalar_ports": 18377
+    },
+    {
+      "file": "research/dual_window_blind_20261129/hrg_dual_window_blind_native.slx",
+      "xml_blocks": 6725,
+      "scalar_ports": 18304
+    },
+    {
+      "file": "research/causal_rate_windows_20261128/hrg_causal_rate_native.slx",
+      "xml_blocks": 6682,
+      "scalar_ports": 18208
+    }
+  ],
+  "headline_model_parameter_mismatch": {
+    "source_json": "HRG_WA_Digital_ASIC_MATLAB_v4_6_5_FRP_validation_fix/HRG_WA/config/head_default.json",
+    "envelope_carrier_f0_hz": 5000.0,
+    "envelope_carrier_Q": 2000000.0,
+    "envelope_carrier_split_hz": 0.008,
+    "envelope_carrier_tau_s": 127.32,
+    "target_piezo_hrg_f0_hz": 6800.0,
+    "target_piezo_hrg_Q": 30000.0,
+    "target_piezo_hrg_split_hz": 0.05,
+    "target_piezo_hrg_tau_s": 1.4
+  },
+  "window82_readout_audit": {
+    "compiled_blocks": 988,
+    "scalar_ports": 2197,
+    "root_inports": 11,
+    "root_outports": 27,
+    "native_runs": 19,
+    "native_frames": 387600,
+    "exact_discrete_mismatches": 0,
+    "late_sample_leak": 0,
+    "real_waveform_runs": 36,
+    "real_iso_changed_total": 0,
+    "real_dir_changed_total": 0,
+    "real_max_end_err_delta_urad": 6.257039331103442e-11,
+    "synthetic_probe_records": [
+      {
+        "label": "all_taps",
+        "iso_changed": 0,
+        "direction_changed": 0,
+        "mean_residual_delta_max": 4.502930436663403e-06
+      },
+      {
+        "label": "endpoint_pulses",
+        "iso_changed": 417,
+        "direction_changed": 0,
+        "mean_residual_delta_max": 5.370626939583553e-05
+      },
+      {
+        "label": "late_samples_only",
+        "iso_changed": 0,
+        "direction_changed": 0,
+        "mean_residual_delta_max": 0.004289000387042895
+      }
+    ]
+  },
+  "validation_and_carrier_summary": {
+    "envelope_tests_passed": "39/39",
+    "carrier_const_keys": {
+      "release": "2025a",
+      "blocks": 50,
+      "scalar_ports": 102,
+      "forbidden_blocks": 0,
+      "samples": 30003,
+      "RK4_limit": 1e-09,
+      "expm_limit": 0.0003
+    },
+    "carrier_wave_keys": {
+      "release": "2025a",
+      "model": "hrg_wa_carrier_wave",
+      "blocks": 102,
+      "scalar_ports": 188,
+      "forbidden_blocks": 0,
+      "samples": 5001,
+      "RK4_limit": 1e-09,
+      "max_RK4_error": 6.751543768501733e-15,
+      "passed": true
+    },
+    "tdm_residual_serial": {
+      "model": "hrg_tdm_residual_observer",
+      "blocks": 1830,
+      "ports": 5183,
+      "samples_per_frame": 1600,
+      "passed": true
+    }
+  }
+}
