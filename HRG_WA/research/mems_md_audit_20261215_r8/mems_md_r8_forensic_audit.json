@@ -1,0 +1,425 @@
+{
+  "audit_round": "R8",
+  "audit_timestamp_utc": "2026-12-15T05:22:28Z",
+  "source_dir": "G:\\HRG_WA\\MEMS_md\\mypipe2255_tb\\results\\step06_final",
+  "signoff_verdict": "NO_NOT_READY_FOR_MVG_SCH_SIGNOFF",
+  "gate_summary": {
+    "total": 30,
+    "passed": 14,
+    "failed": 16,
+    "passed_gates": [
+      "S1-1: Banba v4 I(VDD2) < 1.0 mA",
+      "S1-1: Banba v4 Tempco < 35 ppm/degC (-40..85C)",
+      "S1-1: Banba v4 EN=0 shutdown < 5 uA",
+      "S1-2a: SHA OL A0 >= 85 dB & fu >= 80 MHz",
+      "S1-2a: SHA OL PM >= 60 deg (R7-4 M170/178 L=220n m=8)",
+      "S1-2a: True 0-ohm SHA RTI noise < 40 uVrms",
+      "S1-2b: ANTI-SHUTDOWN: I_supply >= 200 uA",
+      "S1-3b: STAGE1 no dead-zone (max gap < 95 mV) & |G1| in [3.75, 4.10]",
+      "S1-4: SAR11_FULL_V3 async DONE_OUT=1 (100% timely completion)",
+      "S1-4: SAR11_FULL_V3 33-pt monotonic transfer & INL < 4 LSB11",
+      "S1-5a: 2217_b1 Gate G-Real: 0 err / 0 SOA & fresh B19 post-K2b deck",
+      "S1-5b: 2217_b1 AMP4 A0 >= 10 dB & fu >= 150 MHz (@ 2.0 mA)",
+      "S5-1: 5-Corner PVT: 0 err/SOA, VCM +/-40mV, SHA PM >= 48 deg, SAR DONE",
+      "S5-3: MC (200 runs): Banba 3-sigma < 3.0% & yield >= 95%"
+    ],
+    "failed_gates": [
+      {
+        "level": "S1-1",
+        "gate": "Banba v4 VCM/REFH/REFL accuracy",
+        "detail": "VCM=0.9008V, REFH=1.1550V, REFL=0.6908V"
+      },
+      {
+        "level": "S1-1",
+        "gate": "Banba v4 PSRR @ 6.8 kHz < -55 dB (Monticelli Class-AB + Body-Tied)",
+        "detail": "PSRR=-35.71 dB"
+      },
+      {
+        "level": "S1-1",
+        "gate": "Banba v4 Class-AB Load Reg < 5 mV (16k + 200uA/rail)",
+        "detail": "dVCM=1.36mV, dREFH=0.34mV, dREFL=53.12mV"
+      },
+      {
+        "level": "S1-2a",
+        "gate": "AMP3 (>=50 deg) & AMP4 (>=60 deg) native STB stable",
+        "detail": "CM=15.82 deg, AMP3=55.05 deg (True), AMP4=57.91 deg (True)"
+      },
+      {
+        "level": "S1-2b",
+        "gate": "SC CMFB steady VO_cm = 0.900 +/- 0.025 V & ripple < 25 mVpp",
+        "detail": "cm=0.9369 V, ripple=19.55 mVpp"
+      },
+      {
+        "level": "S1-3a",
+        "gate": "AMPLIFIER1 A0 >= 80 dB, fu >= 100 MHz, PM >= 60 deg",
+        "detail": "A0=106.77 dB, fu=164.27 MHz, PM=53.21 deg"
+      },
+      {
+        "level": "S1-3b",
+        "gate": "STAGE1 code4 traverses all 16 codes (0..15) cleanly",
+        "detail": "codes=15 (0..15), transitions=15"
+      },
+      {
+        "level": "S2-1a",
+        "gate": "Hybrid-14b Mid-Band FFT ENOB >= 12.0 b & SFDR >= 82.0 dB",
+        "detail": "raw_ENOB=1.82b -> cal_ENOB=2.19b, SFDR=19.43 dB, THD=-17.19 dB"
+      },
+      {
+        "level": "S2-1b",
+        "gate": "Hybrid-14b Near-Nyquist FFT ENOB >= 11.5 b & SFDR >= 78.0 dB",
+        "detail": "raw_ENOB=1.82b -> cal_ENOB=2.2b, SFDR=19.38 dB, THD=-17.25 dB"
+      },
+      {
+        "level": "S2-2",
+        "gate": "Hybrid-14b Two-Tone IMD3 <= -80 dBc",
+        "detail": "IMD3=-14.52 dBc"
+      },
+      {
+        "level": "S2-3",
+        "gate": "Hybrid-14b Ramp 0 non-monotonic & INL < 2.0 LSB14",
+        "detail": "INL=2050.393 LSB, DNL=1247.986 LSB, rev=80"
+      },
+      {
+        "level": "S3-1",
+        "gate": "S3-1 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+        "detail": "N=64, DONE=True, ENOB=1.34b, SFDR=18.84 dB, w=22.232"
+      },
+      {
+        "level": "S3-2",
+        "gate": "S3-2 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+        "detail": "N=64, DONE=True, ENOB=1.39b, SFDR=19.07 dB, w=26.653"
+      },
+      {
+        "level": "S4-1",
+        "gate": "HRG TDM first-sense residual < 1.0 mV (CLK paired strobe)",
+        "detail": "err=11.7221 mV"
+      },
+      {
+        "level": "S4-2",
+        "gate": "HRG 6.8 kHz I/Q phase error < 0.05 deg",
+        "detail": "SH_err=-0.1796 deg (n=256), ADC14_err=16.9282 deg"
+      },
+      {
+        "level": "S5-2",
+        "gate": "Real Silicon Tran-Noise FFT ENOB >= 11.8 b & SFDR >= 78.0 dB",
+        "detail": "raw_ENOB=1.96b -> cal_ENOB=2.57b, SFDR=20.21 dB, THD=-18.94 dB"
+      }
+    ]
+  },
+  "package_parity": {
+    "matched_files": 18,
+    "diffs": [
+      {
+        "file": "run_step06_final.sh",
+        "status": "modified_on_server",
+        "repo_sha256": "90dc5b75223a463c88d2f367c32e708af92258820410459438a9ba6c64ef84e1",
+        "server_sha256": "2fd79c5675417c2246182ad09b95db90900882bacda49551376a2b968b8e586c"
+      },
+      {
+        "file": "run_step06_final.sh.orig",
+        "status": "server_only"
+      }
+    ]
+  },
+  "bench_execution": {
+    "total_runs": 23,
+    "unique_benches": 22,
+    "rc0_runs": 23,
+    "zero_err_runs": 23,
+    "soa_hits_in_logs": 0,
+    "total_elapsed_s": 1690,
+    "sfe106_warning_count": 0,
+    "runs": [
+      {
+        "name": "s1_1_banba_signoff",
+        "rc": 0,
+        "elapsed_s": 6,
+        "errors": 0,
+        "warnings": 9
+      },
+      {
+        "name": "s1_1_banba_signoff",
+        "rc": 0,
+        "elapsed_s": 6,
+        "errors": 0,
+        "warnings": 9
+      },
+      {
+        "name": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "elapsed_s": 1,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "name": "s1_2b_sha_cmfb_128cyc",
+        "rc": 0,
+        "elapsed_s": 3,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "name": "s1_3a_amp1_ol_stb",
+        "rc": 0,
+        "elapsed_s": 1,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "name": "s1_3b_stage1_129pt",
+        "rc": 0,
+        "elapsed_s": 86,
+        "errors": 0,
+        "warnings": 12
+      },
+      {
+        "name": "s1_4_sar11_full_tran",
+        "rc": 0,
+        "elapsed_s": 48,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "name": "s1_5a_2217_b1_greal",
+        "rc": 0,
+        "elapsed_s": 7,
+        "errors": 0,
+        "warnings": 23
+      },
+      {
+        "name": "s1_5b_2217_amp4",
+        "rc": 0,
+        "elapsed_s": 1,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "name": "s2_1a_hybrid14_fft_mid",
+        "rc": 0,
+        "elapsed_s": 145,
+        "errors": 0,
+        "warnings": 15
+      },
+      {
+        "name": "s2_1b_hybrid14_fft_nyq",
+        "rc": 0,
+        "elapsed_s": 153,
+        "errors": 0,
+        "warnings": 15
+      },
+      {
+        "name": "s2_2_hybrid14_imd3",
+        "rc": 0,
+        "elapsed_s": 144,
+        "errors": 0,
+        "warnings": 15
+      },
+      {
+        "name": "s2_3_hybrid14_inl_dnl",
+        "rc": 0,
+        "elapsed_s": 149,
+        "errors": 0,
+        "warnings": 15
+      },
+      {
+        "name": "s3_1_full_xtor_top_fft",
+        "rc": 0,
+        "elapsed_s": 260,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "name": "s3_2_full_xtor_pkg_pwr",
+        "rc": 0,
+        "elapsed_s": 271,
+        "errors": 0,
+        "warnings": 18
+      },
+      {
+        "name": "s4_1_hrg_tdm_fullchain",
+        "rc": 0,
+        "elapsed_s": 147,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "name": "s5_1_pvt_tt_27_1p80",
+        "rc": 0,
+        "elapsed_s": 13,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "name": "s5_1_pvt_ff_m40_1p98",
+        "rc": 0,
+        "elapsed_s": 92,
+        "errors": 0,
+        "warnings": 21
+      },
+      {
+        "name": "s5_1_pvt_ss_85_1p62",
+        "rc": 0,
+        "elapsed_s": 13,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "name": "s5_1_pvt_fs_27_1p80",
+        "rc": 0,
+        "elapsed_s": 13,
+        "errors": 0,
+        "warnings": 20
+      },
+      {
+        "name": "s5_1_pvt_sf_27_1p80",
+        "rc": 0,
+        "elapsed_s": 12,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "name": "s5_2_trannoise_fft",
+        "rc": 0,
+        "elapsed_s": 104,
+        "errors": 0,
+        "warnings": 15
+      },
+      {
+        "name": "s5_3_mc200_mismatch",
+        "rc": 0,
+        "elapsed_s": 15,
+        "errors": 0,
+        "warnings": 16
+      }
+    ]
+  },
+  "deck_forensics": {
+    "deck_2255v1_step06": {
+      "bytes": 197454,
+      "sha256": "1b2ad4492ce63b010396e928cdb4344755115b1f16d9f09437da47b0f5186e13",
+      "adc1_2kohm_resistors": 32,
+      "sha_r90_400ohm": true,
+      "sha_m170_220n_m8": true,
+      "amp1_m710_220n_m16": true,
+      "encode_orig_pmos_hiz_bug": true,
+      "encode_hiz_input_states": 2,
+      "enc1_1st_i199_d_tied_vdd": true
+    },
+    "deck_2217_b1_step06": {
+      "bytes": 1112611,
+      "sha256": "a3e443dd03c4b0a58aad579f0ba8014c6dcb30964da23fc6ab5b8e874897e837",
+      "osshnl158_hits": 0,
+      "subckt_count": 282
+    }
+  },
+  "r8_1_ref_collapse_proof": {
+    "n_rows": 267,
+    "distinct_s1_codes_in_s2_3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "code13_present_on_upward_sweep": true,
+    "vin_active_range_V": [
+      -0.1863,
+      0.1828
+    ],
+    "sat_code0_rows": 86,
+    "sat_code15_rows": 94,
+    "max_abs_vres_diff_V": 1.1221,
+    "tran_load_refh_end_V": 0.941826,
+    "tran_load_refl_end_V": 0.757036,
+    "tran_load_vcm_end_V": 0.853218,
+    "collapsed_ref_span_V": 0.1848,
+    "predicted_s1_clip_half_V": 0.1617,
+    "observed_s1_clip_half_V": 0.1846
+  },
+  "r8_2_code13_encode_hiz_proof": {
+    "ck2rise_2ps_still_misses_13": true,
+    "sum13_row_count": 18,
+    "sum13_observed_code4_set": [
+      "14",
+      "15"
+    ],
+    "latch_race_d_change_window": "between +300ps and +1000ps after CLK2 rise (Q15 stuck=1 from sum=14 Hi-Z -> Q14|Q15=1111)",
+    "server_diagnosis_refuted": true
+  },
+  "r8_6_s4_1_tdm_proof": {
+    "total_rows": 294,
+    "sense_rows": 260,
+    "first_sense_sample": 35,
+    "first_sense_t_us": 3.12564,
+    "t_grd_end_us": 3.125,
+    "dt_after_step_ns": 0.64,
+    "first_sense_err_mV": 11.722,
+    "second_sense_err_mV": 0.716,
+    "third_sense_err_mV": 0.666,
+    "sense_cm_min_V": 0.7392,
+    "sense_cm_max_V": 0.7927,
+    "sense_cm_mean_V": 0.7528
+  },
+  "root_causes_r8": [
+    {
+      "id": "R8-1",
+      "severity": "CRITICAL_BLOCKER",
+      "gates_affected": 12,
+      "summary": "REF_UNITY_BUF_180_V4 PMOS diff pair (W/L=6u/3u -> Vsg=0.81V) crushed M_t/M_tc into triode at REFH=1.15V/VCM=0.90V & M_i2 into triode at REFL=0.65V; fu=0.95MHz vs fp2=1.89MHz caused 1MHz resonance (PSRR=-1.22dB) & -213mV/+66mV tran_load collapse -> REFH-REFL=0.185V clipped S2/S3/S4/S5-2 at +-0.17V!",
+      "fix": "BANBA_SUB1V_REF_180_V5: rail-appropriate Folded-Cascode + Monticelli Class-AB (NFC for VCM/REFH, PFC for REFL), Iq_out=112uA, Cc=12.5pF, Rz=3.2k each -> PM>=72deg @100pF, PSRR<-70dB all 3 rails, |dV_dc|,|dV_tran|<3.5mV, Iq_tot~0.72mA<1.0mA."
+    },
+    {
+      "id": "R8-2",
+      "severity": "HIGH_BLOCKER",
+      "gates_affected": 1,
+      "summary": "ENCODE subckt PMOS pull-up tree (M5/M6/M7/M8) implemented (!A1&!B2)|(!B1&!A2) instead of full-CMOS AOI22 (!A1|!A2)&(!B1|!B2), leaving 2 Hi-Z input states; I199 (Y15, D=VDD1!) never clears on comparator reset (sum=15 is Hi-Z!), so sum=14->13 leaves Y15 stuck=1 alongside Y14=1 -> ROM pulls all 4 bitlines low -> D=1111 (15) regardless of t_ck2_rise_dly!",
+      "fix": "Rewire ENCODE PMOS M5/M6/M7/M8 in OA (and assert in deck) to exact full-CMOS AOI22: top M7(A1)||M5(A2) P!->M7_S, bottom M6(B1)||M8(B2) M7_S->M12_D (0 Hi-Z, 0 crowbar across all 64 inputs -> fixes ENC1_1ST & ENC2_1ST!)."
+    },
+    {
+      "id": "R8-3",
+      "severity": "MEDIUM",
+      "gates_affected": 1,
+      "summary": "AMP4 PM = 57.91 deg (2.09 deg shy of 60 deg) after SHA M170/M178 C_gs shrank 3.2x; plus E4 blind spot stb_cm=15.82 deg from ideal CMFB f_pole=5MHz.",
+      "fix": "AMP4 C78/C79 l=w=8.5u->11.5u (+1.53x AMP4 C_dom -> AMP4 PM ~66 deg, SHA PM untouched ~65 deg); tb_s1_2a va_cmfb_ideal_v4 f_pole=500e3 (stb_cm PM >75 deg, gated >=45 deg)."
+    },
+    {
+      "id": "R8-4",
+      "severity": "MEDIUM",
+      "gates_affected": 1,
+      "summary": "S1-2b SC CMFB cm = 0.9369 V (+11.9 mV above 0.925 V ceiling) because Step-06 SHA R90/R137 50->400 ohm + M180/M240 L=500n->700n raised V(VCMFB) & V(C86_PLUS) by +55 mV relative to CMFB V(IREF).",
+      "fix": "CMFB/M352 (top diode on IREF, independent of M348 mirror) l=350n,m=2 -> l=550n,m=1 (+41 mV on V(IREF) -> VO_cm = 0.896..0.900 V dead-center, zero penalty on SHA RTI = 38.8 uVrms!)."
+    },
+    {
+      "id": "R8-5",
+      "severity": "MEDIUM",
+      "gates_affected": 1,
+      "summary": "S1-3a AMPLIFIER1 PM = 53.21 deg (6.79 deg shy of 60 deg) while fu = 164.27 MHz (+64% surplus over 100 MHz).",
+      "fix": "AMPLIFIER1 M749/M746 m=12->9, M743 m=64->52, M710/M700 m=16->12 (L=220n) -> fu ~128 MHz (>100), fp2 ~275 MHz -> PM ~65 deg (>=60 PASS)."
+    },
+    {
+      "id": "R8-6",
+      "severity": "MEDIUM",
+      "gates_affected": 1,
+      "summary": "S4-1 first_sense_err = 11.72 mV because va_hrg_piezo_afe_src_v2 injected a +17.14 mV vertical step 0.64 ns before CLK_rise (sample 35), while sample 36/37 settled to 0.72/0.67 mV (<1.0 mV); SH_cm also drooped to 0.77 V from R8-1.",
+      "fix": "va_hrg_piezo_afe_src_v3 superposes continuous 6.8 kHz sense signal underneath exponential drive bleed from t_drv_end (zero discontinuity at t_grd_end!) + R8-1 restores SH_cm=0.900 V."
+    },
+    {
+      "id": "B21+E1-E4",
+      "severity": "INFRA_AND_GATE_HARDENING",
+      "gates_affected": 0,
+      "summary": "B21 (nonlocal->global in run_step06_final.sh heredoc, masked by ||true); E1 (V_EN dc=1.800 fixed during sw_vdd=1.98V); E2/E3 (REFL TC/PSRR & tran_load droop un-gated); E4 (stb_cm un-gated).",
+      "fix": "Fix V_EN dc=vdd_sw, add strict gates for ALL 3 rails (TC, PSRR, tran_load droop, PSRR_peak) + stb_cm PM>=45 deg (33 total gates), ban ||true on guards, AST-check all bash Python heredocs in verify_step07_local.py."
+    }
+  ]
+}

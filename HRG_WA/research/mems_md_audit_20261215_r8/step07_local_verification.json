@@ -1,0 +1,126 @@
+{
+  "timestamp_utc": "2026-12-15T05:32:13Z",
+  "package_dir": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\07_step07_mvg_sch_signoff_2255_2217_20261215",
+  "passed": 8,
+  "total": 8,
+  "failed": 0,
+  "results": [
+    {
+      "check": "1_encoding_and_lf",
+      "status": "PASS",
+      "detail": {
+        "file_count": 19,
+        "bad_bom": [],
+        "bad_crlf": [],
+        "bad_utf8": []
+      }
+    },
+    {
+      "check": "2_python_and_bash_heredoc_ast_B21",
+      "status": "PASS",
+      "detail": {
+        "py_compiled": [
+          "tb_post_signoff_step07.py",
+          "tb_signoff_step07.py"
+        ],
+        "bash_heredocs_checked": [
+          {
+            "tag": "PYB20S07",
+            "lines": 132,
+            "ast_compiled": true
+          }
+        ],
+        "guard_has_or_true": false
+      }
+    },
+    {
+      "check": "3_skill_balance_and_oa_safety",
+      "status": "PASS",
+      "detail": {
+        "skill_files": {
+          "tb_export_netlists_step07.il": {
+            "balanced": true,
+            "final_depth": 0,
+            "min_depth": 0
+          },
+          "tb_fix_2217_k2b_res_dlib.il": {
+            "balanced": true,
+            "final_depth": 0,
+            "min_depth": 0
+          },
+          "tb_fix_2255_step07_oa.il": {
+            "balanced": true,
+            "final_depth": 0,
+            "min_depth": 0
+          }
+        },
+        "missing_oa_tokens": []
+      }
+    },
+    {
+      "check": "4_real_deck_hard_guard_and_encode_64",
+      "status": "PASS",
+      "detail": {
+        "guard_stdout": [
+          "[R8-2-GUARD] OA ENCODE had hiz=2 crowbar=0; enforcing exact AOI22 M5/M6/M7/M8 in deck...",
+          "  [R8-2-GUARD] Deck ENCODE AOI22 enforced & verified: 0 Hi-Z, 0 Crowbar (64/64)!",
+          "  [STEP07-HARD-GUARD] ALL OA/deck invariants verified & written -> deck_2255v1_step07.scs"
+        ],
+        "adc1_2k_count": 32,
+        "sha_r90_400": true,
+        "amp4_c78_c79_11p5u": true,
+        "cmfb_m352_550n_m1": true,
+        "amp1_step07_sized": true,
+        "encode_aoi22_64_of_64": true
+      }
+    },
+    {
+      "check": "5_real_deck_22_bench_generation",
+      "status": "PASS",
+      "detail": {
+        "generated_benches": 22,
+        "e1_ven_tracks_vdd": true,
+        "v5_banba_included": true,
+        "e4_cmfb_500khz": true,
+        "r8_6_afe_v3": true,
+        "stale_v4_refs": []
+      }
+    },
+    {
+      "check": "6_banba_v5_netlist_drc_and_headroom",
+      "status": "PASS",
+      "detail": {
+        "nch_bad": [],
+        "pch_bad": [],
+        "cap_bad": [],
+        "ideal_hits": [],
+        "subckt_ports_match": true,
+        "worst_tail_sat_margin_V": 0.109,
+        "worst_in_sat_margin_V": 0.71
+      }
+    },
+    {
+      "check": "7_afe_v3_zero_discontinuity",
+      "status": "PASS",
+      "detail": {
+        "step_discontinuity_at_t_grd_end_mV": 0.000223,
+        "continuous_sense_verified": true
+      }
+    },
+    {
+      "check": "8_post_evaluator_33_strict_gates",
+      "status": "PASS",
+      "detail": {
+        "gate_checks": {
+          "has_e1_line_reg_gate": true,
+          "has_e2_all3_tc_gate": true,
+          "has_e3_all3_psrr_pk_gate": true,
+          "has_r8_1_tran_load_gate": true,
+          "has_e4_stb_cm_gate": true,
+          "accepts_step06_2217_deck": true
+        },
+        "clean_dry_eval": true
+      }
+    }
+  ]
+}
