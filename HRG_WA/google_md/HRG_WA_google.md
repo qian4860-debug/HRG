@@ -49,6 +49,7 @@
 | 33 | 2026-12-14 19:31 | `mypipe2217、2255的tb和结果已更新，继续进行评审，是否达到要求，并给出下一步执行计划与操作包` | Round-7 Step-05 实测结果穿透审计（`audit_step05_r7.py`）+ Step-06 最终 30/30 MVG-Sch 收口包构建与 8/8 本地预验真 | 逐文件穿透核验服务器 Step-05 全 22 组日志、波形 CSV 与网表，结论：**尚未达 MVG-Sch**（`13/29 PASS, 16/29 FAIL`, 22/22 `0 err/0 SOA`）；肯定单元级重大突破（Banba **`TC=2.92 ppm/°C, I=0.337 mA, MC200 100%`**、`AMPLIFIER1 113.71 dB/146.5 MHz`、`STAGE1` 15 跳变无死区、`SAR11_V2` TT+5PVT `DONE=100%`、`AMP3/4` 双稳、`2217 K2b 767 res+80 DLIB`）；彻底纠偏服务端 §6–§7 误判并破案全部 16 项 FAIL 为 **6 个物理根因 (`R7-1..R7-6`) + 3 项静默漏洞 (`B18/B19/B20`)**（含 **`B19` `OSSHNL-158` 致 `2217` 新网表根本未导出** 与 **`B20` `tb_deck_v3.py` 二次 `/5` 压垮 `ADC1` 成 `400 Ω / 156.25 µA` 击穿 Banba v3 `58 µA` Class-A 缓冲器**）；建成 19 文件 [`mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/`](../mems_ctrl/06_step06_mvg_sch_final_2255_2217_20261214/README.md)（Monticelli Class-AB `>3.8 mA` 推挽 + `C_brg=2.167Cu` + `CLK2↑=+0.08n` + OA 逐管定标 + B18/B19/B20 护栏）并通过 [`verify_step06_local.py`](../research/mems_md_audit_20261214_r7/verify_step06_local.py) 本地 **8/8 PASS（FAIL=0）**，产出报告 [`26`](26_MEMS_md_Step05穿透评审与Step06最终MVG_Sch收口包_2255_2217_20261214.md) | `ffdc8f4`、`084762a` |
 | 34 | 2026-12-14 22:24 | `审核codex_md进行的81号实验，@[g:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf] 以后的matlab及原生simulink模型将沿用gyro@[g:\HRG_WA\Gyro] 和thx_gyro_simulink2024@[g:\学习资料\资料\thx_gyro_simulink2024] 以及这两篇PDF的建模风格，制定下一步的详细计划，有价值的创新点以及仿真实验`（附上传 `开题报告.pdf`） | 第 81 号实验独立穿透审计 + 四源（`Gyro`/`thx_gyro`/张欢 2025/詹笑焜 2026）原生 Simulink 建模规范定案 + 五大跨源创新点与 `#83–#87` 仿真/RTL 执行计划 | 编写 [`audit_wa81_forensic.py`](../research/wa81_audit_20261214/audit_wa81_forensic.py) 对 `#81`（`reference_event_20261212`）做全量 SHA-256、XML、CSV/JSON 验真：确认 0 `.bin` 入库、`943` 块/`2,111` 标量口 `1,101,600` 帧 `0` 离散差、`jitter81/probe81/timing81` 全数真实；首次定量破案 `#81` 遗留两大悬案（`15°/19.125°/60°` 差值 `+16.59/+10.82/+16.60 µrad` 与 `30.375°` 符号偶合假退步 `+1.50 µrad` 100% 源自 425 帧箱式均值+ZOH 保持引入的 `-0.125 mHz` 滞后偏差，理论与实测全角吻合）并查明 5 项深层缺口；深度解剖四源（`Gyro`、`thx_gyro_simulink2024`、张欢 2025 博士论文图 2-10/2-12/3-10/6-5/6-6/6-10、詹笑焜 2026 开题报告图 4-5～4-34），固化《HRG_WA 四源统一原生 Simulink & MATLAB 建模规范（v2026.12）》，批判性排除电容式/1-bit/单轴自时钟不适配项并凝练 **I1–I5 五大创新点**与 **`#83→#87`** 详细仿真及 RTL 签核计划，产出报告 [`27`](27_第81号实验穿透审核_四源原生Simulink建模规范与后续创新仿真计划_20261214.md) | `a1c6e9d`、`bbfcaa8` |
 | 35 | 2026-12-14 22:39 | `审核codex_md进行的82号实验，@[g:\学习资料\MEMS硅陀螺数字闭环接口ASIC技术研究.pdf] 以后的matlab及原生simulink模型将沿用gyro@[g:\HRG_WA\Gyro] 和thx_gyro_simulink2024@[g:\学习资料\资料\thx_gyro_simulink2024] 以及这两篇PDF的建模风格，制定下一步的详细计划，有价值的创新点以及仿真实验` | 第 82 号实验（14 次 `wa82` 提交、120 份 SLX、新包络/载波与 425 帧读出）独立穿透审计 + 四源建模对标纠偏与 `#83–#87` 仿真/RTL 计划 | 运行 `tools/wa82/audit_project.py` 并编写 [`audit_wa82_forensic.py`](../research/wa82_audit_20261214/audit_wa82_forensic.py) 扫描全部 120 份 SLX XML、`project.json`、`window82.json`、`head_default.json` 及 `wa82` 源码：肯定 120 份 SLX 0 哈希失配、`0` `.bin` 入库、`#80/#81` 原件未改及 `Interval_425` 零泄漏实现；穿透查明 5 大深层问题——① `hrg_wa_envelope/carrier` 挂“压电表头”之名却默认运行 `5,000 Hz / Q=2×10⁶ / τ=127.32 s / 8 mHz` 电容式真空参数（偏差 91×）且载波模型为 `0.05 s` 开环无电路；② `audit_project.py` 放行了 `35` 份 `M-S-Function`（`298` 块，含 `piezo_v10` 核心厂/ADC/控制器）、`14` 份 `DiscreteFir`（`861` 块，单模型 `810` 块）、`3` 份 `FromWorkspace`（`30` 块）、`68` 份 `Matrix(K*u)`，且 `scalar82.py` 机械展开出 `21,852` 个 `LookupNDDirect`，把 `#69–#71` 历史原生模型吹成 `7,176` 块 / `19,302` 端口的不可读网表；③ 408→425 帧改动在全部 36 次真实波形重放中 `iso_changed=0, direction_changed=0, Δend_err≤6.26×10⁻¹¹ µrad`（弱角旁路、强角未入融合）；④ 仅复制 `Gyro` 目录名、缺失四源物理/电路/定点/扫参精髓；⑤ 104 份旧图仅做 `0.1 ms/10 ms/241` 步短检且 `0` RTL 回归；确立冻结旧展开图 + 新建 `HRG_WA_unified/` 6,800 Hz 四源底座、升级零豁免严审并制定 I1–I5 与 `#83→#87` 计划，产出报告 [`28`](28_第82号实验穿透审核_四源原生Simulink对标纠偏与后续创新仿真计划_20261214.md) | `5cdf731`、本次 |
+| 36 | 2026-12-15 13:07 | `mypipe2217、2255的tb和结果已更新，继续进行评审，是否已经可以签核` | Round-8 Step-06 全量穿透审计（`audit_step06_r8.py`）+ Step-07 33 项严苛签核冲刺包构建与 8/8 本地验真 | 明确裁定**否 — 尚未可签核**（23/23 次运行 **`0 err/0 SOA / 0 SFE-106`**，`14/30 PASS / 16/30 FAIL`）；肯定关键新增绿灯（`SHA PM=65.16°/RTI=38.84 µVrms`、`S5-1` 5/5 PVT、`S1-4 SAR11_V3` 双绿 `rev=0`、`2217_b1` 2/2 单元绿、`S4-2 SH_err=-0.1796°`）；**彻底推翻服务端 §7 两大误诊**，首次锁定全部 16 项 FAIL 为 6 个精确晶体管根因（`R8-1` `Banba v4` 未折叠 PMOS 压死三轨并致 `1MHz` 谐振与 `REFH-REFL=0.1848V` 折叠覆盖 12 项 FAIL；**`R8-2` 原创破案 `ENCODE` `M5..M8` 2 态静态高阻致 `I199 (Y15)` 在 `14→13` 悬空卡死与 `Y14` 叠成 `15`**；`R8-3..6` `AMP4/CMFB/AMP1/AFE`）+ `B21/E1–E4`；交付 19 文件 [`mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/`](../mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/README.md)（`BANBA_V5` 折叠共源共栅+Class-AB + `ENCODE` 64/64 零高阻 AOI22 + **33 项严格签核门禁** + `B21` AST 封禁），通过 [`verify_step07_local.py`](../research/mems_md_audit_20261215_r8/verify_step07_local.py) 本地 **8/8 PASS (FAIL=0)**，产出报告 [`29`](29_MEMS_md_Step06穿透评审与Step07签核冲刺包_2255_2217_20261215.md) | `a6119b8`、本次 |
 
 ---
 
@@ -1009,6 +1010,35 @@
 
 - 第 82 号独立穿透审计脚本与机读证据（提交 `5cdf731`）：[`audit_wa82_forensic.py`](../research/wa82_audit_20261214/audit_wa82_forensic.py)、[`wa82_forensic_audit.json`](../research/wa82_audit_20261214/wa82_forensic_audit.json)
 - 专题审核、对标纠偏与 `#83–#87` 计划报告及索引更新：[`google_md/28_第82号实验穿透审核_四源原生Simulink对标纠偏与后续创新仿真计划_20261214.md`](28_第82号实验穿透审核_四源原生Simulink对标纠偏与后续创新仿真计划_20261214.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
+
+---
+
+### 沟通 36 · Step-06 全量实测 Round-8 穿透评审与 Step-07 最终 `MVG-Sch` 签核冲刺包（2026-12-15 13:07）
+
+**用户原文**
+
+> mypipe2217、2255的tb和结果已更新，继续进行评审，是否已经可以签核
+
+**做了什么**
+
+1. **Round-8 全量服务器结果穿透取证**：核验 `G:\HRG_WA\MEMS_md\mypipe2255_tb\results\step06_final\` 全部 22 组台架（23 次 Spectre 运行）、`gate_details/*.txt`、3 组 `probe_code13` 专项诊断、`deck_2255v1_step06.scs`、`deck_2217_b1_step06.scs` 与服务端 `step06_final/` 一致性（18/19 SHA-256 一致，仅 1 处 `B21` 补丁），编写并运行 [`audit_step06_r8.py`](../research/mems_md_audit_20261215_r8/audit_step06_r8.py) 固化 [`mems_md_r8_forensic_audit.json`](../research/mems_md_audit_20261215_r8/mems_md_r8_forensic_audit.json)。
+2. **晶体管网表级破案全部 16 项 FAIL 并推翻服务端 §7 两大误诊**：
+   - **`R8-1`（12/16 FAIL）**：独立证清 `s2_3` 在 `vin ∈ [-0.1863, +0.1828] V` 削顶（且向上扫频正常出现 `code 13`！）精确吻合 `tran_load` 下 `REFH-REFL` 折叠至 `0.1848 V`；根因是 `Banba v4` 未折叠 PMOS 差分对 `W/L=6u/3u (Vsg=0.81V)` 压死 `REFH/VCM/REFL` 并在 `1 MHz` 欠阻尼谐振（`PSRR=-1.22 dB`）；
+   - **`R8-2`（原创破案 `S1-3b` 缺码 13）**：64 态布尔证明 `ENCODE` PMOS 上拉树 `M5..M8` 存 2 个静态高阻态，`ENC1_1ST/I199 (Y15, D=VDD1!)` 在复位与 `sum=13` 均高阻，导致 `14→13` 悬空卡死 `1` 与 `Y14=1` 叠成 `1111 (15)`（完全解释 `t_ck2_rise_dly=2ps` 仍缺码 13 而 `s2_3` 向上 `12→13` 正常出 `13` 的方向滞回！）；
+   - **`R8-3..R8-6` + `B21/E1–E4`**：精准定标 `AMP4 C78/C79=11.5u`、`CMFB M352 l=550n m=1`、`AMPLIFIER1 M749/M746 m=9, M743 m=52, M710/M700 m=12`、`va_hrg_piezo_afe_src_v3` 连续叠加 `6.8 kHz`，并封堵 `B21` 与 `E1–E4`。
+3. **建成 19 文件 Step-07 最终签核包 [`mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/`](../mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/README.md)**，通过 [`verify_step07_local.py`](../research/mems_md_audit_20261215_r8/verify_step07_local.py) 本地 **8/8 PASS (FAIL=0)**（含 `B21` bash heredoc AST 编译、真实网表 `ENCODE` 64/64 零高阻检验、22/22 真网表生成、`BANBA_V5` DRC/饱和裕量审计与 33 项严格门禁空跑），撰写报告 `29`、更新双索引并完成双仓镜像、分步提交与 GitHub 推送。
+
+**核心结论要点**
+
+- **签核裁定：否 — 尚未达到 `MVG-Sch` 原理图签核标准**（`14/30 PASS / 16/30 FAIL`，尽管 23/23 运行达成 `rc=0 / 0 err / 0 SOA / 0 SFE-106` 且 `SHA PM/RTI`、`S5-1` 5/5 PVT、`S1-4 SAR11_V3`、`2217_b1` 2/2 单元已全部跨过签核线）。
+- 上机按 `Batch 0 → Batch A (S1 含三轨 TC/PSRR/Peak/TranLoad/LineReg 与 ENCODE 64/64) → Batch B (S2/S3/S4) → Batch C (S5)` 门禁推进，达成 **`33/33 PASS (0 FAIL)`** 即可正式签发 `mypipe2255_v1` `MVG-Sch`（`2217_b1` 单元已过，全芯片 S2–S5 留待 Step-08 单开）。
+
+**产出文件与提交**
+
+- Round-8 审计与 Step-07 本地 8/8 验真：[`audit_step06_r8.py`](../research/mems_md_audit_20261215_r8/audit_step06_r8.py)、[`mems_md_r8_forensic_audit.json`](../research/mems_md_audit_20261215_r8/mems_md_r8_forensic_audit.json)、[`verify_step07_local.py`](../research/mems_md_audit_20261215_r8/verify_step07_local.py)、[`step07_local_verification.json`](../research/mems_md_audit_20261215_r8/step07_local_verification.json)
+- Step-07 最终签核包（19 文件）：[`mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/`](../mems_ctrl/07_step07_mvg_sch_signoff_2255_2217_20261215/README.md)
+- 专题评审报告与索引更新：[`google_md/29_MEMS_md_Step06穿透评审与Step07签核冲刺包_2255_2217_20261215.md`](29_MEMS_md_Step06穿透评审与Step07签核冲刺包_2255_2217_20261215.md)、[`mems_ctrl/README.md`](../mems_ctrl/README.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)
+
 
 
 
