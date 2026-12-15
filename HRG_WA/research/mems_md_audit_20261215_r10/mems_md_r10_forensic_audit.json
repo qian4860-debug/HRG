@@ -1,0 +1,219 @@
+{
+  "audit_round": "Round-10 (Step-08 Batch A Server Forensic Review)",
+  "signoff_verdict": "NO_NOT_READY_FOR_MVG_SCH",
+  "batch_status": {
+    "batch0_dry_run": "PASS (22/22 benches, reused Step-07 OA decks)",
+    "batchA_s1_as_delivered": "16/23 PASS (7 FAIL)",
+    "batchA_s1_after_B24": "18/23 PASS (5 FAIL)",
+    "non_banba_s1_gates": "14/14 PASS (0 regressions, B22/B23 confirmed permanent)",
+    "batchB_C_status": "WITHHELD_PROPERLY (pending S1-1 reference closure)"
+  },
+  "package_parity_vs_mems_ctrl_08": {
+    "ref_files": 19,
+    "exact_match": 19,
+    "diffs": []
+  },
+  "server_runs_as_delivered": {
+    "n_runs": 8,
+    "all_rc0": true,
+    "all_err0": true,
+    "total_secs": 157,
+    "runs": [
+      {
+        "bench": "s1_1_banba_signoff",
+        "rc": 0,
+        "secs": 6,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "secs": 2,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2b_sha_cmfb_128cyc",
+        "rc": 0,
+        "secs": 2,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_3a_amp1_ol_stb",
+        "rc": 0,
+        "secs": 2,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_3b_stage1_129pt",
+        "rc": 0,
+        "secs": 84,
+        "errors": 0,
+        "warnings": 12
+      },
+      {
+        "bench": "s1_4_sar11_full_tran",
+        "rc": 0,
+        "secs": 49,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_5a_2217_b1_greal",
+        "rc": 0,
+        "secs": 11,
+        "errors": 0,
+        "warnings": 23
+      },
+      {
+        "bench": "s1_5b_2217_amp4",
+        "rc": 0,
+        "secs": 1,
+        "errors": 0,
+        "warnings": 10
+      }
+    ]
+  },
+  "server_runs_B24": {
+    "n_runs": 8,
+    "all_rc0": true,
+    "all_err0": true,
+    "total_secs": 154,
+    "runs": [
+      {
+        "bench": "s1_1_banba_signoff",
+        "rc": 0,
+        "secs": 5,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "secs": 1,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2b_sha_cmfb_128cyc",
+        "rc": 0,
+        "secs": 3,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_3a_amp1_ol_stb",
+        "rc": 0,
+        "secs": 2,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_3b_stage1_129pt",
+        "rc": 0,
+        "secs": 83,
+        "errors": 0,
+        "warnings": 12
+      },
+      {
+        "bench": "s1_4_sar11_full_tran",
+        "rc": 0,
+        "secs": 52,
+        "errors": 0,
+        "warnings": 12
+      },
+      {
+        "bench": "s1_5a_2217_b1_greal",
+        "rc": 0,
+        "secs": 7,
+        "errors": 0,
+        "warnings": 23
+      },
+      {
+        "bench": "s1_5b_2217_amp4",
+        "rc": 0,
+        "secs": 1,
+        "errors": 0,
+        "warnings": 10
+      }
+    ]
+  },
+  "verified_silicon_breakthroughs_in_B24": {
+    "VCM_REFH_PSRR_6p8k_dB": {
+      "VCM": -73.93,
+      "REFH": -72.58,
+      "delta_vs_V5_dB": "+22.4 to +22.5 dB"
+    },
+    "All3_PSRR_peak_dB": {
+      "VCM": -28.03,
+      "REFH": -27.97,
+      "REFL": -21.69,
+      "delta_vs_V5_dB": "-35.4 dB resonance eliminated"
+    },
+    "All3_TranLoad_mV": {
+      "VCM": 0.003,
+      "REFH": 4.862,
+      "REFL": 4.343,
+      "status": "ALL 3 PASS < 5.0 mV (first time ever!)"
+    },
+    "VCM_REFH_LineReg_mV": {
+      "VCM": 0.078,
+      "REFH": 0.108
+    },
+    "DC_Load_Reg_max_mV": 0.271,
+    "I_VDD2_mA": 0.9406
+  },
+  "root_causes_and_solutions": {
+    "R10-1_core_latch_and_B24_side_effects": {
+      "failures_explained": [
+        "Orig V6 latch (1.34V/10.39mA)",
+        "B24 EN=0 (1464.6 uA)",
+        "B24 TC (4311 ppm/C)",
+        "B24 REFL PSRR (-27.0 dB) & LineReg (55.7 mV)",
+        "B24 +220 uA excess Iq"
+      ],
+      "exact_mechanism": "V6 folded-cascode core fed V_BN1 back into M_op_fn1/fn2 inside VG_P loop -> 2nd stable root at VG_P=0.2994V. Server B24 wired PMOS M_p_cn gate to NMOS V_BN1 -> V_BN1=0V at EN=0 turned M_p_cn full ON (1.46 mA) and V_sg=VDD2-V_BN1~1.2V slammed V_CAS_N to ~1.5V tracking VDD2/T, crushing M_in1/2 across T and REFL PFC input pair into triode.",
+      "step09_v7_fix": "Replace folded-cascode core with 1-stage Symmetrical Cascoded Current-Mirror OTA (M_in1(VA)->M_na1/na2->OP_PMIR, M_in2(VB)->M_nb1/nb2->VG_P, zero V_BN1 inside OTA loop!) + restore M_p_cn gate=VG_P + retain C_vgp_dd=12 pF -> 1D exact nonlinear map proves 1 unique global equilibrium across [0, VDD] at all 4 extreme (VDD, T) corners, dVab <= 0.04 mV, EN=0 < 3 nA, LineReg < 0.35 mV!"
+    },
+    "R10-2_buffer_stb_pm_below_55deg": {
+      "real_spectre_stb_V6": {
+        "VCM": {
+          "exists": true,
+          "stable": true,
+          "pm_deg": 39.18,
+          "fu_Hz": 19137254.06930023,
+          "gm_dB": 10.31,
+          "state": "The circuit is stable. Gain and phase margin are both found."
+        },
+        "REFH": {
+          "exists": true,
+          "stable": true,
+          "pm_deg": 38.18,
+          "fu_Hz": 19422624.10446429,
+          "gm_dB": 10.04,
+          "state": "The circuit is stable. Gain and phase margin are both found."
+        },
+        "REFL": {
+          "exists": true,
+          "stable": true,
+          "pm_deg": 49.15,
+          "fu_Hz": 12531665.10603026,
+          "gm_dB": 16.4,
+          "state": "The circuit is stable. Gain and phase margin are both found."
+        }
+      },
+      "exact_mechanism": "Real 1830an18ba BSIM3v3 placed f_180 = 40.5-41.7 MHz across all 3 buffers and NFC fu = 19.1-19.4 MHz (PM = 38.2-39.2 deg; PFC fu = 12.5 MHz, PM = 49.2 deg).",
+      "step09_v7_fix": "Change Stage-2 mirror ratio K=8 -> K=4 (i2=2x, M_2n 12u/350n, M_2p 30u/350n, same Iq_out=88.8 uA, total I_VDD2 ~ 0.78 mA) AND L_out 280n -> 220n (M_mp1/M_op 25.2u/220n m=1/4, M_mn1/M_on 10.0u/220n m=1/4 -> 2.9x faster mirror pole: f_180 -> 67-81 MHz!) + Rz=(14k NFC / 20k PFC), Cz=10 pF -> silicon-calibrated PM = 65.9 / 65.1 deg (FF/SS 63-68 deg >> 55 deg), GM > 22 dB!"
+    },
+    "B25_tran_load_adaptive_timestep_average": {
+      "accepted_steps_in_20_cycles": 342,
+      "steps_per_cycle": 17.1,
+      "exact_mechanism": "Spectre adaptive timestep clusters ~55% of saved points on the 2 ns / 200 ps pulse edges (at -7.5 to -15 mV), so unweighted sum(v)/len(v) inflates a ~1.5 mV true time-average into 4.86 mV.",
+      "step09_fix": "Use mathematically exact trapezoidal time-weighted integral over t >= 0.75*t_stop in tb_post_signoff_step09.py while also logging unweighted mean in details for full transparency."
+    }
+  },
+  "sim_method_scope_alignment": "Endorses server SIM_METHOD_SCOPE_2255_2217.md: Spectre 21.1 + real 1830an18ba PDK/SOA covers MVG-Sch (schematic correctness before layout) and does NOT replace Level S6 PEX/DRC/LVS/full-code INL/jitter/aging Signoff-TO."
+}

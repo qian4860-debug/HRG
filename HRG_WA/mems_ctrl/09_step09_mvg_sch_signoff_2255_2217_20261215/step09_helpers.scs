@@ -1,0 +1,17 @@
+// step09_helpers.scs -- PDK pcell wrappers + Package Bondwire RLC model for Step-09 Final Closure
+// Compatible with DBH 1830an18ba Spectre 21.1 (standalone benches only; NOT included when deck
+// already defines res_pp1_hsr_1k_pcell_0).
+
+subckt res_pp1_hsr_1k_pcell_0 PLUS MINUS
+parameters segL=50u segW=1.000u trise=0
+    R0 (PLUS MINUS) res_pp1_hsr_1k length=segL width=segW trise=trise
+ends res_pp1_hsr_1k_pcell_0
+
+// Realistic QFN/CLCC Package Bondwire + Leadframe + Pad Parasitic Model (S3-2 Signoff)
+subckt PKG_RAIL_180 EXT_PIN DIE_PIN GND_REF
+parameters l_bond=2.0n r_bond=0.20 c_pad=1.0p r_damp=50
+    R_bw (EXT_PIN N_MID)  resistor  r=r_bond
+    L_bw (N_MID   DIE_PIN) inductor l=l_bond
+    R_dp (EXT_PIN DIE_PIN) resistor r=r_damp
+    C_pd (DIE_PIN GND_REF) capacitor c=c_pad
+ends PKG_RAIL_180

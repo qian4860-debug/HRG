@@ -1,0 +1,53 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\09_step09_mvg_sch_signoff_2255_2217_20261215",
+  "n_total": 9,
+  "n_pass": 9,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "C1_encoding_lf",
+      "status": "PASS",
+      "detail": "files=19, bom=0, crlf=0, utf8_err=0"
+    },
+    {
+      "check": "C2_python_and_heredoc_ast",
+      "status": "PASS",
+      "detail": "py_compiled=2, heredoc_ast=OK, top_nonlocal=0, default_reuse_OA=True"
+    },
+    {
+      "check": "C3_skill_balance_and_safety",
+      "status": "PASS",
+      "detail": "il_files=3, imbalanced=[], golden_write=[]"
+    },
+    {
+      "check": "C4_real_deck_22_bench_gen",
+      "status": "PASS",
+      "detail": "benches=22/22, stale_v5v6=0, stb_3buf=True"
+    },
+    {
+      "check": "C5_B22_B23_ENCODE_regression",
+      "status": "PASS",
+      "detail": "AMP4=True, CMFB=True, AMP1=True, ENCODE=0/0, fp100=4/4"
+    },
+    {
+      "check": "C6_banba_v7_netlist_drc_r10",
+      "status": "PASS",
+      "detail": "MOS=100, CAP=13, RES=13, bad=0, sym_ota=True, k4_220n=True, en0_all=True"
+    },
+    {
+      "check": "C7_silicon_calibrated_mna",
+      "status": "PASS",
+      "detail": "NFC_TT=(13.11, 65.9, -72.26, -34.84), PFC_TT=(11.33, 65.1, -70.67, -33.46), min_PM_allPVT=63.1deg (>=62), max_p68=-68.67dB, max_pk=-31.93dB"
+    },
+    {
+      "check": "C8_post_evaluator_b25_34gates",
+      "status": "PASS",
+      "detail": "S1-1=9/9 PASS (34 gates), B25_time_weighted=0.63mV vs unweighted=8.0mV"
+    },
+    {
+      "check": "C9_nonlinear_1d_global_uniqueness",
+      "status": "PASS",
+      "detail": "4/4_extreme_PVT_single_root=True, max_|VA-VB|=0.037mV, V_CAS_N_range=[0.852, 0.795, 0.854, 0.798]V"
+    }
+  ]
+}
