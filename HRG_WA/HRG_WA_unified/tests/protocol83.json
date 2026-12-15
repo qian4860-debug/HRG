@@ -1,0 +1,54 @@
+{
+  "revision": "83.1",
+  "date": "2026-12-15",
+  "purpose": "paired conditional identification, no tuning on held-out data",
+  "baseline": "5fb7a6b",
+  "rate_hz": 1700,
+  "window_frames": 425,
+  "development": [
+    1,
+    12,
+    25,
+    36
+  ],
+  "holdout": [
+    13,
+    24,
+    37,
+    48
+  ],
+  "events": [
+    5312,
+    12537
+  ],
+  "slope_mHz_s": [
+    0.5,
+    -0.5
+  ],
+  "delays": [
+    0,
+    20
+  ],
+  "pulse_abs_mHz": 1.5,
+  "phase_abs_mrad": 2.356194490192345,
+  "classes": [
+    "clean",
+    "pulse",
+    "phase",
+    "step"
+  ],
+  "freeze": {
+    "jump_mHz": 0.65,
+    "s3_error_mHz": 0.45,
+    "phase_error_mHz": 0.3,
+    "common_mHz": [
+      -1,
+      0.05,
+      0.75
+    ],
+    "cos_min": 0.85,
+    "k_hi": 0.00004862807312187413
+  },
+  "outcome": "score first complete packet at each leading edge. include rejects, coverage, errors incl clean alarms, gap, direction, angle. Unknown common bound is primary. fixed bound for conditional control. No result-driven threshold changes.",
+  "delivery": "Missing, expired or ambiguous evidence is not classified. No truth, row, event or rate labels in any online port. Native parity requires exact decisions and <=1e-7 continuous discrepancy."
+}
