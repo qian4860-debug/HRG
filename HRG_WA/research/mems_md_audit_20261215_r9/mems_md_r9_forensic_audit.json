@@ -1,0 +1,664 @@
+{
+  "audit_round": "Round-9 (Step-07 Server Signoff Forensic Review)",
+  "signoff_verdict": "NO_NOT_READY_FOR_MVG_SCH",
+  "scorecard": {
+    "n_total": 33,
+    "n_pass": 23,
+    "n_fail": 10,
+    "delta_pass_vs_step06": 9,
+    "s1_pass": 20,
+    "s1_total": 22
+  },
+  "package_parity_vs_mems_ctrl_07": {
+    "ref_files": 19,
+    "exact_match": 18,
+    "diffs": [
+      {
+        "file": "tb_signoff_step07.py",
+        "status": "modified_on_server",
+        "ref_sha": "7fde01f0cc70063c",
+        "srv_sha": "c2e9110ee3be65e7"
+      }
+    ]
+  },
+  "server_runs": {
+    "n_runs": 26,
+    "all_rc0": true,
+    "all_err0": true,
+    "total_secs": 2690,
+    "ff_pvt_secs": 338,
+    "other_pvt_secs_range": [
+      12,
+      16
+    ],
+    "runs": [
+      {
+        "bench": "s1_1_banba_signoff",
+        "rc": 0,
+        "secs": 29,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_1_banba_signoff",
+        "rc": 0,
+        "secs": 26,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "secs": 4,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2b_sha_cmfb_128cyc",
+        "rc": 0,
+        "secs": 4,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_3a_amp1_ol_stb",
+        "rc": 0,
+        "secs": 3,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_3b_stage1_129pt",
+        "rc": 0,
+        "secs": 128,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_4_sar11_full_tran",
+        "rc": 0,
+        "secs": 77,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_5a_2217_b1_greal",
+        "rc": 0,
+        "secs": 12,
+        "errors": 0,
+        "warnings": 23
+      },
+      {
+        "bench": "s1_5b_2217_amp4",
+        "rc": 0,
+        "secs": 1,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "secs": 3,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s1_3a_amp1_ol_stb",
+        "rc": 0,
+        "secs": 3,
+        "errors": 0,
+        "warnings": 11
+      },
+      {
+        "bench": "s1_2a_sha_ol_noise",
+        "rc": 0,
+        "secs": 3,
+        "errors": 0,
+        "warnings": 10
+      },
+      {
+        "bench": "s2_1a_hybrid14_fft_mid",
+        "rc": 0,
+        "secs": 243,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s2_1b_hybrid14_fft_nyq",
+        "rc": 0,
+        "secs": 290,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s2_2_hybrid14_imd3",
+        "rc": 0,
+        "secs": 183,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s2_3_hybrid14_inl_dnl",
+        "rc": 0,
+        "secs": 204,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s3_1_full_xtor_top_fft",
+        "rc": 0,
+        "secs": 332,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s3_2_full_xtor_pkg_pwr",
+        "rc": 0,
+        "secs": 406,
+        "errors": 0,
+        "warnings": 18
+      },
+      {
+        "bench": "s4_1_hrg_tdm_fullchain",
+        "rc": 0,
+        "secs": 169,
+        "errors": 0,
+        "warnings": 17
+      },
+      {
+        "bench": "s5_1_pvt_tt_27_1p80",
+        "rc": 0,
+        "secs": 12,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "bench": "s5_1_pvt_ff_m40_1p98",
+        "rc": 0,
+        "secs": 338,
+        "errors": 0,
+        "warnings": 21
+      },
+      {
+        "bench": "s5_1_pvt_ss_85_1p62",
+        "rc": 0,
+        "secs": 16,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "bench": "s5_1_pvt_fs_27_1p80",
+        "rc": 0,
+        "secs": 16,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "bench": "s5_1_pvt_sf_27_1p80",
+        "rc": 0,
+        "secs": 14,
+        "errors": 0,
+        "warnings": 19
+      },
+      {
+        "bench": "s5_2_trannoise_fft",
+        "rc": 0,
+        "secs": 119,
+        "errors": 0,
+        "warnings": 16
+      },
+      {
+        "bench": "s5_3_mc200_mismatch",
+        "rc": 0,
+        "secs": 55,
+        "errors": 0,
+        "warnings": 34
+      }
+    ]
+  },
+  "stage1_linearity_refutation_of_server_s6_3": {
+    "lag": 0,
+    "n_pts": 129,
+    "a_V_per_code": -0.062542,
+    "b_V_per_V": -0.25343,
+    "implied_G1": -3.9459,
+    "implied_Vref_diff_V": 1.00067,
+    "rms_err_uV": 63.05,
+    "max_err_mV": 0.2189,
+    "enob_all_pts": 12.01,
+    "rms_err_interior_uV": 62.39,
+    "enob_interior": 12.03,
+    "vres_min_mV": -123.05,
+    "vres_max_mV": 120.19
+  },
+  "spectral_smoking_gun_2p64MHz_limit_cycle": {
+    "s2_1a_top_spurs_d0": [
+      {
+        "bin": 11,
+        "freq_MHz": 0.4675,
+        "dBc": 0.0,
+        "amp": 4087.425532
+      },
+      {
+        "bin": 77,
+        "freq_MHz": 3.2725,
+        "dBc": -34.44,
+        "amp": 77.538484
+      },
+      {
+        "bin": 55,
+        "freq_MHz": 2.3375,
+        "dBc": -36.22,
+        "amp": 63.181993
+      },
+      {
+        "bin": 110,
+        "freq_MHz": 4.675,
+        "dBc": -36.41,
+        "amp": 61.772998
+      },
+      {
+        "bin": 52,
+        "freq_MHz": 2.21,
+        "dBc": -36.82,
+        "amp": 58.976643
+      },
+      {
+        "bin": 115,
+        "freq_MHz": 4.8875,
+        "dBc": -36.93,
+        "amp": 58.178601
+      }
+    ],
+    "s2_1a_top_spurs_d1": [
+      {
+        "bin": 11,
+        "freq_MHz": 0.4675,
+        "dBc": 0.0,
+        "amp": 4093.087079
+      },
+      {
+        "bin": 52,
+        "freq_MHz": 2.21,
+        "dBc": -35.59,
+        "amp": 68.036836
+      },
+      {
+        "bin": 51,
+        "freq_MHz": 2.1675,
+        "dBc": -41.08,
+        "amp": 36.126358
+      },
+      {
+        "bin": 74,
+        "freq_MHz": 3.145,
+        "dBc": -41.62,
+        "amp": 33.97534
+      },
+      {
+        "bin": 57,
+        "freq_MHz": 2.4225,
+        "dBc": -43.24,
+        "amp": 28.19675
+      },
+      {
+        "bin": 120,
+        "freq_MHz": 5.1,
+        "dBc": -44.22,
+        "amp": 25.192679
+      }
+    ],
+    "s2_1b_top_spurs_d1": [
+      {
+        "bin": 113,
+        "freq_MHz": 4.8025,
+        "dBc": 0.0,
+        "amp": 3573.072958
+      },
+      {
+        "bin": 50,
+        "freq_MHz": 2.125,
+        "dBc": -13.54,
+        "amp": 751.698372
+      },
+      {
+        "bin": 80,
+        "freq_MHz": 3.4,
+        "dBc": -18.31,
+        "amp": 434.228573
+      },
+      {
+        "bin": 13,
+        "freq_MHz": 0.5525,
+        "dBc": -25.64,
+        "amp": 186.635283
+      },
+      {
+        "bin": 17,
+        "freq_MHz": 0.7225,
+        "dBc": -27.63,
+        "amp": 148.484821
+      },
+      {
+        "bin": 46,
+        "freq_MHz": 1.955,
+        "dBc": -31.78,
+        "amp": 92.101564
+      }
+    ],
+    "s2_2_top_spurs_d1": [
+      {
+        "bin": 11,
+        "freq_MHz": 0.4675,
+        "dBc": 0.0,
+        "amp": 2059.343163
+      },
+      {
+        "bin": 13,
+        "freq_MHz": 0.5525,
+        "dBc": -0.05,
+        "amp": 2047.864877
+      },
+      {
+        "bin": 51,
+        "freq_MHz": 2.1675,
+        "dBc": -34.98,
+        "amp": 36.708355
+      },
+      {
+        "bin": 49,
+        "freq_MHz": 2.0825,
+        "dBc": -36.43,
+        "amp": 31.055638
+      },
+      {
+        "bin": 75,
+        "freq_MHz": 3.1875,
+        "dBc": -37.19,
+        "amp": 28.460922
+      },
+      {
+        "bin": 73,
+        "freq_MHz": 3.1025,
+        "dBc": -40.31,
+        "amp": 19.867747
+      },
+      {
+        "bin": 57,
+        "freq_MHz": 2.4225,
+        "dBc": -40.78,
+        "amp": 18.832518
+      },
+      {
+        "bin": 82,
+        "freq_MHz": 3.485,
+        "dBc": -40.96,
+        "amp": 18.438033
+      }
+    ],
+    "s2_3_detrended_top_bins": [
+      {
+        "bin": 16,
+        "freq_MHz": 0.68,
+        "dBc": 0.0,
+        "amp": 33.250859
+      },
+      {
+        "bin": 63,
+        "freq_MHz": 2.6775,
+        "dBc": -2.31,
+        "amp": 25.474544
+      },
+      {
+        "bin": 68,
+        "freq_MHz": 2.89,
+        "dBc": -3.28,
+        "amp": 22.805585
+      },
+      {
+        "bin": 1,
+        "freq_MHz": 0.0425,
+        "dBc": -3.52,
+        "amp": 22.176818
+      },
+      {
+        "bin": 117,
+        "freq_MHz": 4.9725,
+        "dBc": -3.97,
+        "amp": 21.05231
+      }
+    ],
+    "s3_1_sar_implied_vref_diff_V": 0.4112,
+    "s3_1_top_spurs": [
+      {
+        "bin": 7,
+        "freq_MHz": 1.19,
+        "dBc": 0.0,
+        "amp": 3942.165136
+      },
+      {
+        "bin": 9,
+        "freq_MHz": 1.53,
+        "dBc": -27.87,
+        "amp": 159.296599
+      },
+      {
+        "bin": 27,
+        "freq_MHz": 4.59,
+        "dBc": -28.04,
+        "amp": 156.172727
+      },
+      {
+        "bin": 25,
+        "freq_MHz": 4.25,
+        "dBc": -28.63,
+        "amp": 145.977793
+      },
+      {
+        "bin": 21,
+        "freq_MHz": 3.57,
+        "dBc": -30.63,
+        "amp": 115.886346
+      },
+      {
+        "bin": 31,
+        "freq_MHz": 5.27,
+        "dBc": -33.47,
+        "amp": 83.641597
+      }
+    ],
+    "s5_2_top_spurs_d1": [
+      {
+        "bin": 11,
+        "freq_MHz": 0.935,
+        "dBc": 0.0,
+        "amp": 4000.853736
+      },
+      {
+        "bin": 21,
+        "freq_MHz": 1.785,
+        "dBc": -26.81,
+        "amp": 182.608332
+      },
+      {
+        "bin": 43,
+        "freq_MHz": 3.655,
+        "dBc": -33.1,
+        "amp": 88.584062
+      },
+      {
+        "bin": 53,
+        "freq_MHz": 4.505,
+        "dBc": -36.91,
+        "amp": 57.10426
+      },
+      {
+        "bin": 1,
+        "freq_MHz": 0.085,
+        "dBc": -42.36,
+        "amp": 30.485012
+      },
+      {
+        "bin": 37,
+        "freq_MHz": 3.145,
+        "dBc": -44.01,
+        "amp": 25.207696
+      }
+    ],
+    "s4_1_sh_cm": {
+      "mean_V": 0.7059,
+      "droop_from_0p9V_mV": -194.11,
+      "pk_pk_mV": 65.9,
+      "top_dft_tones": [
+        {
+          "bin": 62,
+          "freq_MHz": 2.635,
+          "dBc": 0.0,
+          "amp": 0.012917
+        },
+        {
+          "bin": 9,
+          "freq_MHz": 0.3825,
+          "dBc": -6.01,
+          "amp": 0.006464
+        },
+        {
+          "bin": 124,
+          "freq_MHz": 5.27,
+          "dBc": -8.7,
+          "amp": 0.004746
+        },
+        {
+          "bin": 8,
+          "freq_MHz": 0.34,
+          "dBc": -11.04,
+          "amp": 0.003622
+        }
+      ],
+      "i33_step07_err_mV": -17.062,
+      "i34_step07_err_mV": -7.871,
+      "i35_step07_err_mV": 0.191,
+      "i33_step07_SH_cm_V": 0.684,
+      "i34_step07_SH_cm_V": 0.6782,
+      "i33_step06_err_mV": -1.429,
+      "i33_step06_SH_cm_V": 0.8003,
+      "drive_avg_err_step07_mV": 8.217,
+      "drive_avg_err_step06_mV": -2.253
+    }
+  },
+  "banba_v5_dual_physics": {
+    "core_fu_fit_MHz": 2.1,
+    "core_midband_fit": [
+      {
+        "freq_Hz": 6310.0,
+        "meas_REFH_dB": -50.07,
+        "pred_core_dB": -50.44,
+        "err_dB": 0.37,
+        "meas_VCM_dB": -51.54,
+        "meas_REFL_dB": -52.04
+      },
+      {
+        "freq_Hz": 10000.0,
+        "meas_REFH_dB": -46.09,
+        "pred_core_dB": -46.44,
+        "err_dB": 0.35,
+        "meas_VCM_dB": -47.55,
+        "meas_REFL_dB": -48.04
+      },
+      {
+        "freq_Hz": 100000.0,
+        "meas_REFH_dB": -26.09,
+        "pred_core_dB": -26.44,
+        "err_dB": 0.35,
+        "meas_VCM_dB": -27.56,
+        "meas_REFL_dB": -28.04
+      },
+      {
+        "freq_Hz": 292864.0,
+        "meas_REFH_dB": -16.75,
+        "pred_core_dB": -17.11,
+        "err_dB": 0.36,
+        "meas_VCM_dB": -18.21,
+        "meas_REFL_dB": -18.72
+      },
+      {
+        "freq_Hz": 1000000.0,
+        "meas_REFH_dB": -5.95,
+        "pred_core_dB": -6.44,
+        "err_dB": 0.49,
+        "meas_VCM_dB": -7.41,
+        "meas_REFL_dB": -8.24
+      }
+    ],
+    "ratio_REFH_VCM_dB": 2.17,
+    "meas_peak_diff_REFH_VCM_dB": 1.53,
+    "ratio_REFH_REFL_dB": 5.07,
+    "meas_peak_diff_REFH_REFL_dB": 5.32,
+    "tran_load_i_avg_uA": 16.32,
+    "tran_load_law_mV_times_MHz": 25.974,
+    "min_fu_MHz_for_2mV": 12.99,
+    "min_fu_MHz_for_5mV": 5.19,
+    "cc_sweep_summary": [
+      "cc_m2 PSRR6.8k/peak= {'VCM': (-52.55, 9.47), 'REFH': (-50.91, 10.96), 'REFL': (-53.61, 5.72)}  droop_mV= {'VCM': 30.05, 'REFH': 15.53, 'REFL': 36.23}",
+      "cc_m1 PSRR6.8k/peak= {'VCM': (-53.69, 17.21), 'REFH': (-51.84, 18.46), 'REFL': (-55.52, 14.19)}  droop_mV= {'VCM': 11.55, 'REFH': 17.73, 'REFL': 48.83}"
+    ]
+  },
+  "failed_gates": [
+    {
+      "level": "S1-1",
+      "gate": "Banba v5 All-3-Rail PSRR@6.8k < -55 dB & Peak < -10 dB (E3)",
+      "detail": "@6.8k=(VCM:-51.54, REFH:-50.07, REFL:-52.04) dB | pk=(5.84, 7.37, 2.05) dB"
+    },
+    {
+      "level": "S1-1",
+      "gate": "Banba v5 Tran-Load Droop < 5 mV (1.5pC @ 10.88MHz, R8-1)",
+      "detail": "dVCM=26.09mV, dREFH=14.23mV, dREFL=35.20mV"
+    },
+    {
+      "level": "S2-1a",
+      "gate": "Hybrid-14b Mid-Band FFT ENOB >= 12.0 b & SFDR >= 82.0 dB",
+      "detail": "raw_ENOB=4.66b -> cal_ENOB=4.66b, SFDR=35.59 dB, THD=-43.59 dB"
+    },
+    {
+      "level": "S2-1b",
+      "gate": "Hybrid-14b Near-Nyquist FFT ENOB >= 11.5 b & SFDR >= 78.0 dB",
+      "detail": "raw_ENOB=1.62b -> cal_ENOB=1.62b, SFDR=13.54 dB, THD=-31.85 dB"
+    },
+    {
+      "level": "S2-2",
+      "gate": "Hybrid-14b Two-Tone IMD3 <= -80 dBc",
+      "detail": "IMD3=-55.2 dBc"
+    },
+    {
+      "level": "S2-3",
+      "gate": "Hybrid-14b Ramp 0 non-monotonic & INL < 2.0 LSB14",
+      "detail": "INL=301.314 LSB, DNL=293.913 LSB, rev=77"
+    },
+    {
+      "level": "S3-1",
+      "gate": "S3-1 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+      "detail": "N=64, DONE=True, ENOB=3.23b, SFDR=25.97 dB, w=250.112"
+    },
+    {
+      "level": "S3-2",
+      "gate": "S3-2 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+      "detail": "N=64, DONE=True, ENOB=2.95b, SFDR=23.84 dB, w=179.234"
+    },
+    {
+      "level": "S4-1",
+      "gate": "HRG TDM first-sense residual < 1.0 mV (CLK paired strobe)",
+      "detail": "err=7.8713 mV"
+    },
+    {
+      "level": "S5-2",
+      "gate": "Real Silicon Tran-Noise FFT ENOB >= 11.8 b & SFDR >= 78.0 dB",
+      "detail": "raw_ENOB=3.85b -> cal_ENOB=3.85b, SFDR=26.81 dB, THD=-45.32 dB"
+    }
+  ],
+  "passed_gates_count": 23,
+  "single_root_cause": "R9-1: BANBA_SUB1V_REF_180_V5 (Core C_m1->GND PSRR leak + Buffer Miller 5.41 MHz resonance -> 2.64 MHz fs/4 limit-cycle oscillation + high Z_out tran_load collapse) explains 10/10 remaining FAILs.",
+  "server_script_fixes_merged_in_step08": [
+    "B22: patch_2255_subckts_step08 synced to Step-07 OA truth",
+    "B23: va_cmfb_ideal_v4 f_pole=100e6 across all 4 sites"
+  ]
+}

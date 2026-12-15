@@ -1,0 +1,48 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\08_step08_mvg_sch_signoff_2255_2217_20261215",
+  "n_total": 8,
+  "n_pass": 8,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "C1_encoding_lf",
+      "status": "PASS",
+      "detail": "files=19, bom=0, crlf=0, utf8_err=0, readme_cn=True"
+    },
+    {
+      "check": "C2_python_and_heredoc_ast",
+      "status": "PASS",
+      "detail": "py_compiled=2, heredoc_ast=OK, top_nonlocal=0, default_reuse_OA=True"
+    },
+    {
+      "check": "C3_skill_balance_and_safety",
+      "status": "PASS",
+      "detail": "il_files=3, imbalanced=[], golden_write=[]"
+    },
+    {
+      "check": "C4_real_deck_22_bench_gen",
+      "status": "PASS",
+      "detail": "benches=22/22, stale_v5=0, stb_3buf=True"
+    },
+    {
+      "check": "C5_B22_B23_ENCODE_regression",
+      "status": "PASS",
+      "detail": "AMP4_11p5u=True, CMFB_550n=True, AMP1_m9_m52_m12=True, ENCODE_hiz=0/crow=0, fp100=4/4, fp500=0"
+    },
+    {
+      "check": "C6_banba_v6_netlist_drc_polarity",
+      "status": "PASS",
+      "detail": "MOS=96, CAP=13, RES=13, bad_mod=0, bad_pin=0, bad_drc=0, core_pol=True, C_vgp_dd=True, no_deadlock=True, buf_pol=True, en0_ok=True"
+    },
+    {
+      "check": "C7_7node_mna_pvt_cl",
+      "status": "PASS",
+      "detail": "min_PM=60.5deg, max_PSRR@6.8k=-70.82dB, max_Peak=-34.28dB, max_dV_tran=4.14mV (TT NFC=2.01mV, PFC=2.36mV)"
+    },
+    {
+      "check": "C8_post_evaluator_34gates",
+      "status": "PASS",
+      "detail": "self_test=OK, S1-1_gates=9/9 (incl. Gate 34 3-buf STB -> 34 total strict gates), all_pass=True"
+    }
+  ]
+}
