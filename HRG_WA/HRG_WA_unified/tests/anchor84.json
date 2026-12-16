@@ -1,0 +1,212 @@
+{
+  "release": "2025a",
+  "inertiaMode": 2,
+  "kind": "Synthetic constant body, reference-only fault, no MAT cache",
+  "anchor_mHz": [
+    49.25,
+    50,
+    50.75
+  ],
+  "delta_mHz": [
+    -2.25,
+    -1.5,
+    -1,
+    1,
+    1.5,
+    2.25
+  ],
+  "beta_deg": [
+    10.6,
+    55.6,
+    19.125
+  ],
+  "delay_frames": [
+    0,
+    20
+  ],
+  "common_present": [
+    false,
+    true
+  ],
+  "length_packets": [
+    2,
+    3,
+    5
+  ],
+  "example": {
+    "value": [
+      50,
+      51.5,
+      51.5,
+      50
+    ],
+    "deltaRaw": [
+      0,
+      1.5,
+      0,
+      -1.5
+    ],
+    "code": [
+      0,
+      -1,
+      0,
+      -1
+    ],
+    "clean": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "allow": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "refUse": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "restored": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "persistent": [
+    {
+      "length": 2,
+      "cases": 216,
+      "badPackets": 432,
+      "badPermitted": 0,
+      "badFused": 0,
+      "secondBlocked": 216,
+      "firstCleanBlocked": 0,
+      "anchorChanges": 0,
+      "weakAbstentions": 72,
+      "anomalyAtEntry": 144,
+      "recovered": 216
+    },
+    {
+      "length": 3,
+      "cases": 216,
+      "badPackets": 648,
+      "badPermitted": 0,
+      "badFused": 0,
+      "secondBlocked": 216,
+      "firstCleanBlocked": 0,
+      "anchorChanges": 0,
+      "weakAbstentions": 72,
+      "anomalyAtEntry": 144,
+      "recovered": 216
+    },
+    {
+      "length": 5,
+      "cases": 216,
+      "badPackets": 1080,
+      "badPermitted": 0,
+      "badFused": 0,
+      "secondBlocked": 216,
+      "firstCleanBlocked": 0,
+      "anchorChanges": 0,
+      "weakAbstentions": 72,
+      "anomalyAtEntry": 144,
+      "recovered": 216
+    }
+  ],
+  "slowReturnChecks": 12,
+  "rawBoundaryMisses": [
+    13,
+    44
+  ],
+  "range": {
+    "axis_deg": [
+      0,
+      10.6,
+      22.5,
+      45,
+      55.6,
+      67.5
+    ],
+    "split_mHz": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      43.999,
+      43.999999999999993,
+      44,
+      44.001,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      55.999,
+      56,
+      56.000000000000007,
+      56.001,
+      57,
+      58,
+      59,
+      60
+    ],
+    "cases": 402,
+    "inDomain": 90,
+    "gated": 312,
+    "maxComponentError_mHz": 2.8421709430404007E-14,
+    "maxNormError_mHz": 7.1054273576010019E-15
+  },
+  "resumeChecks": 8,
+  "passed": true
+}

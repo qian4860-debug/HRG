@@ -1,0 +1,735 @@
+{
+  "release": "2025a",
+  "profile": "extra84",
+  "physicalRuns": 36,
+  "runs": 96,
+  "overlapFrames": [
+    425,
+    279,
+    253,
+    158
+  ],
+  "starts": [
+    6162,
+    11833,
+    17295
+  ],
+  "widths": [
+    425,
+    532,
+    158
+  ],
+  "scoredRightEdges": [
+    6587,
+    7012,
+    12112,
+    12962,
+    17637,
+    18062,
+    12537
+  ],
+  "slots": [
+    "alignedLead",
+    "alignedFall",
+    "partialLead",
+    "partialFall",
+    "shortLead",
+    "shortFall",
+    "middle"
+  ],
+  "delays": [
+    0,
+    20
+  ],
+  "targetCodes": "pulse +1, phase and phase plus common -1. Every physical lead and fall scored, including small-area events.",
+  "defaultParams": {
+    "origin": 212,
+    "fs": 1700,
+    "N": 425,
+    "maxAge": 20,
+    "jump": 0.65,
+    "boxBound": 0.45,
+    "phaseFloor": 0.3,
+    "commonBound": -1,
+    "dynamicSigma": 0.05,
+    "trendCap": 0.2,
+    "kHi": 4.8628073121874132E-5,
+    "kMin": 2.4314036560937066E-5,
+    "sigmaS3": 1.3901216331396085E-5,
+    "sigmaRef": 0.027009489484713191,
+    "axis4": 0.74001960284559565,
+    "minCos": 0.85,
+    "recoverBand": 0.45,
+    "minSplit": 0,
+    "maxSplit": 60,
+    "tau": 1.4,
+    "inertia": 0.16353569270701673,
+    "commonError": 0.05,
+    "useCommon": 1,
+    "useTrend": 1,
+    "useAge": 1,
+    "useInertia": 2,
+    "dirPolicy": 2,
+    "rateLimit": 1E-5,
+    "epochWait": 136
+  },
+  "commonNoise_rad": 1.1E-5,
+  "commonLSB_rad": 2E-6,
+  "notes": "Middle of the partial pulse is not a physical edge. Delays share innovations.",
+  "physical": [
+    {
+      "row": 1,
+      "angle_deg": 10.6,
+      "polarity": 0,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 884101,
+      "phaseSeed": 884199,
+      "cmSeed": 884161,
+      "sha256": "620e8d22d2ff994132ea15c51211709b6c64377027bca15d054dfd835c0f97de",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 2,
+      "angle_deg": 10.6,
+      "polarity": 1,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 884201,
+      "phaseSeed": 884299,
+      "cmSeed": 884261,
+      "sha256": "6fea444d5d5018974ad51d8d45ec7bc71a4d3440e8cadd41c274640d4d003060",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    },
+    {
+      "row": 3,
+      "angle_deg": 10.6,
+      "polarity": -1,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 884301,
+      "phaseSeed": 884399,
+      "cmSeed": 884361,
+      "sha256": "814f4c38df574a684b8374f20a479c0b59d6f8a7cb3396c0b0c930f1863e294a",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 4,
+      "angle_deg": 55.6,
+      "polarity": 0,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 884401,
+      "phaseSeed": 884499,
+      "cmSeed": 884461,
+      "sha256": "d1f43fcf0b906c69562d924f4c51da2fa9c88c18bb803d28712d6f8a1aafd525",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    },
+    {
+      "row": 5,
+      "angle_deg": 55.6,
+      "polarity": 1,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 884501,
+      "phaseSeed": 884599,
+      "cmSeed": 884561,
+      "sha256": "ac83feffa591735fddafb346f63a40e3cc772ac5dfa30ac0747565889c0e6a05",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 6,
+      "angle_deg": 55.6,
+      "polarity": -1,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 884601,
+      "phaseSeed": 884699,
+      "cmSeed": 884661,
+      "sha256": "45185ce2f217ad5c6da972cfc9a2c7eb31f4ee90a7b1a3edd70caec6fee96429",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    },
+    {
+      "row": 7,
+      "angle_deg": 19.125,
+      "polarity": 0,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 884701,
+      "phaseSeed": 884799,
+      "cmSeed": 884761,
+      "sha256": "8dcff2d9f3789f0ba0a751007bad45f85e218ee91466218b53d5440b9f54e990",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 8,
+      "angle_deg": 19.125,
+      "polarity": 1,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 884801,
+      "phaseSeed": 884899,
+      "cmSeed": 884861,
+      "sha256": "a9a9eddcd1005a71607d081b32405c83563f818a65f6bfe7bb6af6ea8a2571bc",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    },
+    {
+      "row": 9,
+      "angle_deg": 19.125,
+      "polarity": -1,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 884901,
+      "phaseSeed": 884999,
+      "cmSeed": 884961,
+      "sha256": "906c96adaa84aed2b6d38dda6086dc65f35f2d9365c5e86679f8fe5615492e09",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 10,
+      "angle_deg": 60,
+      "polarity": 0,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 885001,
+      "phaseSeed": 885099,
+      "cmSeed": 885061,
+      "sha256": "753b0714ed83e7810338091b56d894d0c7dad134b679a4076b3ef711d02d75b3",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    },
+    {
+      "row": 11,
+      "angle_deg": 60,
+      "polarity": 1,
+      "pulse_mHz": -1.25,
+      "second_mHz": 1.75,
+      "adcSeed": 885101,
+      "phaseSeed": 885199,
+      "cmSeed": 885161,
+      "sha256": "aa0baf66856ffbd2e97949570de1ef047e59b49de140a074d14a96c3f20fca66",
+      "idealDelta_mHz": [
+        -1.25,
+        1.25,
+        1.1488235294117648,
+        -1.0417647058823529,
+        -0.46470588235294119,
+        0.46470588235294119,
+        -0.10705882352941176
+      ]
+    },
+    {
+      "row": 12,
+      "angle_deg": 60,
+      "polarity": -1,
+      "pulse_mHz": 1.25,
+      "second_mHz": -1.75,
+      "adcSeed": 885201,
+      "phaseSeed": 885299,
+      "cmSeed": 885261,
+      "sha256": "9ee16931b0794365de99c071e979e5eed6c7e54e11eb5cebac95f051daa88833",
+      "idealDelta_mHz": [
+        1.25,
+        -1.25,
+        -1.1488235294117648,
+        1.0417647058823529,
+        0.46470588235294119,
+        -0.46470588235294119,
+        0.10705882352941176
+      ]
+    }
+  ],
+  "cleanTriggers": 0,
+  "unexpectedOutsideSlots": 0,
+  "navigation": {
+    "postAngleCoverage": 0.9772794117647059,
+    "maxSegmentError_urad": 24.269405001099809,
+    "boundMiss": 0,
+    "motionFrames": 598400,
+    "correct": 382055,
+    "reverse": 0,
+    "staticFrames": 544000,
+    "staticBad": 0
+  },
+  "all": {
+    "runs": 72,
+    "physical": {
+      "n": 432,
+      "right": 288,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 144,
+      "phaseArmUntriggeredAllowed": 96
+    },
+    "overThresholdIdeal": {
+      "n": 288,
+      "right": 288,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 216,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "fall": {
+      "n": 216,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "aligned": {
+      "n": 144,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 144,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 144,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 144,
+      "phaseArmUntriggeredAllowed": 96
+    },
+    "middle": {
+      "n": 72,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  },
+  "weakAngles": {
+    "runs": 36,
+    "physical": {
+      "n": 216,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "overThresholdIdeal": {
+      "n": 144,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 108,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "fall": {
+      "n": 108,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "aligned": {
+      "n": 72,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 72,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 72,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "middle": {
+      "n": 36,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  },
+  "strongAngles": {
+    "runs": 36,
+    "physical": {
+      "n": 216,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "overThresholdIdeal": {
+      "n": 144,
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 108,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "fall": {
+      "n": 108,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "aligned": {
+      "n": 72,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 72,
+      "right": 72,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 72,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 72,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "middle": {
+      "n": 36,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 36,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  },
+  "pulse": {
+    "runs": 24,
+    "physical": {
+      "n": 144,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "overThresholdIdeal": {
+      "n": 96,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "fall": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "aligned": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 48,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "middle": {
+      "n": 24,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  },
+  "phase": {
+    "runs": 24,
+    "physical": {
+      "n": 144,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "overThresholdIdeal": {
+      "n": 96,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "fall": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "aligned": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 48,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "middle": {
+      "n": 24,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  },
+  "common": {
+    "runs": 24,
+    "physical": {
+      "n": 144,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "overThresholdIdeal": {
+      "n": 96,
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "lead": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "fall": {
+      "n": 72,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 24
+    },
+    "aligned": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "partial": {
+      "n": 48,
+      "right": 48,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 0,
+      "phaseArmUntriggeredAllowed": 0
+    },
+    "short": {
+      "n": 48,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 48,
+      "phaseArmUntriggeredAllowed": 48
+    },
+    "middle": {
+      "n": 24,
+      "right": 0,
+      "wrong": 0,
+      "reject": 0,
+      "untriggered": 24,
+      "phaseArmUntriggeredAllowed": 0
+    }
+  }
+}

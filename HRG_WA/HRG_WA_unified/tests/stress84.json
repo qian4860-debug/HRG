@@ -1,0 +1,1307 @@
+{
+  "release": "2025a",
+  "cases": 700,
+  "samplesPerRun": 20400,
+  "grouping": "12 rows x 4 classes + 2 historical signs, each repeated at delay 0/20 frames",
+  "protocol": "Frames in zero-based order: lead1 fall1 lead2 fall2. Clean rows count triggers only.",
+  "blindTicks": [
+    5737,
+    6162,
+    12962,
+    13812
+  ],
+  "counterTicks": [
+    5737,
+    6162,
+    12962,
+    13387
+  ],
+  "targetCodes": "pulse +1; phase, common and historical phase_common -1. Reject = edge and zero code.",
+  "defaultParams": {
+    "origin": 212,
+    "fs": 1700,
+    "N": 425,
+    "maxAge": 20,
+    "jump": 0.65,
+    "boxBound": 0.45,
+    "phaseFloor": 0.3,
+    "commonBound": -1,
+    "dynamicSigma": 0.05,
+    "trendCap": 0.2,
+    "kHi": 4.8628073121874132E-5,
+    "kMin": 2.4314036560937066E-5,
+    "sigmaS3": 1.3901216331396085E-5,
+    "sigmaRef": 0.027009489484713191,
+    "axis4": 0.74001960284559565,
+    "minCos": 0.85,
+    "recoverBand": 0.45,
+    "minSplit": 0,
+    "maxSplit": 60,
+    "tau": 1.4,
+    "inertia": 0.16353569270701673,
+    "commonError": 0.05,
+    "useCommon": 1,
+    "useTrend": 1,
+    "useAge": 1,
+    "useInertia": 2,
+    "dirPolicy": 2,
+    "rateLimit": 1E-5,
+    "epochWait": 136
+  },
+  "sensorDefaultSeed": 840731,
+  "noisySigma_rad": 0.0005,
+  "constantBias_mHz": 0.75,
+  "staleFrames": 425,
+  "stuckValid": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 120,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 120,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 240,
+      "wrong": 48,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 288
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 0,
+        "wrong": 4,
+        "reject": 4,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 0,
+        "wrong": 4,
+        "reject": 4,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 8,
+      "reject": 8,
+      "miss": 0,
+      "decisions": 8
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 48,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 48,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 48,
+        "wrong": 24,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 48,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "flaggedNoise": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 144
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 16,
+      "miss": 0,
+      "decisions": 0
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 0
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "repeats": "Delay clones share physical and measurement innovations. No independent sample claim.",
+  "nominal": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 144,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 144,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 288,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 288
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 8,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 8,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 16,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 16
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "missing": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 144
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 16,
+      "miss": 0,
+      "decisions": 0
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 0
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "stale": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 72,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 144
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 16,
+      "miss": 0,
+      "decisions": 0
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 24,
+        "wrong": 0,
+        "reject": 24,
+        "miss": 0
+      },
+      "right": 48,
+      "wrong": 0,
+      "reject": 48,
+      "miss": 0,
+      "decisions": 48
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 0,
+        "wrong": 0,
+        "reject": 72,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 0,
+      "reject": 144,
+      "miss": 0,
+      "decisions": 0
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "constantBias": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 144,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 144,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 288,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 288
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 8,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 8,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 16,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 16
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 48,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 96,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 96
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "noisy": {
+    "blind": {
+      "runs": 96,
+      "expected": 288,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 144,
+        "right": 72,
+        "wrong": 20,
+        "reject": 52,
+        "miss": 0
+      },
+      "fall": {
+        "n": 144,
+        "right": 108,
+        "wrong": 20,
+        "reject": 16,
+        "miss": 0
+      },
+      "right": 180,
+      "wrong": 40,
+      "reject": 68,
+      "miss": 0,
+      "decisions": 220
+    },
+    "counter": {
+      "runs": 4,
+      "expected": 16,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 8,
+        "right": 0,
+        "wrong": 4,
+        "reject": 4,
+        "miss": 0
+      },
+      "fall": {
+        "n": 8,
+        "right": 0,
+        "wrong": 0,
+        "reject": 8,
+        "miss": 0
+      },
+      "right": 0,
+      "wrong": 4,
+      "reject": 12,
+      "miss": 0,
+      "decisions": 4
+    },
+    "pulse": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 4,
+        "reject": 20,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 36,
+        "wrong": 4,
+        "reject": 8,
+        "miss": 0
+      },
+      "right": 60,
+      "wrong": 8,
+      "reject": 28,
+      "miss": 0,
+      "decisions": 68
+    },
+    "phase": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 8,
+        "reject": 16,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 36,
+        "wrong": 8,
+        "reject": 4,
+        "miss": 0
+      },
+      "right": 60,
+      "wrong": 16,
+      "reject": 20,
+      "miss": 0,
+      "decisions": 76
+    },
+    "common": {
+      "runs": 24,
+      "expected": 96,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 48,
+        "right": 24,
+        "wrong": 8,
+        "reject": 16,
+        "miss": 0
+      },
+      "fall": {
+        "n": 48,
+        "right": 36,
+        "wrong": 8,
+        "reject": 4,
+        "miss": 0
+      },
+      "right": 60,
+      "wrong": 16,
+      "reject": 20,
+      "miss": 0,
+      "decisions": 76
+    },
+    "weakAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 0,
+        "wrong": 20,
+        "reject": 52,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 36,
+        "wrong": 20,
+        "reject": 16,
+        "miss": 0
+      },
+      "right": 36,
+      "wrong": 40,
+      "reject": 68,
+      "miss": 0,
+      "decisions": 76
+    },
+    "strongAngles": {
+      "runs": 48,
+      "expected": 144,
+      "unexpected": 0,
+      "cleanTriggers": 0,
+      "lead": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "fall": {
+        "n": 72,
+        "right": 72,
+        "wrong": 0,
+        "reject": 0,
+        "miss": 0
+      },
+      "right": 144,
+      "wrong": 0,
+      "reject": 0,
+      "miss": 0,
+      "decisions": 144
+    }
+  },
+  "diffSensorErrorCounterPositiveSign": {
+    "seeds": [
+      840801,
+      840864
+    ],
+    "n": 2944,
+    "designLimit_mHz": 0.05,
+    "nominalExceedances": 4,
+    "maxNominal_mHz": 0.059842258602543552,
+    "noisyExceedances": 2763,
+    "maxNoisy_mHz": 2.7985805193278281
+  }
+}
