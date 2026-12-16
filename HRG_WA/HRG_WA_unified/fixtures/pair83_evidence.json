@@ -1,0 +1,1021 @@
+{
+  "experiment": 83,
+  "scope": "MATLAB 26-state TDM closed-loop fixtures, synthetic only",
+  "fs_Hz": 1700,
+  "frames": 20400,
+  "cache_rows": 48,
+  "physical_runs": 144,
+  "physical_frames": 2.9376E+6,
+  "pulse_edges_ticks_0based": [
+    [
+      5312,
+      5737
+    ],
+    [
+      12537,
+      12962
+    ]
+  ],
+  "step_edges_ticks_0based": [
+    5312,
+    12537
+  ],
+  "phase_step_ticks_0based": [
+    5737,
+    12962
+  ],
+  "phase_step_abs_mrad": 2.3561944901923448,
+  "endpoint_noise_sigma_rad": 3E-5,
+  "adc_noise_sigma_V": 2E-5,
+  "drift_mHz_s": [
+    0.5,
+    -0.5
+  ],
+  "arrival_delay_frames": [
+    0,
+    1,
+    20
+  ],
+  "reference_fields": [
+    "refStrobe",
+    "refSeq",
+    "refT0",
+    "refT1",
+    "refValidIn",
+    "sourceStatus",
+    "fRef"
+  ],
+  "reference_packets_per_run": 47,
+  "compared_pairs_with_delay": 144,
+  "compared_frames": 2.9376E+6,
+  "payload_format": "SHA-256, little endian binary64, MATLAB column order: data, split, endpoint, phases",
+  "max_phase_reconstruction_error_rad": 4.4408920985006262E-16,
+  "max_packet_reconstruction_error_mHz": 5.6843418860808015E-13,
+  "max_event_delta_error_mHz": 2.9842794901924208E-13,
+  "reference_mismatches": 0,
+  "common_history_mismatches": 0,
+  "clips": 0,
+  "invalid_physical_frames": 0,
+  "rows": [
+    {
+      "row": 1,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 9.125,
+      "motion_polarity": 0,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "085ee066a1886643754a7edff6a0dfb3ce19ff11b0935a0fda6eb05cb22178fc",
+      "first_event_rms_az_s3_phi2": [
+        3.3960297719906028E-6,
+        3.258155842588216E-5,
+        0.0013541625348477302
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.9229457739937154E-6,
+        3.2214531113169822E-5,
+        0.0013532994090195124
+      ]
+    },
+    {
+      "row": 2,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 9.125,
+      "motion_polarity": 1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "ada3953f30fe1971c305028bc649876512da9d21ff0885f0d2e70206aeb28534",
+      "first_event_rms_az_s3_phi2": [
+        3.4889492616382834E-6,
+        3.259100494847954E-5,
+        0.001354146015024083
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.7807560343762913E-6,
+        3.2150107725237438E-5,
+        0.001353240354551631
+      ]
+    },
+    {
+      "row": 3,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 9.125,
+      "motion_polarity": -1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "5fad5b57fe54d8958c1026974aa3af3659689a0776f7eba013591a58abe62a6e",
+      "first_event_rms_az_s3_phi2": [
+        3.623108478603758E-6,
+        3.2594490007116344E-5,
+        0.0013541888563341233
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.8269103336524388E-6,
+        3.2175363213331749E-5,
+        0.0013532044181134278
+      ]
+    },
+    {
+      "row": 4,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 10.6,
+      "motion_polarity": 0,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "2d78620c211b397737dff83db8f700390bad950b0593fb9bb1ee0b4524bfa350",
+      "first_event_rms_az_s3_phi2": [
+        1.8587730493326519E-6,
+        1.9794566961639982E-6,
+        0.0013613575821413745
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.8019039175999464E-6,
+        1.9173751371170218E-6,
+        0.0013592215446341794
+      ]
+    },
+    {
+      "row": 5,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 10.6,
+      "motion_polarity": 1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "8486d8a843b49d8d207431077c25b84992c6338ab04eef01ea4847ee53467adc",
+      "first_event_rms_az_s3_phi2": [
+        2.0076580143324111E-6,
+        2.0770509424273947E-6,
+        0.0013613170673339708
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.9361572718680054E-6,
+        1.8048804063724875E-6,
+        0.001359235185296307
+      ]
+    },
+    {
+      "row": 6,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 10.6,
+      "motion_polarity": -1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "bfbea5f764cb1ee8697bcb53998514390d4c17d163344e8c7de3468845566118",
+      "first_event_rms_az_s3_phi2": [
+        1.8548477922962514E-6,
+        2.0129080937855793E-6,
+        0.0013613104063895324
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.8821834735865443E-6,
+        1.8932185269882382E-6,
+        0.0013591329229590441
+      ]
+    },
+    {
+      "row": 7,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 15,
+      "motion_polarity": 0,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "cde1371859fccaeaab2d4d7c12d3e51e24b48dfb8546e71bfdd27a84c7799158",
+      "first_event_rms_az_s3_phi2": [
+        8.3506820877240839E-6,
+        9.5804236800925568E-5,
+        0.0012990506317005273
+      ],
+      "second_event_rms_az_s3_phi2": [
+        9.82230945549948E-6,
+        9.4619501009702011E-5,
+        0.0013015305160902057
+      ]
+    },
+    {
+      "row": 8,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 15,
+      "motion_polarity": 1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "b9e27a14ed5a738e304c2ab84ec41554b61cfb60196c1128c8c8219f1396f74e",
+      "first_event_rms_az_s3_phi2": [
+        8.3275397134449751E-6,
+        9.5820495913045316E-5,
+        0.0012989180801189588
+      ],
+      "second_event_rms_az_s3_phi2": [
+        9.90817556436678E-6,
+        9.4588457530155008E-5,
+        0.00130166137084542
+      ]
+    },
+    {
+      "row": 9,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 15,
+      "motion_polarity": -1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "80af69ff2c8bd1bdfaf5584d9f9b71f1c4f9e28058ac94b54c3198b2b957d96b",
+      "first_event_rms_az_s3_phi2": [
+        8.3956793454503E-6,
+        9.580275488302946E-5,
+        0.0012989465923584828
+      ],
+      "second_event_rms_az_s3_phi2": [
+        9.8569616028261274E-6,
+        9.4668297885679322E-5,
+        0.0013016616971616853
+      ]
+    },
+    {
+      "row": 10,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 30.375,
+      "motion_polarity": 0,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "ed459f9695be71afc8a91c9147ad55e17da6f792592c9e26be8346733e3019f7",
+      "first_event_rms_az_s3_phi2": [
+        5.6446893456103492E-6,
+        0.00031422875489349759,
+        0.00026028130801734829
+      ],
+      "second_event_rms_az_s3_phi2": [
+        6.68283514080686E-6,
+        0.00031402207660578195,
+        0.0002693600714346277
+      ]
+    },
+    {
+      "row": 11,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 30.375,
+      "motion_polarity": 1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "b8e28f948a3339040b0df2d88dbdd181dcbfeb37e1ed6707a3a5fea8e239757d",
+      "first_event_rms_az_s3_phi2": [
+        5.61802998521683E-6,
+        0.00031418374551139312,
+        0.00026031483898926363
+      ],
+      "second_event_rms_az_s3_phi2": [
+        6.873814035990198E-6,
+        0.00031404105720676036,
+        0.00026942506410055278
+      ]
+    },
+    {
+      "row": 12,
+      "development": true,
+      "ramp_sign": 1,
+      "angle_deg": 30.375,
+      "motion_polarity": -1,
+      "adc_seed": 830101,
+      "phase_seed": 830199,
+      "payload_sha256": "f8e216e7bbc26e07c90f632d776e31ef3b4ff140beef50362dcca9992532666c",
+      "first_event_rms_az_s3_phi2": [
+        5.6845258045382932E-6,
+        0.00031419305194583624,
+        0.00026028423523465945
+      ],
+      "second_event_rms_az_s3_phi2": [
+        6.41318248865824E-6,
+        0.00031398225955499634,
+        0.00026905695703914264
+      ]
+    },
+    {
+      "row": 13,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 9.375,
+      "motion_polarity": 0,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "01cb965e3b398ec7de5c96ed6253e6fac29be8c14e6fee4c78b91ea3ae38cf8a",
+      "first_event_rms_az_s3_phi2": [
+        3.2434941841067122E-6,
+        2.7077469077141765E-5,
+        0.0013562492455093268
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.5850602748402138E-6,
+        2.67289016671413E-5,
+        0.001355020137564339
+      ]
+    },
+    {
+      "row": 14,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 9.375,
+      "motion_polarity": 1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "b8add7a476571fa306d01372b0c9c829fa8fbfe88359d1d541d99ab6b68f4db0",
+      "first_event_rms_az_s3_phi2": [
+        3.2702072627627916E-6,
+        2.7090317589391678E-5,
+        0.0013563092714834503
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.4678171255851814E-6,
+        2.6760527513215372E-5,
+        0.001355084530732679
+      ]
+    },
+    {
+      "row": 15,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 9.375,
+      "motion_polarity": -1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "39993c5e3ad53238e9abf5087c60123f98d2f605d485ce0acdd364ddb3049afb",
+      "first_event_rms_az_s3_phi2": [
+        3.0314144223342904E-6,
+        2.7118473790741476E-5,
+        0.0013562869024652791
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.4520124134247046E-6,
+        2.6696986576403746E-5,
+        0.0013549539387357678
+      ]
+    },
+    {
+      "row": 16,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 55.6,
+      "motion_polarity": 0,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "613c6129ff0d26f1d605feb7fdea75a10fd60db9431f0a235a5cc42181207c4b",
+      "first_event_rms_az_s3_phi2": [
+        1.8945261579078098E-6,
+        1.9277909751857179E-6,
+        0.0013610754441055004
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.9407022506742685E-6,
+        1.9155042403400823E-6,
+        0.001359425546436415
+      ]
+    },
+    {
+      "row": 17,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 55.6,
+      "motion_polarity": 1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "77fb75592bc0ec58faeabf3388df481493a02d69ced646f858ebded828c719fb",
+      "first_event_rms_az_s3_phi2": [
+        1.9522717990002827E-6,
+        1.9439470799360094E-6,
+        0.0013610478816049557
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.9545174931338315E-6,
+        1.9924455852234963E-6,
+        0.0013593398454085893
+      ]
+    },
+    {
+      "row": 18,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 55.6,
+      "motion_polarity": -1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "67035b40fd7beb9fc864b7f15e6b9e589694278f22f3f0d3fc28f4c969be6953",
+      "first_event_rms_az_s3_phi2": [
+        1.83420237138128E-6,
+        2.1046896504015172E-6,
+        0.0013610122117318415
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.9545436289541453E-6,
+        1.8529238308318055E-6,
+        0.0013594423321712493
+      ]
+    },
+    {
+      "row": 19,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 60,
+      "motion_polarity": 0,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "72a14e6d133d57147bb9e7483bec8525e122f519cdbe58ca02f8505cae01207d",
+      "first_event_rms_az_s3_phi2": [
+        8.35089917530249E-6,
+        9.57822214564218E-5,
+        0.0012988311223531954
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0118020326738262E-5,
+        9.4593652131905829E-5,
+        0.0013014249811685702
+      ]
+    },
+    {
+      "row": 20,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 60,
+      "motion_polarity": 1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "7e991bfe537e418615f49c78cfaaf11c63a13ff66bdde73b90b1ea75a30aeb90",
+      "first_event_rms_az_s3_phi2": [
+        8.4232109396796576E-6,
+        9.5748667592322642E-5,
+        0.0012988589471997175
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0080468542507164E-5,
+        9.4561136853457567E-5,
+        0.0013015120276263815
+      ]
+    },
+    {
+      "row": 21,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 60,
+      "motion_polarity": -1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "95cdb3ad1519dce6df0df1a16057d4c549ab2cdbc6faa9634c8184d9541293e3",
+      "first_event_rms_az_s3_phi2": [
+        8.3768452769639111E-6,
+        9.5751052450439417E-5,
+        0.0012986607329005142
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.013361862999622E-5,
+        9.45842202233128E-5,
+        0.0013013292022645083
+      ]
+    },
+    {
+      "row": 22,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 19.125,
+      "motion_polarity": 0,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "03496a2359c32cb9840b6def0bd2595141d5cf6da8abb3ec7f06cbc9dfeef9e2",
+      "first_event_rms_az_s3_phi2": [
+        1.3527849886347087E-5,
+        0.00017801343708900868,
+        0.0011313104072180216
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.5955794214040497E-5,
+        0.00017637259789337475,
+        0.0011427816077459285
+      ]
+    },
+    {
+      "row": 23,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 19.125,
+      "motion_polarity": 1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "beb7edc74d22a4966d80f7a7a0960595fcb1e06a92c1821472e8fbd73052da15",
+      "first_event_rms_az_s3_phi2": [
+        1.3318758726433298E-5,
+        0.000178037443650972,
+        0.0011313106852913048
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.6292741276631331E-5,
+        0.00017636579370730173,
+        0.0011430602037568909
+      ]
+    },
+    {
+      "row": 24,
+      "development": false,
+      "ramp_sign": 1,
+      "angle_deg": 19.125,
+      "motion_polarity": -1,
+      "adc_seed": 830201,
+      "phase_seed": 830299,
+      "payload_sha256": "b6fdbb56f2b854c05f8b00f137397515dca55388fb44e85daec3dc90194d0b86",
+      "first_event_rms_az_s3_phi2": [
+        1.3489524234395385E-5,
+        0.00017800508864821034,
+        0.0011313396066610637
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.5859360488948786E-5,
+        0.00017639320387024442,
+        0.0011428788659124899
+      ]
+    },
+    {
+      "row": 25,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 9.125,
+      "motion_polarity": 0,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "9e07469cc73daf140ce2031d5186502b7744d053046d7a9831710e4f5f94894f",
+      "first_event_rms_az_s3_phi2": [
+        3.3850946524219055E-6,
+        3.2503312837889759E-5,
+        0.0013541950312150912
+      ],
+      "second_event_rms_az_s3_phi2": [
+        4.1407905254541829E-6,
+        3.2066558709231428E-5,
+        0.0013529859705735624
+      ]
+    },
+    {
+      "row": 26,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 9.125,
+      "motion_polarity": 1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "10ab2b90e68836ef0743ec777c2c0488e2f89ee477c8ee8e3da71b35de9622bf",
+      "first_event_rms_az_s3_phi2": [
+        3.5558944270299222E-6,
+        3.24909951372773E-5,
+        0.0013542058438527913
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.9616621109959724E-6,
+        3.20619388039547E-5,
+        0.0013530820117318729
+      ]
+    },
+    {
+      "row": 27,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 9.125,
+      "motion_polarity": -1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "0d319430ef82f0c97dd1536eb49cca15c26b453c3303044d67f4cb1db96a74ea",
+      "first_event_rms_az_s3_phi2": [
+        3.4762386244145233E-6,
+        3.2513103612481495E-5,
+        0.0013542483139165281
+      ],
+      "second_event_rms_az_s3_phi2": [
+        4.04587830186487E-6,
+        3.2081609911011967E-5,
+        0.0013529538635260107
+      ]
+    },
+    {
+      "row": 28,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 10.6,
+      "motion_polarity": 0,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "7a3579b411bbf77330ccee879fda2b7cf7d4ec2a9c9a71e172996a3a06860e92",
+      "first_event_rms_az_s3_phi2": [
+        1.7979362395287292E-6,
+        2.0034134767815949E-6,
+        0.0013612021646004988
+      ],
+      "second_event_rms_az_s3_phi2": [
+        2.0109122674156113E-6,
+        2.0155639006470596E-6,
+        0.0013593740313965761
+      ]
+    },
+    {
+      "row": 29,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 10.6,
+      "motion_polarity": 1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "ede9a9067a7eb68c03cae54344739128a715c84381aa8bc5acc608246f074951",
+      "first_event_rms_az_s3_phi2": [
+        1.9024243501497571E-6,
+        1.9821374139261434E-6,
+        0.0013612335837704694
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.9827638267268993E-6,
+        2.0213605238981242E-6,
+        0.0013595604284166939
+      ]
+    },
+    {
+      "row": 30,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 10.6,
+      "motion_polarity": -1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "af6fc34a9dd2a436d2b55a1f87a237b648979e563ffccbf3a6f0d902207ae5fd",
+      "first_event_rms_az_s3_phi2": [
+        1.7768989678144565E-6,
+        1.8736048490176247E-6,
+        0.0013612231730213127
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.8945309610434015E-6,
+        1.936971583609725E-6,
+        0.0013593229112004821
+      ]
+    },
+    {
+      "row": 31,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 15,
+      "motion_polarity": 0,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "f9fbca0cee85ae55581151c5ac0c1d5d2eb23cb09f6c901e42e72576df8fc4ac",
+      "first_event_rms_az_s3_phi2": [
+        8.8095557169544733E-6,
+        9.5567758521596948E-5,
+        0.0012992055445968261
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0330986059794629E-5,
+        9.4397772558893077E-5,
+        0.0013020567370601239
+      ]
+    },
+    {
+      "row": 32,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 15,
+      "motion_polarity": 1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "9c7aab36239516fb265755de092b69b882c946cfec49da7bc6694c9d64ad8331",
+      "first_event_rms_az_s3_phi2": [
+        8.7920165894780974E-6,
+        9.5583314073257781E-5,
+        0.0012992442190086363
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0304172573990432E-5,
+        9.4396638655804737E-5,
+        0.0013019770601274676
+      ]
+    },
+    {
+      "row": 33,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 15,
+      "motion_polarity": -1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "634450a18ae5dcce80ed9b115de3e85832ecb86625f069b4b4040c8dd94923bd",
+      "first_event_rms_az_s3_phi2": [
+        8.6230219740321844E-6,
+        9.5549208092889711E-5,
+        0.0012991474751466797
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0428432288808857E-5,
+        9.4399939395396014E-5,
+        0.0013023527485563472
+      ]
+    },
+    {
+      "row": 34,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 30.375,
+      "motion_polarity": 0,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "c107ac893bb2412d13accd593210f84983908bc46aa1dcf4e68200acab7c0eea",
+      "first_event_rms_az_s3_phi2": [
+        6.0594685656361255E-6,
+        0.00031409597614240125,
+        0.00026091417760470362
+      ],
+      "second_event_rms_az_s3_phi2": [
+        7.00337353793989E-6,
+        0.00031398892467971422,
+        0.00027061496317158087
+      ]
+    },
+    {
+      "row": 35,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 30.375,
+      "motion_polarity": 1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "5563fbf3bd30acdf497288d6101857fa5251b1efa3e0cde615f7c237b4b83e50",
+      "first_event_rms_az_s3_phi2": [
+        6.017328785408732E-6,
+        0.00031412088880346115,
+        0.00026090462003637284
+      ],
+      "second_event_rms_az_s3_phi2": [
+        7.0118133039494511E-6,
+        0.0003139930558454352,
+        0.00027044466151032059
+      ]
+    },
+    {
+      "row": 36,
+      "development": true,
+      "ramp_sign": -1,
+      "angle_deg": 30.375,
+      "motion_polarity": -1,
+      "adc_seed": 830301,
+      "phase_seed": 830399,
+      "payload_sha256": "0de9f531e616ac6e85e718f05c00a419a329b5aa4753bc3788d03472ce594aa1",
+      "first_event_rms_az_s3_phi2": [
+        6.0254255190991959E-6,
+        0.00031410986591946154,
+        0.00026077939318048718
+      ],
+      "second_event_rms_az_s3_phi2": [
+        7.06649416123149E-6,
+        0.00031402084679321213,
+        0.00027061221175527075
+      ]
+    },
+    {
+      "row": 37,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 9.375,
+      "motion_polarity": 0,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "1800f5e802a74914eef2902721b18697f05fec66feb81ab9369cdb816a39ec84",
+      "first_event_rms_az_s3_phi2": [
+        3.0512244952842314E-6,
+        2.7078015108530035E-5,
+        0.0013565977085830407
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.3883369680926892E-6,
+        2.6572927108784345E-5,
+        0.0013551349222365335
+      ]
+    },
+    {
+      "row": 38,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 9.375,
+      "motion_polarity": 1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "de3619a0539d16f6ff5708ee1c5041550313d941347523a858d2d4658f837afc",
+      "first_event_rms_az_s3_phi2": [
+        3.236417874141509E-6,
+        2.70693008818904E-5,
+        0.0013565483357672961
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.4539422374198106E-6,
+        2.6560664679795687E-5,
+        0.0013551154386530469
+      ]
+    },
+    {
+      "row": 39,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 9.375,
+      "motion_polarity": -1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "e9065cd38e72ac5e930edeef4f0b8f0498f1f33d21fb5e3cce4bc2de7e4165db",
+      "first_event_rms_az_s3_phi2": [
+        2.9634512869402381E-6,
+        2.7073836322512762E-5,
+        0.0013566582195199003
+      ],
+      "second_event_rms_az_s3_phi2": [
+        3.7016703157794224E-6,
+        2.6582744764010863E-5,
+        0.0013551992206077843
+      ]
+    },
+    {
+      "row": 40,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 55.6,
+      "motion_polarity": 0,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "a15fc2f8d76551b7d40843a074485b23dbe691e44d41eb70e620ca324faa4f6f",
+      "first_event_rms_az_s3_phi2": [
+        1.9985836406685184E-6,
+        2.0653245257197051E-6,
+        0.0013610268800282872
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.8440665764157205E-6,
+        1.9339420307673632E-6,
+        0.0013594160503697145
+      ]
+    },
+    {
+      "row": 41,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 55.6,
+      "motion_polarity": 1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "64993bd2487d95353065ecde80e46edca559681a5dfd9dec472440cd209c693a",
+      "first_event_rms_az_s3_phi2": [
+        2.004344753171747E-6,
+        1.9856042481914903E-6,
+        0.0013610444409362379
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.8983499321201412E-6,
+        1.9077254589222573E-6,
+        0.0013594037291135288
+      ]
+    },
+    {
+      "row": 42,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 55.6,
+      "motion_polarity": -1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "880f28b0f82fb9085be708b1dcca9faffba1bd77dc6d8640ecd599cf3f0e6122",
+      "first_event_rms_az_s3_phi2": [
+        1.9661198492231098E-6,
+        2.0004334387865445E-6,
+        0.0013609582413001893
+      ],
+      "second_event_rms_az_s3_phi2": [
+        2.0140845494983248E-6,
+        1.9527935472742322E-6,
+        0.0013594811394043499
+      ]
+    },
+    {
+      "row": 43,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 60,
+      "motion_polarity": 0,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "d5609b9407253e72efeddf384b8c0a1f69770e851495f28037aae0ccfaff78fe",
+      "first_event_rms_az_s3_phi2": [
+        8.5568454943978717E-6,
+        9.562099462495554E-5,
+        0.0012989963347014132
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0255612754047175E-5,
+        9.4358468434824181E-5,
+        0.0013018482744193579
+      ]
+    },
+    {
+      "row": 44,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 60,
+      "motion_polarity": 1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "ada927aa86ab6cf6706cbab21ba9816a2ed36b736848e403ae3d1d6e2abbc863",
+      "first_event_rms_az_s3_phi2": [
+        8.36757982031342E-6,
+        9.5571472731949123E-5,
+        0.0012991380519216931
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0359208120949585E-5,
+        9.4375790059237992E-5,
+        0.0013020284899136834
+      ]
+    },
+    {
+      "row": 45,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 60,
+      "motion_polarity": -1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "ac89fcaf44250cfe2897e281a60fcbd6b50e2ecdec5972edde8108f41b15f959",
+      "first_event_rms_az_s3_phi2": [
+        8.7588498620468948E-6,
+        9.5639832613180791E-5,
+        0.0012989087366629556
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.0359538294098722E-5,
+        9.4428997574466661E-5,
+        0.0013018406863439013
+      ]
+    },
+    {
+      "row": 46,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 19.125,
+      "motion_polarity": 0,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "d727c27f86be293cc30231c2f96671249a43b36c84377c82d6b32b501659d16a",
+      "first_event_rms_az_s3_phi2": [
+        1.3822565089150614E-5,
+        0.0001777624690997057,
+        0.0011322642598335471
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.6611123529348023E-5,
+        0.00017602798890867745,
+        0.0011444848553610371
+      ]
+    },
+    {
+      "row": 47,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 19.125,
+      "motion_polarity": 1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "3705c5622c822026f3daa4d24f849a6aa73be0924d3a4756ce8252fa577d5fb4",
+      "first_event_rms_az_s3_phi2": [
+        1.3816118864142392E-5,
+        0.00017776407867100042,
+        0.0011320949934849789
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.6471294901274907E-5,
+        0.00017602955876941327,
+        0.0011443545833931669
+      ]
+    },
+    {
+      "row": 48,
+      "development": false,
+      "ramp_sign": -1,
+      "angle_deg": 19.125,
+      "motion_polarity": -1,
+      "adc_seed": 830401,
+      "phase_seed": 830499,
+      "payload_sha256": "92f81accf47d7aa7cc570099b853f3fd3dc1e5ae9e7947ff2fdea9c03fc7acdd",
+      "first_event_rms_az_s3_phi2": [
+        1.3857471478618686E-5,
+        0.00017776215948790071,
+        0.001132098886759855
+      ],
+      "second_event_rms_az_s3_phi2": [
+        1.6744305335372496E-5,
+        0.00017607549779332477,
+        0.0011444272004708471
+      ]
+    }
+  ]
+}

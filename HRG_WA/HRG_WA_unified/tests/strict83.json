@@ -1,0 +1,116 @@
+{
+  "release": "2025a",
+  "count": 15,
+  "blocks": 4251,
+  "ports": 9358,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "CIC_Decim",
+      "blocks": 28,
+      "ports": 64,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "Carrier_ADC16",
+      "blocks": 22,
+      "ports": 42,
+      "inputs": 2,
+      "outputs": 2
+    },
+    {
+      "name": "FastDAC_DEF12",
+      "blocks": 45,
+      "ports": 104,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "IIR_Biquad",
+      "blocks": 16,
+      "ports": 36,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "Piezo_CV_AFE",
+      "blocks": 12,
+      "ports": 23,
+      "inputs": 2,
+      "outputs": 1
+    },
+    {
+      "name": "TDM_Switch_Bleed",
+      "blocks": 20,
+      "ports": 37,
+      "inputs": 1,
+      "outputs": 4
+    },
+    {
+      "name": "Piezo5E_Plant",
+      "blocks": 317,
+      "ports": 705,
+      "inputs": 11,
+      "outputs": 8
+    },
+    {
+      "name": "PRL_Drive",
+      "blocks": 117,
+      "ports": 263,
+      "inputs": 7,
+      "outputs": 2
+    },
+    {
+      "name": "WA_DigitalGyro_Continuous",
+      "blocks": 865,
+      "ports": 1905,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "WA_DigitalGyro_TDM_Mux",
+      "blocks": 893,
+      "ports": 1961,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "WA_DigitalGyro_TDM_NonMux",
+      "blocks": 893,
+      "ports": 1961,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "PRL_EnergyQuad",
+      "blocks": 37,
+      "ports": 86,
+      "inputs": 4,
+      "outputs": 6
+    },
+    {
+      "name": "WA_Guard_Nav",
+      "blocks": 741,
+      "ports": 1635,
+      "inputs": 11,
+      "outputs": 22
+    },
+    {
+      "name": "PRL_Demod",
+      "blocks": 227,
+      "ports": 499,
+      "inputs": 5,
+      "outputs": 4
+    },
+    {
+      "name": "ThermalAxes",
+      "blocks": 18,
+      "ports": 37,
+      "inputs": 2,
+      "outputs": 3
+    }
+  ]
+}

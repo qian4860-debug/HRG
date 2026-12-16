@@ -1,0 +1,61 @@
+{
+  "experiment": 83,
+  "scope": "supplemental common-mode stress only",
+  "row": 4,
+  "angle_deg": 10.6,
+  "motion_mrad_s": 0,
+  "df0_base_mHz": 200,
+  "carrier_Hz": 6800,
+  "adc_seed": 830101,
+  "phase_seed": 830199,
+  "pulse_edges_ticks_0based": [
+    [
+      5312,
+      5737
+    ],
+    [
+      12537,
+      12962
+    ]
+  ],
+  "arrival_delay_frames": [
+    0,
+    1,
+    20
+  ],
+  "clips": 0,
+  "invalid_frames": 0,
+  "reference_mismatches": 0,
+  "cases": [
+    {
+      "first_df0_change_mHz": -0.75,
+      "reset_df0_change_mHz": 0.75,
+      "first_rms_vs_pulse_az_s3_phi2": [
+        2.8497855017622823E-8,
+        3.3794246133556936E-8,
+        3.04079610154738E-8
+      ],
+      "second_rms_vs_pulse_az_s3_phi2": [
+        6.9496738563091786E-8,
+        4.718779589976985E-8,
+        3.4229910230572427E-8
+      ],
+      "sha256_az_s3_phi2_df0_split": "801bdf2b50373c3024dc25fdc076868f58213a3b1b5dc5cdea095fea8ca91a86"
+    },
+    {
+      "first_df0_change_mHz": 0.75,
+      "reset_df0_change_mHz": -0.75,
+      "first_rms_vs_pulse_az_s3_phi2": [
+        1.9620244476218809E-6,
+        1.8354886588899862E-6,
+        0.0027226425271033466
+      ],
+      "second_rms_vs_pulse_az_s3_phi2": [
+        1.9166224691409265E-6,
+        1.9173035495769606E-6,
+        0.00271896549851037
+      ],
+      "sha256_az_s3_phi2_df0_split": "57737ff7d14bca8d6fbb1ac8a9187435e90e98ccb970d5486e83be0659bee10d"
+    }
+  ]
+}
