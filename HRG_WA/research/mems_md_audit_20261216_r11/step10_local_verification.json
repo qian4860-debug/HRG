@@ -1,0 +1,48 @@
+{
+  "C1_files_utf8_lf": {
+    "n_files": 19,
+    "all_utf8_no_bom_lf": true
+  },
+  "C2_syntax_and_il_parens": {
+    "py_compile": "OK",
+    "il_paren_depth_0": 3,
+    "sh_markers": "OK"
+  },
+  "C3_C4_C5_C10_gen_netlist_clkbuf_sim": {
+    "C3_benches_generated": 22,
+    "C4_INPUT_SH_5p0v_remaining": [
+      "M113",
+      "M450"
+    ],
+    "C4_BOOTSTRAP_body_tie": "C3_MINUS/C4_MINUS",
+    "C5_CLK_BUF_NOV_overlap_violations": 0,
+    "C5_edge1_bp_lead_ns": 0.79,
+    "C5_edge1_deadband_ns": 0.81,
+    "C5_edge2_CLK2_hold_ext_ns": 0.97,
+    "C5_edge2_deadband_ns": 0.81,
+    "C10_S1_zero_regression": true
+  },
+  "C6_sar11_v4_symmetry_and_drc": {
+    "n_subckts": 16,
+    "OUTP_fanout_count": 14,
+    "OUTN_fanout_count": 14,
+    "OUTP_OUTN_exact_pin_symmetry": true,
+    "C_brg_um": 4.748,
+    "async_dly_stages": 4
+  },
+  "C7_C8_post_eval_and_ramp_trim": {
+    "C7_self_test": "SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IQ_err=0.0deg",
+    "C8_S2_3_raw_INL": 198.704,
+    "C8_S2_3_trimmed_INL": 10.175,
+    "C8_S2_3_trimmed_counts": [
+      2,
+      8,
+      257
+    ]
+  },
+  "C9_banba_v7_parity": {
+    "banba_v7_sha256_identical": true,
+    "sha256_prefix": "c4956a422134a743"
+  },
+  "overall": "10/10 PASS (FAIL=0)"
+}
