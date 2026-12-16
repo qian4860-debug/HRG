@@ -1,0 +1,224 @@
+{
+  "suite": "verify_step11_local.py",
+  "step11_dir": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\11_step11_mvg_sch_ltc2255_final_2255_2217_20261216",
+  "n_total": 11,
+  "n_pass": 11,
+  "n_fail": 0,
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "V01_file_inventory_lf_nobom",
+      "status": "PASS",
+      "detail": {
+        "n_files": 19,
+        "bom_files": [],
+        "crlf_files": [],
+        "names": [
+          "ckt_bandgap_sub1v_180_v8.scs",
+          "ckt_clk_gen_nonov_180_v3.scs",
+          "ckt_sar11_full_180_v5.scs",
+          "README.md",
+          "run_step11_signoff.sh",
+          "step11_cdsenv.sh",
+          "step11_env.sh",
+          "step11_helpers.scs",
+          "tb_export_netlists_step11.il",
+          "tb_fix_2217_k2b_res_dlib.il",
+          "tb_fix_2255_step11_oa.il",
+          "tb_post_signoff_step11.py",
+          "tb_signoff_step11.py",
+          "va_adc_capture_v3.va",
+          "va_clk_stim_v4.va",
+          "va_cmfb_ideal_v4.va",
+          "va_hrg_piezo_afe_src_v3.va",
+          "va_sar11_backend_v3.va",
+          "va_xtor_bus_capture_v2.va"
+        ]
+      }
+    },
+    {
+      "id": "V02_python_shell_skill_syntax",
+      "status": "PASS",
+      "detail": {
+        "il_paren_delta": {
+          "tb_export_netlists_step11.il": 0,
+          "tb_fix_2217_k2b_res_dlib.il": 0,
+          "tb_fix_2255_step11_oa.il": 0
+        },
+        "va_mod_endmod": {
+          "va_adc_capture_v3.va": [
+            1,
+            1
+          ],
+          "va_clk_stim_v4.va": [
+            1,
+            1
+          ],
+          "va_cmfb_ideal_v4.va": [
+            1,
+            1
+          ],
+          "va_hrg_piezo_afe_src_v3.va": [
+            1,
+            1
+          ],
+          "va_sar11_backend_v3.va": [
+            1,
+            1
+          ],
+          "va_xtor_bus_capture_v2.va": [
+            1,
+            1
+          ]
+        },
+        "sh_balance": {
+          "if": 26,
+          "fi": 26,
+          "for": 6,
+          "done": 6,
+          "case": 2,
+          "esac": 2,
+          "bash_n_ok": true,
+          "bash_exe": false,
+          "heredoc_ok": true
+        }
+      }
+    },
+    {
+      "id": "V03_banba_v8_netlist_audit",
+      "status": "PASS",
+      "detail": {
+        "leftover_Cz_Rz": 0,
+        "nfc_rdp_rdn": [
+          5,
+          5
+        ],
+        "pfc_rdp_rdn": [
+          5,
+          5
+        ],
+        "en0_zero_leak_topology": true,
+        "latch_free_ota_and_mpcn": true
+      }
+    },
+    {
+      "id": "V04_banba_v8_bode_psrr_pvt",
+      "status": "PASS",
+      "detail": {
+        "worst_PM_deg_all_PVT_cn1_1p2pF": 74.86,
+        "worst_PSRR_6p8k_dB_25pct_asym": -58.12,
+        "worst_PSRR_pk_dB": -58.09,
+        "worst_DC_load_reg_mV": 0.725,
+        "Z_ref_diff_940kHz_ohm": 0.0683
+      }
+    },
+    {
+      "id": "V05_sar11_v5_symmetry_and_timing",
+      "status": "PASS",
+      "detail": {
+        "outp_vs_outn_refs": [
+          15,
+          15
+        ],
+        "cbrg_4p826u": true,
+        "msb_m8": true,
+        "lsb_m4": true,
+        "ss_safe_dly": true,
+        "est_12b_SS_85C_1p62V_ns": 38.89,
+        "half_period_ns": 45.96
+      }
+    },
+    {
+      "id": "V06_clk_buf_nov2_gate_sim",
+      "status": "PASS",
+      "detail": {
+        "FF": {
+          "overlap": 0,
+          "clk2_hold_ext_ns": 0.842,
+          "deadband_HS_ns": 0.828,
+          "deadband_SH_ns": 0.994,
+          "bp_lead_ns": 0.713
+        },
+        "TT": {
+          "overlap": 0,
+          "clk2_hold_ext_ns": 1.17,
+          "deadband_HS_ns": 1.15,
+          "deadband_SH_ns": 1.38,
+          "bp_lead_ns": 0.99
+        },
+        "SS": {
+          "overlap": 0,
+          "clk2_hold_ext_ns": 1.697,
+          "deadband_HS_ns": 1.668,
+          "deadband_SH_ns": 2.001,
+          "bp_lead_ns": 1.435
+        }
+      }
+    },
+    {
+      "id": "V07_real_22bench_generation",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "n_benches": 22,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "V08_generated_netlist_invariants",
+      "status": "PASS",
+      "detail": {
+        "banba_v8_fig9_benches": 15,
+        "has_CLK_BUF_NOV2": true,
+        "bad_v7": [],
+        "bad_v4": [],
+        "bad_100p": [],
+        "missing_f9": [],
+        "bad_stb": [],
+        "bad_reltol": []
+      }
+    },
+    {
+      "id": "V09_post_processor_self_test",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "stdout": "SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IQ_err=0.0deg",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "V10_real_step10_data_regression",
+      "status": "PASS",
+      "detail": {
+        "s4_vcm_0p8123_caught_as_FAIL": true,
+        "s14_inl_1p549_caught_as_FAIL": true,
+        "s23_trim_head_tail": [
+          2,
+          5
+        ],
+        "s23_raw_vs_cal_INL": [
+          6.882,
+          6.105
+        ]
+      }
+    },
+    {
+      "id": "V11_fast_smoke_gate_coverage",
+      "status": "PASS",
+      "detail": {
+        "fast_benches": [
+          "s1_1_banba_signoff",
+          "s1_4_sar11_full_tran",
+          "s2_1a_hybrid14_fft_mid",
+          "s2_1b_hybrid14_fft_nyq",
+          "s2_3_hybrid14_inl_dnl",
+          "s4_1_hrg_tdm_fullchain",
+          "s5_1_pvt_ff_m40_1p98",
+          "s5_1_pvt_ss_85_1p62"
+        ],
+        "missing_from_gen": []
+      }
+    }
+  ]
+}
