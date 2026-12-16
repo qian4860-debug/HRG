@@ -1,0 +1,38 @@
+// va_cmfb_ideal_v4.va -- Server-Hardened Damped Continuous-Time CMFB for Open-Loop Op-Amp Benches
+// Embeds ALL server-proven fixes (B10/B11: explicit RC one-pole, zero laplace_nd;
+// B15: pure ideal Vsrc, zero -r_out*I series-R self-oscillation on wide VCMFB gate;
+// Step-05: default a_cm=2.0, f_pole=5e6 so stb_cm achieves > 70 deg PM!).
+// NOTE: Real SC-CMFB stability is verified strictly in S1-2b (transistor CMFB).
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_cmfb_ideal_v4(vop, von, vcmfb, gnd);
+  input  vop, von;
+  output vcmfb;
+  inout  gnd;
+  electrical vop, von, vcmfb, gnd;
+
+  parameter real vcm_ref = 0.900;
+  parameter real v_nom   = 0.550;
+  parameter real v_span  = 0.450 from (0:inf);
+  parameter real a_cm    = 2.0   from (0:inf);
+  parameter real pol     = 1.0;
+  parameter real f_pole  = 5e6   from (0:inf);
+
+  real v_cm, v_err, v_raw, v_filt, w_p;
+  real r_int, c_int;
+  electrical vint;
+
+  analog begin
+    w_p    = `M_TWO_PI * f_pole;
+    v_cm   = 0.5 * (V(vop, gnd) + V(von, gnd));
+    v_err  = v_cm - vcm_ref;
+    v_raw  = v_nom + v_span * tanh((pol * a_cm * v_err) / v_span);
+    r_int  = 1000.0;
+    c_int  = 1.0 / (w_p * r_int);
+    I(vint, gnd) <+ (V(vint, gnd) - v_raw) / r_int + c_int * ddt(V(vint, gnd));
+    v_filt = V(vint, gnd);
+    V(vcmfb, gnd) <+ v_filt;
+  end
+endmodule

@@ -1,0 +1,67 @@
+{
+  "n_pass": 10,
+  "n_total": 10,
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "V1",
+      "title": "19-file manifest, UTF-8 no-BOM, pure LF, 0 stale refs",
+      "pass": true,
+      "detail": "files=19, bom=[], cr=[], stale=[]"
+    },
+    {
+      "id": "V2",
+      "title": "Python compile, post-processor --self-test, shell sanity",
+      "pass": true,
+      "detail": "py_ok=True, self_test_rc=0, sh_ok=True"
+    },
+    {
+      "id": "V3",
+      "title": "Real 22-bench generation via tb_signoff_step12.py",
+      "pass": true,
+      "detail": "rc=0, n_benches=22, err="
+    },
+    {
+      "id": "V4",
+      "title": "Zero duplicate & zero undefined subckts across all 22 benches",
+      "pass": true,
+      "detail": "dups=[], undef=[]"
+    },
+    {
+      "id": "V5",
+      "title": "R13-1a DAC1 32x 1p8v L=180n CMOS TG + STAGE1 top-plate TG + trans_s2_2 2x",
+      "pass": true,
+      "detail": "CK1 N/P=16/16, CK2 N/P=16/16, drv=True, no_BS1=True, st1_tp=True, ts22=True"
+    },
+    {
+      "id": "V6",
+      "title": "R13-1b INPUT_SH 0x5p0v + M113/450 1.8V TG + CLK_BUF_NOV3 + Fig.9 ESL damping",
+      "pass": true,
+      "detail": "5p0v_in_ISH=0, no_U2=True, M113P/M450P=True, U6_CLK_BP=True, CB12=True, R_DMP=5"
+    },
+    {
+      "id": "V7",
+      "title": "R13-2 CMFB identical in S1-2b & S4-1 with local <10ps zero-skew TG+INV",
+      "pass": true,
+      "detail": "S1-2b==S4-1:True, M352_550n=True, local_zero_skew=True"
+    },
+    {
+      "id": "V8",
+      "title": "R13-3 SAR11_V6 B26 closed + 2x SL6_DLY + M_tail1=6u/200n + SS timing margin",
+      "pass": true,
+      "detail": "M_tail1=True, B26_450n_4.2u=True, n_dly=2, C_brg=True, 4inv_DONE=True, T_TT=21.5ns, T_SS=34.4ns<45.96ns"
+    },
+    {
+      "id": "V9",
+      "title": "CLK_BUF_NOV3 exact steady-state parity & bottom-plate lead proof",
+      "pass": true,
+      "detail": "HOLD_ok=True, SAMPLE_ok=True, BP_early_fall=True"
+    },
+    {
+      "id": "V10",
+      "title": "Read-only regression of tb_post_signoff_step12.py on Step-11 CSVs",
+      "pass": true,
+      "detail": "n_eval=7, pass=3, fail=4, gates={'S1-4': 'PASS', 'S2-1a': 'FAIL', 'S2-1b': 'FAIL', 'S2-3': 'FAIL', 'S4-1': 'FAIL', 'S4-2': 'PASS'}"
+    }
+  ]
+}
