@@ -1,0 +1,60 @@
+{
+  "release": "2025a",
+  "base_fs_Hz": 5.44E+6,
+  "samples_per_frame": 3200,
+  "Piezo_CV_AFE": {
+    "blocks": 12,
+    "ports": 23,
+    "forbidden": 0,
+    "maxAbs": 0,
+    "samples": 6400,
+    "limit": 2E-11,
+    "passed": true
+  },
+  "TDM_Switch_Bleed": {
+    "blocks": 20,
+    "ports": 37,
+    "forbidden": 0,
+    "maxAbs": 0,
+    "samples": 25600,
+    "limit": 0,
+    "passed": true
+  },
+  "Carrier_ADC16": {
+    "blocks": 22,
+    "ports": 42,
+    "forbidden": 0,
+    "maxAbs": 0,
+    "samples": 12800,
+    "limit": 0,
+    "passed": true
+  },
+  "CIC_Decim": {
+    "blocks": 28,
+    "ports": 64,
+    "forbidden": 0,
+    "maxAbs": 0,
+    "samples": 400,
+    "limit": 2E-11,
+    "passed": true
+  },
+  "IIR_Biquad": {
+    "blocks": 16,
+    "ports": 36,
+    "forbidden": 0,
+    "maxAbs": 1.1102230246251565E-15,
+    "samples": 6400,
+    "limit": 2E-11,
+    "passed": true
+  },
+  "FastDAC_DEF12": {
+    "blocks": 45,
+    "ports": 104,
+    "forbidden": 0,
+    "maxAbs": 0,
+    "samples": 6400,
+    "limit": 2E-11,
+    "passed": true
+  },
+  "passed": true
+}
