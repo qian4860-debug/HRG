@@ -1,0 +1,66 @@
+{
+  "scope": "Screening on previously used #83 data. Neither split is new validation.",
+  "netWindow": 425,
+  "netThreshold": 272,
+  "meanWindow": 204,
+  "meanFloor_mrad_s": 0.002,
+  "consecutive": 2,
+  "development": {
+    "original": {
+      "correct": 731021,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.61081300133689842,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 72808,
+      "idleFrames": 979200
+    },
+    "net": {
+      "correct": 796298,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.665355949197861,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 73163,
+      "idleFrames": 979200
+    },
+    "netMeanAndConfirm": {
+      "correct": 775867,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.64828459224598933,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 53930,
+      "idleFrames": 979200
+    }
+  },
+  "oldHoldout": {
+    "original": {
+      "correct": 715121,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.59752757352941177,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 75970,
+      "idleFrames": 979200
+    },
+    "net": {
+      "correct": 779634,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.65143215240641716,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 78134,
+      "idleFrames": 979200
+    },
+    "netMeanAndConfirm": {
+      "correct": 756732,
+      "moving": 1.1968E+6,
+      "correctFraction": 0.63229612299465243,
+      "reversed": 0,
+      "staticBad": 0,
+      "afterStop": 58351,
+      "idleFrames": 979200
+    }
+  }
+}

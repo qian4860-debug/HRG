@@ -1,0 +1,116 @@
+{
+  "release": "2025a",
+  "parameterUnits": "mHz, frame, rad",
+  "period": 425,
+  "maximumAbs": 900,
+  "repeatTolerance": 1E-8,
+  "identicalReadings": 5,
+  "periodTwoReadings": 6,
+  "deltaThreshold": 0.08,
+  "rise": 3,
+  "decay": 1,
+  "trip": 10,
+  "ceiling": 13,
+  "reasonCodes": [
+    "unlocked",
+    "timestamp",
+    "range",
+    "gap",
+    "stuck",
+    "activity"
+  ],
+  "normal": {
+    "runs": 196,
+    "packets": 9212,
+    "falseTrips": 0,
+    "note": "Historical common signs, blind and extra tracks at delay 0 and 20. Delay clones share innovations."
+  },
+  "freeze": {
+    "first": 9,
+    "last": 24,
+    "never": false,
+    "blind": 4,
+    "leaks": 4,
+    "recovery": 0
+  },
+  "gaps": {
+    "missingPacket": 11,
+    "rejectedPacket": 12,
+    "restoredPacket": 13,
+    "reasons": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "constantCounterexample": {
+    "constant_mHz": 200,
+    "falseTrips": 43,
+    "packets": 47
+  },
+  "lowNoiseCounterexample": {
+    "constant_mHz": 200.00046768699937,
+    "sigma_rad": 5E-8,
+    "seed": 840731,
+    "firstFalseTrip": 5,
+    "falseTrips": 33,
+    "packets": 47
+  },
+  "dither": {
+    "accepted": 5,
+    "packets": 47
+  },
+  "cycle3Counterexample": {
+    "accepted": 47,
+    "packets": 47
+  },
+  "noiseExample": {
+    "first": 9,
+    "last": 32,
+    "never": false,
+    "blind": 3,
+    "leaks": 3,
+    "recovery": 3
+  },
+  "noise": {
+    "seeds": [
+      840731,
+      840795
+    ],
+    "sigma_rad": 0.0005,
+    "runs": 65,
+    "faultPackets": 1560,
+    "unflagged": 228,
+    "neverDetected": 0,
+    "initialBlindMinMax": [
+      3,
+      8
+    ],
+    "recoveryBlockedMinMax": [
+      2,
+      4
+    ]
+  },
+  "native": {
+    "runs": 11,
+    "frames": 224400,
+    "mismatches": 0
+  }
+}
