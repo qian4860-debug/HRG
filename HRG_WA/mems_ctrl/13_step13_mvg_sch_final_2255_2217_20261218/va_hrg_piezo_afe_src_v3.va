@@ -1,0 +1,61 @@
+// va_hrg_piezo_afe_src_v3.va -- HRG 6.8 kHz Piezo Full-Angle TDM AFE Source (Step-07 Signoff)
+// Warmup(24) -> +0.45V Drive(8) -> 2-cyc Bleed Guard -> 256-cyc 6.8 kHz Sense (57.6 deg arc!).
+//
+// R8-6 Fix over v2:
+//   In v2, v_sense*sin(...) switched ON discontinuously (+17.14 mV vertical step) at t_grd_end,
+//   which landed only 0.64 ns before CLK rising edge of sample 35 (faster than INPUT_SH's ~1.7 ns
+//   tracking tau -> artificial 11.72 mV error on sample 35 while samples 36+ settled to 0.67 mV!).
+//   Physically, the 6.8 kHz HRG resonator oscillates continuously underneath the exponential drive
+//   bleed throughout the guard interval (t >= t_drv_end). Superposing v_sense*sin(...) continuously
+//   from t_drv_end onward removes the artificial 0 ps step at t_grd_end while preserving the exact
+//   +0.45 V drive overload, 40 ns bleed tail, and WIN_SENSE assertion at t_grd_end!
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_hrg_piezo_afe_src_v3(inp, inn, win_sense, gnd);
+  output inp, inn, win_sense;
+  inout  gnd;
+  electrical inp, inn, win_sense, gnd;
+
+  parameter real    fs         = 10.88e6 from (0:inf);
+  parameter real    vcm        = 0.900;
+  parameter real    vdd        = 1.800;
+  parameter real    f_hrg      = 6.8e3   from (0:inf);
+  parameter real    v_drive    = 0.450   from [0:inf);
+  parameter real    v_sense    = 0.050   from [0:inf);
+  parameter real    phi_sense  = 0.35;
+  parameter real    tau_bleed  = 40e-9   from (0:inf);
+  parameter integer warmup_cyc = 24      from [0:1000];
+  parameter integer drive_cyc  = 8       from [1:1000];
+  parameter integer guard_cyc  = 2       from [0:100];
+  parameter real    tr_win     = 500e-12 from (0:inf);
+
+  real ts, t_warm_end, t_drv_end, t_grd_end, t_bleed;
+  real v_diff, v_env, v_sig, win_hi;
+
+  analog begin
+    ts         = 1.0 / fs;
+    t_warm_end = warmup_cyc * ts;
+    t_drv_end  = (warmup_cyc + drive_cyc) * ts;
+    t_grd_end  = (warmup_cyc + drive_cyc + guard_cyc) * ts;
+
+    if ($abstime < t_warm_end) begin
+      v_diff = 0.0;
+      win_hi = 0.0;
+    end else if ($abstime < t_drv_end) begin
+      v_diff = v_drive;
+      win_hi = 0.0;
+    end else begin
+      t_bleed = $abstime - t_drv_end;
+      v_env   = v_drive * exp(-t_bleed / tau_bleed);
+      v_sig   = v_sense * sin(`M_TWO_PI * f_hrg * ($abstime - t_grd_end) + phi_sense);
+      v_diff  = v_env + v_sig;
+      win_hi  = ($abstime >= t_grd_end) ? vdd : 0.0;
+    end
+
+    V(inp, gnd)       <+ vcm + 0.5 * v_diff;
+    V(inn, gnd)       <+ vcm - 0.5 * v_diff;
+    V(win_sense, gnd) <+ transition(win_hi, 0.0, tr_win, tr_win);
+  end
+endmodule

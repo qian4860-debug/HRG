@@ -1,0 +1,79 @@
+{
+  "n_pass": 12,
+  "n_fail": 0,
+  "n_total": 12,
+  "checks": [
+    {
+      "id": "V1",
+      "title": "19-file manifest, UTF-8 no-BOM, pure LF, 0 dirs, 0 stale refs",
+      "pass": true,
+      "detail": "n=19, dirs=[], bom=[], cr=[], stale=[]"
+    },
+    {
+      "id": "V2",
+      "title": "py_compile + pure-stdlib --self-test (incl. R14-2 24/27.47)",
+      "pass": true,
+      "detail": "compile=True  | rc=0 | SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IQ_err=0.0deg"
+    },
+    {
+      "id": "V3",
+      "title": "SKILL 3x .il paren depth=0 + shell syntax",
+      "pass": true,
+      "detail": "il_bad=[] | structural do/done=9/9, if/fi=30/31"
+    },
+    {
+      "id": "V4",
+      "title": "Real 22 main benches + 13 probe benches generation",
+      "pass": true,
+      "detail": "rc=0, main=22, probes=13, err="
+    },
+    {
+      "id": "V5",
+      "title": "0 duplicate subckts, balanced subckt/ends, 0 unresolved X* (35 benches)",
+      "pass": true,
+      "detail": "checked=35, dup=[], bal=[], xref=[]"
+    },
+    {
+      "id": "V6",
+      "title": "R14-1 permanent revert of R13-1a (BOOTSTRAP1 & NMOS M732 intact)",
+      "pass": true,
+      "detail": "BS1_in_DAC1=True, M732_CLK=True, no_M732P=True"
+    },
+    {
+      "id": "V7",
+      "title": "Locked R13-1b/R13-2/R13-3/BANBA_V8+Fig.9",
+      "pass": true,
+      "detail": "M113_m20=True, CMFB_BP=True, SAR11_V6=True"
+    },
+    {
+      "id": "V8",
+      "title": "R14-3/R14-4 V_CLK_PRE 1.500ns lead, X_CAP_PRE+X_CAP, S4 reltol=1e-4, X_CAP_SH",
+      "pass": true,
+      "detail": "lead_0p50=1.5ns, lead_0p75=1.5ns, S4_rtol=True"
+    },
+    {
+      "id": "V9",
+      "title": "All 13 probe deltas verified + ideal_ref blocked on main signoff",
+      "pass": true,
+      "detail": "failed=[]"
+    },
+    {
+      "id": "V10",
+      "title": "Real S12_no1a CSV regression -> S2-3 0.945 LSB14 PASS (trim=(2,5))",
+      "pass": true,
+      "detail": "S2-1a=PASS, S2-1b=FAIL, S2-3=PASS (raw_INL=0.945 -> cal_INL=0.884 LSB, DNL=1.086 LSB, rev=0, trim=(2,5), w=511), cont=0.726"
+    },
+    {
+      "id": "V11",
+      "title": "--eval-probes ranks correctly & rejects DIAG_ONLY p10_ideal_ref",
+      "pass": true,
+      "detail": "winner=p0_base, s4_pre=0.896, s4_clk=0.8266"
+    },
+    {
+      "id": "V12",
+      "title": "Combo mode tg_half_sha_2x propagates to S1/S2/S3/S5 + zero-OA shell defaults",
+      "pass": true,
+      "detail": "rc=0"
+    }
+  ]
+}
