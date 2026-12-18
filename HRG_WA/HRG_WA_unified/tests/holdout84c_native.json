@@ -1,0 +1,575 @@
+{
+  "version": "2025a",
+  "protocolSHA256": "7104da98ffc6e9b536132ae8fcedd7b2776202578f9c1f16ff55a559120120ba",
+  "cuts_frames": [
+    5253,
+    9754,
+    17213
+  ],
+  "v84b": {
+    "model": "WA_Guard_Nav84B",
+    "traces": 6,
+    "frames": 122400,
+    "prefixes": 18,
+    "discreteMismatches": 0,
+    "prefixMismatches": 0,
+    "maxError": 1.1905408950352303E-11,
+    "outputs": 36,
+    "exact": [
+      "ready",
+      "refUse",
+      "angleValid",
+      "dirValid",
+      "epoch",
+      "directionPublished",
+      "accepted",
+      "pair",
+      "edge",
+      "code",
+      "weak",
+      "allowed",
+      "independent",
+      "restored",
+      "blank",
+      "rxCode",
+      "calibrated",
+      "cmHealthy",
+      "cmReason",
+      "smallEdge"
+    ],
+    "error": {
+      "held": 7.815970093361102E-14,
+      "ready": 0,
+      "corrAng": 1.7111420787252474E-16,
+      "rate80": 1.1905408950352303E-11,
+      "rate480": 2.3236393278253109E-13,
+      "refUse": 0,
+      "angleValid": 0,
+      "dirValid": 0,
+      "epoch": 0,
+      "anglePublished": 1.6904067121764621E-16,
+      "directionPublished": 0,
+      "accepted": 0,
+      "pair": 0,
+      "edge": 0,
+      "code": 0,
+      "weak": 0,
+      "evidence": 1.8020307468447072E-14,
+      "margin": 1.8020307468447072E-14,
+      "refNow": 7.1054273576010019E-15,
+      "precision": 2.2737367544323206E-13,
+      "allowed": 0,
+      "deltaRef": 0,
+      "independent": 0,
+      "cleanAnchor": 0,
+      "restored": 0,
+      "angleBound": 1.6905422374480228E-16,
+      "blank": 0,
+      "kc": 0,
+      "ks": 0,
+      "rxCode": 0,
+      "calibrated": 0,
+      "cmHealthy": 0,
+      "cmReason": 0,
+      "smallEdge": 0,
+      "innovation": 0,
+      "localDrift": 0
+    },
+    "case": [
+      {
+        "row": 1,
+        "arm": "pulse",
+        "noiseRep": 1,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 18937
+      },
+      {
+        "row": 5,
+        "arm": "phase",
+        "noiseRep": 2,
+        "events": 7,
+        "epochs": 4,
+        "angleFrames": 14075
+      },
+      {
+        "row": 9,
+        "arm": "common",
+        "noiseRep": 3,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 19171
+      },
+      {
+        "row": 7,
+        "arm": "clean",
+        "noiseRep": 3,
+        "events": 0,
+        "epochs": 1,
+        "angleFrames": 19171
+      },
+      {
+        "row": 2,
+        "arm": "common",
+        "noiseRep": 1,
+        "events": 7,
+        "epochs": 4,
+        "angleFrames": 16815
+      },
+      {
+        "row": 12,
+        "arm": "pulse",
+        "noiseRep": 2,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 19171
+      }
+    ],
+    "postHoc": {
+      "row": 1,
+      "arm": "pulse",
+      "noiseRep": 2,
+      "group": 4,
+      "target": 1,
+      "t1": [
+        17212,
+        17637
+      ],
+      "arrival": [
+        17228,
+        17640
+      ],
+      "maxError": 1.1592966170370644E-12,
+      "discreteMismatches": 0,
+      "signal": {
+        "held": [
+          49.835592245003454,
+          50.0701590432381
+        ],
+        "ready": [
+          1,
+          1
+        ],
+        "corrAng": [
+          1.3541342117516829E-5,
+          1.0620220741056496E-5
+        ],
+        "rate80": [
+          0.01233694071812691,
+          -0.0072421261231576375
+        ],
+        "rate480": [
+          0.00087550945085345972,
+          0.0026168369088693673
+        ],
+        "refUse": [
+          1,
+          1
+        ],
+        "angleValid": [
+          1,
+          1
+        ],
+        "dirValid": [
+          0,
+          0
+        ],
+        "epoch": [
+          2,
+          2
+        ],
+        "anglePublished": [
+          7.8132722876493958E-6,
+          4.8921509111890627E-6
+        ],
+        "directionPublished": [
+          0,
+          0
+        ],
+        "accepted": [
+          1,
+          1
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "edge": [
+          0,
+          0
+        ],
+        "code": [
+          0,
+          0
+        ],
+        "weak": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ],
+        "margin": [
+          0,
+          0
+        ],
+        "refNow": [
+          49.835592245003447,
+          50.0701590432381
+        ],
+        "precision": [
+          688.62298740201925,
+          728.71205360547026
+        ],
+        "allowed": [
+          1,
+          1
+        ],
+        "deltaRef": [
+          -0.16063341360956684,
+          0.17125737366242788
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "cleanAnchor": [
+          49.873232096013055,
+          50.044489469675483
+        ],
+        "restored": [
+          0,
+          0
+        ],
+        "angleBound": [
+          7.7101507582767043E-5,
+          7.6603915618071432E-5
+        ],
+        "blank": [
+          0,
+          0
+        ],
+        "kc": [
+          36.829154595575083,
+          36.95562051777766
+        ],
+        "ks": [
+          33.629639478858785,
+          33.745118734810674
+        ],
+        "rxCode": [
+          2,
+          2
+        ],
+        "calibrated": [
+          1,
+          1
+        ],
+        "cmHealthy": [
+          1,
+          1
+        ],
+        "cmReason": [
+          0,
+          0
+        ],
+        "smallEdge": [
+          0,
+          0
+        ],
+        "innovation": [
+          -0.1711275854904997,
+          0.20354509815411995
+        ],
+        "localDrift": [
+          0.010494171880932853,
+          -0.032287724491692073
+        ]
+      }
+    }
+  },
+  "v84c": {
+    "model": "WA_Guard_Nav84C",
+    "traces": 6,
+    "frames": 122400,
+    "prefixes": 18,
+    "discreteMismatches": 0,
+    "prefixMismatches": 0,
+    "maxError": 1.1905408950352303E-11,
+    "outputs": 36,
+    "exact": [
+      "ready",
+      "refUse",
+      "angleValid",
+      "dirValid",
+      "epoch",
+      "directionPublished",
+      "accepted",
+      "pair",
+      "edge",
+      "code",
+      "weak",
+      "allowed",
+      "independent",
+      "restored",
+      "blank",
+      "rxCode",
+      "calibrated",
+      "cmHealthy",
+      "cmReason",
+      "smallEdge"
+    ],
+    "error": {
+      "held": 7.815970093361102E-14,
+      "ready": 0,
+      "corrAng": 1.7111420787252474E-16,
+      "rate80": 1.1905408950352303E-11,
+      "rate480": 2.3236393278253109E-13,
+      "refUse": 0,
+      "angleValid": 0,
+      "dirValid": 0,
+      "epoch": 0,
+      "anglePublished": 1.6904067121764621E-16,
+      "directionPublished": 0,
+      "accepted": 0,
+      "pair": 0,
+      "edge": 0,
+      "code": 0,
+      "weak": 0,
+      "evidence": 1.8020307468447072E-14,
+      "margin": 1.8020307468447072E-14,
+      "refNow": 7.1054273576010019E-15,
+      "precision": 2.2737367544323206E-13,
+      "allowed": 0,
+      "deltaRef": 0,
+      "independent": 0,
+      "cleanAnchor": 0,
+      "restored": 0,
+      "angleBound": 1.6905422374480228E-16,
+      "blank": 0,
+      "kc": 0,
+      "ks": 0,
+      "rxCode": 0,
+      "calibrated": 0,
+      "cmHealthy": 0,
+      "cmReason": 0,
+      "smallEdge": 0,
+      "innovation": 0,
+      "localDrift": 0
+    },
+    "case": [
+      {
+        "row": 1,
+        "arm": "pulse",
+        "noiseRep": 1,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 18937
+      },
+      {
+        "row": 5,
+        "arm": "phase",
+        "noiseRep": 2,
+        "events": 8,
+        "epochs": 5,
+        "angleFrames": 16239
+      },
+      {
+        "row": 9,
+        "arm": "common",
+        "noiseRep": 3,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 19171
+      },
+      {
+        "row": 7,
+        "arm": "clean",
+        "noiseRep": 3,
+        "events": 0,
+        "epochs": 1,
+        "angleFrames": 19171
+      },
+      {
+        "row": 2,
+        "arm": "common",
+        "noiseRep": 1,
+        "events": 7,
+        "epochs": 4,
+        "angleFrames": 16815
+      },
+      {
+        "row": 12,
+        "arm": "pulse",
+        "noiseRep": 2,
+        "events": 6,
+        "epochs": 1,
+        "angleFrames": 19171
+      }
+    ],
+    "postHoc": {
+      "row": 1,
+      "arm": "pulse",
+      "noiseRep": 2,
+      "group": 4,
+      "target": 1,
+      "t1": [
+        17212,
+        17637
+      ],
+      "arrival": [
+        17228,
+        17640
+      ],
+      "maxError": 1.0980678172289871E-12,
+      "discreteMismatches": 0,
+      "signal": {
+        "held": [
+          50.065517843026456,
+          50.044489469675483
+        ],
+        "ready": [
+          0,
+          0
+        ],
+        "corrAng": [
+          1.3541342117516829E-5,
+          1.1063363787763282E-5
+        ],
+        "rate80": [
+          0.01233694071812691,
+          -0.0052567130316560039
+        ],
+        "rate480": [
+          0.00087550945085345972,
+          0.0035168247254836619
+        ],
+        "refUse": [
+          0,
+          1
+        ],
+        "angleValid": [
+          0,
+          0
+        ],
+        "dirValid": [
+          0,
+          0
+        ],
+        "epoch": [
+          2,
+          2
+        ],
+        "anglePublished": [
+          0,
+          0
+        ],
+        "directionPublished": [
+          0,
+          0
+        ],
+        "accepted": [
+          1,
+          1
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "edge": [
+          1,
+          1
+        ],
+        "code": [
+          0,
+          -1
+        ],
+        "weak": [
+          1,
+          1
+        ],
+        "evidence": [
+          -0.094512779731872471,
+          0.061226439963656058
+        ],
+        "margin": [
+          -0.011113682264889055,
+          0.0092986656160486056
+        ],
+        "refNow": [
+          49.873232096013055,
+          50.044489469675483
+        ],
+        "precision": [
+          688.62298740201925,
+          728.71205360547026
+        ],
+        "allowed": [
+          0,
+          1
+        ],
+        "deltaRef": [
+          -0.16063341360956684,
+          0.17125737366242788
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "cleanAnchor": [
+          50.033865509622622,
+          50.044489469675483
+        ],
+        "restored": [
+          0,
+          1
+        ],
+        "angleBound": [
+          0,
+          0
+        ],
+        "blank": [
+          0,
+          0
+        ],
+        "kc": [
+          36.947775197738032,
+          36.95562051777766
+        ],
+        "ks": [
+          33.737954973181438,
+          33.745118734810674
+        ],
+        "rxCode": [
+          2,
+          2
+        ],
+        "calibrated": [
+          1,
+          1
+        ],
+        "cmHealthy": [
+          1,
+          1
+        ],
+        "cmReason": [
+          0,
+          0
+        ],
+        "smallEdge": [
+          1,
+          1
+        ],
+        "innovation": [
+          -0.1711275854904997,
+          0.16076320178149503
+        ],
+        "localDrift": [
+          0.010494171880932853,
+          0.010494171880932853
+        ]
+      }
+    }
+  }
+}

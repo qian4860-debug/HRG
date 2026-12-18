@@ -1,0 +1,1257 @@
+{
+  "release": "2025a",
+  "runs": 50,
+  "frames": 924800,
+  "outputs": 36,
+  "maxError": 1.8078719077330163E-11,
+  "exact": [
+    "ready",
+    "refUse",
+    "angleValid",
+    "dirValid",
+    "epoch",
+    "directionPublished",
+    "accepted",
+    "pair",
+    "edge",
+    "code",
+    "weak",
+    "allowed",
+    "independent",
+    "restored",
+    "blank",
+    "rxCode",
+    "calibrated",
+    "cmHealthy",
+    "cmReason",
+    "smallEdge"
+  ],
+  "errors": {
+    "held": 9.8054897534893826E-13,
+    "ready": 0,
+    "corrAng": 1.7409576384685987E-16,
+    "rate80": 1.8078719077330163E-11,
+    "rate480": 4.5619107449934582E-13,
+    "refUse": 0,
+    "angleValid": 0,
+    "dirValid": 0,
+    "epoch": 0,
+    "anglePublished": 1.7398734362961132E-16,
+    "directionPublished": 0,
+    "accepted": 0,
+    "pair": 0,
+    "edge": 0,
+    "code": 0,
+    "weak": 0,
+    "evidence": 1.7363888105137448E-13,
+    "margin": 4.1744385725905886E-14,
+    "refNow": 7.1054273576010019E-15,
+    "precision": 2.2737367544323206E-13,
+    "allowed": 0,
+    "deltaRef": 0,
+    "independent": 0,
+    "cleanAnchor": 0,
+    "restored": 0,
+    "angleBound": 1.7398734362961132E-16,
+    "blank": 0,
+    "kc": 0,
+    "ks": 0,
+    "rxCode": 0,
+    "calibrated": 0,
+    "cmHealthy": 0,
+    "cmReason": 0,
+    "smallEdge": 0,
+    "innovation": 0,
+    "localDrift": 0
+  },
+  "cases": [
+    {
+      "source": "analytic",
+      "rowOrLevel": 0,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [
+        1857,
+        2282,
+        3557,
+        3982,
+        5257,
+        5682,
+        6957,
+        7807
+      ],
+      "decision": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 0,
+      "tag": "loss",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [
+        5257,
+        5682,
+        7382
+      ],
+      "decision": [
+        -1,
+        -1,
+        0
+      ],
+      "epochs": 5,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 4
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 0,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 0,
+      "endValid": 0,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 44,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 56,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 60,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 0,
+      "endValid": 0,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 43.999999999999993,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 0,
+      "endValid": 0,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "analytic",
+      "rowOrLevel": 56.000000000000007,
+      "tag": "analytic",
+      "delay": 20,
+      "frames": 8500,
+      "ticks": [],
+      "decision": [],
+      "epochs": 0,
+      "endValid": 0,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 13,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13407
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 16,
+      "tag": "phase",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13387
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 18,
+      "tag": "step",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        12982
+      ],
+      "decision": [
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 22,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13387
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 23,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13407
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 39,
+      "tag": "step",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        12962
+      ],
+      "decision": [
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 41,
+      "tag": "clean",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 48,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13387
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": -1,
+      "tag": "phase_common",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13407
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": -1,
+      "tag": "phase_common",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13387
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 1,
+      "tag": "phase_common",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13407
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "pair83",
+      "rowOrLevel": 1,
+      "tag": "phase_common",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13387
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 1,
+      "tag": "common",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 4,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 7,
+      "tag": "phase",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 8,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 9,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 10,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 11,
+      "tag": "fixedLeadPulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 1,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 12,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 2,
+      "tag": "stale",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    },
+    {
+      "source": "blind84",
+      "rowOrLevel": 4,
+      "tag": "missing",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    },
+    {
+      "source": "extra84",
+      "rowOrLevel": 2,
+      "tag": "common",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        6607,
+        7032,
+        12132,
+        12982,
+        17657,
+        18082
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "extra84",
+      "rowOrLevel": 6,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        6587,
+        7012,
+        12112,
+        12962,
+        17637,
+        18062
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "extra84",
+      "rowOrLevel": 8,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        6607,
+        7032,
+        12132,
+        12982
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 0,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "extra84",
+      "rowOrLevel": 11,
+      "tag": "phase",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        6587,
+        7012,
+        12112,
+        12962,
+        17637,
+        18062
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 1,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        4907,
+        5332,
+        12982,
+        13832,
+        18082,
+        18507
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 1,
+      "tag": "common",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        4887,
+        5312,
+        12962,
+        13812,
+        18062,
+        18487
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 4,
+      "tag": "phase",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        4907,
+        5332,
+        12982,
+        13832,
+        18082,
+        18507
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 5,
+      "tag": "common",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        4887,
+        5312,
+        12962,
+        13812,
+        18062,
+        18487
+      ],
+      "decision": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 7,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        4907,
+        5332,
+        12982,
+        13832,
+        18082,
+        18507
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 0,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 8,
+      "tag": "pulse",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        4887,
+        5312,
+        12962,
+        13812,
+        18062,
+        18487
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 10,
+      "tag": "pulse",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        4907,
+        5332,
+        12982,
+        13832,
+        18082,
+        18507
+      ],
+      "decision": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "check84b",
+      "rowOrLevel": 12,
+      "tag": "clean",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 0
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "freeze",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 43
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "noise",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 42
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "dither",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 42
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "stale",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "unlock",
+      "delay": 20,
+      "frames": 20400,
+      "ticks": [
+        5757,
+        6182,
+        12982,
+        13832
+      ],
+      "decision": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "epochs": 3,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    },
+    {
+      "source": "health",
+      "rowOrLevel": 2,
+      "tag": "burst",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [
+        5737,
+        6162,
+        12962,
+        13812
+      ],
+      "decision": [
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "epochs": 4,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 8
+    },
+    {
+      "source": "legacy79",
+      "rowOrLevel": 1,
+      "tag": "spike",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    },
+    {
+      "source": "legacy79",
+      "rowOrLevel": 1,
+      "tag": "clean",
+      "delay": 0,
+      "frames": 20400,
+      "ticks": [],
+      "decision": [],
+      "epochs": 1,
+      "endValid": 1,
+      "inertia": 2,
+      "smallEnabled": 1,
+      "earlyDir": 1,
+      "alarms": 47
+    }
+  ]
+}
