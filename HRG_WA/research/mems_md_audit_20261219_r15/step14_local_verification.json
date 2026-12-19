@@ -1,0 +1,87 @@
+{
+  "package": "14_step14_mvg_sch_final_2255_2217_20261219",
+  "verified_at": "2026-12-19",
+  "overall_pass": true,
+  "score": "6/6",
+  "checks": {
+    "V1_manifest_encoding": {
+      "pass": true,
+      "file_count": 19,
+      "manifest_match": true,
+      "bom_files": [],
+      "crlf_files": [],
+      "stale_step13_refs": []
+    },
+    "V2_python_stdlib": {
+      "pass": true,
+      "compiled": [
+        "tb_signoff_step14.py",
+        "tb_post_signoff_step14.py"
+      ],
+      "non_stdlib_imports": {}
+    },
+    "V3_bash_safety": {
+      "pass": true,
+      "checks": {
+        "DRY_RUN_default_1": true,
+        "APPLY_OA_default_0": true,
+        "EXPORT_NL_default_0": true,
+        "STAGES_default_FAST_R15": true,
+        "IREF_SHA_18": true,
+        "IREF_ST1_26": true,
+        "IREF_CM_13": true,
+        "S5_N_256": true,
+        "has_FAST_R15_block": true,
+        "has_STEP14_HARD_GUARD": true
+      }
+    },
+    "V4_V5_unpatched_5p0v_e2e_and_subckts": {
+      "pass": true,
+      "benches_generated": 22,
+      "expected_benches": 22,
+      "r15_checks": {
+        "raw_input_had_unpatched_5p0v_M117": true,
+        "zero_5p0v_left_in_INPUT_SH": true,
+        "M117_119_137_120_113_450_169_168_422_all_1p8v_180n": true,
+        "R15_1_SHA_M170_M178_180n_m10": true,
+        "R15_1_SHA_M181_M242_220n_m20": true,
+        "R15_2_AMP4_C78_C79_14u": true,
+        "R15_3a_AMP1_M710_M700_180n_m10": true,
+        "R15_3a_AMP1_M708_M679_180n_m16": true,
+        "R15_3a_iref_st1_26u_in_S1_3a_S2_S3_S4_S5_2": true,
+        "R15_0_unified_iref_cm_13u_everywhere": true,
+        "R15_3b_SAR11_V7_in_S1_4_S3_1_S3_2_S5_1_S5_3": true,
+        "R15_3c_CLK_GEN_V4_in_S3_1_S3_2_S5_1": true,
+        "R15_4_S5_2_N256_M23_v0p454_trannoise": true,
+        "SAR11_V7_C_brg_4p766u": true,
+        "SAR11_V7_M_main_m3_C_boot_16p5u": true,
+        "CLK_GEN_V4_CG4_TG_and_CG4_INV16": true
+      },
+      "ish_5p0v_remaining": [],
+      "duplicate_subckts": {},
+      "missing_local_includes": {},
+      "unresolved_top_X_cells": {}
+    },
+    "V6_post_eval_sanity": {
+      "pass": true,
+      "checks": {
+        "has_s5_2_auto_m23": true,
+        "keeps_strict_SHA_PM_60": true,
+        "keeps_strict_S3_11p5": true,
+        "keeps_strict_S5_2_11p5_78": true,
+        "updated_SAR11_V7_label": true
+      }
+    },
+    "V7_skill_oa_safety": {
+      "pass": true,
+      "checks": {
+        "refuses_golden_libs": true,
+        "default_dry_1": true,
+        "R15_1_SHA_180n_10_and_220n_20": true,
+        "R15_2_AMP4_14u": true,
+        "R15_3a_AMP1_180n_10_16": true,
+        "ledger_lists_V7_and_V4": true
+      }
+    }
+  }
+}
