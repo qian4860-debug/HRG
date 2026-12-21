@@ -1,0 +1,138 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\16_step16_mvg_sch_final_2255_2217_20261221",
+  "n_pass": 8,
+  "n_total": 8,
+  "all_pass": true,
+  "tests": {
+    "V1_hygiene_19files_lf_nobom_noleak": {
+      "status": "PASS",
+      "detail": {
+        "n_files": 19,
+        "bom": 0,
+        "crlf": 0,
+        "step15_leaks": 0
+      }
+    },
+    "V2_python_stdlib_bash_skill_ast": {
+      "status": "PASS",
+      "detail": {
+        "python": {
+          "tb_signoff_step16.py": {
+            "lines": 1770,
+            "imports": [
+              "argparse",
+              "os",
+              "pathlib",
+              "re",
+              "sys"
+            ]
+          },
+          "tb_post_signoff_step16.py": {
+            "lines": 1428,
+            "imports": [
+              "argparse",
+              "csv",
+              "json",
+              "math",
+              "pathlib",
+              "re",
+              "sys",
+              "tempfile"
+            ]
+          }
+        },
+        "bash_if_fi": 33,
+        "heredoc_ast": "OK",
+        "skill": {
+          "tb_export_netlists_step16.il": "BALANCED",
+          "tb_fix_2217_k2b_res_dlib.il": "BALANCED",
+          "tb_fix_2255_step16_oa.il": "BALANCED"
+        }
+      }
+    },
+    "V3_post_selftest_and_step15_s22_csv": {
+      "status": "PASS",
+      "detail": {
+        "self_test": "SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IMD3_cal=-91.22dBc, IQ_err=0.0deg",
+        "step15_s22_raw_dBc": -89.38,
+        "step15_s22_cal_dBc": -91.3,
+        "w_s1_opt": 511.663
+      }
+    },
+    "V4_dryrun_legacy_deck_greal": {
+      "status": "PASS",
+      "detail": {
+        "deck": "deck_2255v1_dc_greal.scs",
+        "benches": 22,
+        "probes": 13,
+        "dup_subckts": 0,
+        "input_sh_5p0v": 0,
+        "mdac_cu_parity": "DAC1(32x)==STAGE1(C45/C49)==17.50000u (|G1|=4.0000)",
+        "amp1_r17": "M188=220n/24, R244..247=m2, M749=350n/12, M710=260n/10",
+        "bypass_snubber_m": 360,
+        "noise_probes": [
+          "S1-1 noi_ref",
+          "S1-3a noi_a1 + M661_D"
+        ]
+      }
+    },
+    "V5_dryrun_step14_deck": {
+      "status": "PASS",
+      "detail": {
+        "deck": "deck_2255v1_step14.scs",
+        "benches": 22,
+        "probes": 13,
+        "dup_subckts": 0,
+        "input_sh_5p0v": 0,
+        "mdac_cu_parity": "DAC1(32x)==STAGE1(C45/C49)==17.50000u (|G1|=4.0000)",
+        "amp1_r17": "M188=220n/24, R244..247=m2, M749=350n/12, M710=260n/10",
+        "bypass_snubber_m": 360,
+        "noise_probes": [
+          "S1-1 noi_ref",
+          "S1-3a noi_a1 + M661_D"
+        ]
+      }
+    },
+    "V6_dryrun_step15_deck": {
+      "status": "PASS",
+      "detail": {
+        "deck": "deck_2255v1_step15.scs",
+        "benches": 22,
+        "probes": 13,
+        "dup_subckts": 0,
+        "input_sh_5p0v": 0,
+        "mdac_cu_parity": "DAC1(32x)==STAGE1(C45/C49)==17.50000u (|G1|=4.0000)",
+        "amp1_r17": "M188=220n/24, R244..247=m2, M749=350n/12, M710=260n/10",
+        "bypass_snubber_m": 360,
+        "noise_probes": [
+          "S1-1 noi_ref",
+          "S1-3a noi_a1 + M661_D"
+        ]
+      }
+    },
+    "V7_env_override_knobs_ab": {
+      "status": "PASS",
+      "detail": {
+        "deck": "deck_2255v1_step15.scs",
+        "benches": 22,
+        "probes": 13,
+        "dup_subckts": 0,
+        "input_sh_5p0v": 0,
+        "mdac_cu_parity": "DAC1(32x)==STAGE1(C45/C49)==16.50000u (|G1|=4.0000)",
+        "amp1_r17": "M188=220n/28, R244..247=m1, M749=350n/10, M710=260n/8",
+        "bypass_snubber_m": 0,
+        "noise_probes": [
+          "S1-1 noi_ref",
+          "S1-3a noi_a1 + M661_D"
+        ]
+      }
+    },
+    "V8_single_source_py_il_sh_parity": {
+      "status": "PASS",
+      "detail": {
+        "invariants_verified": 7,
+        "py_il_sh_parity": "100%"
+      }
+    }
+  }
+}

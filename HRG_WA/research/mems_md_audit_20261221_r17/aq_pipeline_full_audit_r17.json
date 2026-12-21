@@ -1,0 +1,249 @@
+{
+  "audit_round": "Round-17 (Full aq_pipeline Archive + Step-15 Forensic Review)",
+  "date": "2026-12-21",
+  "workspace_inventory": {
+    "root": "G:\\HRG_WA\\MEMS_md\\aq_pipeline",
+    "subtrees": {
+      "LTC2255_pipeline": {
+        "files": 589,
+        "size_MB": 7.26
+      },
+      "LTC2217a": {
+        "files": 1929,
+        "size_MB": 21.14
+      },
+      "pipeline_SMIC18": {
+        "files": 7593,
+        "size_MB": 164.44
+      },
+      "mypipe": {
+        "files": 14322,
+        "size_MB": 350.59
+      }
+    },
+    "hygiene_clutter": {
+      "aq_pipeline_ahdlSimDB_dirs": 33,
+      "mypipe_ahdlSimDB_dirs": 69,
+      "mypipe_loose_log_files": 63
+    },
+    "decks": {
+      "mypipe2255_v1_step15": {
+        "path": "G:\\HRG_WA\\MEMS_md\\aq_pipeline\\mypipe\\mypipe2255_tb\\results\\step15_signoff\\deck_2255v1_step15.scs",
+        "size_KB": 192.7,
+        "subckts": 87,
+        "mos_1p8v": 617,
+        "mos_5p0v": 115,
+        "resistors": 213,
+        "mim_caps": 109
+      },
+      "mypipe2217_b1_step14": {
+        "path": "G:\\HRG_WA\\MEMS_md\\aq_pipeline\\mypipe\\mypipe2255_tb\\results\\step14_signoff\\deck_2217_b1_step14.scs",
+        "size_KB": 1086.5,
+        "subckts": 282,
+        "mos_1p8v": 5082,
+        "mos_5p0v": 459,
+        "resistors": 909,
+        "mim_caps": 432
+      }
+    },
+    "third_library_Pipelined_ADC": {
+      "pdk": "SMIC 180 nm (smic18mmrf)",
+      "cells": 35,
+      "role": "Read-only academic/textbook 1.5b/stage reference; DO NOT mix with DBH 1830AN18BA."
+    }
+  },
+  "ltc_datasheet_benchmarks": {
+    "LTC2255_pdf": {
+      "resolution": "14-bit No Missing Codes",
+      "fs_max_MSps": 125,
+      "supply_V": "3.0 V (2.85..3.4 V)",
+      "range_Vppd": "2 Vpp (SENSE=VDD) / 1 Vpp (SENSE=VCM)",
+      "INL_LSB": "typ +/-1.0, max +/-5.0",
+      "DNL_LSB": "typ +/-0.5, max +/-1.0",
+      "SNR_5MHz_2Vpp_dB": 72.4,
+      "SINAD_5MHz_2Vpp_dB": 72.2,
+      "SINAD_70MHz_min_dB": 68.0,
+      "SFDR_5MHz_dBc": 88.0,
+      "IMD_dBc": -85.0,
+      "power_mW": "395 typ / 468 max (132 mA @ 3V)",
+      "package": "32-Lead QFN (5x5mm), Exposed GND Pad Pin 33, 2x VDD, 2x REFH, 2x REFL, sep OVDD/OGND"
+    },
+    "LTC2217_pdf": {
+      "resolution": "16-bit No Missing Codes",
+      "fs_max_MSps": 105,
+      "supply_V": "3.3 V (3.135..3.465 V)",
+      "range_Vppd": "2.75 Vpp (VCM=1.575 V)",
+      "INL_LSB16": "typ +/-1.3, max +/-4.0",
+      "DNL_LSB16": "typ +0.18/-0.22, max +/-1.0",
+      "SNR_5MHz_dBFS": 81.2,
+      "SINAD_5MHz_dBFS": 81.2,
+      "SINAD_15MHz_min_dBFS": 79.7,
+      "SFDR_5MHz_dBc": 100.0,
+      "IMD_14_21MHz_dBc": -100.0,
+      "Cin_pF": "9.1 pF Sample / 1.8 pF Hold",
+      "t_jitter_fs_rms": 85,
+      "power_mW": "1190 typ (CMOS) / 1450 typ (LVDS)",
+      "package": "64-Lead QFN (9x9mm), Exposed GND Pad Pin 65, 5x VDD, 7x GND, 2x OVDD/OGND"
+    }
+  },
+  "mypipe2255_v1_step15_audit": {
+    "scorecard": "32/34 PASS (2 FAIL)",
+    "logs_checked": 22,
+    "total_errors": 0,
+    "total_soa": 0,
+    "stage_d_oa_aligned": true,
+    "stage_d_oa_note": "OA synced to M710/M700=260n/m=5 & DAC1=14.86292u after server patched both il & HARD-GUARD; topological (A)-(F) still in-memory only.",
+    "major_step15_wins": {
+      "BANBA_V9_span_V": "0.4998 V (VCM=0.8998, REFH=1.1498, REFL=0.6500) -> 0.04% error!",
+      "S1_3a_AMP1": "A0=106.17 dB, fu=270.04 MHz, PM=62.80 deg @ 28uA (mutex broken!)",
+      "S2_1a": "raw 12.41b / 86.46dB -> cal 12.60b / 88.01dB",
+      "S2_1b": "raw 12.19b / 80.07dB -> cal 12.30b / 80.68dB",
+      "S2_2": "raw -89.38 dBc -> cal -91.30 dBc (beats LTC2255 -85 dBc typ even raw!)",
+      "S2_3": "raw INL=0.63 -> cal INL=0.63 LSB14, DNL=1.055, rev=0",
+      "S3_1": "ENOB=11.55 b, SFDR=78.22 dB, DONE=100% PASS"
+    },
+    "remaining_2_fails_root_causes": {
+      "F1_S3_2_package_H3": {
+        "s3_1_decomp": {
+          "M": 7,
+          "vdd2_int_V_range": [
+            1.8,
+            1.8
+          ],
+          "vdd2_int_2M_mV": 0.0,
+          "vres_cm_V_range": [
+            0.8861,
+            0.8874
+          ],
+          "stage1_analog_only": {
+            "ENOB": 12.254,
+            "w_s1_opt": 510.2,
+            "H3_dBc": -76.39,
+            "H3_phase_diff_deg": -4.5
+          },
+          "full_xtor_with_sar11_v7": {
+            "ENOB": 11.551,
+            "w_s1_opt": 553.8,
+            "H3_dBc": -78.18,
+            "H3_phase_diff_deg": 5.2
+          }
+        },
+        "s3_2_decomp": {
+          "M": 7,
+          "vdd2_int_V_range": [
+            1.7958,
+            1.7961
+          ],
+          "vdd2_int_2M_mV": 0.0145,
+          "vres_cm_V_range": [
+            0.8866,
+            0.8878
+          ],
+          "stage1_analog_only": {
+            "ENOB": 11.327,
+            "w_s1_opt": 509.6,
+            "H3_dBc": -70.98,
+            "H3_phase_diff_deg": 0.2
+          },
+          "full_xtor_with_sar11_v7": {
+            "ENOB": 10.97,
+            "w_s1_opt": 552.8,
+            "H3_dBc": -70.34,
+            "H3_phase_diff_deg": 6.1
+          }
+        },
+        "bypass_lc_tank": {
+          "C_byp_VDD2_pF": 325.3,
+          "C_byp_VDD1_pF": 303.6,
+          "f_res_VDD2_MHz": 197.3,
+          "Z0_ohm": 2.48,
+          "Q_undamped": 12.4
+        },
+        "root_cause": "Dual cause: (1) M710/M700=260n/m=5 at 28uA cut W/L 2.89x -> doubled Vov -> choked AMPLIFIER1 swing headroom under S3-2 rail drop/bounce, exploding Stage-1 in-phase H3 (-0.5 deg) from -76.46 -> -70.72 dBc; (2) Undamped Q=12.4 197 MHz LC resonance between X_PKG_A(2nH/0.2ohm) and BYPASS(325pF) right inside AMPLIFIER1 BW.",
+        "step16_fix": "R17-1 restore M710/700=260n/m=10 + widen Stage-1 load M188/192=220n/m=24 + M749/746=350n/m=12 @ 26uA (PM~65-70deg, fu~205-220MHz, full headroom) + R17-2 real PDK damped MIM RC snubber in BYPASS (183pF + 2.5ohm -> Q: 12.4->1.7, -17.3 dB bounce cut, 2.0nH/1.5nH stress 100% UNCHANGED!)."
+      },
+      "F2_S5_2_trannoise": {
+        "s5_2_decomp": {
+          "N": 256,
+          "M": 23,
+          "v_amp_V": 0.446,
+          "w_s1_opt": 510.8,
+          "cal_ENOB": 11.281,
+          "cal_SINAD_dB": 69.67,
+          "H2_dBc": -79.72,
+          "H3_dBc": -78.83,
+          "bins1_8_pct": 15.3,
+          "H2_H7_pct": 24.5,
+          "white_pct": 60.2,
+          "white_SNR_dB": 71.37,
+          "white_ENOB": 11.563,
+          "true_Vn_white_uVrms": 85.19,
+          "server_reported_Vn_note": "Server s15b_s52.txt computed 101.8 uVrms using 0 dBFS (0.3536 Vrms) instead of -1 dBFS (0.3154 Vrms); true white floor is 90.9 uVrms, predicting C12=120u probe gain +0.045 b vs measured +0.06 b!"
+        },
+        "c12_120u_probe_validation": "Predicted +0.045 b vs measured +0.06 b (11.27->11.33 b), validating exact kT/C + active-amp noise budget!",
+        "root_cause": "Three compounding factors: (1) DAC1 reverted to 14.86u (3.53 pF, 2343 uV^2) because Step-15 omitted STAGE1 feedback caps C45/C49 (m=4); (2) AMPLIFIER1 ran at fu=270 MHz (1.8x wider noise BW than Step-13 149.5 MHz -> 3776 uV^2); (3) M710 m=5 cut W*L 3.2x vs Step-13, inflating bins 1..8 1/f to 18.4% & H3 to -79.9 dBc.",
+        "step16_fix": "R17-3 synchronized DAC1(32x) + STAGE1 C45/C49 = 17.50u (4.90/1.225 pF, exact |G1|=4.000, -653 uV^2) + R17-1 AMPLIFIER1 (fu~205MHz, M710 m=10, M749 m=12 -> -1526 uV^2 white & 1/f halved) + R17-4 direct .noise in S1-3a & S1-1 -> predicted white floor 78.0 uVrms (72.14 dB, ENOB_white=11.69b -> net ~11.55..11.70b).",
+        "step16_pred_white_uVrms": 78.0,
+        "step16_pred_white_SNR_dB": 72.13,
+        "step16_pred_white_ENOB": 11.69
+      }
+    }
+  },
+  "mypipe2217_b1_audit": {
+    "status": "Stage K2b PASS (S1-5a/5b 2/2 PASS; 0 top-level S2-S5 yet)",
+    "top_11_blocks": [
+      {
+        "inst": "U7",
+        "cell": "TRIMMING_CTRL"
+      },
+      {
+        "inst": "U6",
+        "cell": "THIRD_PIPELINED_ADC_STAGE"
+      },
+      {
+        "inst": "U5",
+        "cell": "CLK_BUF_3"
+      },
+      {
+        "inst": "U4",
+        "cell": "FIFTH_PIPELINED_ADC_STAGE"
+      },
+      {
+        "inst": "U3",
+        "cell": "CLOCK_DRIVER"
+      },
+      {
+        "inst": "U2",
+        "cell": "FOURTH_PIPELINED_ADC_STAGE"
+      },
+      {
+        "inst": "U1",
+        "cell": "SH_AMP"
+      },
+      {
+        "inst": "U9",
+        "cell": "CURRENT_SOURCE_2"
+      },
+      {
+        "inst": "U8",
+        "cell": "FIRST_PIPELINED_ADC_STAGE"
+      },
+      {
+        "inst": "U11",
+        "cell": "REFERENCE_CIRCUIT"
+      },
+      {
+        "inst": "U10",
+        "cell": "SECOND_PIPELINED_ADC_STAGE"
+      }
+    ],
+    "critical_dual_domain_finding": "SH_AMP (5p0v) & FIRST_PIPELINED_ADC_STAGE (7x 5p0v switches) interface directly with AMP18 (28x 1p8v, 0x 5p0v) and SECOND..FIFTH_STAGE (1p8v); Stage K3-0 MUST verify 3.3V->1.8V charge-domain scaling (g1=2.91) and thin-oxide Vgs/Vgd SOA before full 5-stage 16-bit assembly.",
+    "stage_roadmap": [
+      "K3-0 Dual-Domain Interface & SOA",
+      "K3-1 SH_AMP/AMP18/REF Block Signoff",
+      "K4 Hybrid-16b -> 5-Stage Assembly + Calibration",
+      "K5 Full-Xtor 16b + PVT/Noise/QFN-64",
+      "S6 Layout/PEX Signoff-TO"
+    ]
+  }
+}
