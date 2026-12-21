@@ -1,0 +1,358 @@
+{
+  "audit_round": "Round-16",
+  "date": "2026-12-21",
+  "step_reviewed": "Step-14 (mypipe2255_tb/results/step14_signoff)",
+  "verdict": {
+    "mypipe2255_v1_mvg_sch": "NOT_READY_FOR_SIGNOFF (30/34 PASS, 4 FAIL; 1 false fail S2-2 + 3 real circuit fixes needed -> Step-15 targets 34/34)",
+    "mypipe2217_b1_mvg_sch": "SEPARATE_STAGE_K3_K5_REQUIRED (K2b PASS; 16-bit top-level signoff pending)",
+    "signoff_to_tapeout": "NOT_READY (Level S6 layout/PEX/LVS/DRC/ESD/full-PVT+MC pending)",
+    "circuit_modification_required": {
+      "layer_A_simulation_circuit": true,
+      "layer_B_virtuoso_oa": true,
+      "summary": "YES on both layers: (A) Banba V9 divider trim (0.5000V exact), AMPLIFIER1 M710/700=260n/9 + M708/679=220n/16 + M709/674=220n/22 @ iref_st1=26uA, INPUT_SH C12/C13=88u + DAC1 Cu=16.5u kT/C reduction; (B) Stage D OA prematurely wrote intermediate M181/242=220n & AMP4 C78/79=14u & AMP1 180n and still lacks INPUT_SH 5V->1.8V + (A)~(F) topological edits -> must apply Step-15 OA after 34/34 PASS."
+    }
+  },
+  "sync_parity": {
+    "RESULT_step14_signoff_20261219.md": {
+      "sha256_2255": "e06abff1fab8",
+      "sha256_2217": "e06abff1fab8",
+      "match": true
+    },
+    "SIGNOFF_GAP_20261216.md": {
+      "sha256_2255": "a57b1f17ebfc",
+      "sha256_2217": "a57b1f17ebfc",
+      "match": true
+    },
+    "STEP_STATUS.md": {
+      "sha256_2255": "36e4a6f0a708",
+      "sha256_2217": "36e4a6f0a708",
+      "match": true
+    },
+    "EVIDENCE_INDEX_2255_2217.md": {
+      "sha256_2255": "3a7048c7ddf5",
+      "sha256_2217": "3a7048c7ddf5",
+      "match": true
+    }
+  },
+  "step14_summary": {
+    "n_pass": 30,
+    "n_fail": 4,
+    "n_total": 34,
+    "logs_checked": 22,
+    "total_errors": 0,
+    "total_soa_violations": 0,
+    "s1_block_gates": "23/23 PASS (100% full sweep)",
+    "s5_1_pvt_corners": "5/5 PASS (SHA PM 60.52..63.86 deg, all SAR_DONE=True, 0 SOA)",
+    "failed_gates": [
+      {
+        "level": "S2-2",
+        "gate": "Hybrid-14b Two-Tone IMD3 <= -80 dBc",
+        "status": "FAIL",
+        "detail": "IMD3=-69.76 dBc"
+      },
+      {
+        "level": "S3-1",
+        "gate": "S3-1 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+        "status": "FAIL",
+        "detail": "N=64, DONE=True, ENOB=11.18b, SFDR=74.12 dB, w=550.838"
+      },
+      {
+        "level": "S3-2",
+        "gate": "S3-2 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+        "status": "FAIL",
+        "detail": "N=64, DONE=True, ENOB=11.02b, SFDR=72.09 dB, w=550.057"
+      },
+      {
+        "level": "S5-2",
+        "gate": "Real Silicon Tran-Noise FFT (LTC2255 1Vpp) ENOB >= 11.5 b & SFDR >= 78.0 dB",
+        "status": "FAIL",
+        "detail": "raw_ENOB=9.62b -> cal_ENOB=11.2b, SFDR=77.92 dB, THD=-76.4 dB"
+      }
+    ]
+  },
+  "forensic_root_causes": {
+    "F1_S2_2_false_fail_and_banba_span": {
+      "server_claim_debunked": "Server blamed iref_st1 26->20uA; actually S2-2 skipped foreground w_s1 cal while BANBA_V8 had +2.03% wide span (0.51015V). Calibrating exact Step-14 20uA CSV gives -85.65 dBc (PASS & beats LTC2255 -85 dBc typ!).",
+      "s2_2_csv_analysis": {
+        "N": 256,
+        "alignment": "d1",
+        "raw_w512_imd3_dBc": -69.76,
+        "raw_w512_all4_dBc": -69.76,
+        "raw_bins_dBc": {
+          "9": -72.06,
+          "15": -69.76,
+          "35": -74.9,
+          "37": -72.7
+        },
+        "cal_w_s1_opt": 520.83,
+        "cal_imd3_dBc": -85.71,
+        "cal_all4_dBc": -85.19,
+        "cal_bins_dBc": {
+          "9": -85.71,
+          "15": -87.56,
+          "35": -85.19,
+          "37": -86.3
+        },
+        "beats_ltc2255_typ_m85dBc": true,
+        "passes_gate_m80dBc": true
+      },
+      "banba_v8_physics": {
+        "VCM_V": 0.89937,
+        "REFH_V": 1.15452,
+        "REFL_V": 0.64437,
+        "span_V": 0.51015,
+        "span_err_pct": 2.03,
+        "extracted_L_end_um": 0.3782,
+        "scale_mV_per_um": 31.4482,
+        "banba_v9_R_out_top_mid_base_um": 8.267,
+        "banba_v9_R_out_bot_base_um": 22.155
+      }
+    },
+    "F2_F3_S3_1_S3_2_and_amp1_mutex": {
+      "server_mutex": "At 26uA: S3-1=11.56b PASS but S1-3a PM=56.02deg FAIL; at 20uA: S1-3a PM=60.06deg PASS but S3-1=11.18b / S3-2=11.02b FAIL.",
+      "s3_1_decomp_20uA": {
+        "N": 64,
+        "M": 7,
+        "stage1_analog_only": {
+          "ENOB": 12.013,
+          "SINAD_dB": 74.08,
+          "w_s1_opt": 517.8,
+          "H2_dBc": -99.41,
+          "H3_dBc": -77.53
+        },
+        "full_xtor_with_sar11_v7": {
+          "ENOB": 11.182,
+          "SINAD_dB": 69.07,
+          "w_s1_opt": 550.8,
+          "H2_dBc": -93.2,
+          "H3_dBc": -74.11
+        },
+        "sar11_v7_slope_lsb13_per_V": 2179.17,
+        "sar11_v7_residual_rms_lsb13": 0.643,
+        "sar11_v7_snr_cap_dB": 71.97,
+        "sar11_v7_enob_cap_b": 11.66,
+        "stage1_20uA_settling_limits_s3": true
+      },
+      "s3_2_decomp_20uA": {
+        "N": 64,
+        "M": 7,
+        "stage1_analog_only": {
+          "ENOB": 11.388,
+          "SINAD_dB": 70.32,
+          "w_s1_opt": 517.2,
+          "H2_dBc": -102.45,
+          "H3_dBc": -72.47
+        },
+        "full_xtor_with_sar11_v7": {
+          "ENOB": 11.056,
+          "SINAD_dB": 68.32,
+          "w_s1_opt": 550.0,
+          "H2_dBc": -91.95,
+          "H3_dBc": -72.18
+        },
+        "sar11_v7_slope_lsb13_per_V": 2178.56,
+        "sar11_v7_residual_rms_lsb13": 0.654,
+        "sar11_v7_snr_cap_dB": 71.82,
+        "sar11_v7_enob_cap_b": 11.64,
+        "stage1_20uA_settling_limits_s3": true
+      },
+      "amp1_pole_scaling": {
+        "fu_20u_MHz": 207.34,
+        "pm_20u_deg": 60.06,
+        "fp2_eff_20u_MHz": 360.0,
+        "fu_26u_MHz": 275.97,
+        "pm_26u_deg": 56.02,
+        "fp2_eff_26u_MHz": 409.5,
+        "step15_pred_fu_26u_MHz": 217.8,
+        "step15_pred_pm_26u_deg_range": [
+          61.99,
+          66.09
+        ],
+        "step15_pred_fu_28u_MHz": 234.6,
+        "step15_pred_pm_28u_deg_range": [
+          61.1,
+          65.29
+        ]
+      }
+    },
+    "F4_S5_2_trannoise_kTC_and_amp1": {
+      "step13_s5_2_budget": {
+        "N": 128,
+        "M": 11,
+        "v_amp_V": 0.44,
+        "code_s1_range": [
+          1,
+          14
+        ],
+        "c0_count": 0,
+        "c15_count": 0,
+        "w_s1_opt": 510.6,
+        "cal_SINAD_dB": 70.2,
+        "cal_ENOB": 11.369,
+        "white_SNR_dB": 70.65,
+        "white_ENOB": 11.443,
+        "white_Vn_uVrms": 91.3,
+        "harmonics": {
+          "H2": {
+            "bin": 22,
+            "dBc": -79.38
+          },
+          "H3": {
+            "bin": 33,
+            "dBc": -90.08
+          },
+          "H4": {
+            "bin": 44,
+            "dBc": -88.71
+          },
+          "H5": {
+            "bin": 55,
+            "dBc": -90.22
+          },
+          "H6": {
+            "bin": 62,
+            "dBc": -88.81
+          },
+          "H7": {
+            "bin": 51,
+            "dBc": -101.17
+          }
+        },
+        "power_budget_pct": {
+          "H2": 12.1,
+          "H3": 1.0,
+          "H2_to_H7": 17.0,
+          "bins_1_to_8": 12.9,
+          "white_floor": 70.2
+        },
+        "top6_spurs": [
+          {
+            "bin": 22,
+            "dBc": -79.38
+          },
+          {
+            "bin": 12,
+            "dBc": -81.24
+          },
+          {
+            "bin": 60,
+            "dBc": -82.68
+          },
+          {
+            "bin": 23,
+            "dBc": -83.11
+          },
+          {
+            "bin": 56,
+            "dBc": -83.52
+          },
+          {
+            "bin": 36,
+            "dBc": -83.84
+          }
+        ]
+      },
+      "step14_s5_2_budget_20uA": {
+        "N": 256,
+        "M": 23,
+        "v_amp_V": 0.454,
+        "code_s1_range": [
+          0,
+          15
+        ],
+        "c0_count": 14,
+        "c15_count": 13,
+        "w_s1_opt": 520.0,
+        "cal_SINAD_dB": 69.22,
+        "cal_ENOB": 11.206,
+        "white_SNR_dB": 70.48,
+        "white_ENOB": 11.415,
+        "white_Vn_uVrms": 96.07,
+        "harmonics": {
+          "H2": {
+            "bin": 46,
+            "dBc": -78.2
+          },
+          "H3": {
+            "bin": 69,
+            "dBc": -82.53
+          },
+          "H4": {
+            "bin": 92,
+            "dBc": -93.21
+          },
+          "H5": {
+            "bin": 115,
+            "dBc": -93.61
+          },
+          "H6": {
+            "bin": 118,
+            "dBc": -96.26
+          },
+          "H7": {
+            "bin": 95,
+            "dBc": -93.63
+          }
+        },
+        "power_budget_pct": {
+          "H2": 12.7,
+          "H3": 4.7,
+          "H2_to_H7": 18.6,
+          "bins_1_to_8": 14.7,
+          "white_floor": 66.6
+        },
+        "top6_spurs": [
+          {
+            "bin": 46,
+            "dBc": -78.2
+          },
+          {
+            "bin": 1,
+            "dBc": -79.28
+          },
+          {
+            "bin": 69,
+            "dBc": -82.53
+          },
+          {
+            "bin": 67,
+            "dBc": -83.24
+          },
+          {
+            "bin": 45,
+            "dBc": -83.54
+          },
+          {
+            "bin": 22,
+            "dBc": -83.96
+          }
+        ]
+      },
+      "step14_stageB_26uA_reported": {
+        "cal_ENOB": 11.33,
+        "SFDR_dB": 79.81
+      },
+      "kTC_thermodynamic_budget_uV2": {
+        "step14_input_sh_4p65pF": 1781,
+        "step14_sha_active_32p8uV": 1076,
+        "step14_dac1_3p53pF": 2343,
+        "step14_amp1_and_excess": 4035,
+        "step14_total_white_uVrms": 96.07,
+        "step15_input_sh_7p74pF_88u": 1069,
+        "step15_sha_active_32p8uV": 1076,
+        "step15_dac1_4p36pF_16p5u": 1901,
+        "step15_amp1_260n9_1p5p_est": 2050,
+        "step15_pred_white_uVrms": 78.1,
+        "step15_pred_SNR_m1dBFS_dB": 72.12,
+        "step15_pred_ENOB_white": 11.69
+      }
+    },
+    "StageD_OA_early_run_audit": {
+      "gate0_summary": {},
+      "deck14_input_sh_5p0v_remaining": 31,
+      "deck14_sha_M181_written_to_OA": "M181 (VO_P U2_VO_P M180_D GND1! VDD2! GND1!) nch_svt_iso_1p8v length=220n width=(10.2u) multi=1 m=20 ad=4.896e",
+      "deck14_amp4_C78_written_to_OA": "C78 (C78_PLUS C78_MINUS) cap_mim_m3m4_1f l=14.0u w=14.0u m=(1)*(1)*(1) trise=0",
+      "action_required": "Stage D wrote intermediate Step-14 defaults (M181=220n, C78=14u, AMP1=180n) to OA while Stage C used env overrides (M181=350n, C78=16u). Step-15 tb_fix_2255_step15_oa.il must overwrite OA with final winning Step-15 parameters AFTER 34/34 PASS."
+    }
+  }
+}
