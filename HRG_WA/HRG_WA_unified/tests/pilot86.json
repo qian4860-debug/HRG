@@ -1,0 +1,157 @@
+{
+  "release": "2025a",
+  "frequency_Hz": 5.44E+6,
+  "frame_Hz": 1700,
+  "frames": 17010,
+  "maxNativeError": 8.659739592076221E-15,
+  "sampleSeries": [
+    {
+      "name": "cold",
+      "frames": 1701,
+      "maxAbs": 5.8286708792820718E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 11.883072853639742,
+      "residualPeak_pct": 0.00035441041617012559,
+      "phasePeak_mrad": 0.00084065275685318874,
+      "rimPeak_urad": 2.4926158681632392E-10,
+      "settle100ppm_ms": 32.352941176470594
+    },
+    {
+      "name": "room",
+      "frames": 1701,
+      "maxAbs": 7.2164496600635175E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 3.3306690738754696E-14,
+      "residualPeak_pct": 0.00018690169915069887,
+      "phasePeak_mrad": 0.0016423269635422598,
+      "rimPeak_urad": 2.98929999982903E-10,
+      "settle100ppm_ms": 0
+    },
+    {
+      "name": "hot",
+      "frames": 1701,
+      "maxAbs": 6.6613381477509392E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 0.00032797973207321363,
+      "phasePeak_mrad": 0.00066423424832493081,
+      "rimPeak_urad": 2.5118834634275888E-10,
+      "settle100ppm_ms": 30.588235294117649
+    },
+    {
+      "name": "ramp",
+      "frames": 1701,
+      "maxAbs": 8.3266726846886741E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471682,
+      "residualPeak_pct": 0.12056471114980649,
+      "phasePeak_mrad": 0.3669733186026341,
+      "rimPeak_urad": 2.4790218412622788E-10,
+      "settle100ppm_ms": null
+    },
+    {
+      "name": "step",
+      "frames": 1701,
+      "maxAbs": 8.659739592076221E-15,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 0.00032797973207321363,
+      "phasePeak_mrad": 0.00066423424832493081,
+      "rimPeak_urad": 2.5118834634275888E-10,
+      "settle100ppm_ms": 430.58823529411768
+    },
+    {
+      "name": "gainError",
+      "frames": 1701,
+      "maxAbs": 7.2164496600635175E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 2.9125639272207349,
+      "phasePeak_mrad": 0.00083252776793578029,
+      "rimPeak_urad": 2.442766822126733E-10,
+      "settle100ppm_ms": null
+    },
+    {
+      "name": "lagError",
+      "frames": 1701,
+      "maxAbs": 6.106226635438361E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 0.00011994398024794961,
+      "phasePeak_mrad": 19.998727794124431,
+      "rimPeak_urad": 2.6486379272935753E-10,
+      "settle100ppm_ms": 30.588235294117649
+    },
+    {
+      "name": "loss",
+      "frames": 1701,
+      "maxAbs": 7.2164496600635175E-16,
+      "validFrames": 0,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 10.552328315471748,
+      "phasePeak_mrad": 36.105753834073639,
+      "rimPeak_urad": 2.483405319525411E-10,
+      "settle100ppm_ms": null
+    },
+    {
+      "name": "frozenAfterWarmup",
+      "frames": 1701,
+      "maxAbs": 8.659739592076221E-15,
+      "validFrames": 1700,
+      "rawPeak_pct": 10.552328315471705,
+      "residualPeak_pct": 10.552121691291783,
+      "phasePeak_mrad": 36.107396161036455,
+      "rimPeak_urad": 2.48341460260491E-10,
+      "settle100ppm_ms": null
+    },
+    {
+      "name": "unequalAxes",
+      "frames": 1701,
+      "maxAbs": 6.6613381477509392E-16,
+      "validFrames": 1700,
+      "rawPeak_pct": 11.756580929297122,
+      "residualPeak_pct": 2.0003212508204693,
+      "phasePeak_mrad": 0.00066423424832064365,
+      "rimPeak_urad": 10000.666035188893,
+      "settle100ppm_ms": null
+    }
+  ],
+  "sampledPilot": [
+    {
+      "first_C": -40,
+      "last_C": -40,
+      "frames": 512,
+      "adcRms_V": 1.1E-5,
+      "maxAnalog_uV": 2.3714374201337734E-10,
+      "maxDigitized_uV": 1.2550862259801647,
+      "rmsDigitized_uV": 0.49539268911665107
+    },
+    {
+      "first_C": 25,
+      "last_C": 25,
+      "frames": 512,
+      "adcRms_V": 1.1E-5,
+      "maxAnalog_uV": 5.1497626483375171E-10,
+      "maxDigitized_uV": 1.4786921734376781,
+      "rmsDigitized_uV": 0.50204688677446829
+    },
+    {
+      "first_C": 85,
+      "last_C": 85,
+      "frames": 512,
+      "adcRms_V": 1.1E-5,
+      "maxAnalog_uV": 9.5191913460870938E-10,
+      "maxDigitized_uV": 1.1978323835243361,
+      "rmsDigitized_uV": 0.49979042464349277
+    },
+    {
+      "first_C": -40,
+      "last_C": 85,
+      "frames": 512,
+      "adcRms_V": 1.1E-5,
+      "maxAnalog_uV": 2.5599744634270531,
+      "maxDigitized_uV": 3.6533538178252027,
+      "rmsDigitized_uV": 2.2322036339738633
+    }
+  ]
+}

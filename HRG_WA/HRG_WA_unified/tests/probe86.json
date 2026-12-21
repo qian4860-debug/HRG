@@ -1,0 +1,236 @@
+{
+  "bench": [
+    {
+      "mode": 0,
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": 1,
+      "codes": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "mode": 2,
+      "codes": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        3,
+        0
+      ]
+    }
+  ],
+  "release": "2025a",
+  "fs": 1700,
+  "frames": 724203,
+  "discreteMismatches": 0,
+  "maxAbs": 0,
+  "seed": 86031,
+  "pilotTolerance_mHz": 0.0018,
+  "witnessTolerance_mHz": 0.08,
+  "patternPeriod": 58,
+  "measurementSigma_mHz": 0.009,
+  "railSigma_mHz": 0.0003,
+  "lsb_mHz": 0.001,
+  "results": [
+    {
+      "condition": "flat",
+      "alarmsNormal": 0,
+      "normal": 119,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 0,
+      "blindLead": 0,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "thermal",
+      "alarmsNormal": 0,
+      "normal": 119,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 0,
+      "blindLead": 0,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "composite",
+      "alarmsNormal": 0,
+      "normal": 119,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 0,
+      "blindLead": 0,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "latch",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 36,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "preRamp",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 35,
+      "recoveryHold": 0,
+      "passed": 1,
+      "affected": 36,
+      "blindLead": 1,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "preFlat",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 36,
+      "affected": 36,
+      "blindLead": 36,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "bothFrozen",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 36,
+      "affected": 36,
+      "blindLead": 36,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "delay16",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 36,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "delay58",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 36,
+      "affected": 36,
+      "blindLead": 36,
+      "resume1": 0,
+      "resume2": 0
+    },
+    {
+      "condition": "delay58Ramp",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 36,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "singleRail",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 36,
+      "witness": 0,
+      "recoveryHold": 0,
+      "passed": 0,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "noisyRail",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 23,
+      "witness": 0,
+      "recoveryHold": 10,
+      "passed": 3,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "offsetWitness",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 0,
+      "witness": 34,
+      "recoveryHold": 1,
+      "passed": 1,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    },
+    {
+      "condition": "gainError",
+      "alarmsNormal": 0,
+      "normal": 81,
+      "probe": 30,
+      "witness": 0,
+      "recoveryHold": 6,
+      "passed": 0,
+      "affected": 36,
+      "blindLead": 0,
+      "resume1": 3,
+      "resume2": 0
+    }
+  ]
+}

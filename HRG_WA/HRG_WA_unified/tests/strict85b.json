@@ -1,0 +1,74 @@
+{
+  "release": "2025a",
+  "count": 9,
+  "blocks": 12864,
+  "ports": 28737,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "CV_Pilot86",
+      "blocks": 117,
+      "ports": 259,
+      "inputs": 5,
+      "outputs": 7
+    },
+    {
+      "name": "WA85B_Continuous",
+      "blocks": 1045,
+      "ports": 2268,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA85B_Nav_Continuous",
+      "blocks": 2615,
+      "ports": 5886,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_Nav_TDM_Mux",
+      "blocks": 3371,
+      "ports": 7624,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_Nav_TDM_NonMux",
+      "blocks": 2656,
+      "ports": 5975,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_TDM_Mux",
+      "blocks": 1801,
+      "ports": 4006,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA85B_TDM_NonMux",
+      "blocks": 1086,
+      "ports": 2357,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA86_ProbeBench",
+      "blocks": 104,
+      "ports": 220,
+      "inputs": 3,
+      "outputs": 6
+    },
+    {
+      "name": "WA86_Upstream",
+      "blocks": 69,
+      "ports": 142,
+      "inputs": 4,
+      "outputs": 6
+    }
+  ]
+}
