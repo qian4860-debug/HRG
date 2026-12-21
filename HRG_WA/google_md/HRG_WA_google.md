@@ -59,7 +59,8 @@
 | 43 | 2026-12-09 16:17 / 12-09 16:18 / 12-10 / 12-17 | 通读学习资料和 HRG_WA 全部文件、版本与 md 更迭及全部下载论文（含 RIS）与网上论文，评判技术路线合理性与创新性，提出 5–10 个创新点；判断两种学术范式（拼装 trick / 讲好工况故事）并形成 md 记忆；研判创新点适用情形、需完善之处与研究方向；形成阶段性总计划与总路线分步骤 md（中途“继续”×3） | 全量文献与版本审计 + 路线研判 + 十大创新点 + 写作双范式长期记忆 + 阶段性总计划 | 产出 [`36_文献全景_路线研判_十大创新点与阶段性总计划总路线_20261217.md`](36_文献全景_路线研判_十大创新点与阶段性总计划总路线_20261217.md) 与 [`37_论文写作双范式长期记忆_技巧型与工况故事型_20261217.md`](37_论文写作双范式长期记忆_技巧型与工况故事型_20261217.md)：2,277 条题录 / 371 份 PDF 交叉、撞车雷达、R1–R7 纠偏、N1–N10 创新点（A / B / A×B / C 归属）、W1–W5 × 阶段 0–4 门禁总路线与 P1–P4 论文排产 | `bb562b8` |
 | 44 | 2026-12-18 16:20 | `mypipe2217、2255的tb和结果已更新，继续进行评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，为达到可以签核给出最终解决方案，根据tb中的内容的描述电路是否需要修改` | Round-14 Step-12 穿透审计（`audit_step12_r14.py`）+ 电路修改双层判定 + Step-13 19 文件签核与 13 探针包（`12/12 PASS`） | 尚未签核；**电路需要修改**（网表回退 `R13-1a` 并修 `S2-1b`；OA 库仍停在 `step07` 须回注）。`S5-1` FF+SS 双绿、`S2-1a=12.40 b / 88.40 dB`、`S2-3` 真实 `INL=0.945 raw / 0.884 cal / 0.726 cont PASS`、`S4-1 sh_vcm` 稳态 `0.8960 V`（`-69.38 mV` 为 `M732` `CLK↓` 边沿毛刺）、`S4-2 -0.0946°` 非 `0.5 ns`（差 `77.3×`）；交付 [`mems_ctrl/13`](../mems_ctrl/13_step13_mvg_sch_final_2255_2217_20261218/README.md) 与 [`google_md/38`](38_MEMS_md_Step12穿透评审_电路修改判定与Step13最终34_34签核包_20261218.md) | `04ac595`、`fd433a4` |
 | 45 | 2026-12-19 15:42 | `mypipe2217、2255的tb和结果已更新，继续进行评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，为达到可以签核给出最终解决方案，根据tb中的内容的描述电路是否需要修改` | Round-15 Step-13 穿透审计（`audit_step13_r15.py`）+ `LTC2255.pdf` 逐页对标 + 双层电路修改判定 + Step-14 19 文件 `34/34` 最终闭环包（`6/6 PASS` 含未修 `5p0v` 原始网表防回归验证） | 尚未签核（**`29/34 PASS, 35/35 0 err/0 SOA`**, `FAST 21/21`, `S2 4/4`, `S4 2/2`, `S5-1` 5/5 PVT 全绿）；**双层电路均需修改**（网表闭环最后 5 FAIL；`mypipe2255_v1` OA 仍停在 `step07` 须 `34/34` 后回注，`2217_b1` 另立 `Stage K3–K5`）。穿透破案 `S3-1/S3-2` 双根因（`AMPLIFIER1 @ 15µA` `-2.23%` 未完全建立遇 `SAR11 C_DAC` 产生 `+1.00%·vr_prev` 记忆 `R²=92.7%` + `SAR11_V6 C_brg=4.826u` 偏重 `+2.4%`）、`S1-2a` `SHA/AMP4 PM` 与 `S5-2`（白噪 `91.28 µVrms / 71.76 dBFS` 超 `LTC2255 1Vpp` `+5 dB`，仅差 `-0.13 b`）；交付 [`mems_ctrl/14`](../mems_ctrl/14_step14_mvg_sch_final_2255_2217_20261219/README.md) 与 [`google_md/39`](39_MEMS_md_Step13穿透评审_电路修改判定与Step14最终34_34签核包_20261219.md) | `2b77e8d`、`70d64f0` |
-| 46 | 2026-12-21 11:35 | `mypipe2217、2255的tb和结果已更新，继续进行评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，为达到可以签核给出最终解决方案，根据tb中的内容的描述电路是否需要修改` | Round-16 Step-14 穿透审计（`audit_step14_r16.py`）+ `LTC2255/2217` 对标 + 双层电路修改判定 + Step-15 19 文件 `34/34` 最终签核包（双网表本地 `7/7 PASS`） | 尚未签核（**`30/34 PASS, 22/22 0 err/0 SOA`**, **`S1 23/23` 100% 满贯**, `S1-2a 5/5`, `S1-4 INL=0.978 / +0.01%`, `S5-1 5/5 PVT`）；**双层电路均需小改**（仿真侧 `R16-1..3` 收口最后 4 FAIL；磁盘 OA 因 Stage D 提前写入中间参数 `M181=220n/C78=14u/AMP1=180n` 且仍留 `31×5p0v`，须 `34/34` 后用 `tb_fix_2255_step15_oa.il` 更新并单列 `(A)~(F)` 与 `2217 Stage K3–K5`）。穿透破案 **`S2-2 (-69.76 dBc)` 实为假 FAIL（同 CSV 校准 `-85.72 dBc` 超 LTC2255 `-85 dBc` typ）** + `BANBA_V8` `+2.03%` 跨度（`L_end=+0.3782u` → `BANBA_V9 0.5000 V`）、以 `AMPLIFIER1 M710=260n/9 + M708=220n/16 + M709=220n/22 @ 28 µA` 打破 `PM`–`iref_st1` 互斥、以 `INPUT_SH C12/13=88u + DAC1 32×=16.5u + gear2only/1.50p` 突破 `S5-2 kT/C` 硬墙；交付 [`mems_ctrl/15`](../mems_ctrl/15_step15_mvg_sch_final_2255_2217_20261221/README.md) 与 [`google_md/40`](40_MEMS_md_Step14穿透评审_电路修改判定与Step15最终34_34签核包_20261221.md) | `f4105e0`（包） |
+| 46 | 2026-12-21 11:35 | `mypipe2217、2255的tb和结果已更新，继续进行评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，为达到可以签核给出最终解决方案，根据tb中的内容的描述电路是否需要修改` | Round-16 Step-14 穿透审计（`audit_step14_r16.py`）+ `LTC2255/2217` 对标 + 双层电路修改判定 + Step-15 19 文件 `34/34` 最终签核包（双网表本地 `7/7 PASS`） | 尚未签核（**`30/34 PASS, 22/22 0 err/0 SOA`**, **`S1 23/23` 100% 满贯**, `S1-2a 5/5`, `S1-4 INL=0.978 / +0.01%`, `S5-1 5/5 PVT`）；**双层电路均需小改**（仿真侧 `R16-1..3` 收口最后 4 FAIL；磁盘 OA 因 Stage D 提前写入中间参数 `M181=220n/C78=14u/AMP1=180n` 且仍留 `31×5p0v`，须 `34/34` 后用 `tb_fix_2255_step15_oa.il` 更新并单列 `(A)~(F)` 与 `2217 Stage K3–K5`）。穿透破案 **`S2-2 (-69.76 dBc)` 实为假 FAIL（同 CSV 校准 `-85.72 dBc` 超 LTC2255 `-85 dBc` typ）** + `BANBA_V8` `+2.03%` 跨度（`L_end=+0.3782u` → `BANBA_V9 0.5000 V`）、以 `AMPLIFIER1 M710=260n/9 + M708=220n/16 + M709=220n/22 @ 28 µA` 打破 `PM`–`iref_st1` 互斥、以 `INPUT_SH C12/13=88u + DAC1 32×=16.5u + gear2only/1.50p` 突破 `S5-2 kT/C` 硬墙；交付 [`mems_ctrl/15`](../mems_ctrl/15_step15_mvg_sch_final_2255_2217_20261221/README.md) 与 [`google_md/40`](40_MEMS_md_Step14穿透评审_电路修改判定与Step15最终34_34签核包_20261221.md) | `f4105e0`、`f538320` |
+| 47 | 2026-12-21 17:20 | `aq_pipeline是服务器中现在全部有关pipeline文件，进行全盘评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，参考学习资料中的电路学习资料以及全网电路知识，为达到可以签核给出最终实施方案。` | Round-17 `aq_pipeline` 全盘档案（543.4 MB / 24,433 文件 / 14 库）与 Step-15（`32/34 PASS`）穿透审计 + `LTC2255/2217` 权威对标 + 最终签核总方案 + Step-16 19 文件闭环包（三网表本地 **`8/8 PASS`**） | `mypipe2255_v1` 已至 **`32/34 PASS`（`22/22 0 err/0 SOA`, `BANBA_V9 0.4998V`, `S1 23/23`, `S2 4/4`, `S3-1 11.55b`, `S4 2/2`, `S5-1/3` 全绿）**，尚未签核；穿透破案最后 2 FAIL——`S3-2 (10.89b)` 源自 `M710 m=5 @ 28µA` 压垮 `M661` 裕度 + `BYPASS (325.3 pF)` `197.3 MHz Q=12.4 (|Z_pk|=19.10 Ω)` 谐振激发纯同相 `Stage-1 H3 (-70.98 dBc)`，`S5-2 (11.27b)` 纠偏服务器 `101.8 µVrms` 算术口径为 `85.19/90.9 µVrms` 并锁定 `STAGE1 C45/C49` 漏改 + `AMP1 270 MHz` 宽噪带 + `M710 m=5` 放大 `1/f`；交付 [`mems_ctrl/16`](../mems_ctrl/16_step16_mvg_sch_final_2255_2217_20261221/README.md)（`R17-1..5`，三网表+单源一致性 **`8/8 PASS`**）与全盘签核总方案 [`google_md/41`](41_aq_pipeline全盘穿透评审_LTC2255_2217权威对标与最终签核实施方案_20261221.md)（涵盖 Track 0 治理、Track 1 `2255 Step-16 → OA → Level S6`、Track 2 `2217_b1 Stage K3-0..K6` 与 Track 3 SMIC18 隔离） | `d149378`（包） |
 
 ---
 
@@ -1346,4 +1347,38 @@
 
 - 代码提交 **`f4105e0`**（`feat(adc)`，23 文件）：[`mems_ctrl/15_step15_mvg_sch_final_2255_2217_20261221/`](../mems_ctrl/15_step15_mvg_sch_final_2255_2217_20261221/README.md)（19 文件）+ [`research/mems_md_audit_20261221_r16/`](../research/mems_md_audit_20261221_r16/audit_step14_r16.py)（4 文件）
 - [`google_md/40_MEMS_md_Step14穿透评审_电路修改判定与Step15最终34_34签核包_20261221.md`](40_MEMS_md_Step14穿透评审_电路修改判定与Step15最终34_34签核包_20261221.md)
+- 同步更新 `mems_ctrl/README.md`、`google_md/README.md` 与本文件（`docs(google)` 独立提交 `f538320` 并 100% SHA-256 镜像至 `G:\HRG_WA\`）。
+
+---
+
+### 沟通 47 · `aq_pipeline` 全盘穿透评审、`LTC2255 / LTC2217` 权威对标与最终签核总实施方案（2026-12-21 17:20）
+
+**用户提问原文**
+
+> aq_pipeline是服务器中现在全部有关pipeline文件，进行全盘评审，以techrevzwb中的LTC2217、LTC2255的文档的结果为准，参考学习资料中的电路学习资料以及全网电路知识，为达到可以签核给出最终实施方案。
+
+**做了什么**
+
+1. **全盘穿透审计 `aq_pipeline`（543.4 MB / 24,433 文件 / 4 大子树 / 14 个 OA 库）与 Step-15 实测结果**（[`audit_aq_pipeline_full_r17.py`](../research/mems_md_audit_20261221_r17/audit_aq_pipeline_full_r17.py) → [`aq_pipeline_full_audit_r17.json`](../research/mems_md_audit_20261221_r17/aq_pipeline_full_audit_r17.json)）：
+   - 全盘清点 `LTC2255_pipeline`（黄金只读）、`LTC2217a`（黄金只读）、`pipeline/Pipelined_ADC`（SMIC18 35 单元只读参考）与 `mypipe/`（活跃 DBH `1830AN18BA` 主战区，检出 `102` 处游离 `.ahdlSimDB` 与 `63` 份散落 `.log`）；
+   - 解剖 `deck_2255v1_step15.scs`（`87` 子电路、`617` `1p8v` + `115` `5p0v`）、`deck_2217_b1_step14.scs`（`282` 子电路、`5,082` `1p8v` + `459` `5p0v`、11 顶层宏块，揭示 `SH_AMP/FIRST_STAGE 5p0v → AMP18 1p8v` 跨域接口关键风险）；
+   - 穿透复核 Step-15 全 22 份日志（`0 err / 0 SOA`）、`32/34 PASS` 计分板与 10 份诊断文件，并从 `LTC2255.pdf`、`LTC2217.pdf`、`Cadence设计规范 E1`、`ISSCC 2026 Session 11/32`、`李福乐/张锋` 教材及国际 JSSC PDN 阻尼/MDAC 优化文献建立权威对标。
+2. **第一性原理破案最后 2 项 FAIL（`S3-2` & `S5-2`）并构建本地 `8/8 PASS` 的 Step-16 闭环包**（[`mems_ctrl/16_step16_mvg_sch_final_2255_2217_20261221/`](../mems_ctrl/16_step16_mvg_sch_final_2255_2217_20261221/README.md)，19 文件，纯 Python 标准库，[`verify_step16_local.py`](../research/mems_md_audit_20261221_r17/verify_step16_local.py) 同时验真 `dc_greal` / `step14` / `step15` 全部 3 份网表与 `.py≡.il≡.sh` 单源一致性）：
+   - `R17-1`（`AMPLIFIER1`）：恢复 `M710/M700=260n/m=10`、扩宽 `M188/M192=220n/m=24` + `R244..R247 m=2 (20 Ω)` + `M749/M746=350n/m=12 @ 26 µA`，净增 `+170 mV` `M661` 裕度并以 $f_{p2}/f_u \propto 1/R_{\text{load},1}^2$ 平方杠杆兼得 `PM ≈ 64~68°`、`fu ≈ 205~218 MHz`、`A0 ≈ 103 dB`；
+   - `R17-2`（`BYPASS` PDN 阻尼）：并联真实 PDK `330 pF (2×m=360) + 2.50 Ω (m=32)` 吸收器，不放宽 `2.0/2.0/1.5 nH` 封装应力即把 `197.3 MHz Q=12.4` 谐振峰从 `19.10 Ω → 4.39 Ω (-12.8 dB)`；
+   - `R17-3`（同步 MDAC 定标）：单一 `STEP16_MDAC_CU_U=17.50000u` 同步缩放 `DAC1` 32 信号电容与 `PIPELINED_ADC_STAGE1 C45/C49`（`4.90/1.225 pF`, 精确 `|G1|=4.000`）；
+   - `R17-4`（零噪声盲区）：在 `S1-1` 与 `S1-3a` 加入直接 `.noise` 与 `Vds_M661` 探针，34 门禁阈值 100% 不变；
+   - `R17-5`（单源一致 + `TUNE_R17 / FAST_R17`）：消除 `.py/.il/.sh` 漂移。
+3. **撰写全盘评审与最终签核总实施方案报告 `41`**，同步更新 `mems_ctrl/README.md`、`google_md/README.md` 与本文件，完成 UTF-8 无 BOM/纯 LF 校验与 `G:\HRG_WA\` 100% SHA-256 镜像，分 `feat(adc)` / `docs(google)` 提交并经代理推送 GitHub。
+
+**核心结论要点**
+
+- **`mypipe2255_v1`（主线 14-bit）**：已至 **`32/34 PASS`（`BANBA_V9 0.4998 V`, `S1 23/23`, `S2 4/4`, `S3-1 11.55 b`, `S4 2/2`, `S5-1/3` 全绿）**；最后 2 关经 `R17-1..5` 闭环后即可正式签发 **`34/34 MVG-Sch`**，随后按 Phase 1B（OA 拓扑 `(A)~(G)` 合入）→ Phase 1C（`Level S6 Signoff-TO`：版图/DRC/LVS/PEX/全码直方图/抖动/MC300–500/老化/ESD）完成流片签核。
+- **`mypipe2217_b1`（进阶 16-bit）**：当前仍处 **`Stage K2b PASS`**，须按 Track 2 从 **`Stage K3-0`（3.3 V → 1.8 V 跨域接口 SOA + `g1=2.91` 电荷缩放）→ `K3-1` → `K4`（Hybrid-16b→5 级校准）→ `K5`（全晶体管 16b + QFN-64）→ `Level S6`** 独立闭环。
+- **`pipeline/Pipelined_ADC`（SMIC18）**：只读教学参考，严禁与 DBH `1830AN18BA` 混库；同时推进 Track 0 清理 `102` `.ahdlSimDB` 与 `63` 游离 `.log`。
+
+**产出文件与提交**
+
+- 代码提交 **`d149378`**（`feat(adc)`，23 文件）：[`mems_ctrl/16_step16_mvg_sch_final_2255_2217_20261221/`](../mems_ctrl/16_step16_mvg_sch_final_2255_2217_20261221/README.md)（19 文件）+ [`research/mems_md_audit_20261221_r17/`](../research/mems_md_audit_20261221_r17/audit_aq_pipeline_full_r17.py)（4 文件）
+- 专题总报告：[`google_md/41_aq_pipeline全盘穿透评审_LTC2255_2217权威对标与最终签核实施方案_20261221.md`](41_aq_pipeline全盘穿透评审_LTC2255_2217权威对标与最终签核实施方案_20261221.md)
 - 同步更新 `mems_ctrl/README.md`、`google_md/README.md` 与本文件（`docs(google)` 独立提交并 100% SHA-256 镜像至 `G:\HRG_WA\`）。
