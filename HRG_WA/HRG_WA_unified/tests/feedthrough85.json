@@ -1,0 +1,805 @@
+{
+  "release": "2025a",
+  "frames": 850,
+  "fs_Hz": 5.44E+6,
+  "analogVoltageLSB": 3.0517578125E-5,
+  "driveSource": "Closed-loop actual gated DEF12 DAC waveform, common across replay arms at fixed mode and Cc",
+  "scope": "Linear analog feedthrough only; pre-quantization, same drive, no motion-current term, no injected random noise",
+  "voltageMetric": "RMS across frames of two-axis complex peak carrier coefficient at CV; 1 LSB is a screening flag, not a sensor floor",
+  "currentMetric": "RMS of two-axis current norm over all ticks in interval, including disabled readout",
+  "config": {
+    "f0": 6800,
+    "Q": 30000,
+    "B": 0.277,
+    "omega": 1E-5,
+    "splitHz": 0.05,
+    "modalAxis": 0.37000980142279782,
+    "dampingAxis": -0.23,
+    "dampingHalfDiff": 0.0003,
+    "betaDeg": 10.6,
+    "tempC": 25,
+    "dfHz": 0.2,
+    "tempSlope": -2.5E-5,
+    "cp": 7.2E-10,
+    "cc": 2E-12,
+    "g0": 1E-10,
+    "rOn": 10,
+    "rRead": 1000,
+    "tauBleed": 2E-6,
+    "tauDrive": 2E-6,
+    "driveGain": 40,
+    "b": 1.1E-6,
+    "q0": 1E-11,
+    "aafHz": 20000,
+    "fs": 5.44E+6,
+    "Ts": 1.8382352941176472E-7,
+    "frame": 3200,
+    "frames": 850,
+    "stepDiv": 4,
+    "noiseAccelX": 0,
+    "noiseAccelY": 0,
+    "thermalRMS": 0,
+    "measuredGainXX": 1,
+    "measuredGainXY": 0,
+    "measuredGainYX": 0,
+    "measuredGainYY": 1,
+    "adcErrorX": 0,
+    "adcErrorY": 0,
+    "afeNoiseX": 0,
+    "afeNoiseY": 0,
+    "energyBW": 10,
+    "quadBW": 4,
+    "E0": 0,
+    "tempRate": 0,
+    "arm": 2,
+    "adcRms": 0,
+    "calError": 0.01,
+    "trim": 1,
+    "prl": 0.21405757185254826,
+    "seedX": 3,
+    "seedY": 2,
+    "capture": 5,
+    "agc": 42,
+    "quad": 12.566370614359172
+  },
+  "rows": [
+    {
+      "mode": 1,
+      "cc_pF": 0,
+      "clips": 0,
+      "lastE": 0.99983649216319148,
+      "peakDacX_V": 0.081001827425773526,
+      "peakDacY_V": 0.054390318357824471,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "windowOnly": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "windowOnly": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        }
+      }
+    },
+    {
+      "mode": 1,
+      "cc_pF": 1,
+      "clips": 0,
+      "lastE": 0.99983675374603287,
+      "peakDacX_V": 0.081219410358691138,
+      "peakDacY_V": 0.054146176679588119,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 0.14275916931298582,
+          "input_A": 1.0667093808268911E-7,
+          "atLeastOneLSB": true
+        },
+        "blank": {
+          "cvIQ_V": 0.14275916931298582,
+          "input_A": 1.0667093808268911E-7,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 0.14275916931298582,
+          "input_A": 1.0667093808268911E-7,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0.001427593649012611,
+          "input_A": 1.0667106133149149E-9,
+          "cvReduction_dB": 39.999988099839626,
+          "currentReduction_dB": 39.999989964231155
+        },
+        "negative": {
+          "cvIQ_V": 0.0014275936104298358,
+          "input_A": 1.0667105890160822E-9,
+          "cvReduction_dB": 39.999988334588309,
+          "currentReduction_dB": 39.99999016208892
+        },
+        "stressed": {
+          "cvIQ_V": 0.001430297585651477,
+          "input_A": 1.0686938871939516E-9,
+          "cvReduction_dB": 39.983552133378339,
+          "currentReduction_dB": 39.983855781705635
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 0.022445947125204112,
+          "input_A": 1.6774570110548889E-8,
+          "atLeastOneLSB": true
+        },
+        "blank": {
+          "cvIQ_V": 0.022445947125204112,
+          "input_A": 1.6774570110548889E-8,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 0.022445947125204112,
+          "input_A": 1.6774570110548889E-8,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0.00022445978039954917,
+          "input_A": 1.6774562408624195E-10,
+          "cvReduction_dB": 39.999988036952629,
+          "currentReduction_dB": 40.00000398806543
+        },
+        "negative": {
+          "cvIQ_V": 0.000224459774301013,
+          "input_A": 1.6774562561593163E-10,
+          "cvReduction_dB": 39.999988272946858,
+          "currentReduction_dB": 40.000003908857913
+        },
+        "stressed": {
+          "cvIQ_V": 0.00022488951347349596,
+          "input_A": 1.6807431532034752E-10,
+          "cvReduction_dB": 39.983374612861532,
+          "currentReduction_dB": 39.983000967332536
+        }
+      }
+    },
+    {
+      "mode": 1,
+      "cc_pF": 2,
+      "clips": 0,
+      "lastE": 0.99983634768660423,
+      "peakDacX_V": 0.081491162109310691,
+      "peakDacY_V": 0.054607900139429288,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 0.28866887497045857,
+          "input_A": 2.1655177396205927E-7,
+          "atLeastOneLSB": true
+        },
+        "blank": {
+          "cvIQ_V": 0.28866887497045857,
+          "input_A": 2.1655177396205927E-7,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 0.28866887497045857,
+          "input_A": 2.1655177396205927E-7,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0.0028866963715383537,
+          "input_A": 2.1655165552673446E-9,
+          "cvReduction_dB": 39.9999770663465,
+          "currentReduction_dB": 40.000004750441072
+        },
+        "negative": {
+          "cvIQ_V": 0.0028866962218440516,
+          "input_A": 2.1655165795291649E-9,
+          "cvReduction_dB": 39.999977516767345,
+          "currentReduction_dB": 40.000004653126879
+        },
+        "stressed": {
+          "cvIQ_V": 0.0028918350089123385,
+          "input_A": 2.1685844424065541E-9,
+          "cvReduction_dB": 39.984528972030787,
+          "currentReduction_dB": 39.987708159485734
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 0.04490214201688171,
+          "input_A": 3.3556881743418655E-8,
+          "atLeastOneLSB": true
+        },
+        "blank": {
+          "cvIQ_V": 0.04490214201688171,
+          "input_A": 3.3556881743418655E-8,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 0.04490214201688171,
+          "input_A": 3.3556881743418655E-8,
+          "cvReduction_dB": 0,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0.00044902264688132648,
+          "input_A": 3.3556851028125913E-10,
+          "cvReduction_dB": 39.999976270452947,
+          "currentReduction_dB": 40.000007950374147
+        },
+        "negative": {
+          "cvIQ_V": 0.00044902262278171941,
+          "input_A": 3.3556851640532445E-10,
+          "cvReduction_dB": 39.999976736635517,
+          "currentReduction_dB": 40.000007791858216
+        },
+        "stressed": {
+          "cvIQ_V": 0.00044987852609544235,
+          "input_A": 3.3622510054155171E-10,
+          "cvReduction_dB": 39.983435910139008,
+          "currentReduction_dB": 39.983029306152453
+        }
+      }
+    },
+    {
+      "mode": 2,
+      "cc_pF": 0,
+      "clips": 0,
+      "lastE": 0.99983427390529567,
+      "peakDacX_V": 0.32366734328736668,
+      "peakDacY_V": 0.21574553618452852,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "windowOnly": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "windowOnly": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        }
+      }
+    },
+    {
+      "mode": 2,
+      "cc_pF": 1,
+      "clips": 0,
+      "lastE": 0.99983729713428016,
+      "peakDacX_V": 0.32366734328736668,
+      "peakDacY_V": 0.21574553618452852,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 1.7811676458661937E-6,
+          "input_A": 2.2211147234378451E-7,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 3.3573106756324127E-14,
+          "input_A": 2.2211147234378451E-7,
+          "cvReduction_dB": 154.49426532644557,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 4.4689552011659979E-8,
+          "input_A": 2.2211147234378451E-7,
+          "cvReduction_dB": 32.009975932871846,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 4.4695934806845523E-10,
+          "input_A": 2.2210652799637514E-9,
+          "cvReduction_dB": 72.008735457339824,
+          "currentReduction_dB": 40.000193355766307
+        },
+        "negative": {
+          "cvIQ_V": 4.4695808394232197E-10,
+          "input_A": 2.2210662589991867E-9,
+          "cvReduction_dB": 72.0087600235015,
+          "currentReduction_dB": 40.000189527066652
+        },
+        "stressed": {
+          "cvIQ_V": 6.45766426797352E-10,
+          "input_A": 2.2061031512099868E-9,
+          "cvReduction_dB": 68.812586706651246,
+          "currentReduction_dB": 40.058903520477571
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 5.1997112864913575E-7,
+          "input_A": 4.5130065284626E-8,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 9.80090013024636E-15,
+          "input_A": 4.5130065284626E-8,
+          "cvReduction_dB": 154.49426532643719,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 1.3046091900601436E-8,
+          "input_A": 4.5130065284626E-8,
+          "cvReduction_dB": 32.009975932863924,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 1.3047955211573081E-10,
+          "input_A": 4.5126059391754888E-10,
+          "cvReduction_dB": 72.008735457331781,
+          "currentReduction_dB": 40.000771022321821
+        },
+        "negative": {
+          "cvIQ_V": 1.304791830830358E-10,
+          "input_A": 4.5126138695751136E-10,
+          "cvReduction_dB": 72.008760023493622,
+          "currentReduction_dB": 40.000755757856822
+        },
+        "stressed": {
+          "cvIQ_V": 1.8851672865524555E-10,
+          "input_A": 4.3916006301179886E-10,
+          "cvReduction_dB": 68.812586706658465,
+          "currentReduction_dB": 40.2368624608596
+        }
+      }
+    },
+    {
+      "mode": 2,
+      "cc_pF": 2,
+      "clips": 0,
+      "lastE": 0.99983502486189413,
+      "peakDacX_V": 0.32366734328736668,
+      "peakDacY_V": 0.21574553618452852,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 3.5729810898861314E-6,
+          "input_A": 4.440990581666237E-7,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 6.734687543167173E-14,
+          "input_A": 4.440990581666237E-7,
+          "cvReduction_dB": 154.49426532644554,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 8.9646207432368329E-8,
+          "input_A": 4.440990581666237E-7,
+          "cvReduction_dB": 32.009975932871832,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 8.9671817263898408E-10,
+          "input_A": 4.4407937891447966E-9,
+          "cvReduction_dB": 72.0074949310628,
+          "currentReduction_dB": 40.000384904215586
+        },
+        "negative": {
+          "cvIQ_V": 8.9671310012232073E-10,
+          "input_A": 4.4407976857557992E-9,
+          "cvReduction_dB": 72.007544065167451,
+          "currentReduction_dB": 40.000377282713686
+        },
+        "stressed": {
+          "cvIQ_V": 1.2955277710028162E-9,
+          "input_A": 4.4111701833458651E-9,
+          "cvReduction_dB": 68.811679814199749,
+          "currentReduction_dB": 40.058520778248479
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 1.037949840124549E-6,
+          "input_A": 9.0214932615141686E-8,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 1.9564245325879021E-14,
+          "input_A": 9.0214932615141686E-8,
+          "cvReduction_dB": 154.49426532643719,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 2.6042193991922043E-8,
+          "input_A": 9.0214932615141686E-8,
+          "cvReduction_dB": 32.009975932863917,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 2.6049633639620461E-10,
+          "input_A": 9.0198950334995146E-10,
+          "cvReduction_dB": 72.007494931054921,
+          "currentReduction_dB": 40.001538909529692
+        },
+        "negative": {
+          "cvIQ_V": 2.6049486283177273E-10,
+          "input_A": 9.0199266652707486E-10,
+          "cvReduction_dB": 72.007544065159479,
+          "currentReduction_dB": 40.001508449131734
+        },
+        "stressed": {
+          "cvIQ_V": 3.7635039451916818E-10,
+          "input_A": 8.7796620495745755E-10,
+          "cvReduction_dB": 68.81167981420694,
+          "currentReduction_dB": 40.236012597692209
+        }
+      }
+    },
+    {
+      "mode": 3,
+      "cc_pF": 0,
+      "clips": 0,
+      "lastE": 0.99974538367912069,
+      "peakDacX_V": 0.16203177271848,
+      "peakDacY_V": 0.10807523387569526,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 5.3489901514545121E-16,
+          "input_A": 2.8483179873359671E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 1.0968242285920148E-23,
+          "input_A": 2.8483179873359671E-21,
+          "cvReduction_dB": 153.76269525845021,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 1.4593362799221017E-17,
+          "input_A": 2.8483179873359671E-21,
+          "cvReduction_dB": 31.282328377281978,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 6.4968002416801169E-18,
+          "input_A": 1.2439502296465417E-21,
+          "cvReduction_dB": 38.311445692723495,
+          "currentReduction_dB": 7.1957093572825244
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 3.062467405367482E-16,
+          "input_A": 1.6307528616343332E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 6.279668412862929E-24,
+          "input_A": 1.6307528616343332E-21,
+          "cvReduction_dB": 153.76269525845021,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 8.3551654876694885E-18,
+          "input_A": 1.6307528616343332E-21,
+          "cvReduction_dB": 31.282328377281971,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "negative": {
+          "cvIQ_V": 0,
+          "input_A": 0,
+          "cvReduction_dB": null,
+          "currentReduction_dB": null
+        },
+        "stressed": {
+          "cvIQ_V": 3.7669418177939054E-18,
+          "input_A": 7.2138095073230346E-22,
+          "cvReduction_dB": 38.201651254365061,
+          "currentReduction_dB": 7.084469588579454
+        }
+      }
+    },
+    {
+      "mode": 3,
+      "cc_pF": 1,
+      "clips": 0,
+      "lastE": 0.99974840543909849,
+      "peakDacX_V": 0.16203177271848,
+      "peakDacY_V": 0.10807523387569526,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 5.9148615359641951E-16,
+          "input_A": 3.1453322275560171E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 1.2131943997938119E-23,
+          "input_A": 3.1453322275560171E-21,
+          "cvReduction_dB": 153.76028371112454,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 1.6141611979772E-17,
+          "input_A": 3.1453322275560171E-21,
+          "cvReduction_dB": 31.279953583038449,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 1.6837099324862668E-20,
+          "input_A": 3.2294741418253475E-24,
+          "cvReduction_dB": 90.913546171621533,
+          "currentReduction_dB": 59.770694265707078
+        },
+        "negative": {
+          "cvIQ_V": 1.6820471671672736E-20,
+          "input_A": 3.2263394317677809E-24,
+          "cvReduction_dB": 90.922128250958878,
+          "currentReduction_dB": 59.779129375375852
+        },
+        "stressed": {
+          "cvIQ_V": 7.1623464428264065E-18,
+          "input_A": 1.3690573082038221E-21,
+          "cvReduction_dB": 38.337785168883862,
+          "currentReduction_dB": 7.2248979380199732
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 3.3951266785183865E-16,
+          "input_A": 1.8054186549674371E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 6.96372797220119E-24,
+          "input_A": 1.8054186549674371E-21,
+          "cvReduction_dB": 153.76028371112452,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 9.2652747885301783E-18,
+          "input_A": 1.8054186549674371E-21,
+          "cvReduction_dB": 31.279953583038441,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 9.664836504063269E-21,
+          "input_A": 1.8537847261163394E-24,
+          "cvReduction_dB": 90.913229432118,
+          "currentReduction_dB": 59.770372521077569
+        },
+        "negative": {
+          "cvIQ_V": 9.6552915073897616E-21,
+          "input_A": 1.8519852636992965E-24,
+          "cvReduction_dB": 90.921811859149329,
+          "currentReduction_dB": 59.778807978881865
+        },
+        "stressed": {
+          "cvIQ_V": 4.1637750391110589E-18,
+          "input_A": 7.9602463611858777E-22,
+          "cvReduction_dB": 38.227374517883838,
+          "currentReduction_dB": 7.113028334208904
+        }
+      }
+    },
+    {
+      "mode": 3,
+      "cc_pF": 2,
+      "clips": 0,
+      "lastE": 0.99974820844944057,
+      "peakDacX_V": 0.16200521191444817,
+      "peakDacY_V": 0.10807523387569526,
+      "start": {
+        "baseline": {
+          "cvIQ_V": 6.5397810171542475E-16,
+          "input_A": 3.4728980381691993E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 1.3417439253638783E-23,
+          "input_A": 3.4728980381691993E-21,
+          "cvReduction_dB": 153.75787137201269,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 1.7851893804125264E-17,
+          "input_A": 3.4728980381691993E-21,
+          "cvReduction_dB": 31.277578233007688,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 3.7058020859751829E-20,
+          "input_A": 7.0959252924271558E-24,
+          "cvReduction_dB": 84.933619697795109,
+          "currentReduction_dB": 53.793659968517645
+        },
+        "negative": {
+          "cvIQ_V": 3.6985270345115747E-20,
+          "input_A": 7.0822340693129959E-24,
+          "cvReduction_dB": 84.950688175824709,
+          "currentReduction_dB": 53.810435134730653
+        },
+        "stressed": {
+          "cvIQ_V": 7.89520710963783E-18,
+          "input_A": 1.5065870721910239E-21,
+          "cvReduction_dB": 38.363993585673079,
+          "currentReduction_dB": 7.2539559285105959
+        }
+      },
+      "steady": {
+        "baseline": {
+          "cvIQ_V": 3.7622050840201949E-16,
+          "input_A": 1.9978887093025986E-21,
+          "atLeastOneLSB": false
+        },
+        "blank": {
+          "cvIQ_V": 7.7187841675680067E-24,
+          "input_A": 1.9978887093025986E-21,
+          "cvReduction_dB": 153.75787137201269,
+          "currentReduction_dB": 0
+        },
+        "windowOnly": {
+          "cvIQ_V": 1.0269837086761379E-17,
+          "input_A": 1.9978887093025986E-21,
+          "cvReduction_dB": 31.277578233007681,
+          "currentReduction_dB": 0
+        },
+        "nominal": {
+          "cvIQ_V": 2.1319522980910446E-20,
+          "input_A": 4.08229654898726E-24,
+          "cvReduction_dB": 84.9332996547818,
+          "currentReduction_dB": 53.793334854278271
+        },
+        "negative": {
+          "cvIQ_V": 2.127766781456502E-20,
+          "input_A": 4.0744196398249483E-24,
+          "cvReduction_dB": 84.950368830747067,
+          "currentReduction_dB": 53.810110719309563
+        },
+        "stressed": {
+          "cvIQ_V": 4.600369397720972E-18,
+          "input_A": 8.7800508006150282E-22,
+          "cvReduction_dB": 38.252995203373786,
+          "currentReduction_dB": 7.1414852770793411
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,428 @@
+{
+  "release": "2025a",
+  "cfg": {
+    "fs_Hz": 5.44E+6,
+    "f0_Hz": 6800,
+    "tone_Hz": [
+      3400,
+      10200
+    ],
+    "amplitudeEach_V": 0.03,
+    "discard": 16000,
+    "count": 102400,
+    "seed": 85033,
+    "adcNoise_V": 1.1E-5,
+    "monitorNoise_V": 8E-6,
+    "lsb_V": 3.0517578125E-5,
+    "benchMode": 1,
+    "temperature_C": 25,
+    "defaultReplica_pF": 2.02
+  },
+  "calibration": "Continuous, open-loop, measured DAC and 16-bit ADC with delay, both axes. Nominal replica is independent of actual coupling.",
+  "evaluation": "Last 170 of 850 closed-loop frames. Pure electrical current at equal measured DEF12 drive, linear CV decomposition before quantization.",
+  "adcShadow": "Synthetic ADC on electrical branch alone, independent sampled noise. Not a measurement of electrical leakage inside the mechanical loop.",
+  "limits": "Below one ADC code is flagged. Exact zero has undefined dB. No inference for switched readout, matching of independent axes or monitor drift.",
+  "trim": 0.99009853680939719,
+  "cases": [
+    {
+      "name": "nominalPlus",
+      "actual_pF": 2,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          0.99049530614585335,
+          0.98986047520752352
+        ],
+        "imag": [
+          1.9034046826609079E-5,
+          7.4407695271083037E-5
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 0.99009853680939719,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00044902264688360868,
+        "adcIQ_V": 0.00044893466123855508,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 4.3494731116304543E-8,
+        "adcIQ_V": 5.9757948817669036E-7,
+        "resolvesOneCode": false,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 39.999976270408709,
+      "trimmed_dB": 120.27660817488204,
+      "adcShadow_dB": 97.517438363146482,
+      "analog40": true
+    },
+    {
+      "name": "nominalMinus",
+      "actual_pF": 2,
+      "template_pF": 1.98,
+      "templateCpDriverError": 0,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          1.0105054069265971,
+          1.0098576448833545
+        ],
+        "imag": [
+          1.8551595246391896E-5,
+          7.3316524532856183E-5
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 1.0101005556495704,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00044902262278076059,
+        "adcIQ_V": 0.0004489266243489619,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 4.40528165499098E-8,
+        "adcIQ_V": 6.0039290887551931E-7,
+        "resolvesOneCode": false,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 39.999976736653984,
+      "trimmed_dB": 120.16586757102328,
+      "adcShadow_dB": 97.476640917925977,
+      "analog40": true
+    },
+    {
+      "name": "componentPlus",
+      "actual_pF": 2,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0.01,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          0.99048173960240427,
+          0.990007012991473
+        ],
+        "imag": [
+          0.00059417475200111518,
+          0.0017797620932667106
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 0.99018503547057213,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00044987852609192932,
+        "adcIQ_V": 0.00044972138250069538,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 5.1995041666357809E-5,
+        "adcIQ_V": 5.1913952914528835E-5,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 39.983435910206751,
+      "trimmed_dB": 58.726102571308658,
+      "adcShadow_dB": 58.739670025053456,
+      "analog40": true
+    },
+    {
+      "name": "componentMinus",
+      "actual_pF": 2,
+      "template_pF": 1.98,
+      "templateCpDriverError": -0.01,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          1.0105202151878985,
+          1.0097080622137558
+        ],
+        "imag": [
+          -0.00056821804245225449,
+          -0.001666335489038089
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 1.0100126195790593,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00044994593608418227,
+        "adcIQ_V": 0.00044981740956180687,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 5.2000602399161014E-5,
+        "adcIQ_V": 5.198932143381337E-5,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 39.98213451025839,
+      "trimmed_dB": 58.725173687951752,
+      "adcShadow_dB": 58.7270690216758,
+      "analog40": true
+    },
+    {
+      "name": "lagLimit",
+      "actual_pF": 2,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0.12,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          0.99038401905894047,
+          0.99160264145775667
+        ],
+        "imag": [
+          0.0069203661727558043,
+          0.020549434284347627
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 0.99114565805820065,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00075232973503525189,
+        "adcIQ_V": 0.00075232210816605341,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 0.000623201441777429,
+        "adcIQ_V": 0.0006231988319364473,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 35.517176638867014,
+      "trimmed_dB": 37.152772194483958,
+      "adcShadow_dB": 37.152819389279649,
+      "analog40": false
+    },
+    {
+      "name": "monitorLimit",
+      "actual_pF": 2,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0,
+      "monitorGain": 1.012,
+      "fit": {
+        "real": [
+          0.97875458572630714,
+          0.97812165639105442
+        ],
+        "imag": [
+          -8.34194202984754E-6,
+          1.7592845025628502E-6
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.071325703147890593,
+        "trim": 0.97835900489177419,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.044902142016881287,
+        "adcIQ_V": 0.04490219795134013,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.00044902264688360868,
+        "adcIQ_V": 0.00044893466123855508,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 0.0005324216887632869,
+        "adcIQ_V": 0.00053242463286722584,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": 39.999976270408709,
+      "trimmed_dB": 38.520226410411,
+      "adcShadow_dB": 38.520189200620116,
+      "analog40": false
+    },
+    {
+      "name": "lowCoupling",
+      "actual_pF": 1,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          0.49544685785148235,
+          0.49481076940198532
+        ],
+        "imag": [
+          1.9871659471617167E-5,
+          6.8889236559478424E-5
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 0.035677196359596514,
+        "trim": 0.49504930257054669,
+        "accepted": true
+      },
+      "baseline": {
+        "analogIQ_V": 0.022445947125204774,
+        "adcIQ_V": 0.022445938843775253,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.022894928882384147,
+        "adcIQ_V": 0.022894918860072545,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 9.8173597519419269E-7,
+        "adcIQ_V": 1.0078749535662718E-6,
+        "resolvesOneCode": false,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": -0.172027265934151,
+      "trimmed_dB": 87.182864595201977,
+      "adcShadow_dB": 86.95462245010539,
+      "analog40": true
+    },
+    {
+      "name": "noCoupling",
+      "actual_pF": 0,
+      "template_pF": 2.02,
+      "templateCpDriverError": 0,
+      "monitorGain": 1,
+      "fit": {
+        "real": [
+          0.00039549665721310892,
+          -0.00023990759159353656
+        ],
+        "imag": [
+          -2.4976652566280067E-6,
+          -5.5676484531842474E-7
+        ],
+        "weight": [
+          0.375,
+          0.625
+        ],
+        "clipCount": 0,
+        "minSignal_V": 2.8481086507120559E-5,
+        "trim": 0,
+        "accepted": false
+      },
+      "baseline": {
+        "analogIQ_V": 0,
+        "adcIQ_V": 6.1711827499660139E-7,
+        "resolvesOneCode": false,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed": {
+        "analogIQ_V": 0.045347779936597166,
+        "adcIQ_V": 0.0453477959430823,
+        "resolvesOneCode": true,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "trimmed": {
+        "analogIQ_V": 0,
+        "adcIQ_V": 5.9729908439241527E-7,
+        "resolvesOneCode": false,
+        "adcClipsAll": 0,
+        "adcClipsTail": 0
+      },
+      "untrimmed_dB": null,
+      "trimmed_dB": null,
+      "adcShadow_dB": null,
+      "analog40": false
+    }
+  ]
+}

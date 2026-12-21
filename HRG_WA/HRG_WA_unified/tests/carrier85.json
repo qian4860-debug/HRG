@@ -1,0 +1,170 @@
+{
+  "release": "2025a",
+  "frameRate": 1700,
+  "carriersPerFrame": 4,
+  "runs": 36,
+  "ticks": 1.7136E+8,
+  "parallel": {
+    "parallel": true,
+    "release": "2025a",
+    "workers": 2
+  },
+  "response": [
+    {
+      "mode": 1,
+      "rates_urad_s": [
+        1168.4542500440082,
+        1178.4616958589982,
+        1188.4293035308851
+      ],
+      "rawReversed": 1,
+      "differentialScale": 0.998752674343848,
+      "scaleError_pct": 0.12473256561520429,
+      "zeroSubtracted_urad_s": [
+        -10.007445814989978,
+        0,
+        9.96760767188698
+      ],
+      "physical_urad_s": [
+        1169.3678597018604,
+        1179.2907131344832,
+        1189.2321632751839
+      ],
+      "physicalScale": 0.99321517866617337
+    },
+    {
+      "mode": 2,
+      "rates_urad_s": [
+        864.25312292798583,
+        874.170346310913,
+        884.07929177586493
+      ],
+      "rawReversed": 1,
+      "differentialScale": 0.9913084423939551,
+      "scaleError_pct": 0.86915576060448974,
+      "zeroSubtracted_urad_s": [
+        -9.9172233829272045,
+        0,
+        9.9089454649518984
+      ],
+      "physical_urad_s": [
+        864.45609992388665,
+        874.45067084881589,
+        884.485124010591
+      ],
+      "physicalScale": 1.0014512043352171
+    },
+    {
+      "mode": 3,
+      "rates_urad_s": [
+        791.74051088796887,
+        801.86951672592772,
+        811.49827691647761
+      ],
+      "rawReversed": 1,
+      "differentialScale": 0.987888301425437,
+      "scaleError_pct": 1.2111698574562957,
+      "zeroSubtracted_urad_s": [
+        -10.129005837958857,
+        0,
+        9.6287601905498832
+      ],
+      "physical_urad_s": [
+        800.60470114327813,
+        810.70908885016411,
+        820.46973688543835
+      ],
+      "physicalScale": 0.99325178710801088
+    }
+  ],
+  "noise": [
+    {
+      "mode": 1,
+      "samples": 2550,
+      "meanRate_urad_s": 1178.9665259591686,
+      "minAdev_urad_s": 17.949935081220325,
+      "lastPairs": 2039,
+      "tauMax_s": 0.15058823529411763
+    },
+    {
+      "mode": 2,
+      "samples": 2550,
+      "meanRate_urad_s": 875.97885436811271,
+      "minAdev_urad_s": 32.542488069372496,
+      "lastPairs": 2039,
+      "tauMax_s": 0.15058823529411763
+    },
+    {
+      "mode": 3,
+      "samples": 2550,
+      "meanRate_urad_s": 831.73537012785437,
+      "minAdev_urad_s": 34.875633478886016,
+      "lastPairs": 2039,
+      "tauMax_s": 0.15058823529411763
+    }
+  ],
+  "nominal": {
+    "f0": 6800,
+    "Q": 30000,
+    "B": 0.277,
+    "omega": 1E-5,
+    "splitHz": 0.05,
+    "modalAxis": 0.37000980142279782,
+    "dampingAxis": -0.23,
+    "dampingHalfDiff": 0.0003,
+    "betaDeg": 10.6,
+    "tempC": 25,
+    "dfHz": 0.2,
+    "tempSlope": -2.5E-5,
+    "cp": 7.2E-10,
+    "cc": 2E-12,
+    "g0": 1E-10,
+    "rOn": 10,
+    "rRead": 1000,
+    "tauBleed": 2E-6,
+    "tauDrive": 2E-6,
+    "driveGain": 40,
+    "b": 1.1E-6,
+    "q0": 1E-11,
+    "aafHz": 20000,
+    "fs": 5.44E+6,
+    "Ts": 1.8382352941176472E-7,
+    "frame": 3200,
+    "frames": 850,
+    "stepDiv": 4,
+    "noiseAccelX": 0,
+    "noiseAccelY": 0,
+    "thermalRMS": 0.0005,
+    "measuredGainXX": 1,
+    "measuredGainXY": 0,
+    "measuredGainYX": 0,
+    "measuredGainYY": 1,
+    "adcErrorX": 0,
+    "adcErrorY": 0,
+    "afeNoiseX": 0,
+    "afeNoiseY": 0,
+    "energyBW": 10,
+    "quadBW": 4,
+    "E0": 0,
+    "tempRate": 0.05,
+    "arm": 2,
+    "adcRms": 1.1E-5,
+    "calError": 0.01,
+    "trim": 1,
+    "prl": 0.21405757185254826,
+    "seedX": 3,
+    "seedY": 2,
+    "capture": 5,
+    "agc": 42,
+    "quad": 12.566370614359172
+  },
+  "maxStart_ms": 215.88235294117646,
+  "maxOvershoot_pct": 0,
+  "maxRipple_pct": 0.010513251655286382,
+  "clipTotal": 0,
+  "startOK": true,
+  "scaleOK": false,
+  "muxRelativeZero_mrad_s": -0.072300829584985307,
+  "muxAbsoluteZero_mrad_s": 0.80186951672592777,
+  "zeroGateOK": false
+}
