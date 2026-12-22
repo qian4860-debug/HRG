@@ -1,0 +1,62 @@
+{
+  "package": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\17_track0_aq_pipeline_reorg_archive_20261222",
+  "n_pass": 6,
+  "n_total": 6,
+  "all_pass": true,
+  "tests": {
+    "V1_step17_hygiene_lf_nobom": {
+      "status": "PASS",
+      "detail": {
+        "files": 4,
+        "bom": 0,
+        "crlf": 0
+      }
+    },
+    "V2_python_bash_skill_ast_safety": {
+      "status": "PASS",
+      "detail": {
+        "py_imports": [
+          "argparse",
+          "json",
+          "os",
+          "pathlib",
+          "re",
+          "sys"
+        ],
+        "bash_if_fi": 26,
+        "bash_case_esac": 1,
+        "skill_readonly_balanced": true
+      }
+    },
+    "V3_real_aq_pipeline_readonly_audit": {
+      "status": "PASS",
+      "detail": {
+        "aq_size_MB": 531.34,
+        "aq_files": 24978,
+        "ahdlSimDB_dirs": 360,
+        "ahdlSimDB_MB": 125.58,
+        "step16_deps_all_ok": true,
+        "mypipe_groups_before": 0
+      }
+    },
+    "V4_phase_r1_end_to_end_simulation": {
+      "status": "PASS",
+      "detail": {
+        "strict_post_r1": "PASS",
+        "tar_verified": true
+      }
+    },
+    "V5_phase_r2_cds_lib_rewrite_parity": {
+      "status": "PASS",
+      "detail": {
+        "r2_rewrites_verified": 12
+      }
+    },
+    "V6_report41_reorg_command_manual": {
+      "status": "PASS",
+      "detail": {
+        "report41_section7_verified": true
+      }
+    }
+  }
+}
