@@ -1,0 +1,74 @@
+{
+  "release": "2025a",
+  "count": 9,
+  "blocks": 15265,
+  "ports": 33806,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "WA88_Settling",
+      "blocks": 386,
+      "ports": 837,
+      "inputs": 11,
+      "outputs": 15
+    },
+    {
+      "name": "WA87A_Continuous_Swap",
+      "blocks": 1629,
+      "ports": 3588,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA87A_TDM_Mux_Swap",
+      "blocks": 2178,
+      "ports": 4847,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA87A_TDM_NonMux_RoleRev",
+      "blocks": 1670,
+      "ports": 3677,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA87B_NonMux_Predict",
+      "blocks": 1686,
+      "ports": 3717,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA88_Mux_Project",
+      "blocks": 2211,
+      "ports": 4938,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA88_Mux_Shared",
+      "blocks": 2155,
+      "ports": 4802,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA88_NonMux_Project",
+      "blocks": 1703,
+      "ports": 3768,
+      "inputs": 0,
+      "outputs": 28
+    },
+    {
+      "name": "WA88_NonMux_Shared",
+      "blocks": 1647,
+      "ports": 3632,
+      "inputs": 0,
+      "outputs": 28
+    }
+  ]
+}
