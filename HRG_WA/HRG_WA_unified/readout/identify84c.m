@@ -3,6 +3,13 @@ function [edge,code,weak,evidence,margin,refNow,precision,allowed,pair,deltaRef,
 % 同步观测器。cm 是独立鉴频器报出的区间平均共模偏移 mHz，cv 有效位，ct 零基端点。
 % 原始相邻差用于事件检测，可信锚点只由审核通过的报文写入。无效期不能更新锚点。
 n=numel(az);N=p.N;assert(N==425 && p.fs==1700);
+% 可选第 86 号旁证只作用于定类，保留原检测器，不影响无此字段的旧版回放。
+adaptive=isfield(p,'bound86');
+if adaptive
+    w86=p.bound86;
+    gate86=(cv(:)==1 & w86.valid(:)==1 & w86.t1(:)==ct(:));
+    audit86=bound86(cm,w86.witness,gate86,accepted,ct,w86.budget);
+end
 c=cos(az-p.axis4);d=phi2(N+1:end)-phi2(1:end-N);
 w=[zeros(N,1);atan2(sin(d),cos(d))*(p.fs*1000/(2*pi*N))];
 edge=false(n,1);weak=edge;allowed=edge;pair=edge;independent=edge;restored=edge;
@@ -56,10 +63,18 @@ for i=1:n
                 z=z0+lead*p.inertia*(z0-lastS);
             end
             evidence(i)=z;
-            if usable && smallEdge(i)
+            certified=usable && (~adaptive || strong || audit86.usable(i));
+            if certified && ~strong && adaptive
+                B=(p.phaseFloor+2*audit86.U(i))/abs(c(t));
+            end
+            if certified && smallEdge(i)
                 % 经验残差试验。当前证据必须接近且明确偏向唯一机制，此余量不等价于确定误差界。
                 dP=abs(q-x); dA=abs(q);
-                margin(i)=abs(dP-dA)-p.smallMargin;
+                minimum=p.smallMargin;
+                if ~strong && adaptive
+                    minimum=max(minimum,4*audit86.U(i)/abs(c(t)));
+                end
+                margin(i)=abs(dP-dA)-minimum;
                 if strong
                     % S3 对临近端点的窄脉冲有拖尾。以独立静态残差带和同极性比例带分开，留出拒判区。
                     lower=max(.07,.25*abs(x));upper=2.5*abs(x);
@@ -71,7 +86,7 @@ for i=1:n
                 elseif min(dP,dA)<=p.smallFit && margin(i)>0
                     code(i)=sign(dA-dP);
                 end
-            elseif usable
+            elseif certified
                 margin(i)=abs(j)-2*B;
                 if margin(i)>0
                     if abs(z-j)<=B,code(i)=1;

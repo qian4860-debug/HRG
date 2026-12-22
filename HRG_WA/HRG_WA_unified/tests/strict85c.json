@@ -1,0 +1,67 @@
+{
+  "release": "2025a",
+  "count": 8,
+  "blocks": 11516,
+  "ports": 25902,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "WA86_AllPass",
+      "blocks": 8,
+      "ports": 16,
+      "inputs": 2,
+      "outputs": 1
+    },
+    {
+      "name": "WA85C_Nav_Continuous",
+      "blocks": 2915,
+      "ports": 6537,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA85C_Nav_TDM_Mux",
+      "blocks": 3671,
+      "ports": 8275,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA85C_Nav_TDM_NonMux",
+      "blocks": 2956,
+      "ports": 6626,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA86_Thermal_Continuous",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA86_Thermal_TDM_Mux",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA86_Thermal_TDM_NonMux",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA_Guard_Nav86U",
+      "blocks": 1402,
+      "ports": 3275,
+      "inputs": 21,
+      "outputs": 40
+    }
+  ]
+}
