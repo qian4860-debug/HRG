@@ -35,6 +35,8 @@
 
 ## 三、阶段门禁执行 SOP（无时间排期，严格门禁推进）
 
+> **前置推荐（Track 0 服务器目录整理归档）**：上机执行 Step-16 之前，建议先按 [`../17_track0_aq_pipeline_reorg_archive_20261222/README.md`](../17_track0_aq_pipeline_reorg_archive_20261222/README.md) 对标 `techrevzwb` 结构运行 **`PHASE=R1`**（清理全树 `360` 处 `*.ahdlSimDB` / `125.58 MB`、归档历史 `step02..14` 与散落 `.log/.md`、升级 `cds.lib` `ASSIGN ... COMBINE` 并锁定黄金只读库），**零路径破坏**且 100% 保留 Step-16 全部 7 项依赖。
+
 假设已将本目录同步至服务器 `/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step16_signoff/`：
 
 ```bash
