@@ -1,0 +1,319 @@
+{
+  "release": "2025a",
+  "count": 44,
+  "blocks": 44497,
+  "ports": 99605,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "CIC_Decim",
+      "blocks": 28,
+      "ports": 64,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "CV_Pilot86",
+      "blocks": 117,
+      "ports": 259,
+      "inputs": 5,
+      "outputs": 7
+    },
+    {
+      "name": "Carrier_ADC16",
+      "blocks": 22,
+      "ports": 42,
+      "inputs": 2,
+      "outputs": 2
+    },
+    {
+      "name": "FastDAC_DEF12",
+      "blocks": 45,
+      "ports": 104,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "IIR_Biquad",
+      "blocks": 16,
+      "ports": 36,
+      "inputs": 1,
+      "outputs": 1
+    },
+    {
+      "name": "Piezo_CV_AFE",
+      "blocks": 12,
+      "ports": 23,
+      "inputs": 2,
+      "outputs": 1
+    },
+    {
+      "name": "TDM_Switch_Bleed",
+      "blocks": 20,
+      "ports": 37,
+      "inputs": 1,
+      "outputs": 4
+    },
+    {
+      "name": "Piezo5E_Plant",
+      "blocks": 317,
+      "ports": 705,
+      "inputs": 11,
+      "outputs": 8
+    },
+    {
+      "name": "ColdStartup_DEF12",
+      "blocks": 308,
+      "ports": 697,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "PRL_Drive",
+      "blocks": 117,
+      "ports": 263,
+      "inputs": 7,
+      "outputs": 2
+    },
+    {
+      "name": "WA86_AllPass",
+      "blocks": 8,
+      "ports": 16,
+      "inputs": 2,
+      "outputs": 1
+    },
+    {
+      "name": "WA85B_Continuous",
+      "blocks": 1045,
+      "ports": 2268,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA85B_Nav_Continuous",
+      "blocks": 2615,
+      "ports": 5886,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_Nav_TDM_Mux",
+      "blocks": 3371,
+      "ports": 7624,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_Nav_TDM_NonMux",
+      "blocks": 2656,
+      "ports": 5975,
+      "inputs": 0,
+      "outputs": 43
+    },
+    {
+      "name": "WA85B_TDM_Mux",
+      "blocks": 1801,
+      "ports": 4006,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA85B_TDM_NonMux",
+      "blocks": 1086,
+      "ports": 2357,
+      "inputs": 0,
+      "outputs": 21
+    },
+    {
+      "name": "WA85C_Nav_Continuous",
+      "blocks": 2915,
+      "ports": 6537,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA85C_Nav_TDM_Mux",
+      "blocks": 3671,
+      "ports": 8275,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA85C_Nav_TDM_NonMux",
+      "blocks": 2956,
+      "ports": 6626,
+      "inputs": 0,
+      "outputs": 55
+    },
+    {
+      "name": "WA85_Continuous",
+      "blocks": 924,
+      "ports": 1994,
+      "inputs": 0,
+      "outputs": 18
+    },
+    {
+      "name": "WA85_Nav_Continuous",
+      "blocks": 2389,
+      "ports": 5385,
+      "inputs": 0,
+      "outputs": 24
+    },
+    {
+      "name": "WA85_Nav_TDM_Mux",
+      "blocks": 3145,
+      "ports": 7123,
+      "inputs": 0,
+      "outputs": 24
+    },
+    {
+      "name": "WA85_Nav_TDM_NonMux",
+      "blocks": 2430,
+      "ports": 5474,
+      "inputs": 0,
+      "outputs": 24
+    },
+    {
+      "name": "WA85_TDM_Mux",
+      "blocks": 1680,
+      "ports": 3732,
+      "inputs": 0,
+      "outputs": 18
+    },
+    {
+      "name": "WA85_TDM_NonMux",
+      "blocks": 965,
+      "ports": 2083,
+      "inputs": 0,
+      "outputs": 18
+    },
+    {
+      "name": "WA_DigitalGyro_Continuous",
+      "blocks": 865,
+      "ports": 1905,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "WA_DigitalGyro_TDM_Mux",
+      "blocks": 893,
+      "ports": 1961,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "WA_DigitalGyro_TDM_NonMux",
+      "blocks": 893,
+      "ports": 1961,
+      "inputs": 0,
+      "outputs": 16
+    },
+    {
+      "name": "PRL_EnergyQuad",
+      "blocks": 37,
+      "ports": 86,
+      "inputs": 4,
+      "outputs": 6
+    },
+    {
+      "name": "WA86_ProbeBench",
+      "blocks": 104,
+      "ports": 220,
+      "inputs": 3,
+      "outputs": 6
+    },
+    {
+      "name": "WA86_Thermal_Continuous",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA86_Thermal_TDM_Mux",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA86_Thermal_TDM_NonMux",
+      "blocks": 188,
+      "ports": 391,
+      "inputs": 4,
+      "outputs": 7
+    },
+    {
+      "name": "WA86_Upstream",
+      "blocks": 69,
+      "ports": 142,
+      "inputs": 4,
+      "outputs": 6
+    },
+    {
+      "name": "WA_Common_Observer84",
+      "blocks": 41,
+      "ports": 100,
+      "inputs": 4,
+      "outputs": 3
+    },
+    {
+      "name": "WA_Guard_Nav",
+      "blocks": 741,
+      "ports": 1635,
+      "inputs": 11,
+      "outputs": 22
+    },
+    {
+      "name": "WA_Guard_Nav84",
+      "blocks": 956,
+      "ports": 2114,
+      "inputs": 14,
+      "outputs": 31
+    },
+    {
+      "name": "WA_Guard_Nav84B",
+      "blocks": 1211,
+      "ports": 2796,
+      "inputs": 14,
+      "outputs": 36
+    },
+    {
+      "name": "WA_Guard_Nav84C",
+      "blocks": 1321,
+      "ports": 3081,
+      "inputs": 17,
+      "outputs": 36
+    },
+    {
+      "name": "WA_Guard_Nav86U",
+      "blocks": 1402,
+      "ports": 3275,
+      "inputs": 21,
+      "outputs": 40
+    },
+    {
+      "name": "PRL_Demod",
+      "blocks": 227,
+      "ports": 499,
+      "inputs": 5,
+      "outputs": 4
+    },
+    {
+      "name": "TDM_Sideband_FC",
+      "blocks": 496,
+      "ports": 1029,
+      "inputs": 7,
+      "outputs": 8
+    },
+    {
+      "name": "ThermalAxes",
+      "blocks": 18,
+      "ports": 37,
+      "inputs": 2,
+      "outputs": 3
+    }
+  ]
+}
