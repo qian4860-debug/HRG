@@ -1,0 +1,48 @@
+{
+  "kit": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\18_step18_mvg_sch_final_34of34_2255_2217_20261222",
+  "n_pass": 8,
+  "n_fail": 0,
+  "n_total": 8,
+  "checks": [
+    {
+      "check": "C1_inventory_encoding_syntax_skill",
+      "status": "PASS",
+      "detail": "files=20/20, missing=[], extra=[], bom=[], crlf=[], py_ok=True(), il_depths={'tb_fix_2255_step18_oa.il': 0, 'tb_export_netlists_step18.il': 0, 'tb_fix_2217_k2b_res_dlib.il': 0}"
+    },
+    {
+      "check": "C2_post_selftest_9of9",
+      "status": "PASS",
+      "detail": "SELF-TEST PASS: STB=82.33deg/stable, Banba_opt=40.5u/k=1.00139, cal_ENOB=12.76b, IMD3=-300.24dBc, IMD3_cal=-91.22dBc, IQ_err=0.0deg"
+    },
+    {
+      "check": "C3_real_deck_gen_22benches_R18_1_2_3",
+      "status": "PASS",
+      "detail": "benches=22/22, probes=13/13, bs_ties=6/6, C_DMP=8/8, R64=True, pkg_ok=True, C12=100u=True, MDAC=17.5u=True, iref32=True"
+    },
+    {
+      "check": "C4_env_overrides_and_idempotency",
+      "status": "PASS",
+      "detail": "ovr_ok=True, double_patch_idem_8x=True"
+    },
+    {
+      "check": "C5_single_source_of_truth_parity",
+      "status": "PASS",
+      "detail": "{\"py_C12_100u\": true, \"il_C12_100u\": true, \"sh_C12_100u\": true, \"py_MDAC_175u\": true, \"il_MDAC_175u\": true, \"sh_MDAC_175u\": true, \"il_R18_1_6ties\": true, \"sh_guard_R18_1\": true, \"sh_iref_st1_32\": true, \"sh_no_pycache\": true, \"sh_safe_defaults\": true}"
+    },
+    {
+      "check": "C6_cds_lib_combine_order_fix_on_real_aq2",
+      "status": "PASS",
+      "detail": "baks=['cds.lib.mypipe.bak.combine_20261222_test', 'cds.lib.root.bak.combine_20261222_test'], defs_preserved=25, out=CDS_LIB_COMBINE_ORDER_FIX: PASS (0 warnings)"
+    },
+    {
+      "check": "C7_real_aq2_s3_forensic_replay",
+      "status": "PASS",
+      "detail": "S3-1={'s1_ana_ENOB': 12.34, 's1_ana_H2_dBc': -92.95, 's1_ana_H3_dBc': -77.26, 'vstep_mV': 248.894, 'sar11_rms_LSB11': 0.59} | S3-2={'s1_ana_ENOB': 11.53, 's1_ana_H2_dBc': -83.25, 's1_ana_H3_dBc': -72.15, 'vstep_mV': 248.808, 'sar11_rms_LSB11': 0.667}"
+    },
+    {
+      "check": "C8_zero_gate_threshold_relaxation",
+      "status": "PASS",
+      "detail": "gate_defs_step16=30, step18=30, exact_match=True"
+    }
+  ]
+}

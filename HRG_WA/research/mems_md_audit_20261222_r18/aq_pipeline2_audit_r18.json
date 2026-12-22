@@ -1,0 +1,402 @@
+{
+  "audit_date": "2026-12-22",
+  "target_archive": "G:\\HRG_WA\\MEMS_md\\aq_pipeline2\\aq_pipeline",
+  "overall_verdict": {
+    "track0_R1": "PASS_WITH_CDS_LIB_ORDER_WARNING",
+    "step16_mvg_sch": "FAIL_33_OF_34 (1 FAIL: S3-2=11.11b < 11.50b; mixed 18u/19u snapshot; OA untouched)",
+    "level_s6_signoff_to": "NOT_STARTED (requires MVG-Sch 34/34 + Phase 1B OA + layout/PEX)",
+    "mypipe2217_b1_16bit": "STAGE_K2B_PASS_ONLY (Stage K3-0..K6 not started)"
+  },
+  "track0_audit": {
+    "files_before": 24984,
+    "files_after": 16419,
+    "size_mb_before": 531.42,
+    "size_mb_after": 297.98,
+    "mypipe_files_before": 14327,
+    "mypipe_files_after": 6271,
+    "mypipe_mb_before": 334.39,
+    "mypipe_mb_after": 95.32,
+    "ahdlSimDB_after": 0,
+    "ihnl_after": 0,
+    "loose_md_after": 0,
+    "loose_log_after": 0,
+    "step16_deps_all_ok": true,
+    "oa_verify_all_pass_6of6": true,
+    "cadence_combine_warnings_in_oa_log": 36,
+    "cds_lib_root_check": {
+      "exists": true,
+      "path": "G:\\HRG_WA\\MEMS_md\\aq_pipeline2\\aq_pipeline\\cds.lib",
+      "n_groups_before_define": 7,
+      "n_undefined_member_refs": 18,
+      "details": [
+        {
+          "line": 6,
+          "group": "LTC2255_pipeline",
+          "undefined_before_assign": [
+            "LTC2255",
+            "LTC2255_ALIB",
+            "LTC2255_DLIB"
+          ]
+        },
+        {
+          "line": 12,
+          "group": "LTC2217a",
+          "undefined_before_assign": [
+            "LTC2217",
+            "LTC2217_ALIB",
+            "LTC2217_DLIB"
+          ]
+        },
+        {
+          "line": 19,
+          "group": "pipeline",
+          "undefined_before_assign": [
+            "Pipelined_ADC",
+            "smic18mmrf"
+          ]
+        },
+        {
+          "line": 25,
+          "group": "mypipe2255_golden",
+          "undefined_before_assign": [
+            "mypipe2255",
+            "mypipe2255_ALIB",
+            "mypipe2255_DLIB"
+          ]
+        },
+        {
+          "line": 31,
+          "group": "mypipe2255_active",
+          "undefined_before_assign": [
+            "mypipe2255_v1",
+            "mypipe2255_v1_DLIB"
+          ]
+        },
+        {
+          "line": 36,
+          "group": "mypipe2217_golden",
+          "undefined_before_assign": [
+            "mypipe2217",
+            "mypipe2217_ALIB",
+            "mypipe2217_DLIB"
+          ]
+        },
+        {
+          "line": 42,
+          "group": "mypipe2217_active",
+          "undefined_before_assign": [
+            "mypipe2217_b1",
+            "mypipe2217_b1_DLIB"
+          ]
+        }
+      ]
+    },
+    "cds_lib_mypipe_check": {
+      "exists": true,
+      "path": "G:\\HRG_WA\\MEMS_md\\aq_pipeline2\\aq_pipeline\\mypipe\\cds.lib",
+      "n_groups_before_define": 7,
+      "n_undefined_member_refs": 18,
+      "details": [
+        {
+          "line": 6,
+          "group": "LTC2255_pipeline",
+          "undefined_before_assign": [
+            "LTC2255",
+            "LTC2255_ALIB",
+            "LTC2255_DLIB"
+          ]
+        },
+        {
+          "line": 12,
+          "group": "LTC2217a",
+          "undefined_before_assign": [
+            "LTC2217",
+            "LTC2217_ALIB",
+            "LTC2217_DLIB"
+          ]
+        },
+        {
+          "line": 19,
+          "group": "mypipe2255_golden",
+          "undefined_before_assign": [
+            "mypipe2255",
+            "mypipe2255_ALIB",
+            "mypipe2255_DLIB"
+          ]
+        },
+        {
+          "line": 25,
+          "group": "mypipe2217_golden",
+          "undefined_before_assign": [
+            "mypipe2217",
+            "mypipe2217_ALIB",
+            "mypipe2217_DLIB"
+          ]
+        },
+        {
+          "line": 32,
+          "group": "mypipe2255_active",
+          "undefined_before_assign": [
+            "mypipe2255_v1",
+            "mypipe2255_v1_DLIB"
+          ]
+        },
+        {
+          "line": 37,
+          "group": "mypipe2217_active",
+          "undefined_before_assign": [
+            "mypipe2217_b1",
+            "mypipe2217_b1_DLIB"
+          ]
+        },
+        {
+          "line": 43,
+          "group": "scratch_oa",
+          "undefined_before_assign": [
+            "mypipe",
+            "tb_pipe180"
+          ]
+        }
+      ]
+    },
+    "post_r1_pycaches_found": [
+      "mypipe\\mypipe2255_tb\\__pycache__",
+      "mypipe\\mypipe2255_tb\\step16_signoff\\__pycache__"
+    ],
+    "docs_datasheets_files": []
+  },
+  "step16_audit": {
+    "n_total_gates": 34,
+    "n_pass": 33,
+    "n_fail": 1,
+    "failing_gates": [
+      {
+        "level": "S3-2",
+        "gate": "S3-2 Full-Transistor ENOB >= 11.5 b & DONE=100%",
+        "status": "FAIL",
+        "detail": "N=64, DONE=True, ENOB=11.11b, SFDR=71.29 dB, w=551.706"
+      }
+    ],
+    "n_spectre_logs": 22,
+    "n_spectre_logs_0err_0soa": 22,
+    "mixed_snapshot_mdac_cu_distribution": {
+      "18.00000u": 18
+    },
+    "mixed_snapshot_mdac_cu_benches": {
+      "18.00000u": [
+        "tb_s1_2a_sha_ol_noise.scs",
+        "tb_s1_2b_sha_cmfb_128cyc.scs",
+        "tb_s1_3a_amp1_ol_stb.scs",
+        "tb_s1_3b_stage1_129pt.scs",
+        "tb_s2_1a_hybrid14_fft_mid.scs",
+        "tb_s2_1b_hybrid14_fft_nyq.scs",
+        "tb_s2_2_hybrid14_imd3.scs",
+        "tb_s2_3_hybrid14_inl_dnl.scs",
+        "tb_s3_1_full_xtor_top_fft.scs",
+        "tb_s3_2_full_xtor_pkg_pwr.scs",
+        "tb_s4_1_hrg_tdm_fullchain.scs",
+        "tb_s5_1_pvt_ff_m40_1p98.scs",
+        "tb_s5_1_pvt_fs_27_1p80.scs",
+        "tb_s5_1_pvt_sf_27_1p80.scs",
+        "tb_s5_1_pvt_ss_85_1p62.scs",
+        "tb_s5_1_pvt_tt_27_1p80.scs",
+        "tb_s5_2_trannoise_fft.scs",
+        "tb_s5_3_mc200_mismatch.scs"
+      ]
+    },
+    "ish_c12_unique_values": [
+      "100.00000u",
+      "101.73808u"
+    ],
+    "key_metrics": {
+      "S1_3a": {
+        "A0_dB": 103.87,
+        "f_u_MHz": 261.8,
+        "PM_deg": 62.9,
+        "dc_phase_deg": -0.3,
+        "rti_b0p25_uVrms": 41.15,
+        "Vds_M661_V": 0.0982
+      },
+      "S1_3b": {
+        "n_codes": 16,
+        "transitions": 15,
+        "jumps": 15,
+        "max_gap_mV": 63.3,
+        "median_G1": -4.0001
+      },
+      "S2_1a": {
+        "N": 256,
+        "fund_bin": 11,
+        "SNDR_dB": 78.64,
+        "ENOB": 12.77,
+        "SFDR_dB": 89.57,
+        "THD_dB": -87.24,
+        "w_s1_opt": 511.378
+      },
+      "S2_1b": {
+        "N": 256,
+        "fund_bin": 113,
+        "SNDR_dB": 74.83,
+        "ENOB": 12.14,
+        "SFDR_dB": 79.16,
+        "THD_dB": -78.17,
+        "w_s1_opt": 511.155
+      },
+      "S3_1": {
+        "done_all": true,
+        "fft": {
+          "N": 64,
+          "fund_bin": 7,
+          "SNDR_dB": 72.25,
+          "ENOB": 11.71,
+          "SFDR_dB": 77.39,
+          "THD_dB": -75.64,
+          "w_s1_opt": 552.275
+        }
+      },
+      "S3_2": {
+        "done_all": true,
+        "fft": {
+          "N": 64,
+          "fund_bin": 7,
+          "SNDR_dB": 68.61,
+          "ENOB": 11.11,
+          "SFDR_dB": 71.29,
+          "THD_dB": -70.54,
+          "w_s1_opt": 551.706
+        }
+      },
+      "S5_2": {
+        "N": 256,
+        "fund_bin": 23,
+        "SNDR_dB": 71.08,
+        "ENOB": 11.52,
+        "SFDR_dB": 81.43,
+        "THD_dB": -77.83,
+        "w_s1_opt": 510.847
+      }
+    }
+  },
+  "s3_2_forensics": {
+    "S3_1": {
+      "n_fft": 64,
+      "done_all": true,
+      "vstep_mV": 248.894,
+      "stage1_analog": {
+        "ENOB": 12.323,
+        "SNDR_dB": 75.95,
+        "SFDR_dB": 77.26,
+        "H2_dBc": -92.95,
+        "H3_dBc": -77.26,
+        "H3_phase_deg": -7.6,
+        "c3_ppm": 543.4,
+        "c2_ppm": -40.8,
+        "err_rms_mV": 0.1964,
+        "R2_smooth_Vin_poly": 0.7487,
+        "R2_stair_D_poly": 0.572,
+        "R2_sawtooth_Vres_poly": 0.1391,
+        "H3_from_Vin3_dBc": -77.14,
+        "H3_from_Vres3_dBc": -108.57
+      },
+      "sar11_only": {
+        "rms_LSB11": 0.59,
+        "H2_dBc": -99.05,
+        "H3_dBc": -92.05
+      },
+      "vres_cm_V": {
+        "mean": 0.86575,
+        "pp_mV": 0.943
+      }
+    },
+    "S3_2": {
+      "n_fft": 64,
+      "done_all": true,
+      "vstep_mV": 248.808,
+      "stage1_analog": {
+        "ENOB": 11.533,
+        "SNDR_dB": 71.19,
+        "SFDR_dB": 72.15,
+        "H2_dBc": -83.25,
+        "H3_dBc": -72.15,
+        "H3_phase_deg": 0.2,
+        "c3_ppm": 987.7,
+        "c2_ppm": -119.7,
+        "err_rms_mV": 0.3418,
+        "R2_smooth_Vin_poly": 0.8498,
+        "R2_stair_D_poly": 0.6046,
+        "R2_sawtooth_Vres_poly": 0.0784,
+        "H3_from_Vin3_dBc": -71.69,
+        "H3_from_Vres3_dBc": -98.2
+      },
+      "sar11_only": {
+        "rms_LSB11": 0.667,
+        "H2_dBc": -92.28,
+        "H3_dBc": -87.95
+      },
+      "vres_cm_V": {
+        "mean": 0.86761,
+        "pp_mV": 0.802
+      }
+    },
+    "pure_package_delta_S3_2_minus_S3_1": {
+      "rms_mV": 0.176,
+      "H2_delta_dBc": -86.64,
+      "H3_delta_dBc": -78.92,
+      "R2_smooth_Vin_poly": 0.6935,
+      "delta_c3_mV": 0.7813,
+      "delta_c2_mV": -0.1386,
+      "R2_stair_D_poly": 0.4534,
+      "R2_sawtooth_Vres_poly": 0.0259,
+      "vcm_dc_shift_mV": 1.86
+    },
+    "pdn_3node_impedance": {
+      "Step15_no_snubber_325pF": {
+        "Zaa_pk_ohm": 13.99,
+        "Zaa_fpk_MHz": 126.2,
+        "Zad_pk_ohm": 13.08,
+        "Zad_fpk_MHz": 128.0,
+        "Zgnd_pk_ohm": 8.06,
+        "Zgnd_fpk_MHz": 127.1
+      },
+      "Step16_R17_2_330pF_2p5ohm": {
+        "Zaa_pk_ohm": 4.14,
+        "Zaa_fpk_MHz": 89.9,
+        "Zad_pk_ohm": 3.37,
+        "Zad_fpk_MHz": 96.0,
+        "Zgnd_pk_ohm": 2.18,
+        "Zgnd_fpk_MHz": 91.5
+      },
+      "Step18_R18_2_660pF_1p8ohm": {
+        "Zaa_pk_ohm": 2.69,
+        "Zaa_fpk_MHz": 74.9,
+        "Zad_pk_ohm": 1.94,
+        "Zad_fpk_MHz": 81.1,
+        "Zgnd_pk_ohm": 1.33,
+        "Zgnd_fpk_MHz": 75.9
+      },
+      "Step18_R18_2_1320pF_1p25ohm": {
+        "Zaa_pk_ohm": 1.77,
+        "Zaa_fpk_MHz": 59.8,
+        "Zad_pk_ohm": 1.13,
+        "Zad_fpk_MHz": 62.8,
+        "Zgnd_pk_ohm": 0.83,
+        "Zgnd_fpk_MHz": 59.0
+      },
+      "Step18_R18_2_1980pF_1p0ohm": {
+        "Zaa_pk_ohm": 1.4,
+        "Zaa_fpk_MHz": 51.6,
+        "Zad_pk_ohm": 0.83,
+        "Zad_fpk_MHz": 52.6,
+        "Zgnd_pk_ohm": 0.64,
+        "Zgnd_fpk_MHz": 49.6
+      }
+    },
+    "m661_deep_triode_root_cause": {
+      "measured_Vds_M661_V": 0.0982,
+      "cause_1": "AMPLIFIER1 M188/M192 (nch_svt_iso_1p8v) bulk tied to GND1! (Vsb~0.64V -> ~140mV Vth body effect)",
+      "cause_2": "BIAS2 M454 (1:16 replica of M188/M192) bulk tied to GND1! -> pulls VBN_2 & BIAS2 cascodes down",
+      "cause_3": "AMPLIFIER1 M710/M700 (nch_svt_iso_1p8v) bulk tied to GND1! instead of shared source M661_D",
+      "target_Vds_M661_after_R18_1_V": "0.24 - 0.28 V (dead-center of V(M708_S)~0.55V, deep saturation)"
+    }
+  }
+}
