@@ -1,0 +1,396 @@
+{
+  "carrierMatch": [
+    {
+      "mode": 1,
+      "model": "WA85D_Continuous",
+      "frames": 801,
+      "maxAbsDiff": 7.5306161306798458E-10,
+      "worstKey": "q86",
+      "settledTemp86_C": 59.935292799564387,
+      "settledQ86": 27026.209878260877,
+      "settledAP86": -0.80875059067478317,
+      "clips": 0
+    },
+    {
+      "mode": 2,
+      "model": "WA85D_TDM_NonMux",
+      "frames": 801,
+      "maxAbsDiff": 6.3300831243395805E-10,
+      "worstKey": "q86",
+      "settledTemp86_C": 59.914756112535642,
+      "settledQ86": 27009.728995069119,
+      "settledAP86": -0.80877887904772972,
+      "clips": 0
+    },
+    {
+      "mode": 3,
+      "model": "WA85D_TDM_Mux",
+      "frames": 801,
+      "maxAbsDiff": 1.0259100235998631E-9,
+      "worstKey": "q86",
+      "settledTemp86_C": 59.916992948903356,
+      "settledQ86": 26946.1314444888,
+      "settledAP86": -0.80877579829842383,
+      "clips": 0
+    }
+  ],
+  "nativeCompare": [
+    {
+      "model": "85B_Base",
+      "pairID": "61/62",
+      "speed_urad_s": 7,
+      "negRate_urad_s": -34.4454899720659,
+      "posRate_urad_s": -19.5702108499469,
+      "diffRate_urad_s": 7.43763956105949,
+      "rawScaleErr_pct": 6.25199372942127,
+      "evenDrift_urad_s": -27.0078504110064,
+      "clips": 0
+    },
+    {
+      "model": "85B_Base",
+      "pairID": "31/33",
+      "speed_urad_s": 10,
+      "negRate_urad_s": -63.5697897129204,
+      "posRate_urad_s": -44.674173222472,
+      "diffRate_urad_s": 9.44780824522418,
+      "rawScaleErr_pct": -5.52191754775816,
+      "evenDrift_urad_s": -54.1219814676962,
+      "clips": 0
+    },
+    {
+      "model": "85B_Base",
+      "pairID": "57/58",
+      "speed_urad_s": 16,
+      "negRate_urad_s": -37.7805545549126,
+      "posRate_urad_s": -5.57503423147392,
+      "diffRate_urad_s": 16.1027601617194,
+      "rawScaleErr_pct": 0.642251010745953,
+      "evenDrift_urad_s": -21.6777943931933,
+      "clips": 0
+    },
+    {
+      "model": "85B_Base",
+      "pairID": "59/60",
+      "speed_urad_s": 32,
+      "negRate_urad_s": -133.653166335511,
+      "posRate_urad_s": -69.1243986605086,
+      "diffRate_urad_s": 32.2643838375013,
+      "rawScaleErr_pct": 0.826199492191693,
+      "evenDrift_urad_s": -101.38878249801,
+      "clips": 0
+    },
+    {
+      "model": "85D_SlotGateEF_CLAP",
+      "pairID": "61/62",
+      "speed_urad_s": 7,
+      "negRate_urad_s": 283.784246499479,
+      "posRate_urad_s": 297.704762903157,
+      "diffRate_urad_s": 6.96025820183939,
+      "rawScaleErr_pct": -0.567739973722936,
+      "evenDrift_urad_s": 290.744504701318,
+      "clips": 0
+    },
+    {
+      "model": "85D_SlotGateEF_CLAP",
+      "pairID": "31/33",
+      "speed_urad_s": 10,
+      "negRate_urad_s": 419.922237625917,
+      "posRate_urad_s": 440.131698532701,
+      "diffRate_urad_s": 10.104730453392,
+      "rawScaleErr_pct": 1.04730453391966,
+      "evenDrift_urad_s": 430.026968079309,
+      "clips": 0
+    },
+    {
+      "model": "85D_SlotGateEF_CLAP",
+      "pairID": "57/58",
+      "speed_urad_s": 16,
+      "negRate_urad_s": 545.071177617106,
+      "posRate_urad_s": 577.074554031624,
+      "diffRate_urad_s": 16.0016882072592,
+      "rawScaleErr_pct": 0.0105512953702203,
+      "evenDrift_urad_s": 561.072865824365,
+      "clips": 0
+    },
+    {
+      "model": "85D_SlotGateEF_CLAP",
+      "pairID": "59/60",
+      "speed_urad_s": 32,
+      "negRate_urad_s": 676.039772597275,
+      "posRate_urad_s": 740.316937129034,
+      "diffRate_urad_s": 32.1385822658798,
+      "rawScaleErr_pct": 0.433069580874346,
+      "evenDrift_urad_s": 708.178354863154,
+      "clips": 0
+    }
+  ],
+  "improvement_7urad_5seed": 2.743165558814542,
+  "improvement_10urad_5seed": 2.8434125642489447,
+  "dacOnlyIsolation_7urad": 18.926051181934692,
+  "v0_vs_v1_vs_v8_7urad": [
+    3.13032784853655,
+    1.14113704820985,
+    1.42454204463832
+  ],
+  "v0_vs_v1_vs_v8_10urad": [
+    2.61580011835356,
+    0.919950960069171,
+    1.42270601949354
+  ],
+  "mechanismTable": [
+    {
+      "variant": "V0_Base_ADC16_DAC12",
+      "err7_pct": -4.10528764987769,
+      "err10_pct": -2.15660571171863,
+      "err16_pct": 0.771133868724538,
+      "err32_pct": 1.7652295365745,
+      "rms4_pct": 2.5107278648006,
+      "maxAbs_pct": 4.10528764987769,
+      "glitchPerFrame": 19.8443566176471,
+      "offSlotEF_LSB": 0.257350754151221,
+      "netQuantRMS_pct": 2.53603053918548
+    },
+    {
+      "variant": "V1_SlotGateEF_ADC16_DAC12",
+      "err7_pct": 0.0616550973577601,
+      "err10_pct": -0.338802037203756,
+      "err16_pct": 0.771172558294375,
+      "err32_pct": 0.000677123710501881,
+      "rms4_pct": 0.422284188848701,
+      "maxAbs_pct": 0.771172558294375,
+      "glitchPerFrame": 18.8446691176471,
+      "offSlotEF_LSB": 0,
+      "netQuantRMS_pct": 0.416539086481469
+    },
+    {
+      "variant": "V2_MidTread_ADC16_DAC12",
+      "err7_pct": -2.25714125182007,
+      "err10_pct": 0.596697593741657,
+      "err16_pct": -0.551009216027043,
+      "err32_pct": 0.671615445961171,
+      "rms4_pct": 1.245533330791,
+      "maxAbs_pct": 2.25714125182007,
+      "glitchPerFrame": 15.5242830882353,
+      "offSlotEF_LSB": 0.257215406445317,
+      "netQuantRMS_pct": 1.27177523370598
+    },
+    {
+      "variant": "V3_SlotGate_MidTread",
+      "err7_pct": 0.501250134774978,
+      "err10_pct": -0.214764530940637,
+      "err16_pct": 0.663889019663011,
+      "err32_pct": -0.125241952276833,
+      "rms4_pct": 0.434111068276689,
+      "maxAbs_pct": 0.663889019663011,
+      "glitchPerFrame": 14.4331985294118,
+      "offSlotEF_LSB": 0,
+      "netQuantRMS_pct": 0.414033178451747
+    },
+    {
+      "variant": "V4_NoGlitch_ADC16_DAC12",
+      "err7_pct": -2.37634680552308,
+      "err10_pct": -1.049331912246,
+      "err16_pct": -2.0241571845018,
+      "err32_pct": 0.237295238710633,
+      "rms4_pct": 1.65088180528336,
+      "maxAbs_pct": 2.37634680552308,
+      "glitchPerFrame": 19.8516544117647,
+      "offSlotEF_LSB": 0.25720592854403,
+      "netQuantRMS_pct": 1.67589266326933
+    },
+    {
+      "variant": "V5_NoEF_ADC16_DAC12",
+      "err7_pct": -7.65584849434769,
+      "err10_pct": -9.42459966806382,
+      "err16_pct": -0.705657144823402,
+      "err32_pct": -4.1767878469343,
+      "rms4_pct": 6.42998063364138,
+      "maxAbs_pct": 9.42459966806382,
+      "glitchPerFrame": 9.74676470588235,
+      "offSlotEF_LSB": 0.00447250616758382,
+      "netQuantRMS_pct": 6.44541978478066
+    },
+    {
+      "variant": "V6_ADC20_BaseDAC12",
+      "err7_pct": 1.11548649433149,
+      "err10_pct": 1.55753990485308,
+      "err16_pct": 0.0383239019765558,
+      "err32_pct": 0.0946308956535136,
+      "rms4_pct": 0.959252886641549,
+      "maxAbs_pct": 1.55753990485308,
+      "glitchPerFrame": 19.8553125,
+      "offSlotEF_LSB": 0.257538803709445,
+      "netQuantRMS_pct": 0.941386769672371
+    },
+    {
+      "variant": "V7_ADC20_SlotGateDAC12",
+      "err7_pct": -0.0184659078177996,
+      "err10_pct": 0.0977538439447256,
+      "err16_pct": -0.189023808766087,
+      "err32_pct": -0.0224742058575256,
+      "rms4_pct": 0.107391682600271,
+      "maxAbs_pct": 0.189023808766087,
+      "glitchPerFrame": 18.8740257352941,
+      "offSlotEF_LSB": 0,
+      "netQuantRMS_pct": 0.116262648710354
+    },
+    {
+      "variant": "V8_ADC16_BaseDAC16",
+      "err7_pct": -1.68443804203634,
+      "err10_pct": 1.15332109905357,
+      "err16_pct": 0.591417804995364,
+      "err32_pct": 0.124430683552768,
+      "rms4_pct": 1.06451151826276,
+      "maxAbs_pct": 1.68443804203634,
+      "glitchPerFrame": 9.70882352941176,
+      "offSlotEF_LSB": 0.269792659719917,
+      "netQuantRMS_pct": 1.08064625217449
+    },
+    {
+      "variant": "V9_ADC20_DAC16_Ref",
+      "err7_pct": 0.0502994180872518,
+      "err10_pct": 0.00958466182523487,
+      "err16_pct": 0.0148503462558791,
+      "err32_pct": -0.0215424697252553,
+      "rms4_pct": 0.0287511216650904,
+      "maxAbs_pct": 0.0502994180872518,
+      "glitchPerFrame": 8.67283088235294,
+      "offSlotEF_LSB": 0,
+      "netQuantRMS_pct": 0
+    },
+    {
+      "variant": "V10_NoINL_ADC16_DAC12",
+      "err7_pct": -1.54525498376731,
+      "err10_pct": 1.64548449976547,
+      "err16_pct": 3.85542010229845,
+      "err32_pct": -0.31339406861961,
+      "rms4_pct": 2.23930302835944,
+      "maxAbs_pct": 3.85542010229845,
+      "glitchPerFrame": 19.8424632352941,
+      "offSlotEF_LSB": 0.257311869150333,
+      "netQuantRMS_pct": 2.23925855674688
+    },
+    {
+      "variant": "V11_LateRect_SlotGateEF",
+      "err7_pct": 0.984722259213178,
+      "err10_pct": -0.323555675997544,
+      "err16_pct": 1.05901008876756,
+      "err32_pct": 0.262438804550325,
+      "rms4_pct": 0.752453104436652,
+      "maxAbs_pct": 1.05901008876756,
+      "glitchPerFrame": 18.9226102941176,
+      "offSlotEF_LSB": 0,
+      "netQuantRMS_pct": 0.734003314489072
+    }
+  ],
+  "ensembleTable": [
+    {
+      "variant": "V0_Base_ADC16_DAC12",
+      "rms5_7urad_pct": 3.13032784853655,
+      "std5_7urad_pct": 1.39564189716824,
+      "mean5_7urad_pct": -2.80198788972973,
+      "rms5_10urad_pct": 2.61580011835356,
+      "std5_10urad_pct": 2.57520576445667,
+      "mean5_10urad_pct": -0.459048504939992
+    },
+    {
+      "variant": "V1_SlotGateEF_ADC16_DAC12",
+      "rms5_7urad_pct": 1.14113704820985,
+      "std5_7urad_pct": 1.10577154350453,
+      "mean5_7urad_pct": -0.281891923212962,
+      "rms5_10urad_pct": 0.919950960069171,
+      "std5_10urad_pct": 0.903744250731944,
+      "mean5_10urad_pct": -0.171918870986132
+    },
+    {
+      "variant": "V2_MidTread_ADC16_DAC12",
+      "rms5_7urad_pct": 2.08110121420063,
+      "std5_7urad_pct": 1.93122236111285,
+      "mean5_7urad_pct": -0.77547563190925,
+      "rms5_10urad_pct": 1.64366307891291,
+      "std5_10urad_pct": 1.63512510901329,
+      "mean5_10urad_pct": 0.167314658221336
+    },
+    {
+      "variant": "V3_SlotGate_MidTread",
+      "rms5_7urad_pct": 1.42633105522527,
+      "std5_7urad_pct": 1.32232467524224,
+      "mean5_7urad_pct": -0.534675352289153,
+      "rms5_10urad_pct": 0.86734220933991,
+      "std5_10urad_pct": 0.860377182415144,
+      "mean5_10urad_pct": -0.109697821683084
+    },
+    {
+      "variant": "V4_NoGlitch_ADC16_DAC12",
+      "rms5_7urad_pct": 2.75832537733781,
+      "std5_7urad_pct": 0.780009915613857,
+      "mean5_7urad_pct": -2.64574061820312,
+      "rms5_10urad_pct": 1.60496993281805,
+      "std5_10urad_pct": 0.92061060604686,
+      "mean5_10urad_pct": -1.31468802279628
+    },
+    {
+      "variant": "V5_NoEF_ADC16_DAC12",
+      "rms5_7urad_pct": 8.51615192110999,
+      "std5_7urad_pct": 6.47398613541024,
+      "mean5_7urad_pct": -5.53284258423655,
+      "rms5_10urad_pct": 8.60138775604079,
+      "std5_10urad_pct": 6.35693219277503,
+      "mean5_10urad_pct": -5.79424580305573
+    },
+    {
+      "variant": "V6_ADC20_BaseDAC12",
+      "rms5_7urad_pct": 2.43611799423711,
+      "std5_7urad_pct": 1.85047814636049,
+      "mean5_7urad_pct": -1.58442466267352,
+      "rms5_10urad_pct": 1.7684633422886,
+      "std5_10urad_pct": 1.73351189324765,
+      "mean5_10urad_pct": -0.349855840293551
+    },
+    {
+      "variant": "V7_ADC20_SlotGateDAC12",
+      "rms5_7urad_pct": 0.128717711413696,
+      "std5_7urad_pct": 0.128173539465912,
+      "mean5_7urad_pct": 0.0118234095065706,
+      "rms5_10urad_pct": 0.145037178515357,
+      "std5_10urad_pct": 0.130765571411696,
+      "mean5_10urad_pct": 0.062738731937042
+    },
+    {
+      "variant": "V8_ADC16_BaseDAC16",
+      "rms5_7urad_pct": 1.42454204463832,
+      "std5_7urad_pct": 0.993925780497906,
+      "mean5_7urad_pct": -1.02050555108925,
+      "rms5_10urad_pct": 1.42270601949354,
+      "std5_10urad_pct": 1.17576851193276,
+      "mean5_10urad_pct": 0.801037342606818
+    },
+    {
+      "variant": "V9_ADC20_DAC16_Ref",
+      "rms5_7urad_pct": 0.10854961805896,
+      "std5_7urad_pct": 0.103109992350737,
+      "mean5_7urad_pct": 0.0339315348632652,
+      "rms5_10urad_pct": 0.0647694046658288,
+      "std5_10urad_pct": 0.0617092228454085,
+      "mean5_10urad_pct": -0.0196735252708202
+    },
+    {
+      "variant": "V10_NoINL_ADC16_DAC12",
+      "rms5_7urad_pct": 3.23667257833391,
+      "std5_7urad_pct": 3.04579056508836,
+      "mean5_7urad_pct": 1.09508411227512,
+      "rms5_10urad_pct": 2.31913710681077,
+      "std5_10urad_pct": 2.31654408980363,
+      "mean5_10urad_pct": -0.109637585628846
+    },
+    {
+      "variant": "V11_LateRect_SlotGateEF",
+      "rms5_7urad_pct": 1.02340061414556,
+      "std5_7urad_pct": 1.01357585529551,
+      "mean5_7urad_pct": -0.141466613006302,
+      "rms5_10urad_pct": 0.833258995455392,
+      "std5_10urad_pct": 0.810388972932215,
+      "mean5_10urad_pct": -0.193882093183457
+    }
+  ]
+}
