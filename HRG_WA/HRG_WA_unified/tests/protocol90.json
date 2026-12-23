@@ -1,0 +1,71 @@
+{
+  "experiment": "WA90_FullAngle_ThermalTrack_MultiArchOpt",
+  "date": "2026-12-23",
+  "baselineCommit": "7ec4188",
+  "strictZeroBusRule": {
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "existingModelsUntouched": 66
+  },
+  "frozenDirectionGates": {
+    "dThr_mrad_s": 0.006774163644984639,
+    "zThr_mrad_s": 0.08485160462989885,
+    "fullWindow_frames": 816,
+    "votes_frames": 272,
+    "blindCeiling_1to2s": 3354,
+    "steadyWindow_s": [1.2, 2.2],
+    "steadyTotalFrames": 3740
+  },
+  "gates": {
+    "zeroAbs_urad_s": 2.0,
+    "scaleErr_pct": 2.0,
+    "falseStatic": 0,
+    "reverse": 0,
+    "clips": 0,
+    "steadyGood_1p2_to_2p2s": 3400,
+    "parityCarrierMax": 1e-12,
+    "parityNavDiscreteDiff": 0,
+    "parityNavContMax": 1e-7
+  },
+  "tracks": {
+    "T1_M1M2M3_FullAngle_PeriodicBasis": {
+      "modes": [1, 2, 3],
+      "trainAnglesDeg": [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75],
+      "blindHoldoutAnglesDeg": [5.625, 16.875, 28.125, 39.375, 50.625, 61.875, 73.125, 84.375],
+      "wideSplitStressHz": 0.10,
+      "coldStartupCheck": true,
+      "mode3AdaptiveCpBleed": {
+        "cpTempco_per_C": 0.002,
+        "temps_C": [-40, 25, 85]
+      }
+    },
+    "T2_CV_ThermalMigration": {
+      "calTemps_C": [-40, 85],
+      "blindStaticTemps_C": [-20, 0, 25, 55],
+      "continuousRamps": [
+        {"T0": -30, "rate_C_s": 20.0},
+        {"T0": 60, "rate_C_s": -20.0},
+        {"T0": 25, "rate_C_s": 0.15}
+      ],
+      "perUnitTempSlopes_Hz_C": [-0.14, -0.17, -0.20]
+    },
+    "T3_MIMO_2x2_Crosstalk_And_ElectrodeBoundary": {
+      "crosstalkLevels_dB": [-40, -26],
+      "verifyDiagonalFailAndMIMOPass": true,
+      "verifyElectronicVsPhysicalElectrodeIdentifiability": true
+    },
+    "T4_87Opt_ZeroFIR_OnlineSwap": {
+      "remove7FrameFIR": true,
+      "orders": ["0132", "0312"],
+      "liveAgingDrift": {"dgB": 0.03, "dfcB_Hz": -1500},
+      "compareStaticVsOnlineBackground": true
+    },
+    "T5_88Opt_ZeroSkew_SingleChain": {
+      "architectures": ["NonMux_Align", "Mux_Align", "NonMux_SymSlot400_800_400"],
+      "onlineTempNomVsFrozenD2": true,
+      "txRatioCal": true,
+      "targetZeroAbs_urad_s": 2.0
+    }
+  }
+}
