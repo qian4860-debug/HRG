@@ -1,0 +1,490 @@
+{
+  "audit_date": "2026-12-24",
+  "source_archive": "G:\\HRG_WA\\MEMS_md\\aq_pipeline2\\aq_pipeline",
+  "track0_polish": {
+    "oa_verify_all_pass": true,
+    "oa_verify_combine_warnings": 0,
+    "root_cds_define_count": 25,
+    "mypipe_cds_define_count": 25,
+    "remaining_pycache_dirs": [
+      "mypipe\\mypipe2255_tb\\__pycache__",
+      "mypipe\\mypipe2255_tb\\step16_signoff\\__pycache__"
+    ]
+  },
+  "step18_19_signoff_summary": {
+    "n_total": 34,
+    "n_pass": 34,
+    "n_fail": 0,
+    "key_metrics": {
+      "S1-1_VCM_V": 0.89984,
+      "S1-1_I_mA": 0.9262,
+      "S1-1_TC_ppmC": {
+        "VCM": 1.99,
+        "REFH": 2.06,
+        "REFL": 2.17
+      },
+      "S1-1_PSRR_6p8k_dB": {
+        "VCM": -73.73,
+        "REFH": -71.5,
+        "REFL": -72.17
+      },
+      "S1-2a_SHA_A0_dB": 96.11,
+      "S1-2a_SHA_fu_MHz": 135.54,
+      "S1-2a_SHA_PM_deg": 62.05,
+      "S1-2a_RTI_uVrms": 32.78,
+      "S1-2b_I_uA": 1460.7,
+      "S1-2b_cm_V": 0.91225,
+      "S1-2b_ripple_mVpp": 19.01,
+      "S1-3a_AMP1_A0_dB": 104.01,
+      "S1-3a_AMP1_fu_MHz": 261.94,
+      "S1-3a_AMP1_PM_deg": 60.4,
+      "S1-3a_AMP1_RTI_uVrms": 39.65,
+      "S1-3a_Vds_M661_V": 0.0995,
+      "S1-3a_Vds_M710_V": 0.3199,
+      "S1-4_SAR11_INL_LSB11": 0.978,
+      "S2-1a_cal_ENOB": 12.64,
+      "S2-1a_cal_SFDR_dB": 92.86,
+      "S2-1b_cal_ENOB": 12.15,
+      "S2-1b_cal_SFDR_dB": 83.33,
+      "S2-2_cal_IMD3_dBc": -88.65,
+      "S2-3_cal_INL_LSB14": 0.763,
+      "S2-3_cal_DNL_LSB14": 1.091,
+      "S3-1_ENOB": 11.52,
+      "S3-1_SFDR_dB": 75.41,
+      "S3-2_ENOB": 11.68,
+      "S3-2_SFDR_dB": 79.4,
+      "S3-2_pdn_bounce": {
+        "vdd2_gnd1_pp_mV": 38.03,
+        "vdd2_gnd1_mean_V": 1.79872,
+        "gnd1_pp_mV": 135.7
+      },
+      "S4-1_err_mV": 0.066,
+      "S4-2_ADC14_deg": -0.0107,
+      "S5-1_corners": {
+        "tt_27_1p80": {
+          "VCM": 0.8998,
+          "SHA_PM": 62.05,
+          "SAR_DONE": true,
+          "errors": 0,
+          "soa": 0
+        },
+        "ff_m40_1p98": {
+          "VCM": 0.8855,
+          "SHA_PM": 63.86,
+          "SAR_DONE": true,
+          "errors": 0,
+          "soa": 0
+        },
+        "ss_85_1p62": {
+          "VCM": 0.9224,
+          "SHA_PM": 61.1,
+          "SAR_DONE": true,
+          "errors": 0,
+          "soa": 0
+        },
+        "fs_27_1p80": {
+          "VCM": 0.9003,
+          "SHA_PM": 60.52,
+          "SAR_DONE": true,
+          "errors": 0,
+          "soa": 0
+        },
+        "sf_27_1p80": {
+          "VCM": 0.8994,
+          "SHA_PM": 63.45,
+          "SAR_DONE": true,
+          "errors": 0,
+          "soa": 0
+        }
+      },
+      "S5-2_raw_ENOB": 11.23,
+      "S5-2_cal_ENOB": 11.51,
+      "S5-2_cal_SFDR_dB": 82.32,
+      "S5-3_MC200": {
+        "n_runs": 200,
+        "vcm_mean": 0.90007,
+        "vcm_3sig_pct": 1.635,
+        "yield_pct": 100.0,
+        "sha_vos_rms_mV": 0.003
+      }
+    },
+    "thin_margins": {
+      "S5-2_ENOB_margin_bits": 0.01,
+      "S3-1_ENOB_margin_bits": 0.02,
+      "S1-3a_AMP1_PM_margin_deg": 0.4,
+      "S1-3a_Vds_M661_V": 0.0995,
+      "S1-2a_AMP3_PM_margin_deg": 1.68,
+      "S1-2a_AMP4_PM_margin_deg": 1.67
+    }
+  },
+  "critical_forensic_findings": {
+    "F1_soa_sqldb_blind_spot": {
+      "severity": "CRITICAL_SIGNOFF_BLOCKER",
+      "logs_with_SPECTRE_17237": 20,
+      "benches_missing_checklimitdest": 21,
+      "post_evaluator_checks_sqldb": false,
+      "post_evaluator_skips_17237": true,
+      "summary": "21/22 benches omit checklimitdest=both/log; Spectre redirects SOA assert violations to binary .sqldb while tb_post_signoff_step18.py only greps log_*.txt. Thus SOA=0 is UNVERIFIED across all 21 mypipe2255_v1 benches."
+    },
+    "F2_live_3p68V_bootstrap1_in_DAC1": {
+      "severity": "CRITICAL_CIRCUIT_AND_SOA_RISK",
+      "dac1_still_instantiates_BOOTSTRAP1": true,
+      "total_5p0v_mos_in_tb_s3_1": 74,
+      "dac1_CK1_CK2_users_count": 33,
+      "dac1_CK1_CK2_sample": [
+        "U6 (CLK INN INP IREF CK1 CK2 VCM _CLK) BOOTSTRAP1",
+        "M196 (INP CK1 C56_MINUS GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M195 (C44_MINUS CK2 INN GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M199 (C40_MINUS CK2 INN GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M198 (INP CK1 C57_MINUS GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M358 (C33_MINUS CK2 INN GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M363 (C30_MINUS CK2 INN GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0",
+        "M217 (INP CK1 C61_MINUS GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(7.2u) multi=1 m=2 ad=3.456e-12 as=3.456e-12 pd=1.536e-05 ps=1.536e-05 option_vop=7.7 trise=0"
+      ],
+      "max_node_voltages_in_logs": {
+        "log_s2_1a_hybrid14_fft_mid.txt": [
+          [
+            "CLK2",
+            "1.8"
+          ],
+          [
+            "X_S1.U9.U6.C260_PLUS",
+            "3.685"
+          ]
+        ],
+        "log_s2_1b_hybrid14_fft_nyq.txt": [
+          [
+            "CLK2",
+            "1.8"
+          ],
+          [
+            "X_S1.U9.U6.C260_PLUS",
+            "3.686"
+          ]
+        ],
+        "log_s3_1_full_xtor_top_fft.txt": [
+          [
+            "REF_EN",
+            "1.8"
+          ],
+          [
+            "X_S1.U9.U6.C260_PLUS",
+            "3.677"
+          ]
+        ],
+        "log_s3_2_full_xtor_pkg_pwr.txt": [
+          [
+            "REF_EN",
+            "1.8"
+          ],
+          [
+            "X_S1.U9.U6.C260_PLUS",
+            "3.678"
+          ]
+        ],
+        "log_s5_1_pvt_ff_m40_1p98.txt": [
+          [
+            "ISH_EN",
+            "1.98"
+          ],
+          [
+            "X_SAR.X_BSWP.M_n2.dd1:int_c",
+            "2.614"
+          ]
+        ],
+        "log_s5_2_trannoise_fft.txt": [
+          [
+            "CLK2",
+            "1.8"
+          ],
+          [
+            "X_S1.U9.U6.C260_PLUS",
+            "3.687"
+          ]
+        ]
+      },
+      "summary": "Despite R13-1a replacing M196..M631 with 1p8v TGs (or leaving U6), BOOTSTRAP1 (42x 5p0v) is STILL active inside DAC1 in S2/S3/S5 benches, pumping X_S1.U9.U6.C260_PLUS to 3.685V (>2x VDD, ~4.0V at FF 1.98V!)."
+    },
+    "F3_pkg_bond_n_discrepancy": {
+      "severity": "HIGH_TRACEABILITY_BUG",
+      "tb_s3_2_comment": [
+        "// Step-19: parallel bond wires N=1 -> L=2n / 1.5n, R=0.2 / 0.15 ohm, pad C=1p"
+      ],
+      "tb_s3_2_pkg_instances": [
+        "X_PKG_A (VDD2_EXT VDD2! 0) PKG_RAIL_180 l_bond=2n r_bond=0.2 c_pad=1p",
+        "X_PKG_D (VDD1_EXT VDD1! 0) PKG_RAIL_180 l_bond=2n r_bond=0.2 c_pad=1p",
+        "X_PKG_G (GND1_EXT GND1! 0) PKG_RAIL_180 l_bond=1.5n r_bond=0.15 c_pad=1p"
+      ],
+      "run_step18_exports_PKG_BOND_N": false,
+      "reported_gnd1_pp_mV_in_json": 135.7,
+      "result_step19_doc_claimed": "PKG_BOND_N=4, GND1=94 mVpp",
+      "summary": "Actual final 34/34 S3-2 ran with PKG_BOND_N=1 (2nH/1.5nH, GND1=135.7 mVpp), NOT N=4 (94 mVpp), because run_step18_signoff.sh did not export STEP18_PKG_BOND_N. Silver lining: S3-2 passed 11.68b even under worst-case single bondwire N=1!"
+    },
+    "F4_stageD_oa_5p0v_and_m113_bug": {
+      "severity": "HIGH_OA_TO_BENCH_DIVERGENCE",
+      "deck2255_1p8v_mos": 617,
+      "deck2255_5p0v_mos": 115,
+      "deck2255_5p0v_by_subckt": {
+        "PAD_AIN_N": 4,
+        "BOOTSTRAP1": 42,
+        "BOOTSTRAP": 24,
+        "INPUT_SH": 41,
+        "PAD_AIN_P": 4
+      },
+      "deck2255_INPUT_SH_M113_M450": [
+        "M113 (_AIN U2__HVCK1 C13_MINUS C13_MINUS VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(18.5u) multi=1 m=70 ad=8.88e-12 as=8.88e-12 pd=3.796e-05 ps=3.796e-05 option_vop=7.7 trise=0",
+        "M450 (AIN U2__HVCK2 C12_MINUS C12_MINUS VDD2! GND1!) nch_svt_iso_5p0v length=500n width=(18.5u) multi=1 m=70 ad=8.88e-12 as=8.88e-12 pd=3.796e-05 ps=3.796e-05 option_vop=7.7 trise=0"
+      ],
+      "oa_has_BANBA_V9": false,
+      "oa_has_SAR11_V7": false,
+      "oa_has_CLK_GEN_V4": false,
+      "oa_has_BYP_DMP": false,
+      "summary": "mypipe2255_v1 OA still has 115x 5p0v MOSFETs and old LTC2255 Top (no BANBA_V9, SAR11_V7, CLK_GEN_V4, 1p8v INPUT_SH/DAC1 TGs, or R18-2 BYPASS). Worse, HARD-GUARD blindly set 5p0v M113/M450 (W=18.5u L=500n) in deck_2255v1_step18.scs to m=70 (W_eff=1295um!)."
+    },
+    "F5_s1_5a_2217_unpowered_dc_check": {
+      "severity": "CRITICAL_2217_FALSE_CONFIDENCE",
+      "tb_s1_5a_vsource_count": 0,
+      "tb_s1_5a_isource_count": 0,
+      "log_s1_5a_max_V_I": [
+        "V: V(U11.U3.D1:int_c) = 0 V"
+      ],
+      "summary": "tb_s1_5a_2217_b1_greal.scs contains ZERO voltage/current sources (all nodes at 0V DC)! S1-5a only proves netlist syntax parsing, NOT powered DC bias or 3.3V/1.8V SOA safety on mypipe2217_b1!"
+    },
+    "F6_missing_amp1_pvt_and_thin_margins": {
+      "severity": "HIGH_ROBUSTNESS_GAP",
+      "s5_1_tests_AMPLIFIER1": false,
+      "S1-3a_TT_PM_deg": 60.4,
+      "S5-2_single_seed_ENOB": 11.51,
+      "S3-1_ENOB": 11.52,
+      "IN_SW_SCALE_3p5_peak_rolloff": "S2-1b SFDR peaked at IN_SW_SCALE=3.0 (89.13 dB) and fell -5.8 dB to 83.33 dB at 3.5 (M113 m=70/M113P m=84 = 2380um/side gate load on CLK_BUF + ~13-14 pF Cin vs LTC2255 4.5 pF)."
+    },
+    "F7_s5_3_sha_vos_anomaly": {
+      "severity": "MEDIUM_MC_METHODOLOGY",
+      "sha_vos_rms_mV": 0.003,
+      "s5_3_fb_lines": [
+        "L_FB_P (VO_N VI_P) inductor l=1G",
+        "L_FB_N (VO_P VI_N) inductor l=1G",
+        "X_SHA  (ADJ10 ADJ11 IREF1 VCMFB VI_N VI_P VO_N VO_P _EN) SHA",
+        "mc1 montecarlo numruns=200 seed=20261213 variations=all sampling=lds donominal=yes savefamilyplots=yes {"
+      ],
+      "summary": "S5-3 reports SHA_Vos_rms=0.003 mV (3 uV) over 200 MC runs, ~100x below Pelgrom expectation (~0.3-0.6 mV for W*L*m=129 um^2). Indicates either PDK mc_svt018 lacks local mismatch (dev) for nch_svt_iso_1p8v or closed-loop L=1G DC bias hides Vos; must verify local mismatch activation in Stage 1."
+    },
+    "F8_2217_vdd_3p3v_vs_1p8v_collision": {
+      "severity": "CRITICAL_2217_ARCHITECTURE_BLOCKER",
+      "total_1p8v_mos_in_2217_b1": 5082,
+      "subckts_with_1p8v_wired_to_VDD": 101,
+      "sample_subckts": [
+        "ADC_BIAS1",
+        "ADC_BIAS2",
+        "ADC_BIAS3",
+        "ADJUSTABLE_CURRENT_SINK",
+        "ADJUSTABLE_CURRENT_SOURCE",
+        "AMP12",
+        "AMP13",
+        "AMP14",
+        "AMP15",
+        "AMP16",
+        "AMP18",
+        "AMP19",
+        "AMP2",
+        "AMP3",
+        "AMP4",
+        "AMP5",
+        "AMP6",
+        "AMP7",
+        "AMP8",
+        "AMP9"
+      ],
+      "s1_5b_amp4_drove_3p3v_onto_1p8v": true,
+      "summary": "5,082 1p8v MOSFETs across AMP2..19, STAGE1..5, RESIDUE_CALCULUS1..4, CLOCK_DRIVER are tied directly to global VDD! (3.3V in LTC2217.pdf). S1-5b drove 3.3V & VBNI2=2.9V onto nch_svt_iso_1p8v in AMP4 (masked by missing SOA include / SPECTRE-17237). Powering 2217_b1 at 3.3V will trigger massive thin-oxide SOA failure unless rails are split (VDD33/5p0v vs LVDD18/1p8v) or unified at 1.8V."
+    },
+    "F9_2217_deck_resistors_clobbered_to_1k": {
+      "severity": "CRITICAL_2217_NETLIST_BUG",
+      "total_resistors": 906,
+      "clobbered_2u_2u_1kohm": 762,
+      "clobbered_pct": 84.1,
+      "clamped_4u_mim_caps": 41,
+      "summary": "762/906 (84.1%) resistors in deck_2217_b1_step15.scs were clobbered to segL=2.000u segW=2.000u (1.000 kohm) by tb_deck_v3 --fix-res (same B20 bug previously fixed for 2255!), corrupting BANDGAP, REFERENCE_CIRCUIT (R68/R210/R211), REGULATOR, and AMP12; 41/432 MIM caps remain clamped at 4.0u (24/24 in RESIDUE_CALCULUS4, 6/12 in SH_AMP)."
+    }
+  },
+  "ltc2255_vs_mypipe2255_v1": {
+    "ref_lib_cells": 48,
+    "v1_lib_cells": 49,
+    "v1_extra_cells": [
+      "FUNCTION_schematic"
+    ],
+    "v1_dlib_cells": 39,
+    "datasheet_vs_design": {
+      "resolution_bits": {
+        "LTC2255": 14,
+        "mypipe2255_v1": 14,
+        "status": "MATCH"
+      },
+      "architecture": {
+        "LTC2255": "SHA + 6-stage Pipeline (5-cyc latency)",
+        "mypipe2255_v1": "SHA + Stage1(4b) + 11b Async SAR Hybrid (in bench; OA still old LTC2255 Top!)",
+        "status": "INTENTIONAL_HYBRID_IN_BENCH_ONLY"
+      },
+      "supply_V": {
+        "LTC2255": "3.0V (2.85-3.4V), OVDD 0.5-3.6V",
+        "mypipe2255_v1": "1.8V (1.62-1.98V), no OVDD pad ring yet",
+        "status": "180nm_1P8V_ADAPTATION"
+      },
+      "fs_MSPS": {
+        "LTC2255": "1-125 MSPS (125 typ)",
+        "mypipe2255_v1": "10.88 MSPS (HRG 6.8kHz x 1600)",
+        "status": "HRG_TAILORED"
+      },
+      "input_range_Vpp": {
+        "LTC2255": "2Vpp (SENSE=VDD) or 1Vpp (SENSE=VCM)",
+        "mypipe2255_v1": "1.0 Vpp (VCM=0.90V, REFH=1.15V, REFL=0.65V)",
+        "status": "MATCH_1V_MODE"
+      },
+      "SNR_SINAD_dB": {
+        "LTC2255": "2V: 72.4 dBFS SNR / 72.2 dB SINAD (11.7b); 1V: 66.7 dBFS SNR (10.8b, -5.7dB per p.16)",
+        "mypipe2255_v1": "S5-2 Tran-Noise: 71.03 dB SINAD (11.51b cal, 11.23b raw); S2-1a noiseless: 77.86 dB (12.64b)",
+        "status": "BEATS_1V_SPEC_BY_4P3DB_THIN_MARGIN_VS_11P5B"
+      },
+      "SFDR_dB": {
+        "LTC2255": "88 dB typ (5 MHz, 2V), 85 dB (70 MHz)",
+        "mypipe2255_v1": "S2-1a 92.86 dB (mid), S2-1b 83.33 dB (Nyq), S5-2 82.32 dB (Tran-Noise), S3-1 75.41 dB, S3-2 79.40 dB",
+        "status": "S2_PASS_S3_BELOW_88DB"
+      },
+      "IMD3_dBc": {
+        "LTC2255": "-85 dBc typ (70 MHz)",
+        "mypipe2255_v1": "S2-2 -88.65 dBc cal (-87.99 raw) @ 1.19/1.41 MHz",
+        "status": "PASS_IN_BAND"
+      },
+      "INL_DNL_LSB14": {
+        "LTC2255": "INL +/-1 typ / +/-5 max; DNL +/-0.5 typ / +/-1.0 max (16384 codes)",
+        "mypipe2255_v1": "S2-3 256-pt coarse ramp: cal INL 0.763 / DNL 1.091 LSB14 (27.5 LSB/step!)",
+        "status": "INCOMPLETE_NEEDS_16384_HISTOGRAM"
+      },
+      "input_cap_pF": {
+        "LTC2255": "3.5 pF sample + 1.0 pF parasitic = 4.5 pF, Ron=15 ohm",
+        "mypipe2255_v1": "C12/C13=10.0 pF + M113(m=70)/M113P(m=84) ~3-4 pF => ~13-14 pF",
+        "status": "3X_HIGHER_CIN_AUDIT_AFE_DRIVE"
+      },
+      "power_mW": {
+        "LTC2255": "395 mW @ 125 MSPS (~240 mW @ 10.88 MSPS per G30 ~80 mA x 3V)",
+        "mypipe2255_v1": "Not explicitly gated in 34 gates! (Banba 1.67 mW, SHA 2.63 mW; full S3-1/S3-2 avg power unmeasured!)",
+        "status": "MISSING_POWER_GATE"
+      },
+      "missing_datasheet_blocks": [
+        "Phase 1B OA (A)-(G) schematic closure (Top still old LTC2255 with 115x 5p0v)",
+        "Output Drivers (OVDD/OGND, D0..D13, OF, 43-ohm series, CL=5-10pF, tD)",
+        "SHDN / OE / Nap / Sleep mode power (<15mW / <2mW) & wake-up settling",
+        "CLK Duty Cycle Stabilizer (40%-60% duty) & Aperture Jitter (<0.2 ps_rms)",
+        "CMRR (80 dB), FPBW, Grounded-input Transition Noise histogram (1.3 LSB_rms)",
+        "ESD / Pad Ring / Latchup / Layout DRC+LVS+PEX (Level S6)"
+      ]
+    }
+  },
+  "ltc2217_vs_mypipe2217_b1": {
+    "ref_lib_cells": 230,
+    "b1_lib_cells": 230,
+    "b1_dlib_cells": 52,
+    "deck_subckts": 282,
+    "deck_1p8v_mos": 5082,
+    "deck_5p0v_mos": 459,
+    "deck_resistors": 906,
+    "deck_resistors_gt_50kohm": 0,
+    "deck_mim_caps": 432,
+    "deck_mim_caps_clamped_4u": 41,
+    "deck_bjts": 2,
+    "ref_special_blocks_present": {
+      "LVDS_drivers": [],
+      "DITHER_gen": [],
+      "RANDOMIZER": [],
+      "ERROR_CORRECT": [
+        "ERROR_CORRECT_1",
+        "ERROR_CORRECT_2"
+      ],
+      "ESD": [
+        "ESD1",
+        "ESD2",
+        "ESD3",
+        "ESD4",
+        "ESD5"
+      ],
+      "CALIBRATION_TRIM_FUSE": [
+        "FIRST_STAGE_CALIBRATION",
+        "FUSE_SEL",
+        "FUSE_SEL_2",
+        "RESIDUE_CALCULUS1",
+        "RESIDUE_CALCULUS2",
+        "RESIDUE_CALCULUS3",
+        "RESIDUE_CALCULUS4",
+        "SECOND_STAGE_CALIBRATION",
+        "SH_CALIBRATION",
+        "SH_CALIBRATION2",
+        "TRIMMING_CALIBRATION1",
+        "TRIMMING_CALIBRATION2",
+        "TRIMMING_CALIBRATION3",
+        "TRIMMING_CALIBRATION4",
+        "TRIMMING_CALIBRATION5",
+        "TRIMMING_CELL1",
+        "TRIMMING_CELL2",
+        "TRIMMING_CTRL"
+      ]
+    },
+    "dual_domain_architecture": {
+      "3p3v_5p0v_domain_blocks": [
+        "SH_AMP",
+        "SH_BIAS",
+        "SH_CMFB",
+        "SH_CALIBRATION2",
+        "BANDGAP",
+        "REGULATOR (with 2x BJT -> LVDD)",
+        "PGA",
+        "VCM_GEN1..4",
+        "VREF_GEN",
+        "RANGE_SELECT",
+        "REFERENCE_CIRCUIT",
+        "ESD1..5"
+      ],
+      "1p8v_regulated_core_blocks": [
+        "AMP2..AMP19 (18 amp cells)",
+        "FIRST..FIFTH_PIPELINED_ADC_STAGE (1p8v core)",
+        "RESIDUE_CALCULUS1..4 (479x 1p8v)",
+        "FLASH_ADC1..5",
+        "ENCODE1..5",
+        "CLOCK_DRIVER / CLK_BUF* / CLK_STABILIZER",
+        "STAND_BY_CIRCUIT"
+      ]
+    },
+    "verification_completion": {
+      "completed": [
+        "Stage K1 power map (power_map_2217.json)",
+        "Stage K2 (432 MIM, 5313 ad/as, 370 Lmin)",
+        "Stage K2b (767 res + 80 DLIB; 138 res skipped, 41 MIM clamped @ 4u)",
+        "S1-5a (UNPOWERED 0V DC syntax check only!)",
+        "S1-5b (AMP4 standalone AC: 15.17 dB / 1554.7 MHz)"
+      ],
+      "missing_for_mvg_sch": [
+        "Powered full-chip Top DC + 3.3V/1.8V SOA check (with checklimitdest=both!)",
+        "K2c closure: resolve 138 skipped resistors & 41 clamped-4u MIM caps (esp. 24x in RESIDUE_CALCULUS4 & 6x in SH_AMP!)",
+        "BANDGAP + REGULATOR (LVDD) + PGA + VCM_GEN1..4 + VREF_GEN standalone DC/TC/PSRR/STB (target: VCM=1.575V, VREF=2.5V, FS=2.75Vpp)",
+        "SH_AMP + S_H_AMP + SH_BIAS + SH_CMFB standalone AC/STB/RTI-noise (budget <=25-30 uVrms for 81.2 dBFS!)",
+        "Core opamps AMP18(St1)/AMP13(St2)/AMP12(St3)/AMP16(St4)/AMP2..5 standalone OL AC/STB/PM/noise",
+        "FIRST..FIFTH_PIPELINED_ADC_STAGE residue transfer & MDAC gain/settling verification",
+        "CLOCK_DRIVER + CLK_STABILIZER (30-70% duty cycle) + 85 fs jitter budget",
+        "16-bit Hybrid & Full-Transistor FFT (SNR 81.2 dBFS, SFDR 100 dBc, IMD3 -100 dBc), INL/DNL (+/-3.5 / +/-1.0 LSB16), Tran-Noise, 5-corner PVT, MC200",
+        "Missing LTC2217.pdf top-level digital/IO blocks (Dither, Randomizer, 7-cycle shift/correction, LVDS/CMOS output drivers)"
+      ]
+    }
+  },
+  "verdict": {
+    "mypipe2255_v1": {
+      "MVG_Sch_bench_level": "CONDITIONAL_PASS (34/34 metrics met on bench overlay, BUT blocked from unconditional MVG-Sch signoff until 3 forensic blockers are cleared: F1 checklimitdest=both SOA proof, F2 remove/audit live 3.685V BOOTSTRAP1 in DAC1, F6 AMPLIFIER1 5-corner PVT + 5-seed S5-2 robustness + S3 avg power)",
+      "OA_Clean_FullChip_Sch": "FAIL (Phase 1B (A)-(G) not written back; 115x 5p0v still in OA + deck M113 5p0v m=70 bug)",
+      "Level_S6_Signoff_TO": "NOT_STARTED (requires OA Phase 1B closure, 16384-code INL/DNL, OVDD I/O, Nap/Sleep, ESD/Pad, Layout DRC/LVS/PEX)",
+      "LTC2255_Datasheet_Compliance": "TAILORED_HRG_PARTIAL (beats LTC2255 1V-range SNR by +4.3 dB at 10.88 MSPS/1.8V; S2-1a SFDR 92.86 > 88 dB & IMD3 -88.65 < -85 dBc; S3-1/S3-2 SFDR 75.4/79.4 < 88 dB; Cin ~3x larger; missing full-code DNL/INL, power gate, OVDD, SHDN/Nap, jitter, CMRR)"
+    },
+    "mypipe2217_b1": {
+      "MVG_Sch": "FAIL (~10% complete; ONLY unpowered 0V DC parse S1-5a + standalone AMP4 AC S1-5b; ZERO functional front-end/stage/ref/16b-FFT/PVT/MC)",
+      "Level_S6_Signoff_TO": "NOT_STARTED (needs K2c -> K3 -> K4 -> K5 -> K6)",
+      "LTC2217_Datasheet_Compliance": "UNVERIFIED (only structural OA clone + K1/K2/K2b physical migration; missing Dither/Randomizer/LVDS IO blocks even in reference LTC2217a Top)"
+    }
+  }
+}
