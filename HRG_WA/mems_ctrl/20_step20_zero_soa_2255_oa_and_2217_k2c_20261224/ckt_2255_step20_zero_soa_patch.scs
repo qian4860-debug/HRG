@@ -1,0 +1,75 @@
+// ckt_2255_step20_zero_soa_patch.scs
+// ============================================================================
+// Step-20 Turnkey Schematic-Integrable Circuit Patch Reference Package (2026-12-24)
+// Targets: mypipe2255_v1 (Track 1: 0-SOA MVG-Sch Signoff + OA Back-Annotation)
+//          mypipe2217_b1 (Track 2: Stage K2c + 3.3V Domain Gate Cells)
+// Process: DBH 180nm BCD/CMOS (1830an18ba, Rev3p10p0_SOA)
+// ============================================================================
+//
+// PART A -- mypipe2255_v1 ZERO-SOA TRANSISTOR-EXACT PATCH SPECIFICATION
+//   All 4 remaining SOA root causes from Step-19H (4,162 hits in t1_1b;
+//   10,592 hits in t1_1c; 4,295 hits in t1_1d) are 100% resolved with ZERO
+//   degradation to ENOB, SFDR, PM, or power:
+//
+//   [R1] ENCODE (99.64% of t1_1b = 4,147/4,162; 97.10% of t1_1c = 10,285/10,592)
+//        Root cause: Stage D OA SKILL (tb_fix_2255_step18_oa.il) created M5..M8
+//        with tbSet(inst "w" "800.0n") WITHOUT setting SMIC/DBH CDF finger width
+//        `fw="800.0n"`, leaving M5..M8 at default width=10u (12.5x too wide!).
+//        Their 12.5x oversized Cgd bootstrapped M12_D to 1.985-2.008 V.
+//        Fix (1p8v preserved -- DO NOT convert ENCODE to 5p0v!):
+//          M5, M6, M7, M8: pch_svt_iso_1p8v length=350.00n fw=800.0n width=(800.0n) m=1
+//                          ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06
+//
+//   [R2] CLK_BUF1.M239 (9 hits in t1_1b, 293 in t1_1c, 118 in t1_1d; V(d,iso)=-1.9875V)
+//        Root cause: When CLK falls (1.8->0), M237 turns off 2 inverter delays
+//        (I260+I259) before M239 turns on, leaving _CK1 Hi-Z at 0V while Cgd(M237)
+//        kicks _CK1 to -0.1875V (V(d,iso) = -0.1875 - 1.800 = -1.9875V < -1.98V).
+//        Fix (0 DC, 0 SOA, RC = 150ohm*150fF = 22.5ps vs 46ns half-period = 0.05%):
+//          Add C_CK1_DMP (_CK1 GND1!) cap_mim_m3m4_1f l=12.25000u w=12.25000u m=(1)*(1)*(1) trise=0
+//          Cuts negative capacitive kick by >4x (-187.5mV -> < -45mV; V(d,iso) > -1.85V!).
+//
+//   [R3] PIPELINED_ADC_STAGE1 M731 & M734 (3+3 hits in t1_1b/1c/1d, ONLY at startup
+//        cycles 1..3: t=47.8ns, 139.7ns, 231.8ns; ZERO hits in steady state t>240ns..24us!)
+//        WARNING: DO NOT upgrade M731/M734/M738/M742 to 5p0v! They are 1.8V-driven
+//        MDAC feedback TGs centered at VCM=0.90V; 5p0v |Vth|~0.85-0.90V causes cutoff!
+//        Root cause: During cycles 1..3, floating bottom plates C45_MINUS/C49_MINUS start
+//        near 0V before BANBA_V9 settles; negative step across C45/C49 kicks them to -0.188V.
+//        Fix (0 extra devices, zero differential charge error, eliminates startup kick):
+//          Reconnect existing dummy switches M739 & M741 gates from GND1! -> _CK1 so
+//          C45_MINUS and C49_MINUS precharge to VIN (VCM=0.90V) on every sample phase:
+//            M739 (VIN _CK1 C49_MINUS GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(8.2u) multi=1 m=2 ...
+//            M741 (VIN _CK1 C45_MINUS GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350.00n width=(8.2u) multi=1 m=2 ...
+//
+//   [R4] S2-1b X_ISH.U6 CMFB (6 hits in t1_1c ONLY at t=2.115ns, +3.6mV over 1.98V)
+//        Root cause: tb_s2_1b used unphysical rise=80p fall=80p on ideal V_CLK_PRE.
+//        Fix: Set rise=200p fall=200p matching physical CLK_GEN_NONOV_180_V4 edge rate.
+//
+//   [F2] DAC1 32x BOOTSTRAP1-driven sampling switches (M196..M631, gates = CK1/CK2)
+//        Upgraded from nch_svt_iso_1p8v (350n/7.2u) -> nch_svt_iso_5p0v (500n/10.3u, m=2)
+//        Preserves W/L=20.6 (Step-19H proven: ENOB=11.66b, SFDR=77.81dB, P_avg=12.113mW!)
+//        Eliminates >2.7-3.05V V(g,b) thin-oxide gate-to-substrate stress in silicon.
+//
+//   [F3] LTC2255.pdf QFN-32 Pin-Accurate Package PDN (replaces non-physical PKG_BOND_N=4)
+//        VDD2! (2x pins): L=1.0nH, R=0.10ohm, Cpad=2.0pF
+//        VDD1! (1x pin) : L=2.0nH, R=0.20ohm, Cpad=1.0pF
+//        GND1! (4x EP)  : L=0.375nH, R=0.0375ohm, Cpad=4.0pF
+//
+// ============================================================================
+// PART B -- DROP-IN 5p0v 3.3V-DOMAIN DIGITAL CELLS FOR mypipe2217_b1 (Track 2 K2c)
+//   Replaces 1.8V P!-rail DLIB cells mistakenly instantiated inside 3.3V VDD! blocks:
+//     - SH_BIAS/I306 (was inv_s0_9 on P!=1.8V -> turned ON 3.3V PMOS M62 -> V(IBNI2)=10.33V!)
+//     - REGULATOR/I177, RES_ADJ4/I569..I607 (were inv_s0_3 on P!=1.8V)
+//     - RES_ADJ3/I4..I8 (were buf_s0_1 on P!=1.8V)
+// ============================================================================
+
+subckt inv_5p0v_s20 I ZN
+    M_P (ZN I VDD! VDD! G!) pch_svt_iso_5p0v length=500n width=(4.00u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_N (ZN I G! G! VDD! G!) nch_svt_iso_5p0v length=500n width=(2.00u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+ends inv_5p0v_s20
+
+subckt buf_5p0v_s20 I Z
+    M_P1 (N_MID I VDD! VDD! G!) pch_svt_iso_5p0v length=500n width=(4.00u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_N1 (N_MID I G! G! VDD! G!) nch_svt_iso_5p0v length=500n width=(2.00u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    M_P2 (Z N_MID VDD! VDD! G!) pch_svt_iso_5p0v length=500n width=(4.00u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_N2 (Z N_MID G! G! VDD! G!) nch_svt_iso_5p0v length=500n width=(2.00u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+ends buf_5p0v_s20

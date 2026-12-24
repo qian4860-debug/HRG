@@ -1,0 +1,67 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "1_utf8_nobom_lf_manifest",
+      "status": "PASS",
+      "detail": "files=8, issues=[]"
+    },
+    {
+      "check": "2_python_compile_stdlib",
+      "status": "PASS",
+      "detail": "non_stdlib=[]"
+    },
+    {
+      "check": "3_skill_balance_and_guards",
+      "status": "PASS",
+      "detail": "issues=[]"
+    },
+    {
+      "check": "4_bash_safety_and_balance",
+      "status": "PASS",
+      "detail": "if_count=9, fi_count=9"
+    },
+    {
+      "check": "5_t1_2255_gen_exec",
+      "status": "PASS",
+      "detail": "generated=29, stdout=[T20-2255-GEN] fast=4, seeds=5, full34=20 -> C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\95d55ab1-a1b2-4861-9b66-b3bf05b7c4e3\\scratch\\s20_verify\\t1_benches"
+    },
+    {
+      "check": "6_t1_benches_zero_soa_invariants",
+      "status": "PASS",
+      "detail": "checked=30, issues=[]"
+    },
+    {
+      "check": "7_t2_2217_k2c_gen_exec",
+      "status": "PASS",
+      "detail": "[K20-2217-GEN] benches=5, caps=41, res=762, 1p8->5p0=19, gates_5v=15 -> C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\95d55ab1-a1b2-4861-9b66-b3bf05b7c4e3\\scratch\\s20_verify\\t2_benches"
+    },
+    {
+      "check": "8_k2c_csv_table",
+      "status": "PASS",
+      "detail": "CAP=41, RES=762, amp4_r219_touched=0"
+    },
+    {
+      "check": "9_k2c_deck_invariants",
+      "status": "PASS",
+      "detail": "clamped_4u_left=0, issues=[]"
+    },
+    {
+      "check": "10_t2_benches_cmfb_and_syntax",
+      "status": "PASS",
+      "detail": "issues=[]"
+    },
+    {
+      "check": "11_post_audit_synthetic_replay",
+      "status": "PASS",
+      "detail": "pass=6/6, I_VDD=25.4mA, ENOB=12.92b, A18=86.02dB"
+    },
+    {
+      "check": "12_post_audit_real_s19_logs",
+      "status": "PASS",
+      "detail": "t1_1b_soa=4162, tt_soa=0"
+    }
+  ]
+}
