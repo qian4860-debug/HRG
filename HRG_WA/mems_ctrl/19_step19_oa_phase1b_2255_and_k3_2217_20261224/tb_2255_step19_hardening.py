@@ -166,6 +166,7 @@ def patch_corner(txt: str, mos_sec: str, rc_sec: str, temp_c: int, vdd_v: float)
     txt = re.sub(r"(vcm_ref=)0\.900\b", rf"\g<1>{vcm:.3f}", txt)
     txt = re.sub(r"(V_IN[PN]\s+\([^)]*\)\s+vsource\s+dc=)0\.900\b", rf"\g<1>{vcm:.3f}", txt)
     txt = re.sub(r"(V_VIN\s+\([^)]*\)\s+vsource\s+dc=)0\.900\b", rf"\g<1>{vcm:.3f}", txt)
+    txt = re.sub(r"(V_CM_IN\s+\([^)]*\)\s+vsource\s+dc=)0\.900\b", rf"\g<1>{vcm:.3f}", txt)
     return txt
 
 
@@ -239,6 +240,7 @@ L_A1_FBP (A1_VON A1_VIP) inductor l=1G
 L_A1_FBN (A1_VOP A1_VIN) inductor l=1G
 C_A1_LP  (A1_VOP 0) capacitor c=2.0p
 C_A1_LN  (A1_VON 0) capacitor c=2.0p
+X_CMFB_A1MC (A1_VOP A1_VON X_AMP1_MC.U2_VCMFB 0) va_cmfb_ideal_v4 vcm_ref=0.900 v_nom=0.58 v_span=0.45 a_cm=3.0 f_pole=10e6 pol=1.0
 X_AMP1_MC (A1_A10 A1_A11 A1_A12 A1_A13 A1_A14 A1_A15 A1_A16 A1_A17 A1_CLK A1_EN A1_EN1 A1_IREF A1_VCM A1_VIN A1_VIP A1_VON A1_VOP) AMPLIFIER1
 """
     txt = txt.replace("simulatorOptions options", amp1_probe + "\nsimulatorOptions options")

@@ -1,7 +1,7 @@
 {
   "kit_dir": "G:\\学习资料\\HRG\\HRG_WA\\mems_ctrl\\19_step19_oa_phase1b_2255_and_k3_2217_20261224",
-  "n_total": 10,
-  "n_pass": 10,
+  "n_total": 11,
+  "n_pass": 11,
   "n_fail": 0,
   "checks": [
     {
@@ -15,9 +15,9 @@
       "detail": "ast_err=[], non_std=[]"
     },
     {
-      "check": "C3_bash_safe_defaults_zero_oa_mutation",
+      "check": "C3_bash_safe_defaults_and_disjoint_tracks",
       "status": "PASS",
-      "detail": "set -uo pipefail, DRY_RUN=1 default, zero OA mutation"
+      "detail": "set -uo pipefail, DRY_RUN=1, disjoint T1_FAST(9)/T1_FULL(8)/K3(6), zero OA mutation"
     },
     {
       "check": "C4_track1_gen_real_2255",
@@ -32,7 +32,7 @@
     {
       "check": "C6_track1_pvt5_seeds5_mc_diag",
       "status": "PASS",
-      "detail": "pvt=5, unique_seeds=5, mc_mismatch=True, sw3p0=True"
+      "detail": "pvt=5, V_CM_IN_scaled=True, unique_seeds=5, mc_cmfb=True, sw3p0=True"
     },
     {
       "check": "C7_track2_gen_real_2217",
@@ -53,6 +53,11 @@
       "check": "C10_forensic_audit_json_complete",
       "status": "PASS",
       "detail": "findings=9 (F1_soa_sqldb_blind_spot..F9_2217_deck_resistors_clobbered_to_1k)"
+    },
+    {
+      "check": "C11_replay_real_step18_csvs_exact_match",
+      "status": "PASS",
+      "detail": "S3-1=11.52b(exp 11.52), S3-2=11.68b(exp 11.68), S2-1b=12.15b(exp 12.15), S5-2=11.5b(exp 11.51)"
     }
   ]
 }

@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # run_step19_dual_track.sh -- Stage-Gated Dual-Track Server Runner (NO calendar schedule, ZERO OA mutation by default)
 #
-# Track 1 (mypipe2255_v1 Hardening):
-#   - T1_FAST : T1-1a (SOA baseline exposure) + T1-1b (DAC1 5p0v + QFN-32 PDN + Power) + T1-2 (AMP1 5-corner PVT) + T1-3c/3d (Cin AC)
-#   - T1_FULL : Adds T1-1c (S2-1b SW=3.0), T1-1d (S3-1 5p0v + Power), T1-3 (5-seed S5-2 Tran-Noise), T1-4 (MC200 local mismatch)
+# Track 1 (mypipe2255_v1 Hardening -- strictly disjoint Batch 1 vs Batch 2!):
+#   - T1_FAST : 9 benches -- T1-2 (AMP1 5-corner PVT) + T1-3c/3d (Cin AC) + T1-1a (SOA baseline) + T1-1b (DAC1 5p0v + QFN-32 PDN + Power)
+#   - T1_FULL : 8 remaining benches -- T1-1c (S2-1b SW=3.0) + T1-1d (S3-1 5p0v + Power) + T1-3 (5-seed S5-2 Tran-Noise) + T1-4 (MC200 mismatch)
+#   - T1_ALL  : all 17 Track 1 benches (T1_FAST + T1_FULL)
 # Track 2 (mypipe2217_b1 Stage K3-0 & K3-1):
-#   - K3      : K3-0a (1.8V powered Top DC), K3-0b (3.3V SOA audit), K3-1a..1d (BANDGAP/REG, SH_BIAS/CMFB, AMP4/5, AMP18/13/12/16)
+#   - K3      : 6 benches -- K3-0a (1.8V powered Top DC), K3-0b (3.3V SOA audit), K3-1a..1d (BANDGAP/REG, SH_BIAS/CMFB, AMP4/5, AMP18/13/12/16)
 #
 # Quick Start:
 #   # [Batch 0] Safe Dry-Run (generates all 23 benches + OA Phase 1B & K2c JSONs, zero Spectre):
@@ -124,7 +125,7 @@ has_track() {
 }
 
 echo "[3/4] Running Spectre tracks: ${TRACKS}"
-if has_track "T1_FAST" || has_track "T1_FULL"; then
+if has_track "T1_FAST" || has_track "T1_ALL"; then
   for b in \
     t1_2_amp1_pvt5_tt_27_1p80 t1_2_amp1_pvt5_ff_m40_1p98 t1_2_amp1_pvt5_ss_85_1p62 \
     t1_2_amp1_pvt5_fs_27_1p80 t1_2_amp1_pvt5_sf_27_1p80 \
@@ -134,7 +135,7 @@ if has_track "T1_FAST" || has_track "T1_FULL"; then
   done
 fi
 
-if has_track "T1_FULL"; then
+if has_track "T1_FULL" || has_track "T1_ALL"; then
   for b in \
     t1_1c_s2_1b_dac1_5v_sw3p0 t1_1d_s3_1_dac1_5v_pwr \
     t1_3_trannoise_seed1 t1_3_trannoise_seed2 t1_3_trannoise_seed3 \

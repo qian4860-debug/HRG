@@ -78,11 +78,13 @@ def main():
     sh_ok = (
         "set -uo pipefail" in sh_txt
         and 'DRY_RUN="${DRY_RUN:-1}"' in sh_txt
+        and 'if has_track "T1_FAST" || has_track "T1_ALL"; then' in sh_txt
+        and 'if has_track "T1_FULL" || has_track "T1_ALL"; then' in sh_txt
         and "tb_fix_" not in sh_txt
         and "APPLY_OA" not in sh_txt
         and "rm -rf" not in sh_txt
     )
-    rec("C3_bash_safe_defaults_zero_oa_mutation", sh_ok, "set -uo pipefail, DRY_RUN=1 default, zero OA mutation")
+    rec("C3_bash_safe_defaults_and_disjoint_tracks", sh_ok, "set -uo pipefail, DRY_RUN=1, disjoint T1_FAST(9)/T1_FULL(8)/K3(6), zero OA mutation")
 
     tmp = Path(tempfile.mkdtemp(prefix="step19_verify_"))
     try:
@@ -130,13 +132,13 @@ def main():
         t1_1c = (t1_out / "tb_t1_1c_s2_1b_dac1_5v_sw3p0.scs").read_text(encoding="utf-8")
         c6_ok = (
             len(pvt_files) == 5
-            and "section=ff_svt018" in pvt_ff and "temp=-40" in pvt_ff and "dc=1.980" in pvt_ff
-            and "section=ss_svt018" in pvt_ss and "temp=85" in pvt_ss and "dc=1.620" in pvt_ss
+            and "section=ff_svt018" in pvt_ff and "temp=-40" in pvt_ff and "dc=1.980" in pvt_ff and "V_CM_IN (VCM_REF 0) vsource dc=0.990" in pvt_ff
+            and "section=ss_svt018" in pvt_ss and "temp=85" in pvt_ss and "dc=1.620" in pvt_ss and "V_CM_IN (VCM_REF 0) vsource dc=0.810" in pvt_ss
             and len(set(seeds_found)) == 5
-            and "variations=mismatch" in t1_4 and "X_AMP1_MC" in t1_4
+            and "variations=mismatch" in t1_4 and "X_AMP1_MC" in t1_4 and "X_CMFB_A1MC" in t1_4
             and "m=60" in t1_1c and "m=72" in t1_1c
         )
-        rec("C6_track1_pvt5_seeds5_mc_diag", c6_ok, f"pvt={len(pvt_files)}, unique_seeds={len(set(seeds_found))}, mc_mismatch=True, sw3p0=True")
+        rec("C6_track1_pvt5_seeds5_mc_diag", c6_ok, f"pvt={len(pvt_files)}, V_CM_IN_scaled=True, unique_seeds={len(set(seeds_found))}, mc_cmfb=True, sw3p0=True")
 
         # Check 7: Run Track 2 generator on real deck_2217_b1_step15.scs
         r2 = subprocess.run(
@@ -223,6 +225,25 @@ def main():
         aud = json.loads((OUT_JSON.parent / "aq_pipeline2_step19_audit_r19.json").read_text(encoding="utf-8"))
         fkeys = sorted(aud.get("critical_forensic_findings", {}).keys())
         rec("C10_forensic_audit_json_complete", r_aud.returncode == 0 and len(fkeys) == 9, f"findings={len(fkeys)} ({fkeys[0]}..{fkeys[-1]})")
+
+        # Check 11: Replay tb_post_step19_audit.eval_adc_csv on ALL 4 real Step-18 CSVs and verify exact match!
+        sys.path.insert(0, str(KIT_DIR))
+        import tb_post_step19_audit as post19
+        m_s31 = post19.eval_adc_csv(S18_BENCHES / "s3_1_full_xtor_top.csv", "s3", 7)
+        m_s32 = post19.eval_adc_csv(S18_BENCHES / "s3_2_full_xtor_pkg.csv", "s3", 7)
+        m_s21b = post19.eval_adc_csv(S18_BENCHES / "s2_1b_hybrid14_fft_nyq.csv", "hybrid", 113)
+        m_s52 = post19.eval_adc_csv(S18_BENCHES / "s5_2_trannoise_fft.csv", "hybrid", 23)
+        c11_ok = (
+            abs((m_s31.get("ENOB") or 0) - 11.52) <= 0.02
+            and abs((m_s32.get("ENOB") or 0) - 11.68) <= 0.02
+            and abs((m_s21b.get("ENOB") or 0) - 12.15) <= 0.02
+            and abs((m_s52.get("ENOB") or 0) - 11.51) <= 0.02
+        )
+        rec(
+            "C11_replay_real_step18_csvs_exact_match",
+            c11_ok,
+            f"S3-1={m_s31.get('ENOB')}b(exp 11.52), S3-2={m_s32.get('ENOB')}b(exp 11.68), S2-1b={m_s21b.get('ENOB')}b(exp 12.15), S5-2={m_s52.get('ENOB')}b(exp 11.51)",
+        )
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
