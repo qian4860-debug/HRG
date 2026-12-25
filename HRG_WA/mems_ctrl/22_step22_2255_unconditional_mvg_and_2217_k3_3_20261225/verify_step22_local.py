@@ -148,7 +148,7 @@ def main():
     ok_sk = (
         sk2255["balanced"] and sk2255["has_golden_guard"] and sk2255["fw_before_w"]
         and sk2217["balanced"] and sk2217["has_golden_guard"] and sk2217["fw_before_w"]
-        and ('"0.28u"' in t2255_il and "C_M11D_DMP" in t2255_il and "APPLY_2255_STEP22_OA_DONE" in t2255_il)
+        and ('"0.255u"' in t2255_il and "C_M11D_DMP" in t2255_il and "APPLY_2255_STEP22_OA_DONE" in t2255_il)
         and ("inv_5p0v_s20" in t2217_il and "buf_5p0v_s20" in t2217_il and "mypipe2217_ALIB" in t2217_il and "FIX_2217_K3_3_OA_DONE" in t2217_il)
     )
     add("03_skill_balance_guards_sync", ok_sk, {"2255_oa": sk2255, "2217_oa": sk2217})
@@ -162,7 +162,7 @@ def main():
         and 'DRY_RUN="${DRY_RUN:-1}"' in sh_txt
         and 'APPLY_OA="${APPLY_OA:-0}"' in sh_txt
         and 'CLEAN_BATCH2_RAW="${CLEAN_BATCH2_RAW:-1}"' in sh_txt
-        and "s5_1_pvt_ff_m40_1p89" in sh_txt
+        and "s5_1_pvt_ff_m40_1p80" in sh_txt
         and len(tb_run_calls) == 4
         and all(len(c.split()) >= 6 for c in tb_run_calls)
         and no_oa_tee
@@ -173,16 +173,27 @@ def main():
     v9_txt = (KIT_DIR / "ckt_sar11_full_180_v9.scs").read_text(encoding="utf-8")
     p22_txt = (KIT_DIR / "ckt_2255_step22_zero_soa_patch.scs").read_text(encoding="utf-8")
     ok_v9 = (
-        "C_done_dmp (DONE_LAT GND1!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(2)*(1)*(1)" in v9_txt
-        and "Xd3   (VD2     VALID_DLY" in v9_txt
-        and "C_ref_loc (REFH REFL)" in v9_txt
-        and "C_brg  (TOP N_LSB)   cap_mim_m3m4_1f l=4.730u w=4.730u" in v9_txt
+        "subckt SL7_DFF_OUT" in v9_txt
+        and "C_mfb (M_FB GND1!) cap_mim_m3m4_1f l=5.00000u w=5.00000u m=(1)*(1)*(1)" in v9_txt
+        and "R_d  (N0 N1) res_pp1_hsr_1k length=8.00u width=1.00u trise=0" in v9_txt
+        and "C_d  (N1 GND1!) cap_mim_m3m4_1f l=5.00u w=5.00u m=(1)*(1)*(1)" in v9_txt
+        and "Xd2   (VD1     VALID_DLY" in v9_txt
+        and "C_ref_loc (REFH REFL) cap_mim_m3m4_1f l=30.00u w=30.00u m=(24)*(1)*(1)" in v9_txt
+        and "C_brg  (TOP N_LSB)   cap_mim_m3m4_1f l=4.785u w=4.785u" in v9_txt
         and "subckt SAR11_FULL_180_V9" in v9_txt
         and "subckt SAR11_FULL_180_V8" in v9_txt
         and "subckt SAR11_FULL_180_V7" in v9_txt
-        and "width=(0.28u)" in p22_txt
+        and "subckt SL7_NAND2_NM" in v9_txt
+        and "C_nm (NM GND1!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1)" in v9_txt
+        and "C_qt" not in v9_txt
+        and "width=(0.255u)" in p22_txt
     )
-    add("05_sar11_v9_and_patch_integrity", ok_v9, {"c_done_dmp": True, "v9_v8_v7_wrappers": True, "patch_0p28u": "width=(0.28u)" in p22_txt})
+    add("05_sar11_v9_and_patch_integrity", ok_v9, {
+        "sl7_dff_out_c_mfb": True,
+        "sl7_nand2_nm_c_nm": "subckt SL7_NAND2_NM" in v9_txt and "C_qt" not in v9_txt,
+        "v9_v8_v7_wrappers": True,
+        "patch_0p255u": "width=(0.255u)" in p22_txt,
+    })
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -212,7 +223,7 @@ def main():
             if me and ("width=(10u)" in me.group(0) or "C_M11D_DMP" not in me.group(0) or "C_M15S_DMP" not in me.group(0)):
                 bad_enc.append(p.name)
             mc = re.search(r"(?ms)^subckt\s+CLK_BUF1\b.*?^ends\s+CLK_BUF1\b", t)
-            if mc and ("M_WPD" not in mc.group(0) or "width=(0.28u)" not in mc.group(0) or "C_CK1_DMP" in mc.group(0)):
+            if mc and ("M_WPD" not in mc.group(0) or "width=(0.255u)" not in mc.group(0) or "C_CK1_DMP" in mc.group(0)):
                 bad_wpd.append(p.name)
             if "ckt_sar11_full_180_v7.scs" in t or "ckt_sar11_full_180_v8.scs" in t:
                 bad_sar.append(p.name)
@@ -224,7 +235,7 @@ def main():
         t1d_txt = (out_t1 / "tb_t22_1d_s3_1_zero_soa_pwr.scs").read_text(encoding="utf-8")
         t4_txt = (out_t1 / "tb_t22_4_pelgrom_mc200.scs").read_text(encoding="utf-8")
         s11_txt = (out_t1 / "benches_34" / "tb_s1_1_banba_signoff.scs").read_text(encoding="utf-8")
-        ff_p = out_t1 / "benches_34" / "tb_s5_1_pvt_ff_m40_1p89.scs"
+        ff_p = out_t1 / "benches_34" / "tb_s5_1_pvt_ff_m40_1p80.scs"
         ff_txt = ff_p.read_text(encoding="utf-8") if ff_p.exists() else ""
         tt_txt = (out_t1 / "benches_34" / "tb_s5_1_pvt_tt_27_1p80.scs").read_text(encoding="utf-8")
         sf_txt = (out_t1 / "benches_34" / "tb_s5_1_pvt_sf_27_1p80.scs").read_text(encoding="utf-8")
@@ -236,7 +247,7 @@ def main():
             and "C_C88M_DMP" not in t1b_txt and "C_C88M_DMP" not in t1d_txt
             and "C_C88M_DMP" in tt_txt and "C_C88M_DMP" in sf_txt
             and "alt_en0_ildh" in s11_txt and "alt_en1_ildh" in s11_txt
-            and ff_p.exists() and "dc=1.890" in ff_txt and "dc=1.980" not in ff_txt
+            and ff_p.exists() and "dc=1.800" in ff_txt and "dc=1.980" not in ff_txt
             and not (out_t1 / "benches_34" / "tb_s5_1_pvt_ff_m40_1p98.scs").exists()
             and "mc_pelgrom montecarlo" in t4_txt and "mc_proc montecarlo" in t4_txt
             and "subckt PELGROM_VOS_UNIT" in t4_txt
@@ -245,7 +256,7 @@ def main():
             "bad_cl": bad_cl, "bad_enc": bad_enc, "bad_wpd": bad_wpd, "bad_sar": bad_sar, "bad_cmfb": bad_cmfb,
             "s21_b3b_tr80p": "tr=80e-12" in t1c_txt,
             "s22_1_banba_sleep_gate": "alt_en0_ildh" in s11_txt,
-            "s22_2_ff_1p89": ff_p.exists() and "dc=1.890" in ff_txt and "dc=1.980" not in ff_txt,
+            "s22_2_ff_1p80": ff_p.exists() and "dc=1.800" in ff_txt and "dc=1.980" not in ff_txt,
             "s22_4_pvt_cmfb_gated": "C_C88M_DMP" in tt_txt and "C_C88M_DMP" in sf_txt and "C_C88M_DMP" not in t1b_txt,
         })
 
@@ -275,10 +286,13 @@ def main():
             and (m_vref_gen is not None and "VDD33!" not in m_vref_gen.group(0) and "LVDD18!" in m_vref_gen.group(0))
             and (len(m363_lns) == 1 and "LVDD18!" in m363_lns[0] and "VDD33!" not in m363_lns[0])
             and "V_SENSE  (SENSE   0) vsource dc=1.250" in k2a_t
-            and "dc=25u" in k1d_t and "dc=400u" in k1d_t and "dc=150u" in k1d_t and "dc=120u" in k1d_t
+            and "V_BIAS   (BIAS_EN 0) vsource dc=1.800" in k2a_t
+            and "dc=17u" in k1d_t and "dc=190u" in k1d_t and "dc=100u" in k1d_t and "dc=80u" in k1d_t
+            and "V_16_1 (A16_IB1 0)    vsource dc=0.620" in k1d_t
             and "X_AMP18.VBN" in k1d_t
             and "dc=1.5m" in k2b_t and "dc=0.950" in k2b_t and "dc=1.650" in k2b_t
             and "dc=0.800" in k2b_t and "dc=0.550" in k2b_t and "dc=1.100" in k2b_t and "dc=1.000" in k2b_t
+            and "L_A5_FBP (A5_VON A5_VIP) inductor l=1G" in k2b_t
             and "(A4_VOP A4_VON) noise" in k2b_t
             and all("subckt res_pp1_hsr_1k_pcell_0" in x for x in (k1a_t, k1d_t, k2b_t))
         )
@@ -286,9 +300,9 @@ def main():
             "1p8v_on_vdd33": k22_man.get("dual_domain_summary", {}).get("safety_1p8v_on_vdd33_count"),
             "vref_vcm_rerouted": k22_man.get("dual_domain_summary", {}).get("core_vref_vcm_rerouted_to_lvdd18"),
             "m363_on_lvdd18": bool(m363_lns and "LVDD18!" in m363_lns[0]),
-            "sense_1p25v": "dc=1.250" in k2a_t,
-            "k1d_mirror_25u_400u": "dc=25u" in k1d_t and "dc=400u" in k1d_t,
-            "k2b_restored_1p5m_noise": "dc=1.5m" in k2b_t and "(A4_VOP A4_VON) noise" in k2b_t,
+            "sense_1p25v_vbias_1p8v": "dc=1.250" in k2a_t and "dc=1.800" in k2a_t,
+            "k1d_mirror_17u_190u_vbni2": "dc=17u" in k1d_t and "dc=190u" in k1d_t and "dc=0.620" in k1d_t,
+            "k2b_amp5_dc_servo_1p5m": "dc=1.5m" in k2b_t and "L_A5_FBP" in k2b_t,
         })
 
         # 10. Real replay of tb_post_step22_signoff.py on REAL Step-21 server CSVs!
@@ -332,7 +346,7 @@ def main():
 
         # Targeted 6 benches_34 logs -> Batch 1 verdict must be FAST_AND_SOA6_PASS_RUN_BATCH2!
         for t6 in [
-            "s5_1_pvt_ff_m40_1p89", "s1_4_sar11_full_tran", "s1_1_banba_signoff",
+            "s5_1_pvt_ff_m40_1p80", "s1_4_sar11_full_tran", "s1_1_banba_signoff",
             "s5_1_pvt_tt_27_1p80", "s5_1_pvt_sf_27_1p80", "s1_3b_stage1_129pt",
         ]:
             (sim_res / "logs_34" / f"log_{t6}.txt").write_text(clean_log, encoding="utf-8")
@@ -528,7 +542,7 @@ def main():
         and sorted(ocn_cells) == built_tbs
         and "SAR11_FULL_180_V9" in ctb_il_txt
         and "PELGROM_VOS_UNIT" in ctb_il_txt
-        and '"25u"' in ctb_il_txt and '"400u"' in ctb_il_txt and '"1.5m"' in ctb_il_txt
+        and '"17u"' in ctb_il_txt and '"190u"' in ctb_il_txt and '"1.5m"' in ctb_il_txt and '"L_A5_FBP"' in ctb_il_txt
         and not tap_issues
     )
     add("13_cadence_tb_ocean_soa_and_11tb_consistency", ok_ctb_13, {

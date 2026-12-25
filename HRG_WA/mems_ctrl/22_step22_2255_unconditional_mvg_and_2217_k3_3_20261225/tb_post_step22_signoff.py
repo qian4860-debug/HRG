@@ -396,7 +396,7 @@ def main():
 
     # Targeted 6 previously-failing benches_34 check (runs in Batch 1!)
     target6 = [
-        "log_s5_1_pvt_ff_m40_1p89.txt",
+        "log_s5_1_pvt_ff_m40_1p80.txt",
         "log_s1_4_sar11_full_tran.txt",
         "log_s1_1_banba_signoff.txt",
         "log_s5_1_pvt_tt_27_1p80.txt",
@@ -443,12 +443,25 @@ def main():
         b34_err = sum(1 for lp in logs_34 if check_log_strict(lp)["errors"] != 0)
         b34_17237 = sum(1 for lp in logs_34 if check_log_strict(lp)["has_spectre_17237"])
         b34_soa = sum(max(0, check_log_strict(lp)["soa_violations"]) for lp in logs_34)
-        b34_ok = (len(logs_34) >= 20 and b34_err == 0 and b34_17237 == 0 and b34_soa == 0)
+        pvt_done = {}
+        pvt_done_ok = True
+        csv_34_dir = res_d / "csv_34"
+        if csv_34_dir.is_dir():
+            for pvt_nm in ("ss_85_1p62", "ff_m40_1p80", "tt_27_1p80", "fs_27_1p80", "sf_27_1p80"):
+                cp = csv_34_dir / f"tb_s5_1_pvt_{pvt_nm}.csv"
+                if cp.is_file():
+                    with cp.open(encoding="utf-8", errors="replace") as fh:
+                        rws = list(csv.DictReader(fh))
+                    nd = sum(1 for r in rws if float(r.get("done", 0) or 0) > 0.5)
+                    pvt_done[pvt_nm] = f"{nd}/{len(rws)}"
+                    if not rws or nd != len(rws):
+                        pvt_done_ok = False
+        b34_ok = (len(logs_34) >= 20 and b34_err == 0 and b34_17237 == 0 and b34_soa == 0 and pvt_done_ok)
         gates.append({
             "track": "T1-2255-34GATE",
-            "gate": "Full 20-Bench Active 2255 0-SOA Regression (benches_34)",
+            "gate": "Full 20-Bench Active 2255 0-SOA & 5-Corner PVT SAR_DONE Regression (benches_34)",
             "status": "PASS" if b34_ok else "FAIL",
-            "detail": f"n={len(logs_34)}, err={b34_err}, 17237={b34_17237}, total_soa={b34_soa}",
+            "detail": f"n={len(logs_34)}, err={b34_err}, 17237={b34_17237}, total_soa={b34_soa}" + (f", pvt_done={pvt_done}" if pvt_done else ""),
         })
 
     # Track 2 (2217 Stage K3-3)

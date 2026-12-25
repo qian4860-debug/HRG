@@ -2,7 +2,7 @@
 ;;; Verifies BANBA_V9 unloaded & 200uA loaded regulation + PSRR + S22-1 zero-SOA sleep check!
 load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
             "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
-ctbOcnInit("tb_2255_s1_1_banba_v9" "run_2255_s1_1_banba" nil)
+ctbOcnInit("tb_2255_s1_1_banba_v9" "run_2255_s1_1_banba" list("ctb_banba_pcell_defs.scs"))
 analysis('dc ?saveOppoint t ?homotopy "all")
 analysis('ac ?start "10" ?stop "100M" ?dec "15")
 saveOption('save "selected")

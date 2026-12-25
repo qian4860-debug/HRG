@@ -50,5 +50,5 @@ subckt CLK_BUF1_STEP21_REF CK2 CLK _CK1 _CK2
     M237 (_CK1 CLK GND1! GND1! VDD1! GND1!)     nch_svt_iso_1p8v length=350.00n width=(2.1u) multi=1 m=4 ad=1.008e-12 as=1.008e-12 pd=5.16e-06 ps=5.16e-06 option_vop=7.7 trise=0
     M239 (_CK1 I259_ZN M238_D VDD1! GND1!)      pch_svt_iso_1p8v length=350.00n width=(4.2u) multi=1 m=4 ad=2.016e-12 as=2.016e-12 pd=9.36e-06 ps=9.36e-06 option_vop=7.7 trise=0
     M238 (M238_D CLK VDD1! VDD1! GND1!)         pch_svt_iso_1p8v length=350.00n width=(4.2u) multi=1 m=4 ad=2.016e-12 as=2.016e-12 pd=9.36e-06 ps=9.36e-06 option_vop=7.7 trise=0
-    M_WPD (_CK1 VDD1! GND1! GND1! VDD1! GND1!)  nch_svt_iso_1p8v length=350.00n width=(0.28u) multi=1 m=1 ad=1.344e-13 as=1.344e-13 pd=1.52e-06 ps=1.52e-06 option_vop=7.7 trise=0
+    M_WPD (_CK1 VDD1! GND1! GND1! VDD1! GND1!)  nch_svt_iso_1p8v length=350.00n width=(0.255u) multi=1 m=1 ad=1.224e-13 as=1.224e-13 pd=1.47e-06 ps=1.47e-06 option_vop=7.7 trise=0
 ends CLK_BUF1_STEP21_REF

@@ -1,0 +1,9 @@
+// ctb_va_includes.scs -- Self-Contained Verilog-A Includes for Cadence ADE L / OCEAN Netlisting
+// Ensures 100% zero-GUI headless OSS netlisting compatibility alongside viewable veriloga/ views.
+simulator lang=spectre
+ahdl_include "../veriloga/va_clk_stim_v4.va"
+ahdl_include "../veriloga/va_sar11_backend_v3.va"
+ahdl_include "../veriloga/va_xtor_bus_capture_v2.va"
+ahdl_include "../veriloga/va_adc_capture_v3.va"
+ahdl_include "../veriloga/va_cmfb_ideal_v4.va"
+ahdl_include "../veriloga/va_hrg_piezo_afe_src_v3.va"

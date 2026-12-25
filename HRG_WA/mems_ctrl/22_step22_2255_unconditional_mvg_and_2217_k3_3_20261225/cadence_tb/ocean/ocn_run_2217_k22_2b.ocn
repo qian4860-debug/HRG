@@ -14,7 +14,7 @@ foreach(sp list(
     list("AMP5" "/A5_VOP" "/A5_VON"))
   let(( nm vp vn vd a0 ph0 f0 pm )
     nm = nth(0 sp)  vp = nth(1 sp)  vn = nth(2 sp)
-    vd = vf(vp) - vf(vn)
+    vd = v(vp ?result 'ac) - v(vn ?result 'ac)
     a0 = value(dB20(vd) 100)
     ph0 = value(phaseDegUnwrapped(vd) 100)
     f0  = cross(dB20(vd) 0 1 "falling")

@@ -1,0 +1,787 @@
+{
+  "total_gates": 12,
+  "pass": 11,
+  "fail": 0,
+  "t1_2255_with_SPECTRE_17237": 0,
+  "t1_2255_total_soa": 0,
+  "t1_2255_unconditional_mvg_sch": "PASS_UNCONDITIONAL_MVG_SCH",
+  "gates": [
+    {
+      "track": "T1-GLOBAL-2255",
+      "gate": "2255 Zero SPECTRE-17237 & Zero Errors & Zero SOA across ALL Track-1 logs",
+      "status": "PASS",
+      "detail": "t1_logs=29, with_17237=0, err_logs=0, total_soa=0"
+    },
+    {
+      "track": "T1-2255",
+      "gate": "t22_1b_s3_2_zero_soa_qfn32: 0 err / 0 SOA & ENOB >= 11.50b",
+      "status": "PASS",
+      "detail": "err=0, soa=0, ENOB=11.66b, SFDR=78.57dB, ANA_MDAC=12.89b, SAR11_rms=0.627LSB, P_avg=12.208mW"
+    },
+    {
+      "track": "T1-2255",
+      "gate": "t22_1c_s2_1b_zero_soa_sw3p0: 0 err / 0 SOA & ENOB >= 11.50b",
+      "status": "PASS",
+      "detail": "err=0, soa=0, ENOB=12.37b, SFDR=87.01dB, ANA_MDAC=Noneb, SAR11_rms=NoneLSB, P_avg=NonemW"
+    },
+    {
+      "track": "T1-2255",
+      "gate": "t22_1d_s3_1_zero_soa_pwr: 0 err / 0 SOA & ENOB >= 11.50b",
+      "status": "PASS",
+      "detail": "err=0, soa=0, ENOB=11.51b, SFDR=77.25dB, ANA_MDAC=13.21b, SAR11_rms=0.78LSB, P_avg=9.56mW"
+    },
+    {
+      "track": "T1-2255-F7",
+      "gate": "t22_4_pelgrom_mc200: 0 SOA & non-zero SHA/AMP1/CMP Pelgrom + BANBA process",
+      "status": "PASS",
+      "detail": "err=0, soa=0, SHA={'n': 201, 'mean': 0.0071, 'sigma': 0.6878}, AMP1={'n': 201, 'mean': 0.0027, 'sigma': 0.5019}, CMP={'n': 201, 'mean': 0.014, 'sigma': 2.6739}, VCM_proc={'n': 202, 'mean': 0.9, 'sigma': 0.005}"
+    },
+    {
+      "track": "T1-2255-SOA6",
+      "gate": "Targeted 6 Previously-Failing benches_34 (S22-1..S22-5): 6/6 0 err / 0 SOA",
+      "status": "PASS",
+      "detail": "n=6/6, err=0, soas={'log_s5_1_pvt_ff_m40_1p80.txt': 0, 'log_s1_4_sar11_full_tran.txt': 0, 'log_s1_1_banba_signoff.txt': 0, 'log_s5_1_pvt_tt_27_1p80.txt': 0, 'log_s5_1_pvt_sf_27_1p80.txt': 0, 'log_s1_3b_stage1_129pt.txt': 0}"
+    },
+    {
+      "track": "T1-2255-5SEED",
+      "gate": "5-Seed S5-2 Tran-Noise: 5/5 0 SOA, mean(ENOB)>=11.50b, min>=11.45b",
+      "status": "PASS",
+      "detail": "n=5, enobs=[11.73, 11.62, 11.69, 11.69, 11.77], mean=11.7b, min=11.62b, soas=[0, 0, 0, 0, 0]"
+    },
+    {
+      "track": "T1-2255-34GATE",
+      "gate": "Full 20-Bench Active 2255 0-SOA & 5-Corner PVT SAR_DONE Regression (benches_34)",
+      "status": "PASS",
+      "detail": "n=20, err=0, 17237=0, total_soa=0, pvt_done={'ss_85_1p62': '6/6', 'ff_m40_1p80': '6/6', 'tt_27_1p80': '6/6', 'fs_27_1p80': '6/6', 'sf_27_1p80': '6/6'}"
+    },
+    {
+      "track": "T2-2217-K3_3",
+      "gate": "k22_1a BANDGAP Trim + High-Z REGULATOR @ 3.3V (0 SOA, RG_VO>1.0V, net43~1.2V)",
+      "status": "PASS",
+      "detail": "err=0, soa=0, BG0..3=[1.594225357959117, 1.5943384179955, 1.594361147881072, 1.596420855961338], RG_VO=2.716477889902266V, net43=1.202474343261583V"
+    },
+    {
+      "track": "T2-2217-K3_3",
+      "gate": "k22_1d Core Opamps Mirror-Matched Biases + 100M High-Z (0 SOA, AMP18 A0 >= 70 dB)",
+      "status": "PASS",
+      "detail": "err=0, soa=0, AMP18={'A0_dB': 73.63, 'fu_MHz': 785.08, 'PM_ol_deg': -26.7, 'f_mdac_MHz': 223.79, 'PM_mdac_deg': 48.17}, A13={'A0_dB': 67.36, 'fu_MHz': 774.6, 'PM_ol_deg': -21.49, 'f_mdac_MHz': 389.36, 'PM_mdac_deg': 19.58}, A12={'A0_dB': 74.71, 'fu_MHz': 1292.08, 'PM_ol_deg': -33.69, 'f_mdac_MHz': 693.9, 'PM_mdac_deg': -4.09}, A16={'A0_dB': 62.48, 'fu_MHz': 958.66, 'PM_ol_deg': -16.94, 'f_mdac_MHz': 433.19, 'PM_mdac_deg': 32.07}, A18_dc={VBN:0.4882861377540449,VBP1:1.166063376921092,VBP2:1.224823837331914,net69:1.318502818022091}"
+    },
+    {
+      "track": "T2-2217-K3_3-DIAG",
+      "gate": "k22_2a Dual-Domain Top DC (VCM/VREF on LVDD18! + SENSE=1.25V): convergence & SOA drop",
+      "status": "WARN_BOUNDARY_SOA",
+      "detail": "err=0, soa=36, I33=2.2mA, I18=12.39mA, IP=16.36mA, P_tot=59.01mW, VCM=0.6566358080931881V, VREF=1.789464203820712V"
+    },
+    {
+      "track": "T2-2217-K3_3",
+      "gate": "k22_2b AMP4 (>=10dB) & AMP5 (>=60dB) Restored Biases + 100M High-Z @ 1.8V (0 SOA)",
+      "status": "PASS",
+      "detail": "err=0, soa=0, AMP4={'A0_dB': 12.61, 'fu_MHz': 973.84, 'PM_ol_deg': 89.74, 'f_mdac_MHz': 433.93, 'PM_mdac_deg': 111.64}, AMP5={'A0_dB': 78.9, 'fu_MHz': 2186.92, 'PM_ol_deg': 63.95, 'f_mdac_MHz': 575.09, 'PM_mdac_deg': 85.72}"
+    }
+  ],
+  "details": {
+    "t1_logs": {
+      "log_t22_1b_s3_2_zero_soa_qfn32.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 20,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_1c_s2_1b_zero_soa_sw3p0.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_1d_s3_1_zero_soa_pwr.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_3_trannoise_seed1.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_3_trannoise_seed2.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_3_trannoise_seed3.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_3_trannoise_seed4.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_3_trannoise_seed5.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_t22_4_pelgrom_mc200.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_1_banba_signoff.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_2a_sha_ol_noise.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_2b_sha_cmfb_128cyc.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_3a_amp1_ol_stb.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 10,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_3b_stage1_129pt.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 10,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s1_4_sar11_full_tran.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 16,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s2_1a_hybrid14_fft_mid.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s2_1b_hybrid14_fft_nyq.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s2_2_hybrid14_imd3.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 17,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s2_3_hybrid14_inl_dnl.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 17,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s3_1_full_xtor_top_fft.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s3_2_full_xtor_pkg_pwr.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 20,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s4_1_hrg_tdm_fullchain.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 19,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_1_pvt_ff_m40_1p80.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 25,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_1_pvt_fs_27_1p80.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 24,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_1_pvt_sf_27_1p80.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 23,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_1_pvt_ss_85_1p62.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 23,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_1_pvt_tt_27_1p80.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 23,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_2_trannoise_fft.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 18,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "logs_34/log_s5_3_mc200_mismatch.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      }
+    },
+    "t2_logs": {
+      "log_k22_1a_bandgap_reg_trim_3p3v.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 17,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_k22_1d_core_opamps_mirror_1p8v.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 11,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      },
+      "log_k22_2a_top_dual_domain_dc.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 30,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 36,
+        "soa_samples": [
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U12.M4252, Expression `V(d,g)' having value -2.5286 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4239, Expression `V(d,g)' having value -2.50888 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4244, Expression `V(d,g)' having value -2.50839 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4273, Expression `V(d,g)' having value -2.48701 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U2.U6.M1060, Expression `V(d,g)' having value -2.54727 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4175, Expression `V(d,g)' having value -2.51745 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4231, Expression `V(d,g)' having value -2.51715 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4270, Expression `V(d,g)' having value -2.487 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M3571, Expression `V(d,g)' having value -2.52336 has exceeded its lower bound `-1.98'.",
+          "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4164, Expression `V(d,g)' having value -2.53855 has exceeded its lower bound `-1.98'."
+        ]
+      },
+      "log_k22_2b_amp4_amp5_hiz_1p8v.txt": {
+        "exists": true,
+        "errors": 0,
+        "warnings": 9,
+        "soa_verified": true,
+        "has_spectre_17237": false,
+        "soa_violations": 0,
+        "soa_samples": []
+      }
+    },
+    "track1": {
+      "t22_1b_s3_2_zero_soa_qfn32": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 20,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 70,
+          "N": 64,
+          "fund_bin": 7,
+          "SNDR_dB": 71.97,
+          "ENOB": 11.66,
+          "SFDR_dB": 78.57,
+          "err_rms_LSB": 0.692,
+          "w_s1_opt": 552.3,
+          "ANA_MDAC_ENOB": 12.89,
+          "SAR11_rms_LSB": 0.627
+        },
+        "power": {
+          "exists": true,
+          "tran_file": "tran1.tran.tran",
+          "p_total_avg_mW": 12.208,
+          "rails": {
+            "V_VDD2_EXT:p": {
+              "i_avg_mA": 4.774,
+              "p_avg_mW": 8.593
+            },
+            "V_VDD1_EXT:p": {
+              "i_avg_mA": 2.008,
+              "p_avg_mW": 3.615
+            }
+          }
+        }
+      },
+      "t22_1c_s2_1b_zero_soa_sw3p0": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 113,
+          "SNDR_dB": 76.23,
+          "ENOB": 12.37,
+          "SFDR_dB": 87.01,
+          "err_rms_LSB": 0.392,
+          "w_s1_opt": 511.1
+        },
+        "power": {
+          "exists": false
+        }
+      },
+      "t22_1d_s3_1_zero_soa_pwr": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 70,
+          "N": 64,
+          "fund_bin": 7,
+          "SNDR_dB": 71.08,
+          "ENOB": 11.51,
+          "SFDR_dB": 77.25,
+          "err_rms_LSB": 0.766,
+          "w_s1_opt": 552.3,
+          "ANA_MDAC_ENOB": 13.21,
+          "SAR11_rms_LSB": 0.78
+        },
+        "power": {
+          "exists": true,
+          "tran_file": "tran1.tran.tran",
+          "p_total_avg_mW": 9.56,
+          "rails": {
+            "V_VDD2:p": {
+              "i_avg_mA": 4.808,
+              "p_avg_mW": 8.655
+            },
+            "V_VDD1:p": {
+              "i_avg_mA": 0.503,
+              "p_avg_mW": 0.905
+            }
+          }
+        }
+      },
+      "t22_4_pelgrom_mc200": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "mc": {
+          "exists": true,
+          "SHA_Vos_mV": {
+            "n": 201,
+            "mean": 0.0071,
+            "sigma": 0.6878
+          },
+          "AMP1_Vos_mV": {
+            "n": 201,
+            "mean": 0.0027,
+            "sigma": 0.5019
+          },
+          "CMP_Vos_mV": {
+            "n": 201,
+            "mean": 0.014,
+            "sigma": 2.6739
+          },
+          "BANBA_VCM_proc_V": {
+            "n": 202,
+            "mean": 0.9,
+            "sigma": 0.005
+          }
+        }
+      },
+      "t22_3_trannoise_seed1": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 23,
+          "SNDR_dB": 72.35,
+          "ENOB": 11.73,
+          "SFDR_dB": 83.97,
+          "err_rms_LSB": 0.62,
+          "w_s1_opt": 511.0
+        }
+      },
+      "t22_3_trannoise_seed2": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 23,
+          "SNDR_dB": 71.72,
+          "ENOB": 11.62,
+          "SFDR_dB": 84.15,
+          "err_rms_LSB": 0.667,
+          "w_s1_opt": 511.0
+        }
+      },
+      "t22_3_trannoise_seed3": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 23,
+          "SNDR_dB": 72.14,
+          "ENOB": 11.69,
+          "SFDR_dB": 86.17,
+          "err_rms_LSB": 0.635,
+          "w_s1_opt": 510.6
+        }
+      },
+      "t22_3_trannoise_seed4": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 23,
+          "SNDR_dB": 72.15,
+          "ENOB": 11.69,
+          "SFDR_dB": 84.65,
+          "err_rms_LSB": 0.635,
+          "w_s1_opt": 511.0
+        }
+      },
+      "t22_3_trannoise_seed5": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "fft": {
+          "exists": true,
+          "n_rows": 260,
+          "N": 256,
+          "fund_bin": 23,
+          "SNDR_dB": 72.63,
+          "ENOB": 11.77,
+          "SFDR_dB": 85.64,
+          "err_rms_LSB": 0.6,
+          "w_s1_opt": 510.6
+        }
+      }
+    },
+    "track2": {
+      "k22_1a": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "dc": {
+          "V_VDD:p": -0.003011065489741706,
+          "BG1_VREF2": 1.5943384179955,
+          "BG2_VREF2": 1.594361147881072,
+          "BG3_VREF2": 1.596420855961338,
+          "RG_VO": 2.716477889902266,
+          "X_REG.net43": 1.202474343261583,
+          "BG0_VREF2": 1.594225357959117
+        }
+      },
+      "k22_1d": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 11,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "AMP18": {
+          "A0_dB": 73.63,
+          "fu_MHz": 785.08,
+          "PM_ol_deg": -26.7,
+          "f_mdac_MHz": 223.79,
+          "PM_mdac_deg": 48.17
+        },
+        "AMP13": {
+          "A0_dB": 67.36,
+          "fu_MHz": 774.6,
+          "PM_ol_deg": -21.49,
+          "f_mdac_MHz": 389.36,
+          "PM_mdac_deg": 19.58
+        },
+        "AMP12": {
+          "A0_dB": 74.71,
+          "fu_MHz": 1292.08,
+          "PM_ol_deg": -33.69,
+          "f_mdac_MHz": 693.9,
+          "PM_mdac_deg": -4.09
+        },
+        "AMP16": {
+          "A0_dB": 62.48,
+          "fu_MHz": 958.66,
+          "PM_ol_deg": -16.94,
+          "f_mdac_MHz": 433.19,
+          "PM_mdac_deg": 32.07
+        },
+        "dc": {
+          "V_VDD:p": -0.02291320288160372,
+          "A18_VON": 0.9042125704505523,
+          "X_AMP18.VBN": 0.4882861377540449,
+          "X_AMP18.VBP1": 1.166063376921092,
+          "X_AMP18.VBP2": 1.224823837331914,
+          "X_AMP18.net69": 1.318502818022091,
+          "A13_VOP": 0.9047026952530299,
+          "A13_VON": 0.9047026952530297,
+          "A12_VOP": 0.9142016158533551,
+          "A12_VON": 0.9142016158533551,
+          "A16_VOP": 0.9074668707493413,
+          "A16_VON": 0.9074668707493435,
+          "A18_VOP": 0.9042125704505523
+        }
+      },
+      "k22_2a": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 30,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 36,
+          "soa_samples": [
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U12.M4252, Expression `V(d,g)' having value -2.5286 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4239, Expression `V(d,g)' having value -2.50888 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4244, Expression `V(d,g)' having value -2.50839 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4273, Expression `V(d,g)' having value -2.48701 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U2.U6.M1060, Expression `V(d,g)' having value -2.54727 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4175, Expression `V(d,g)' having value -2.51745 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4231, Expression `V(d,g)' having value -2.51715 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4270, Expression `V(d,g)' having value -2.487 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M3571, Expression `V(d,g)' having value -2.52336 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U7.M4164, Expression `V(d,g)' having value -2.53855 has exceeded its lower bound `-1.98'."
+          ]
+        },
+        "I_VDD33_mA": 2.201,
+        "I_LVDD18_mA": 12.391,
+        "I_P_mA": 16.358,
+        "P_total_mW": 59.01,
+        "dc": {
+          "V_VDD33:p": -0.002200905263644137,
+          "V_P:p": -0.01635768832653599,
+          "V_LVDD18:p": -0.01239071198501725,
+          "V_G:p": 0.03164940639046651,
+          "VREF3": 1.72819499040871e-08,
+          "LVDD1": 1.190792417388859e-12,
+          "LVDD2": 1.141272889938743,
+          "LVDD3": 0.9822247896753684,
+          "LVDD4": 1.812591227367451,
+          "VREF2": 0.7804604270057939,
+          "VREF1": 1.786410168305016,
+          "VREF": 1.789464203820712,
+          "VCM": 0.6566358080931881
+        }
+      },
+      "k22_2b": {
+        "log": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "AMP4": {
+          "A0_dB": 12.61,
+          "fu_MHz": 973.84,
+          "PM_ol_deg": 89.74,
+          "f_mdac_MHz": 433.93,
+          "PM_mdac_deg": 111.64
+        },
+        "AMP5": {
+          "A0_dB": 78.9,
+          "fu_MHz": 2186.92,
+          "PM_ol_deg": 63.95,
+          "f_mdac_MHz": 575.09,
+          "PM_mdac_deg": 85.72
+        }
+      }
+    }
+  }
+}

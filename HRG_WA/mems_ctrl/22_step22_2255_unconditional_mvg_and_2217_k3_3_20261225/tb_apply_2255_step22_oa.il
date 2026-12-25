@@ -213,7 +213,7 @@ let(( dst dlib dry chkAll ph1b swNm swPm mode cv inst
           dbSave(cv))
         dbClose(cv))
 
-      ;; [2] R2-v3: CLK_BUF1 remove legacy C_CK1_DMP (if any) & add verified weak NMOS M_WPD (350n/0.28u)
+      ;; [2] R2-v3: CLK_BUF1 remove legacy C_CK1_DMP (if any) & add live-verified weak NMOS M_WPD (350n/0.255u)
       cv = dbOpenCellViewByType(dst "CLK_BUF1" "schematic" "schematic" mode)
       when(cv
         inst = dbGetInstByName(cv "C_CK1_DMP")
@@ -223,12 +223,12 @@ let(( dst dlib dry chkAll ph1b swNm swPm mode cv inst
             dbDeleteObject(inst)))
         inst = dbGetInstByName(cv "M_WPD")
         if( inst then
-          printf("  [R2v3] CLK_BUF1/M_WPD already present -> ensuring l=350.00n fw=0.28u w=0.28u m=1 (DRY=%s)\n" dry)
+          printf("  [R2v3] CLK_BUF1/M_WPD already present -> ensuring l=350.00n fw=0.255u w=0.255u m=1 (DRY=%s)\n" dry)
           unless(equal(dry "1")
-            s21SetMosGeom(inst "350.00n" "0.28u" "1" "0.1344p" "1.52u"))
+            s21SetMosGeom(inst "350.00n" "0.255u" "1" "0.1224p" "1.47u"))
           nClk = 1
         else
-          printf("  [R2v3] CLK_BUF1/M_WPD -> ADD nch_svt_iso_1p8v l=350.00n fw=0.28u w=0.28u m=1 (_CK1/VDD1!/GND1!) (DRY=%s)\n" dry)
+          printf("  [R2v3] CLK_BUF1/M_WPD -> ADD nch_svt_iso_1p8v l=350.00n fw=0.255u w=0.255u m=1 (_CK1/VDD1!/GND1!) (DRY=%s)\n" dry)
           unless(equal(dry "1")
             let(( nMaster bb xPos yPos nw pt )
               nMaster = dbOpenCellViewByType("1830an18ba" "nch_svt_iso_1p8v" "symbol" "schematicSymbol" "r")
@@ -237,7 +237,7 @@ let(( dst dlib dry chkAll ph1b swNm swPm mode cv inst
                 xPos = if(bb caadr(bb)+1.5 4.0)
                 yPos = if(bb cadar(bb)+0.5 0.0)
                 nw = dbCreateInst(cv nMaster "M_WPD" list(xPos yPos) "R0")
-                s21SetMosGeom(nw "350.00n" "0.28u" "1" "0.1344p" "1.52u")
+                s21SetMosGeom(nw "350.00n" "0.255u" "1" "0.1224p" "1.47u")
                 foreach(k list(list("D" "_CK1") list("G" "VDD1!") list("S" "GND1!")
                                list("B" "GND1!") list("ISO" "VDD1!") list("SUB" "GND1!"))
                   pt = s21InstTermPt(nw car(k))

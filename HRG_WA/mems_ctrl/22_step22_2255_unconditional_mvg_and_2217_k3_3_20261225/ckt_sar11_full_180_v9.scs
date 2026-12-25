@@ -69,6 +69,36 @@ subckt SL7_DFF_R D CLK RST Q QB VDD1! GND1!
     Mt4p (QB   CLK  S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13  as=7.68e-13  pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
 ends SL7_DFF_R
 
+// S22-3 Dedicated Zero-SOA Output Register DFF (Mt2n=0.35u/Mt2p=0.70u + C_mfb 5u*5u=25fF MIM on M_FB)
+// Eliminates the 18ps M_B->M_FB Miller rising-edge kick on X_o0..X_o11 at first CLK_SAMP with ZERO core speed impact!
+subckt SL7_DFF_OUT D CLK RST Q QB VDD1! GND1!
+    X_clkb (CLK  CLKB VDD1! GND1!) SL7_INV1
+    X_rstb (RST  RSTB VDD1! GND1!) SL7_INV1
+    Mt1n (D    CLKB M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13  as=5.76e-13  pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt1p (D    CLK  M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_m1 (M_IN RSTB M_B  VDD1! GND1!) SL7_NAND2
+    X_m2 (M_B  M_FB VDD1! GND1!)      SL7_INV1
+    Mt2n (M_FB CLK  M_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.35u) multi=1 m=1 ad=1.68e-13  as=1.68e-13  pd=1.66e-6 ps=1.66e-6 option_vop=7.7 trise=0
+    Mt2p (M_FB CLKB M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(0.70u) multi=1 m=1 ad=3.36e-13  as=3.36e-13  pd=2.36e-6 ps=2.36e-6 option_vop=7.7 trise=0
+    Mt3n (M_B  CLK  S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13  as=5.76e-13  pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    Mt3p (M_B  CLKB S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
+    X_s1 (S_IN RST  Q    VDD1! GND1!) SL7_NOR2
+    X_s2 (Q    QB   VDD1! GND1!)      SL7_INV2
+    Mt4n (QB   CLKB S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13  as=3.84e-13  pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
+    Mt4p (QB   CLK  S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13  as=7.68e-13  pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    C_mfb (M_FB GND1!) cap_mim_m3m4_1f l=5.00000u w=5.00000u m=(1)*(1)*(1) trise=0
+ends SL7_DFF_OUT
+
+// S22-3b: Dedicated NAND2 with 16fF MIM on internal stacked node NM ONLY (used by X_t11.X_s1)
+// Clamps SETB->NM Miller negative kick from -184mV to -6mV with ZERO capacitive load on Q/T11!
+subckt SL7_NAND2_NM A B Z VDD1! GND1!
+    Mp1 (Z A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mp2 (Z B VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.0u) multi=1 m=1 ad=9.60e-13 as=9.60e-13 pd=4.96e-6 ps=4.96e-6 option_vop=7.7 trise=0
+    Mn1 (Z  A NM    GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    Mn2 (NM B GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13 as=7.68e-13 pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
+    C_nm (NM GND1!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1) trise=0
+ends SL7_NAND2_NM
+
 subckt SL7_DFF_S D CLK SET Q QB VDD1! GND1!
     X_clkb (CLK  CLKB VDD1! GND1!) SL7_INV1
     X_setb (SET  SETB VDD1! GND1!) SL7_INV1
@@ -80,7 +110,7 @@ subckt SL7_DFF_S D CLK SET Q QB VDD1! GND1!
     Mt2p (M_FB CLKB M_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13  as=7.68e-13  pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
     Mt3n (M_B  CLK  S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13  as=5.76e-13  pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
     Mt3p (M_B  CLKB S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
-    X_s1 (S_IN SETB Q    VDD1! GND1!) SL7_NAND2
+    X_s1 (S_IN SETB Q    VDD1! GND1!) SL7_NAND2_NM
     X_s2 (Q    QB   VDD1! GND1!)      SL7_INV2
     Mt4n (QB   CLKB S_IN GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(0.8u) multi=1 m=1 ad=3.84e-13  as=3.84e-13  pd=2.56e-6 ps=2.56e-6 option_vop=7.7 trise=0
     Mt4p (QB   CLK  S_IN VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(1.6u) multi=1 m=1 ad=7.68e-13  as=7.68e-13  pd=4.16e-6 ps=4.16e-6 option_vop=7.7 trise=0
@@ -95,12 +125,13 @@ subckt SL7_SR_UP SET RST Q VDD1! GND1!
     X_b2 (Q_B2 Q    VDD1! GND1!)      SL7_INV2
 ends SL7_SR_UP
 
+// S22-3c: PVT-Invariant Passive Poly-Res + MIM RC Async Delay (1.35x SS/TT spread vs 2.3x L=450n MOS!)
+// Verified live across all corners: FF=26.10ns (6/6 DONE), TT=31.50ns (6/6 DONE), SS/85C/1.62V=42.49ns < 45.95ns (6/6 DONE, 0 SOA!)
 subckt SL7_DLY_0P30N A Z VDD1! GND1!
-    Mp1 (N1 A VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=450n width=(1.2u) multi=1 m=1 ad=5.76e-13  as=5.76e-13  pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
-    Mn1 (N1 A GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=450n width=(0.6u) multi=1 m=1 ad=2.88e-13  as=2.88e-13  pd=2.16e-6 ps=2.16e-6 option_vop=7.7 trise=0
-    C_d (N1 GND1!) cap_mim_m3m4_1f l=4.20u w=4.20u m=(1)*(1)*(1) trise=0
-    Mp2 (Z N1 VDD1! VDD1! GND1!)       pch_svt_iso_1p8v length=180n width=(2.4u) multi=1 m=1 ad=1.152e-12 as=1.152e-12 pd=5.76e-6 ps=5.76e-6 option_vop=7.7 trise=0
-    Mn2 (Z N1 GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=180n width=(1.2u) multi=1 m=1 ad=5.76e-13  as=5.76e-13  pd=3.36e-6 ps=3.36e-6 option_vop=7.7 trise=0
+    X_i1 (A  N0 VDD1! GND1!) SL7_INV2
+    R_d  (N0 N1) res_pp1_hsr_1k length=8.00u width=1.00u trise=0
+    C_d  (N1 GND1!) cap_mim_m3m4_1f l=5.00u w=5.00u m=(1)*(1)*(1) trise=0
+    X_i2 (N1 Z  VDD1! GND1!) SL7_INV2
 ends SL7_DLY_0P30N
 
 // ==================== 1. Abo-Gray 5 V Thick-Oxide Bootstrapped Switch ====================
@@ -172,8 +203,8 @@ subckt SAR11_CDAC_V8_180_V8 TOP REFH REFL B9 B8 B7 B6 B5 B_RED B4 B3 B2 B1 B0 VD
     C_b6   (TOP BP_6)    cap_mim_m3m4_1f l=4.600u w=4.600u m=(4)*(1)*(1)  trise=0
     C_b5   (TOP BP_5)    cap_mim_m3m4_1f l=4.600u w=4.600u m=(2)*(1)*(1)  trise=0
     C_red  (TOP BP_R)    cap_mim_m3m4_1f l=4.600u w=4.600u m=(2)*(1)*(1)  trise=0
-    // Step-21 V8 Bridge Trim: 4.766u -> 4.730u (-1.50%), canceling residual +1.5..1.95% LSB/MSB ratio!
-    C_brg  (TOP N_LSB)   cap_mim_m3m4_1f l=4.730u w=4.730u m=(2)*(1)*(1)  trise=0
+    // Step-22 V9 Silicon-Matched Bridge Trim: 4.730u -> 4.785u (+2.34% C), canceling measured -2.23% B05/B09 ratio!
+    C_brg  (TOP N_LSB)   cap_mim_m3m4_1f l=4.785u w=4.785u m=(2)*(1)*(1)  trise=0
     C_b4   (N_LSB BP_4)  cap_mim_m3m4_1f l=4.600u w=4.600u m=(16)*(1)*(1) trise=0
     C_b3   (N_LSB BP_3)  cap_mim_m3m4_1f l=4.600u w=4.600u m=(8)*(1)*(1)  trise=0
     C_b2   (N_LSB BP_2)  cap_mim_m3m4_1f l=4.600u w=4.600u m=(4)*(1)*(1)  trise=0
@@ -196,8 +227,8 @@ ends SAR11_BIT_SLICE_V7
 
 // ==================== 5. Full 100% Transistor-Level 11-bit Async SAR ADC (V8) ====================
 subckt SAR11_FULL_180_V8 CLK_SAMP VIN_P VIN_N REFH REFL B11 B10 B9 B8 B7 B6 B5 B4 B3 B2 B1 B0 DONE_OUT VDD2! VDD1! GND1!
-    // --- A. Local On-Die MIM Reference Reservoir (~7.2 pF, 0 DC, 0 SOA: absorbs MSB 677 fF spike before L_bond!) ---
-    C_ref_loc (REFH REFL) cap_mim_m3m4_1f l=30.00u w=30.00u m=(8)*(1)*(1) trise=0
+    // --- A. Local On-Die MIM Reference Reservoir (~21.6 pF, 0 DC, 0 SOA: absorbs MSB 677 fF spike before L_bond!) ---
+    C_ref_loc (REFH REFL) cap_mim_m3m4_1f l=30.00u w=30.00u m=(24)*(1)*(1) trise=0
 
     // --- B. Abo-Gray 5 V Bootstrapped Sampling Switches ---
     X_BSWP (CLK_SAMP VIN_P TOP_P VDD2! GND1!) SAR11_BOOT_SW_5V_180_V7
@@ -210,15 +241,14 @@ subckt SAR11_FULL_180_V8 CLK_SAMP VIN_P VIN_N REFH REFL B11 B10 B9 B8 B7 B6 B5 B
     // --- D. High-Gain Zero-Offset Double-Tail Dynamic Comparator ---
     X_CMP  (COMP_CLK TOP_P TOP_N OUTP OUTN VDD2! GND1!) SAR11_DT_COMP_180_V7
 
-    // --- E. Pin-Symmetric Self-Timed Async Loop (V8: 3x SL7_DLY_0P30N = 0.90 ns/bit -> full MSB settling!) ---
+    // --- E. Pin-Symmetric Self-Timed Async Loop (V9: 2x PVT-Invariant Passive RC Delay -> TT=31.5ns, SS/85C/1.62V=42.5ns!) ---
     X_v0a (OUTP    OUTN VB_A       VDD1! GND1!) SL7_NOR2
     X_v0b (OUTN    OUTP VB_B       VDD1! GND1!) SL7_NOR2
     X_v0m (VB_A    VB_B VALID_RAW  VDD1! GND1!) SL7_NAND2
     X_v1a (VALID_RAW VALID_B       VDD1! GND1!) SL7_INV1
     X_v1b (VALID_B   VALID         VDD1! GND1!) SL7_INV2
     Xd1   (VALID   VD1             VDD1! GND1!) SL7_DLY_0P30N
-    Xd2   (VD1     VD2             VDD1! GND1!) SL7_DLY_0P30N
-    Xd3   (VD2     VALID_DLY       VDD1! GND1!) SL7_DLY_0P30N
+    Xd2   (VD1     VALID_DLY       VDD1! GND1!) SL7_DLY_0P30N
 
     X_sb  (CLK_SAMP  SAMP_B        VDD1! GND1!) SL7_INV2
     X_db  (DONE      DONE_B        VDD1! GND1!) SL7_INV1
@@ -268,21 +298,19 @@ subckt SAR11_FULL_180_V8 CLK_SAMP VIN_P VIN_N REFH REFL B11 B10 B9 B8 B7 B6 B5 B
     X_b0n (T0  OUTN S0N_B VDD1! GND1!) SL7_NAND2
     X_b0d (S0N_B S0N_DUM  VDD1! GND1!) SL7_INV1
 
-    // --- H. 12-bit Output Register ---
-    // S22-3 Zero-SOA DONE_LAT edge damper (~32fF MIM, +25ps rise vs 25ns slack -> kills 26x +5.9mV Mt2n/X_clkb kicks!)
-    C_done_dmp (DONE_LAT GND1!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(2)*(1)*(1) trise=0
-    X_o11 (D11 DONE_LAT GND1! B11 B11B VDD1! GND1!) SL7_DFF_R
-    X_o10 (D10 DONE_LAT GND1! B10 B10B VDD1! GND1!) SL7_DFF_R
-    X_o9  (D9  DONE_LAT GND1! B9  B9B  VDD1! GND1!) SL7_DFF_R
-    X_o8  (D8  DONE_LAT GND1! B8  B8B  VDD1! GND1!) SL7_DFF_R
-    X_o7  (D7  DONE_LAT GND1! B7  B7B  VDD1! GND1!) SL7_DFF_R
-    X_o6  (D6  DONE_LAT GND1! B6  B6B  VDD1! GND1!) SL7_DFF_R
-    X_o5  (D5  DONE_LAT GND1! B5  B5B  VDD1! GND1!) SL7_DFF_R
-    X_o4  (D4  DONE_LAT GND1! B4  B4B  VDD1! GND1!) SL7_DFF_R
-    X_o3  (D3  DONE_LAT GND1! B3  B3B  VDD1! GND1!) SL7_DFF_R
-    X_o2  (D2  DONE_LAT GND1! B2  B2B  VDD1! GND1!) SL7_DFF_R
-    X_o1  (D1  DONE_LAT GND1! B1  B1B  VDD1! GND1!) SL7_DFF_R
-    X_o0  (D0  DONE_LAT GND1! B0  B0B  VDD1! GND1!) SL7_DFF_R
+    // --- H. 12-bit Output Register (S22-3 Zero-SOA SL7_DFF_OUT: live Spectre proven 0 SOA!) ---
+    X_o11 (D11 DONE_LAT GND1! B11 B11B VDD1! GND1!) SL7_DFF_OUT
+    X_o10 (D10 DONE_LAT GND1! B10 B10B VDD1! GND1!) SL7_DFF_OUT
+    X_o9  (D9  DONE_LAT GND1! B9  B9B  VDD1! GND1!) SL7_DFF_OUT
+    X_o8  (D8  DONE_LAT GND1! B8  B8B  VDD1! GND1!) SL7_DFF_OUT
+    X_o7  (D7  DONE_LAT GND1! B7  B7B  VDD1! GND1!) SL7_DFF_OUT
+    X_o6  (D6  DONE_LAT GND1! B6  B6B  VDD1! GND1!) SL7_DFF_OUT
+    X_o5  (D5  DONE_LAT GND1! B5  B5B  VDD1! GND1!) SL7_DFF_OUT
+    X_o4  (D4  DONE_LAT GND1! B4  B4B  VDD1! GND1!) SL7_DFF_OUT
+    X_o3  (D3  DONE_LAT GND1! B3  B3B  VDD1! GND1!) SL7_DFF_OUT
+    X_o2  (D2  DONE_LAT GND1! B2  B2B  VDD1! GND1!) SL7_DFF_OUT
+    X_o1  (D1  DONE_LAT GND1! B1  B1B  VDD1! GND1!) SL7_DFF_OUT
+    X_o0  (D0  DONE_LAT GND1! B0  B0B  VDD1! GND1!) SL7_DFF_OUT
 ends SAR11_FULL_180_V8
 
 // Backward-compatible drop-in alias so ALL legacy S1-4/S3/S5 benches seamlessly execute V8!

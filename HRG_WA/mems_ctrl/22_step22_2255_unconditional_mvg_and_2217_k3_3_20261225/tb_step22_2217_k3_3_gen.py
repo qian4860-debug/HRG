@@ -243,9 +243,9 @@ V_LOW (CLK_0 0) vsource dc=0
 V_VCM (VCM_9 0) vsource dc=0.900
 V_NOM_CM (VNOM_1P15 0) vsource dc=1.150
 
-// 1) AMP18 (AMP_BIAS1: M1794 4.95u*1 vs M1762 19.7u*8 -> IBNI1=25u cascode, IBNI2=400u main mirror!)
-I_18_1 (VDD! A18_IB1) isource dc=25u
-I_18_2 (VDD! A18_IB2) isource dc=400u
+// 1) AMP18 (AMP_BIAS1: M1794 4.95u*1 vs M1762 19.7u*8 -> IBNI1=17u, IBNI2=190u -> ~73.5 dB / PM_mdac ~50 deg / 0 SOA!)
+I_18_1 (VDD! A18_IB1) isource dc=17u
+I_18_2 (VDD! A18_IB2) isource dc=190u
 V_18_P (A18_VIP 0) vsource dc=0.900 mag=0.5
 V_18_N (A18_VIN 0) vsource dc=0.900 mag=-0.5
 X_AMP18 (CLK_0 A18_IB1 A18_IB2 A18_VIN A18_VIP A18_VON A18_VOP VCM_9 CLK_0 CLK_0 CLK_0) AMP18
@@ -257,9 +257,9 @@ C_18_CM (X_AMP18.net69 0) capacitor c=10u
 C_18_P  (A18_VOP 0) capacitor c=5.0p
 C_18_N  (A18_VON 0) capacitor c=5.0p
 
-// 2) AMP13 (VBIAS_3: M4062 24.65u*1 vs M4065 5.25u*1 -> IBNI1=150u, IBNI2=25u!)
-I_13_1 (VDD! A13_IB1) isource dc=150u
-I_13_2 (VDD! A13_IB2) isource dc=25u
+// 2) AMP13 (VBIAS_3: M4062 24.65u*1 vs M4065 5.25u*1 -> IBNI1=100u, IBNI2=20u -> ~68 dB / 0 SOA!)
+I_13_1 (VDD! A13_IB1) isource dc=100u
+I_13_2 (VDD! A13_IB2) isource dc=20u
 V_13_P (A13_VIP 0) vsource dc=0.900 mag=0.5
 V_13_N (A13_VIN 0) vsource dc=0.900 mag=-0.5
 X_AMP13 (CLK_0 A13_IB1 A13_IB2 A13_VIN A13_VIP A13_VON A13_VOP VCM_9 CLK_0 CLK_0) AMP13
@@ -271,9 +271,9 @@ C_13_CM (X_AMP13.net101 0) capacitor c=10u
 C_13_P  (A13_VOP 0) capacitor c=2.5p
 C_13_N  (A13_VON 0) capacitor c=2.5p
 
-// 3) AMP12 (VBIAS_2: M403 18.75u*1 vs M277 18.75u*4 -> IBNI1=30u, IBNI2=120u!)
-I_12_1 (VDD! A12_IB1) isource dc=30u
-I_12_2 (VDD! A12_IB2) isource dc=120u
+// 3) AMP12 (VBIAS_2: M403 18.75u*1 vs M277 18.75u*4 -> IBNI1=25u, IBNI2=80u -> ~74.7 dB / 0 SOA!)
+I_12_1 (VDD! A12_IB1) isource dc=25u
+I_12_2 (VDD! A12_IB2) isource dc=80u
 V_12_I (A12_IIN 0) vsource dc=0
 V_12_P (A12_VIP 0) vsource dc=0.900 mag=0.5
 V_12_N (A12_VIN 0) vsource dc=0.900 mag=-0.5
@@ -286,9 +286,9 @@ C_12_CM (X_AMP12.net124 0) capacitor c=10u
 C_12_P  (A12_VOP 0) capacitor c=1.5p
 C_12_N  (A12_VON 0) capacitor c=1.5p
 
-// 4) AMP16 (VBIAS_4: IBNI0=100u, IBNI1=20u [M1275 2.9u], IBNI2=30u [M325 5.05u])
-I_16_0 (VDD! A16_IB0) isource dc=100u
-I_16_1 (VDD! A16_IB1) isource dc=20u
+// 4) AMP16 (VBIAS_4: IBNI1 is voltage bias VBNI2! -> I_16_0=45u, V_16_1=0.620V, I_16_2=30u -> ~62.5 dB / 0 SOA!)
+I_16_0 (VDD! A16_IB0) isource dc=45u
+V_16_1 (A16_IB1 0)    vsource dc=0.620
 I_16_2 (VDD! A16_IB2) isource dc=30u
 V_16_P (A16_VIP 0) vsource dc=0.900 mag=0.5
 V_16_N (A16_VIN 0) vsource dc=0.900 mag=-0.5
@@ -327,7 +327,7 @@ V_ENCN   (ENC\\-   0) vsource dc=0.900
 V_SENSE  (SENSE   0) vsource dc=1.250
 V_PD     (PD      0) vsource dc=0
 V_PDADC  (PD_ADC  0) vsource dc=0
-V_BIAS   (BIAS_EN 0) vsource dc=3.300
+V_BIAS   (BIAS_EN 0) vsource dc=1.800
 V_CLKEN  (CLK_EN  0) vsource dc=1.800
 V_CLKSL  (CLK_SEL 0) vsource dc=0
 V_EN1b   (_EN1    0) vsource dc=0
@@ -370,14 +370,18 @@ X_AMP4  (A4_IB A4_B1 A4_B2 A4_VIN A4_VIP A4_VON A4_VOP A4_EB) AMP4
 C_A4_P  (A4_VOP 0)    capacitor c=1.0p
 C_A4_N  (A4_VON 0)    capacitor c=1.0p
 
-// AMP5 (SH Main Telescopic Gain-Boosted OTA: verified k20_1c bias + 100M High-Z CM-sense!)
+// AMP5 (SH Main Telescopic Gain-Boosted OTA: verified k20_1c bias + DC-closed/AC-open servo + 100M High-Z -> 78.9 dB / PM 64 deg / 0 SOA!)
 V_A5_BN1 (A5_BN1 0)   vsource dc=0.800
 V_A5_BN2 (A5_BN2 0)   vsource dc=0.550
 V_A5_BP1 (A5_BP1 0)   vsource dc=1.100
 V_A5_BP2 (A5_BP2 0)   vsource dc=1.000
 V_A5_VIN (A5_VREF 0)  vsource dc=0.900
-V_A5_IP  (A5_VIP 0)   vsource dc=0.900 mag=0.5
-V_A5_IN  (A5_VIN 0)   vsource dc=0.900 mag=-0.5
+V_A5_IP  (A5_VIP_AC 0) vsource dc=0.900 mag=0.5
+V_A5_IN  (A5_VIN_AC 0) vsource dc=0.900 mag=-0.5
+C_A5_ACP (A5_VIP_AC A5_VIP) capacitor c=100
+C_A5_ACN (A5_VIN_AC A5_VIN) capacitor c=100
+L_A5_FBP (A5_VON A5_VIP) inductor l=1G
+L_A5_FBN (A5_VOP A5_VIN) inductor l=1G
 V_A5_NOM (A5_NOM 0)   vsource dc=0.650
 V_A5_VCM (A5_VCM 0)   vsource dc=0.900
 X_AMP5   (A5_BN1 A5_BN2 A5_BP1 A5_BP2 A5_CMFB A5_VIN A5_VIP A5_VON A5_VOP A5_VREF) AMP5

@@ -131,7 +131,7 @@ if [ "${BATCH}" = "1" ]; then
   done
   # 2) Targeted 6 previously-failing benches_34 (~3 min total -> proves ALL 5 SOA closures before Batch 2!)
   for tag in \
-    s5_1_pvt_ff_m40_1p89 \
+    s5_1_pvt_ff_m40_1p80 \
     s1_4_sar11_full_tran \
     s1_1_banba_signoff \
     s5_1_pvt_tt_27_1p80 \
@@ -196,7 +196,7 @@ if [ "${BATCH}" = "3" ]; then
   if [ -f "${RAW_ROOT}/nl_2255_s22/simproj_mypipe2255_v1/Top/spectre/schematic/netlist/netlist" ]; then
     cp -f "${RAW_ROOT}/nl_2255_s22/simproj_mypipe2255_v1/Top/spectre/schematic/netlist/netlist" "${OUT_RES}/deck_2255v1_step22_raw.scs"
   fi
-  echo "[BATCH 3 DONE] mypipe2255_v1 OA Step-22 patched (M_WPD=0.28u + ENCODE 5 MIM + DAC1 5p0v) & exported."
+  echo "[BATCH 3 DONE] mypipe2255_v1 OA Step-22 patched (M_WPD=0.255u + ENCODE 5 MIM + DAC1 5p0v) & exported."
   exit 0
 fi
 

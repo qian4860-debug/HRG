@@ -16,7 +16,7 @@ foreach(sp list(
     list("AMP16" "/A16_VOP" "/A16_VON" 12.0))
   let(( nm vp vn mdb vd a0 ph0 f0 fm pm_ol pm_md )
     nm = nth(0 sp)  vp = nth(1 sp)  vn = nth(2 sp)  mdb = nth(3 sp)
-    vd = vf(vp) - vf(vn)
+    vd = v(vp ?result 'ac) - v(vn ?result 'ac)
     a0 = value(dB20(vd) 100)
     ph0 = value(phaseDegUnwrapped(vd) 100)
     f0  = cross(dB20(vd) 0 1 "falling")

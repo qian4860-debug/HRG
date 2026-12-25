@@ -1,0 +1,9 @@
+// ctb_banba_pcell_defs.scs -- Standalone DBH 1830AN18BA PDK resistor pcell wrapper
+// Used ONLY by standalone BANBA_V9 OCEAN benches (tb_2255_s1_1_banba_v9) that do not
+// instantiate mypipe2255_v1 resistors (which emit res_pp1_hsr_1k_pcell_0 automatically).
+simulator lang=spectre
+
+subckt res_pp1_hsr_1k_pcell_0 PLUS MINUS
+parameters segL=50u segW=420n trise=0
+    R0 (PLUS MINUS) res_pp1_hsr_1k length=segL width=segW trise=trise
+ends res_pp1_hsr_1k_pcell_0

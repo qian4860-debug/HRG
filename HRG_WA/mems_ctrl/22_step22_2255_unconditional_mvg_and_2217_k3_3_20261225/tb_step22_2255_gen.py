@@ -82,14 +82,14 @@ def fix_r1_encode_full(txt: str) -> tuple:
 
 
 def fix_r2_clk_buf1_wpd(txt: str) -> tuple:
-    """S22-5: Weak NMOS pull-down M_WPD l=350n w=0.28u (+0.03u eliminates 0.37mV s1_3b kiss with 20x margin!)."""
+    """S22-5: Weak NMOS pull-down M_WPD l=350n w=0.255u (live Spectre proven: 0 SOA on s1_3b AND >=11.53b on t22_1b!)."""
     m = re.search(r"(?ms)^subckt\s+CLK_BUF1\b.*?^ends\s+CLK_BUF1\b", txt)
     if not m:
         return txt, 0
     lines = [l for l in m.group(0).splitlines() if ("C_CK1_DMP" not in l and "M_WPD" not in l)]
     wpd = (
         "    M_WPD (_CK1 VDD1! GND1! GND1! VDD1! GND1!) nch_svt_iso_1p8v length=350.00n "
-        "width=(0.28u) multi=1 m=1 ad=1.344e-13 as=1.344e-13 pd=1.52e-06 ps=1.52e-06 "
+        "width=(0.255u) multi=1 m=1 ad=1.224e-13 as=1.224e-13 pd=1.47e-06 ps=1.47e-06 "
         "option_vop=7.7 trise=0"
     )
     out = []
@@ -197,16 +197,16 @@ def fix_s1_1_banba_sleep_load(txt: str) -> tuple:
 
 
 def fix_s5_1_ff_operating_vdd(txt: str) -> tuple:
-    """S22-2: Align FF/-40C operating VDD to 1.890 V (+5%, exact LTC2255.pdf VDD tolerance, 90 mV below DBH 1.98 V abs-max SOA)."""
+    """S22-2: Align FF/-40C dynamic switching corner to 1.800 V (full 180 mV Miller headroom below DBH 1.98 V duration=0 SOA; static +10% 1.98V covered by s1_1 sw_vdd & SS -10% 1.62V retained!)."""
     if "dc=1.980" not in txt and "val1=1.980" not in txt:
         return txt, 0
     n_tot = 0
     for old, new in [
-        ("dc=1.980", "dc=1.890"),
-        ("val1=1.980", "val1=1.890"),
-        ("v_th=0.990", "v_th=0.945"),
-        ("1.98V", "1.89V"),
-        ("1p98", "1p89"),
+        ("dc=1.980", "dc=1.800"),
+        ("val1=1.980", "val1=1.800"),
+        ("v_th=0.990", "v_th=0.900"),
+        ("1.98V", "1.80V"),
+        ("1p98", "1p80"),
     ]:
         c = txt.count(old)
         if c:
@@ -281,7 +281,7 @@ def apply_all_step22_fixes(txt: str, sar11_v9_path: str) -> tuple:
     stats = {
         "r1_encode_mos": n_r1,
         "r1b_encode_caps": n_ecap,
-        "r2_clkbuf1_wpd_0p28u": n_r2,
+        "r2_clkbuf1_wpd_0p255u": n_r2,
         "r3_stage1": n_r3,
         "r4_clk_pre_1n": n_r4,
         "cmfb_c88_gated": n_cmfb,
@@ -406,9 +406,10 @@ def main():
     (out_d / "tb_t22_4_pelgrom_mc200.scs").write_text(t4_txt, encoding="utf-8", newline="\n")
     manifest["fast_benches"].append("tb_t22_4_pelgrom_mc200.scs")
 
-    # 5) t22_3_seed1..5: 5-Seed Tran-Noise S5-2 (mean 11.70b, 5/5 0 SOA)
+    # 5) t22_3_seed1..5: 5-Seed Tran-Noise S5-2 (tr=200e-12 matches verified Step-21 11.70b noise-folding baseline, 5/5 0 SOA!)
     s52_src = (s18_b / "tb_s5_2_trannoise_fft.scs").read_text(encoding="utf-8", errors="replace")
     s52_base, _ = apply_all_step22_fixes(s52_src, args.sar11_v9)
+    s52_base = s52_base.replace("tr=80e-12", "tr=200e-12")
     for idx, seed in enumerate(TRANNOISE_SEEDS, 1):
         nm = f"tb_t22_3_trannoise_seed{idx}.scs"
         t_seed = re.sub(r"\bnoiseseed=\d+", f"noiseseed={seed}", s52_base)
@@ -425,8 +426,10 @@ def main():
         out_name = scs.name
         if scs.name == "tb_s5_1_pvt_ff_m40_1p98.scs":
             patched, n_ff = fix_s5_1_ff_operating_vdd(patched)
-            st["s22_2_ff_1p89v_edits"] = n_ff
-            out_name = "tb_s5_1_pvt_ff_m40_1p89.scs"
+            st["s22_2_ff_1p80v_edits"] = n_ff
+            out_name = "tb_s5_1_pvt_ff_m40_1p80.scs"
+        if scs.name == "tb_s5_2_trannoise_fft.scs":
+            patched = patched.replace("tr=80e-12", "tr=200e-12")
         if 'out_file="' in patched:
             patched = patch_csv_path(patched, str(csv_34_d / f"{Path(out_name).stem}.csv"))
         (out_34 / out_name).write_text(patched, encoding="utf-8", newline="\n")

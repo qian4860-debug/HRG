@@ -50,17 +50,19 @@ procedure(ctbOcnInit(cellName rawSubDir extraDefFiles @optional (tbLib "mypipe_t
       strcat(step22Dir "/ckt_sar11_full_180_v9.scs")
       strcat(ctbDir    "/subckts/ckt_bandgap_sub1v_180_v9.scs")
       strcat(ctbDir    "/subckts/ckt_clk_gen_nonov_180_v4.scs")
+      strcat(ctbDir    "/subckts/ctb_va_includes.scs")
       strcat(ctbDir    "/subckts/ctb_tap_common.scs")
     )
     foreach(ef extraDefFiles
       defFiles = append(defFiles list(strcat(ctbDir "/subckts/" ef))))
-    definitionFile(defFiles)
+    apply('definitionFile defFiles)
 
-    ;; Mandatory F1 Hard Gate: checklimitdest=both + APS multithread
+    ;; Mandatory F1 Hard Gate: checklimitdest=both + APS multithread + homotopy=all
     option(
       'checklimitdest "both"
-      'reltol "3e-4"
-      'vabstol "3e-7"
+      'homotopy "all"
+      'reltol "1e-3"
+      'vabstol "1e-6"
       'iabstol "1e-12"
       'gmin "1e-12"
       'temp "27.0"

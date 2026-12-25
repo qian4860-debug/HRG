@@ -50,9 +50,10 @@
       "check": "05_sar11_v9_and_patch_integrity",
       "status": "PASS",
       "detail": {
-        "c_done_dmp": true,
+        "sl7_dff_out_c_mfb": true,
+        "sl7_nand2_nm_c_nm": true,
         "v9_v8_v7_wrappers": true,
-        "patch_0p28u": true
+        "patch_0p255u": true
       }
     },
     {
@@ -61,7 +62,7 @@
       "detail": {
         "rc": 0,
         "n_scs": 29,
-        "stdout": "[T22-GEN] fast=4, seeds=5, full34=20\n[T22-GEN] t22_1d stats={'r1_encode_mos': 4, 'r1b_encode_caps': 5, 'r2_clkbuf1_wpd_0p28u': 1, 'r3_stage1': 2, 'r4_clk_pre_1n': 0, 'cmfb_c88_gated': 0, 'f2_dac1_5v': 32, 'sar11_v9': 1, 's1_1_sleep_gate': 0}",
+        "stdout": "[T22-GEN] fast=4, seeds=5, full34=20\n[T22-GEN] t22_1d stats={'r1_encode_mos': 4, 'r1b_encode_caps': 5, 'r2_clkbuf1_wpd_0p255u': 1, 'r3_stage1': 2, 'r4_clk_pre_1n': 0, 'cmfb_c88_gated': 0, 'f2_dac1_5v': 32, 'sar11_v9': 1, 's1_1_sleep_gate': 0}",
         "stderr": ""
       }
     },
@@ -76,7 +77,7 @@
         "bad_cmfb": [],
         "s21_b3b_tr80p": true,
         "s22_1_banba_sleep_gate": true,
-        "s22_2_ff_1p89": true,
+        "s22_2_ff_1p80": true,
         "s22_4_pvt_cmfb_gated": true
       }
     },
@@ -111,9 +112,9 @@
         "1p8v_on_vdd33": 0,
         "vref_vcm_rerouted": 3,
         "m363_on_lvdd18": true,
-        "sense_1p25v": true,
-        "k1d_mirror_25u_400u": true,
-        "k2b_restored_1p5m_noise": true
+        "sense_1p25v_vbias_1p8v": true,
+        "k1d_mirror_17u_190u_vbni2": true,
+        "k2b_amp5_dc_servo_1p5m": true
       }
     },
     {
@@ -134,7 +135,7 @@
       "check": "11_cadence_tb_assets_lf_utf8_and_shell",
       "status": "PASS",
       "detail": {
-        "ctb_file_count": 28,
+        "ctb_file_count": 30,
         "bom": [],
         "crlf": [],
         "import_tb_run_calls": 1
