@@ -30,6 +30,7 @@ from pathlib import Path
 KIT_DIR = Path(__file__).resolve().parent
 S18_BEN = Path(r"G:\HRG_WA\MEMS_md\aq_pipeline\mypipe\mypipe2255_tb\results\step18_signoff\benches")
 S20_RES = Path(r"G:\HRG_WA\MEMS_md\aq_pipeline\mypipe\mypipe2255_tb\results\step20_signoff")
+D2255_S18 = Path(r"G:\HRG_WA\MEMS_md\aq_pipeline\mypipe\mypipe2255_tb\results\step18_signoff\deck_2255v1_step18.scs")
 D2217_K2C = S20_RES / "benches" / "deck_2217_b1_k2c_step20.scs"
 
 STDLIB = set(sys.stdlib_module_names) if hasattr(sys, "stdlib_module_names") else {
@@ -313,6 +314,184 @@ def main():
             "rc": r3.returncode, "stdout": r3.stdout.strip(), "p_1d_mW": p_1d, "AMP18": a18_pm,
             "verdict": aud.get("t1_2255_unconditional_mvg_sch"),
         })
+
+    # 11. Cadence Visual TB Package: UTF-8 no-BOM + pure LF + safe shell defaults + BATCH=TB_IMPORT hook
+    ctb_dir = KIT_DIR / "cadence_tb"
+    ctb_files = sorted(p for p in ctb_dir.rglob("*") if p.is_file())
+    ctb_bom, ctb_crlf = [], []
+    for p in ctb_files:
+        b = p.read_bytes()
+        if b.startswith(b"\xef\xbb\xbf"):
+            ctb_bom.append(p.relative_to(KIT_DIR).as_posix())
+        if b"\r" in b:
+            ctb_crlf.append(p.relative_to(KIT_DIR).as_posix())
+        b.decode("utf-8")
+    imp_sh = (ctb_dir / "import_cadence_tb.sh").read_text(encoding="utf-8")
+    imp_tb_calls = re.findall(r'bash\s+"\$\{TB_RUN\}"[^\n]+', imp_sh)
+    ok_ctb_11 = (
+        len(ctb_files) >= 25
+        and not ctb_bom and not ctb_crlf
+        and 'DRY_RUN="${DRY_RUN:-1}"' in imp_sh
+        and 'IMPORT_SPICEIN="${IMPORT_SPICEIN:-0}"' in imp_sh
+        and "Refusing to use protected library" in imp_sh
+        and len(imp_tb_calls) == 1 and len(imp_tb_calls[0].split()) >= 6
+        and 'if [ "${BATCH}" = "TB_IMPORT" ]; then' in sh_txt
+    )
+    add("11_cadence_tb_assets_lf_utf8_and_shell", ok_ctb_11, {
+        "ctb_file_count": len(ctb_files), "bom": ctb_bom, "crlf": ctb_crlf,
+        "import_tb_run_calls": len(imp_tb_calls), "batch_tb_import_hook": 'BATCH}" = "TB_IMPORT"' in sh_txt,
+    })
+
+    # 12. Cadence Visual TB SKILL + 10 OCEAN Parens Balance & 100% Port-by-Port Master Pin Cross-Check
+    ctb_il = ctb_dir / "tb_build_cadence_tb_oa.il"
+    ctb_il_txt = ctb_il.read_text(encoding="utf-8")
+    sk_ctb = check_skill_parens(ctb_il)
+    ocn_files = sorted((ctb_dir / "ocean").glob("*.ocn"))
+    ocn_bal = {p.name: check_skill_parens(p)["balanced"] for p in ocn_files}
+
+    # Collect ground-truth port sets from real 2255/2217 decks, bundled .va files, and Step-21 .scs subckts
+    master_ports = {}
+    def load_subckt_ports(scs_path: Path):
+        if not scs_path.exists():
+            return
+        t = scs_path.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"(?m)^subckt\s+(\S+)\s+([^\n]*(?:\n\+[^\n]*)*)", t):
+            nm = m.group(1)
+            toks = [tok for tok in m.group(2).replace("\n+", " ").split() if "=" not in tok]
+            master_ports[nm] = toks
+
+    load_subckt_ports(D2255_S18)
+    load_subckt_ports(D2217_K2C)
+    load_subckt_ports(KIT_DIR / "ckt_sar11_full_180_v8.scs")
+    load_subckt_ports(ctb_dir / "subckts" / "ckt_bandgap_sub1v_180_v9.scs")
+    load_subckt_ports(ctb_dir / "subckts" / "ckt_clk_gen_nonov_180_v4.scs")
+    master_ports["PKG_RAIL_180"] = ["EXT", "INT", "VSS"]
+    master_ports["LTC2255_FIG9_REF_BYP"] = ["REFH", "REFL", "VCM", "VSS"]
+    master_ports["BYPASS_R18_2_180"] = ["VDD2", "VDD1", "GND1"]
+    master_ports["vcvs"] = ["PLUS", "MINUS", "NC+", "NC-"]
+
+    def extract_balanced_call(text: str, start_pos: int) -> str:
+        depth = 0
+        in_str = False
+        esc = False
+        for idx in range(start_pos, len(text)):
+            ch = text[idx]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        return text[start_pos : idx + 1]
+        return ""
+
+    va_mismatches = []
+    for va_p in sorted((ctb_dir / "veriloga").glob("*.va")):
+        vt = va_p.read_text(encoding="utf-8")
+        mm = re.search(r"module\s+(\w+)\s*\(([^)]+)\)", vt, re.S)
+        if mm:
+            vname = mm.group(1)
+            vports = [x.strip() for x in mm.group(2).split(",") if x.strip()]
+            master_ports[vname] = vports
+            # Extract full balanced ctbImportVerilogACell(...) call and verify its final termOrder list
+            m_call = re.search(rf'ctbImportVerilogACell\([^)]*"{re.escape(vname)}"', ctb_il_txt)
+            if not m_call:
+                va_mismatches.append(f"{vname}: missing ctbImportVerilogACell")
+            else:
+                full_call = extract_balanced_call(ctb_il_txt, m_call.start() + len("ctbImportVerilogACell"))
+                # Final argument is `list("p1" "p2" ...)` right before closing `)`
+                m_last = re.search(r'list\(\s*((?:"[^"]+"\s*)+)\)\s*\)\s*$', full_call, re.S)
+                il_order = re.findall(r'"([^"]+)"', m_last.group(1)) if m_last else []
+                if il_order != vports:
+                    va_mismatches.append(f"{vname}: il_order={il_order} != va={vports}")
+
+    # Cross-check EVERY ctbPlace(...) + ctbWirePairs(...) in tb_build_cadence_tb_oa.il!
+    place_pat = re.compile(r'(\w+)\s*=\s*ctbPlace\(\s*cv\s+\S+\s+"([^"]+)"\s+("[^"]+"|\S+)')
+    wire_start_pat = re.compile(r'(?<!procedure\()ctbWirePairs\(\s*cv\s+(\w+)\s+')
+    var_to_cell = {}
+    pin_mismatches = []
+    checked_instances = 0
+    events = []
+    for m in place_pat.finditer(ctb_il_txt):
+        events.append((m.start(), "place", m.group(1), m.group(2), m.group(3)))
+    for m in wire_start_pat.finditer(ctb_il_txt):
+        body = extract_balanced_call(ctb_il_txt, m.start() + len("ctbWirePairs"))
+        events.append((m.start(), "wire", m.group(1), body, ""))
+    events.sort(key=lambda e: e[0])
+    for _, kind, var, a, b in events:
+        if kind == "place":
+            var_to_cell[var] = (a, b)
+        else:
+            cell, inst_nm = var_to_cell.get(var, (None, None))
+            if not cell or cell not in master_ports:
+                pin_mismatches.append(f"unknown_master var={var} cell={cell}")
+                continue
+            wired = re.findall(r'list\(\s*"([^"]+)"', a)
+            expected = set(master_ports[cell])
+            wired_set = set(wired)
+            extra = sorted(wired_set - expected)
+            missing = sorted(expected - wired_set)
+            checked_instances += 1
+            if extra or missing:
+                pin_mismatches.append(f"{inst_nm}({cell}): extra={extra} missing={missing}")
+
+    ok_ctb_12 = (
+        sk_ctb["balanced"]
+        and "REFUSING to write testbenches into protected" in ctb_il_txt
+        and "BUILD_CADENCE_TB_DONE" in ctb_il_txt
+        and len(ocn_files) == 10 and all(ocn_bal.values())
+        and not va_mismatches
+        and checked_instances >= 20 and not pin_mismatches
+    )
+    add("12_cadence_tb_skill_ocean_and_pin_match", ok_ctb_12, {
+        "ctb_il_balanced": sk_ctb["balanced"],
+        "ocean_files_balanced": ocn_bal,
+        "va_port_mismatches": va_mismatches,
+        "checked_schematic_instances": checked_instances,
+        "pin_mismatches": pin_mismatches,
+    })
+
+    # 13. OCEAN SOA checklimitdest=both + 9 TB Cell Coverage + Internal Tap Net Consistency
+    ocn_common = (ctb_dir / "ocean" / "ocn_common_dbh1830.ocn").read_text(encoding="utf-8")
+    built_tbs = sorted(set(re.findall(r'ctbFinishSch\(\s*cv\s+tbLib\s+"(tb_[^"]+)"', ctb_il_txt)))
+    ocn_run_files = sorted((ctb_dir / "ocean").glob("ocn_run_*.ocn"))
+    ocn_cells = []
+    tap_issues = []
+    for of in ocn_run_files:
+        ot = of.read_text(encoding="utf-8")
+        m_cell = re.search(r'ctbOcnInit\(\s*"([^"]+)"', ot)
+        if m_cell:
+            ocn_cells.append(m_cell.group(1))
+        for tf in re.findall(r'"(ctb_tap_[^"]+\.scs)"', ot):
+            tp = ctb_dir / "subckts" / tf
+            if not tp.exists():
+                tap_issues.append(f"{of.name}: missing {tf}")
+            else:
+                tt = tp.read_text(encoding="utf-8")
+                for tap_net in re.findall(r'\(\s*(\w+_CMFB_TAP)\s+', tt):
+                    if f'"{tap_net}"' not in ctb_il_txt:
+                        tap_issues.append(f"{tf}: net {tap_net} not in tb_build_cadence_tb_oa.il")
+    ok_ctb_13 = (
+        "1830AN18BA_Rev3p10p0_SOA.scs" in ocn_common
+        and "'checklimitdest \"both\"" in ocn_common
+        and '"veriloga"' in ocn_common
+        and len(built_tbs) == 9
+        and sorted(ocn_cells) == built_tbs
+        and not tap_issues
+    )
+    add("13_cadence_tb_ocean_soa_and_tap_consistency", ok_ctb_13, {
+        "built_visual_tbs": len(built_tbs), "ocean_matched_tbs": len(ocn_cells),
+        "all_9_matched": sorted(ocn_cells) == built_tbs, "tap_issues": tap_issues,
+    })
 
     n_pass = sum(1 for c in checks if c["status"] == "PASS")
     summary = {"total": len(checks), "pass": n_pass, "fail": len(checks) - n_pass, "checks": checks}

@@ -1,0 +1,5 @@
+// ctb_tap_2255_amp1_ac.scs -- Internal SC-CMFB DC Servo Tap for tb_2255_s1_3a_amp1_ol_ac
+// Connects visual schematic probe net A1_CMFB_TAP to AMPLIFIER1 internal VCMFB gate (X_AMP1.U2_VCMFB)
+// ONLY for frozen-clock (CLK=0) open-loop DC/AC operating-point stabilization.
+simulator lang=spectre
+R_TAP_A1_CMFB (A1_CMFB_TAP X_AMP1.U2_VCMFB) resistor r=1m

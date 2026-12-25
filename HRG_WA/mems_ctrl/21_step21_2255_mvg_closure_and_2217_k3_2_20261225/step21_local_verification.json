@@ -1,6 +1,6 @@
 {
-  "total": 10,
-  "pass": 10,
+  "total": 13,
+  "pass": 13,
   "fail": 0,
   "checks": [
     {
@@ -127,6 +127,49 @@
           "PM_mdac_deg": 80.65
         },
         "verdict": "FAST_GATE_PASS_RUN_BATCH2"
+      }
+    },
+    {
+      "check": "11_cadence_tb_assets_lf_utf8_and_shell",
+      "status": "PASS",
+      "detail": {
+        "ctb_file_count": 26,
+        "bom": [],
+        "crlf": [],
+        "import_tb_run_calls": 1,
+        "batch_tb_import_hook": true
+      }
+    },
+    {
+      "check": "12_cadence_tb_skill_ocean_and_pin_match",
+      "status": "PASS",
+      "detail": {
+        "ctb_il_balanced": true,
+        "ocean_files_balanced": {
+          "ocn_common_dbh1830.ocn": true,
+          "ocn_run_2217_k21_1a.ocn": true,
+          "ocn_run_2217_k21_1b.ocn": true,
+          "ocn_run_2217_k21_1d.ocn": true,
+          "ocn_run_2217_k21_2b.ocn": true,
+          "ocn_run_2255_s1_3a_ac.ocn": true,
+          "ocn_run_2255_t21_1b.ocn": true,
+          "ocn_run_2255_t21_1c.ocn": true,
+          "ocn_run_2255_t21_1d.ocn": true,
+          "ocn_run_2255_t21_4_mc.ocn": true
+        },
+        "va_port_mismatches": [],
+        "checked_schematic_instances": 39,
+        "pin_mismatches": []
+      }
+    },
+    {
+      "check": "13_cadence_tb_ocean_soa_and_tap_consistency",
+      "status": "PASS",
+      "detail": {
+        "built_visual_tbs": 9,
+        "ocean_matched_tbs": 9,
+        "all_9_matched": true,
+        "tap_issues": []
       }
     }
   ]

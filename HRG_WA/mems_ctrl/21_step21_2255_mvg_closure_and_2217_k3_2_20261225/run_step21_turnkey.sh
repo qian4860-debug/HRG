@@ -5,6 +5,7 @@
 #
 # Modes (safe defaults: DRY_RUN=1 APPLY_OA=0 BATCH=0):
 #   BATCH=0 (DRY_RUN=1)            : Generate all 29 Track-1 + 4 Track-2 benches + dual-domain deck + preflight checks
+#   BATCH=TB_IMPORT (DRY_RUN=0)    : Import visual Cadence OA testbench library `mypipe_tb_sch` (6 VA + 3 HierSch + 9 Visual TBs; optional IMPORT_SPICEIN=1)
 #   BATCH=1 (DRY_RUN=0)            : Fast decisive gate (t21_1b/1c/1d/4 + k21_1a/1d/2a/2b) + audit
 #   BATCH=2 (DRY_RUN=0)            : 2255 Unconditional MVG-Sch closure (5-seed S5-2 + 20 benches_34) + audit
 #   BATCH=3 (DRY_RUN=0 APPLY_OA=1) : Apply tb_apply_2255_step21_oa.il to mypipe2255_v1 OA + re-export
@@ -36,6 +37,13 @@ fi
 mkdir -p "${OUT_RES}" "${OUT_RES}/logs_34" "${OUT_RES}/csv_34" "${OUT_BEN}" "${RAW_ROOT}"
 
 echo "=== [Step-21 Turnkey] BATCH=${BATCH} DRY_RUN=${DRY_RUN} APPLY_OA=${APPLY_OA} MT=${SPECTRE_MT} ==="
+
+if [ "${BATCH}" = "TB_IMPORT" ]; then
+  PIPE_ROOT="${PIPE_ROOT}" STEP18_DIR="${STEP18_DIR}" OUT_RES="${OUT_RES}" \
+  DRY_RUN="${DRY_RUN}" IMPORT_SPICEIN="${IMPORT_SPICEIN:-0}" \
+    bash "${SCRIPT_DIR}/cadence_tb/import_cadence_tb.sh"
+  exit 0
+fi
 
 # Always generate & preflight-verify all Track-1 + Track-2 benches (zero OA mutation)
 python3 "${SCRIPT_DIR}/tb_step21_2255_gen.py" \
@@ -168,5 +176,5 @@ if [ "${BATCH}" = "4" ]; then
   exit 0
 fi
 
-echo "ERROR: Unknown BATCH=${BATCH} (valid: 0, 1, 2, 3, 4)" >&2
+echo "ERROR: Unknown BATCH=${BATCH} (valid: 0, TB_IMPORT, 1, 2, 3, 4)" >&2
 exit 2

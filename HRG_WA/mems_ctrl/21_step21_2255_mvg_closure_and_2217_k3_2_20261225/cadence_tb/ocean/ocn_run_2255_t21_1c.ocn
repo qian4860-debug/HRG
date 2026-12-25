@@ -1,0 +1,12 @@
+;;; ocn_run_2255_t21_1c.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2255_t21_1c_s2_1b_nyq_top
+;;; Launches Near-Nyquist 4.8025 MHz Hybrid-14b Transient directly from OA schematic!
+load(strcat(or(getShellEnvVar("STEP21_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step21_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2255_t21_1c_s2_1b_nyq_top" "run_2255_t21_1c" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('tran ?stop "28.30882353u" ?errpreset "moderate")
+saveOption('save "selected")
+save('v "/AIN" "/_AIN" "/SH_VOP" "/SH_VON" "/S1_VOP" "/S1_VON" "/REFH" "/REFL" "/VCM" "/CLK" "/CLK1" "/CLK2")
+save('i "/V_VDD2/PLUS" "/V_VDD1/PLUS" "/V_GND1/PLUS")
+run()
+printf("[OCN-DONE] tb_2255_t21_1c_s2_1b_nyq_top finished.\n")

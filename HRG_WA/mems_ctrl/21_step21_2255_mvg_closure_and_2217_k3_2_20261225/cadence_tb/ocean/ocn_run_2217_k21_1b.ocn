@@ -1,0 +1,12 @@
+;;; ocn_run_2217_k21_1b.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2217_k21_1b_sh_bias_3p3v
+;;; Verifies 3.3V SH_BIAS + SH_CMFB after inv_5p0v_s20 OA writeback (0 SOA, IBNI2 ~1.564V).
+load(strcat(or(getShellEnvVar("STEP21_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step21_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2217_k21_1b_sh_bias_3p3v" "run_2217_k21_1b" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+saveOption('save "selected")
+save('v "/IBNI1" "/IBNI2" "/VBNO1" "/VBNO2" "/VBPO1" "/VBPO2" "/SHB_VOUT" "/VCMFB_OUT")
+run()
+selectResult('dcOp)
+printf("[OCN-2217-K21-1b] IBNI2=%.4fV VBNO1=%.4fV VBPO2=%.4fV VCMFB_OUT=%.4fV\n"
+       v("/IBNI2") v("/VBNO1") v("/VBPO2") v("/VCMFB_OUT"))

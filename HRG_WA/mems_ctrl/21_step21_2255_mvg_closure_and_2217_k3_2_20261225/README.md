@@ -31,18 +31,25 @@
 | `tb_step21_2217_k3_2_gen.py` | Track-2 Stage K3-2 双域分网表 + 4 个修复/双域台架生成器 |
 | `tb_fix_2217_k3_2_oa.il` | `mypipe2217_b1` 幂等 OA 补写 `inv_5p0v_s20`/`buf_5p0v_s20` 及 15 处重绑 SKILL |
 | `tb_post_step21_signoff.py` | 双轨零容忍签核审计器（含 `tran1.tran.tran` `P_avg`、MDAC/SAR 拆解、MDAC 闭环 PM） |
-| `run_step21_turnkey.sh` | 一键 5 批次执行器（`BATCH=0..4`，默认 `DRY_RUN=1 APPLY_OA=0`） |
-| `verify_step21_local.py` | 本地静态/生成器/审计器全套验真脚本（输出 `step21_local_verification.json`） |
+| `run_step21_turnkey.sh` | 一键 6 批次执行器（`BATCH=0/TB_IMPORT/1/2/3/4`，默认 `DRY_RUN=1 APPLY_OA=0`） |
+| `verify_step21_local.py` | 本地静态/生成器/审计器/Cadence 可视化台架全套验真脚本（输出 `step21_local_verification.json`） |
+| `cadence_tb/` | **NEW（2026-12-25 起标配）Cadence Virtuoso 可视化仿真原理图与 Verilog-A 台架子包**：含 6 份自包含 `.va` 源码、一键构建 OA 库 `mypipe_tb_sch`（6 VA + 4 SubcktSym + 3 可下钻层次原理图 + 9 套真连线可视化台架）的 `tb_build_cadence_tb_oa.il`、`import_cadence_tb.sh`、`spicein_dbh1830.devmap` 及 10 份 OCEAN 启动脚本（详见 [`cadence_tb/README.md`](cadence_tb/README.md)） |
 
 ## 3. 服务器端直接复制执行命令
 
 ```bash
-# 0. 复制本包至服务器
+# 0. 复制本包至服务器（注意保留子目录 cadence_tb/）
 DST=/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step21_signoff
 mkdir -p "${DST}"
-cp -p /path/to/21_step21_2255_mvg_closure_and_2217_k3_2_20261225/* "${DST}/"
+cp -rp /path/to/21_step21_2255_mvg_closure_and_2217_k3_2_20261225/* "${DST}/"
 cd "${DST}"
-bash -n run_step21_turnkey.sh && python3 -m py_compile *.py
+bash -n run_step21_turnkey.sh && bash -n cadence_tb/import_cadence_tb.sh && python3 -m py_compile *.py
+
+# 0b. （推荐先做）导入 Cadence 可视化仿真原理图与 Verilog-A 库 mypipe_tb_sch，直接在 Virtuoso 打开看电路和连线！
+DRY_RUN=1 BATCH=TB_IMPORT bash run_step21_turnkey.sh
+DRY_RUN=0 BATCH=TB_IMPORT bash run_step21_turnkey.sh
+# 若还想把 SAR11_V8 / BANBA_V9 / CLK_GEN_V4 内部晶体管原理图一并 spiceIn 导入 mypipe_step21_xtor_sch：
+# DRY_RUN=0 BATCH=TB_IMPORT IMPORT_SPICEIN=1 bash run_step21_turnkey.sh
 
 # 1. Batch 0 干跑自检（零 Spectre / 零 OA，<1 min）
 DRY_RUN=1 BATCH=0 bash run_step21_turnkey.sh

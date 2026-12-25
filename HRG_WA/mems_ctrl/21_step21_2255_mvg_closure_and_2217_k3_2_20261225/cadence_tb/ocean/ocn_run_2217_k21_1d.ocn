@@ -1,0 +1,27 @@
+;;; ocn_run_2217_k21_1d.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2217_k21_1d_core_opamps_hiz
+;;; Unclamps AMP18/13/12/16 using 100M High-Z CM-Sense (100 Hz..5 GHz) and prints true A0 & MDAC closed-loop PM!
+load(strcat(or(getShellEnvVar("STEP21_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step21_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2217_k21_1d_core_opamps_hiz" "run_2217_k21_1d" list("ctb_tap_2217_core_opamps.scs"))
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('ac ?start "100" ?stop "5G" ?dec "20")
+saveOption('save "selected")
+save('v "/A18_VOP" "/A18_VON" "/A13_VOP" "/A13_VON" "/A12_VOP" "/A12_VON" "/A16_VOP" "/A16_VON")
+run()
+selectResult('ac)
+foreach(sp list(
+    list("AMP18" "/A18_VOP" "/A18_VON" 18.06)
+    list("AMP13" "/A13_VOP" "/A13_VON" 12.04)
+    list("AMP12" "/A12_VOP" "/A12_VON" 12.04)
+    list("AMP16" "/A16_VOP" "/A16_VON" 12.04))
+  let(( nm vp vn clDb vd a0 ph0 f0 fCl pmOl pmCl )
+    nm = nth(0 sp)  vp = nth(1 sp)  vn = nth(2 sp)  clDb = nth(3 sp)
+    vd = vf(vp) - vf(vn)
+    a0 = value(dB20(vd) 100)
+    ph0 = value(phaseDegUnwrapped(vd) 100)
+    f0  = cross(dB20(vd) 0 1 "falling")
+    fCl = cross(dB20(vd) clDb 1 "falling")
+    pmOl = if(f0  180.0 + (value(phaseDegUnwrapped(vd) f0)  - ph0) -999.0)
+    pmCl = if(fCl 180.0 + (value(phaseDegUnwrapped(vd) fCl) - ph0) -999.0)
+    printf("[OCN-2217-K21-1d] %-5s A0=%.2f dB  PM_OL=%.2f deg  f_MDAC=%.1f MHz  PM_MDAC=%.2f deg\n"
+           nm a0 pmOl (if fCl fCl/1e6 0.0) pmCl)))

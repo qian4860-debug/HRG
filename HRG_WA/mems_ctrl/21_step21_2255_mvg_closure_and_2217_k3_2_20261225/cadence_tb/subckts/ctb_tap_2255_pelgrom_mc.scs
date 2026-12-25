@@ -1,0 +1,13 @@
+// ctb_tap_2255_pelgrom_mc.scs -- Internal SC-CMFB Tap + Explicit Pelgrom Local-Mismatch Statistics
+// Used by tb_2255_t21_4_pelgrom_mc200 (closes F7: DBH PDK missing local mismatch).
+//   SHA        (M171/M420: WLm=129.36 um^2) -> sigma_Vos = 0.70 mV
+//   AMPLIFIER1 (M749/M746: WLm=257.64 um^2) -> sigma_Vos = 0.50 mV
+simulator lang=spectre
+R_TAP_A1MC_CMFB (A1MC_CMFB_TAP X_AMP1_MC.U2_VCMFB) resistor r=1m
+
+statistics {
+    mismatch {
+        vary mis_sha dist=gauss std=0.70m
+        vary mis_a1  dist=gauss std=0.50m
+    }
+}

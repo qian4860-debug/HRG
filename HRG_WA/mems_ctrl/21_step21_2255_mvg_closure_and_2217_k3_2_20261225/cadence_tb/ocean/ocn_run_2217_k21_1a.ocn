@@ -1,0 +1,13 @@
+;;; ocn_run_2217_k21_1a.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2217_k21_1a_bg_reg_3p3v
+;;; Verifies 4 BANDGAP trim corners (00000..11111) + Fixed REGULATOR 100M High-Z probe @ 3.30V (0 SOA)!
+load(strcat(or(getShellEnvVar("STEP21_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step21_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2217_k21_1a_bg_reg_3p3v" "run_2217_k21_1a" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+saveOption('save "selected")
+save('v "/BG0_VREF2" "/BG1_VREF2" "/BG2_VREF2" "/BG3_VREF2" "/RG_VO" "/X_REG/net43")
+save('i "/V_VDD/PLUS")
+run()
+selectResult('dcOp)
+printf("[OCN-2217-K21-1a] BG_VREF2: T0=%.4fV T1=%.4fV T2=%.4fV T3=%.4fV | RG_VO=%.4fV\n"
+       v("/BG0_VREF2") v("/BG1_VREF2") v("/BG2_VREF2") v("/BG3_VREF2") v("/RG_VO"))
