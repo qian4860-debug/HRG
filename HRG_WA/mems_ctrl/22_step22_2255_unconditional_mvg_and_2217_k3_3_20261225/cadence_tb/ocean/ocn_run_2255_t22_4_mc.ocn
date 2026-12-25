@@ -1,0 +1,13 @@
+;;; ocn_run_2255_t22_4_mc.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2255_t22_4_pelgrom_mc200
+;;; Uses real subckt-based PELGROM_VOS_UNIT (X_MIS_SHA sigma=0.70m, X_MIS_A1 sigma=0.50m) via ctb_tap_2255_pelgrom_mc.scs.
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2255_t22_4_pelgrom_mc200" "run_2255_t22_4_mc" list("ctb_tap_2255_pelgrom_mc.scs"))
+analysis('dc ?saveOppoint t ?homotopy "all")
+saveOption('save "selected")
+save('v "/SHA_VOP" "/SHA_VON" "/A1_VOP" "/A1_VON" "/VCM_BG" "/REFH_BG" "/REFL_BG")
+run()
+selectResult('dcOp)
+printf("[OCN-2255-MC-NOM] SHA_Voff=%.3fmV A1_Voff=%.3fmV VCM_BG=%.4fV REFH=%.4fV REFL=%.4fV\n"
+       1e3*(v("/SHA_VOP")-v("/SHA_VON")) 1e3*(v("/A1_VOP")-v("/A1_VON"))
+       v("/VCM_BG") v("/REFH_BG") v("/REFL_BG"))

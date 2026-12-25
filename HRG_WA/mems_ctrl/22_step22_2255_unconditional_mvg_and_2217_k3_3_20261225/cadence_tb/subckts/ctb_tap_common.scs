@@ -1,0 +1,8 @@
+// ctb_tap_common.scs -- Passive dummy subckt for visual schematic probe symbol ctb_node_tap
+// Allows Cadence ADE L / OCEAN netlists containing ctb_node_tap symbols to simulate cleanly
+// without any unknown-subckt error, while per-bench tap files bind the actual internal node.
+simulator lang=spectre
+
+subckt ctb_node_tap TAP
+    R_DUMMY_TAP (TAP TAP) resistor r=1G
+ends ctb_node_tap

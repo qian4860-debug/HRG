@@ -1,0 +1,14 @@
+;;; ocn_run_2255_s1_1_banba.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2255_s1_1_banba_v9
+;;; Verifies BANBA_V9 unloaded & 200uA loaded regulation + PSRR + S22-1 zero-SOA sleep check!
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2255_s1_1_banba_v9" "run_2255_s1_1_banba" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('ac ?start "10" ?stop "100M" ?dec "15")
+saveOption('save "selected")
+save('v "/VCM" "/REFH" "/REFL" "/VCM_LD" "/REFH_LD" "/REFL_LD")
+save('i "/V_VDD2/PLUS")
+run()
+selectResult('dcOp)
+printf("[OCN-BANBA-V9] Unloaded: VCM=%.4fV REFH=%.4fV REFL=%.4fV | Loaded(200u): VCM=%.4fV REFH=%.4fV REFL=%.4fV\n"
+       v("/VCM") v("/REFH") v("/REFL") v("/VCM_LD") v("/REFH_LD") v("/REFL_LD"))

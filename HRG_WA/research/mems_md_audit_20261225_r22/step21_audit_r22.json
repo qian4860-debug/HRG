@@ -1,0 +1,1888 @@
+{
+  "server_step21_audit": {
+    "total_gates": 11,
+    "pass": 6,
+    "fail": 4,
+    "t1_2255_with_SPECTRE_17237": 0,
+    "t1_2255_total_soa": 2423872,
+    "t1_2255_unconditional_mvg_sch": "FAIL",
+    "gates": [
+      {
+        "track": "T1-GLOBAL-2255",
+        "gate": "2255 Zero SPECTRE-17237 & Zero Errors & Zero SOA across ALL Track-1 benches",
+        "status": "FAIL",
+        "detail": "t1_logs=29, with_17237=0, err_logs=0, total_soa=2423872"
+      },
+      {
+        "track": "T1-2255",
+        "gate": "t21_1b_s3_2_zero_soa_qfn32: 0 err / 0 SOA & ENOB >= 11.50b",
+        "status": "PASS",
+        "detail": "err=0, soa=0, ENOB=11.54b, SFDR=78.88dB, ANA_MDAC=12.79b, SAR11_rms=0.697LSB, P_avg=12.195mW"
+      },
+      {
+        "track": "T1-2255",
+        "gate": "t21_1c_s2_1b_zero_soa_sw3p0: 0 err / 0 SOA & ENOB >= 11.50b",
+        "status": "PASS",
+        "detail": "err=0, soa=0, ENOB=12.28b, SFDR=84.69dB, ANA_MDAC=Noneb, SAR11_rms=NoneLSB, P_avg=NonemW"
+      },
+      {
+        "track": "T1-2255",
+        "gate": "t21_1d_s3_1_zero_soa_pwr: 0 err / 0 SOA & ENOB >= 11.50b",
+        "status": "PASS",
+        "detail": "err=0, soa=0, ENOB=11.71b, SFDR=80.64dB, ANA_MDAC=13.04b, SAR11_rms=0.652LSB, P_avg=9.561mW"
+      },
+      {
+        "track": "T1-2255-F7",
+        "gate": "t21_4_pelgrom_mc200: 0 SOA & non-zero SHA/AMP1/CMP Pelgrom local-mismatch + BANBA process",
+        "status": "PASS",
+        "detail": "err=0, soa=0, SHA={'n': 201, 'mean': 0.0071, 'sigma': 0.6878}, AMP1={'n': 201, 'mean': 0.0027, 'sigma': 0.5019}, CMP={'n': 201, 'mean': 0.014, 'sigma': 2.6739}, VCM_proc={'n': 202, 'mean': 0.9, 'sigma': 0.005}"
+      },
+      {
+        "track": "T1-2255-5SEED",
+        "gate": "5-Seed S5-2 Tran-Noise: 5/5 0 SOA, mean(ENOB)>=11.50b, min>=11.45b",
+        "status": "PASS",
+        "detail": "n=5, enobs=[11.73, 11.62, 11.72, 11.67, 11.78], mean=11.704b, min=11.62b, soas=[0, 0, 0, 0, 0]"
+      },
+      {
+        "track": "T1-2255-34GATE",
+        "gate": "Full 20-Bench Active 2255 0-SOA Regression (benches_34)",
+        "status": "FAIL",
+        "detail": "n=20, err=0, 17237=0, total_soa=2423872"
+      },
+      {
+        "track": "T2-2217-K3_2",
+        "gate": "k21_1a BANDGAP Trim + High-Z REGULATOR @ 3.3V (0 SOA, RG_VO>1.0V, net43~1.2V)",
+        "status": "PASS",
+        "detail": "err=0, soa=0, BG0..3=[1.594225357959117, 1.5943384179955, 1.594361147881072, 1.596420855961338], RG_VO=2.716477889902266V, net43=1.202474343261583V"
+      },
+      {
+        "track": "T2-2217-K3_2",
+        "gate": "k21_1d Core Opamps 100M High-Z CM-Sense (0 SOA, AMP18 true A0 >= 70 dB)",
+        "status": "FAIL",
+        "detail": "err=0, soa=0, AMP18={'A0_dB': 62.17, 'fu_MHz': 383.64, 'PM_ol_deg': 5.7, 'f_mdac_MHz': 65.61, 'PM_mdac_deg': 75.0}, A13={'A0_dB': 60.01, 'fu_MHz': 440.91, 'PM_ol_deg': -6.57, 'f_mdac_MHz': 194.4, 'PM_mdac_deg': 38.93}, A12={'A0_dB': 67.62, 'fu_MHz': 770.62, 'PM_ol_deg': -22.44, 'f_mdac_MHz': 391.5, 'PM_mdac_deg': 8.87}, A16={'A0_dB': 60.19, 'fu_MHz': 833.36, 'PM_ol_deg': -10.4, 'f_mdac_MHz': 355.88, 'PM_mdac_deg': 40.0}"
+      },
+      {
+        "track": "T2-2217-K3_2-DIAG",
+        "gate": "k21_2a Dual-Domain Top DC (VDD33!=3.3V + LVDD18!=1.8V): convergence & boundary SOA audit",
+        "status": "WARN_BOUNDARY_SOA",
+        "detail": "err=0, soa=1023, I33=240.73mA, I18=224.56mA, IP=16.36mA, P_tot=1228.06mW, VCM=3.275853345256461V, VREF=2.684533568835329V"
+      },
+      {
+        "track": "T2-2217-K3_2",
+        "gate": "k21_2b AMP4/AMP5 High-Z CM-Sense @ 1.8V (0 SOA, AMP5 A0 >= 60 dB)",
+        "status": "FAIL",
+        "detail": "err=0, soa=0, AMP4={'A0_dB': -2.32, 'fu_MHz': None, 'PM_ol_deg': None, 'f_mdac_MHz': None, 'PM_mdac_deg': None}, AMP5={'A0_dB': 44.59, 'fu_MHz': 640.53, 'PM_ol_deg': 88.74, 'f_mdac_MHz': 106.3, 'PM_mdac_deg': 125.21}"
+      }
+    ],
+    "details": {
+      "t1_logs": {
+        "log_t21_1b_s3_2_zero_soa_qfn32.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 19,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_1c_s2_1b_zero_soa_sw3p0.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 20,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_1d_s3_1_zero_soa_pwr.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_3_trannoise_seed1.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_3_trannoise_seed2.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_3_trannoise_seed3.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_3_trannoise_seed4.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_3_trannoise_seed5.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_t21_4_pelgrom_mc200.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s1_1_banba_signoff.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 29,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 13,
+          "soa_samples": [
+            "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,s)' having value 2.17645 has exceeded its upper bound `1.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,g)' having value 2.17645 has exceeded its upper bound `1.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_i2, Expression `V(d,g)' having value 2.19517 has exceeded its upper bound `1.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_VCM.M_i2, Expression `V(d,g)' having value 2.26693 has exceeded its upper bound `1.9",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,b)' having value 2.17645 has exceeded its upper bound `1.",
+            "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_op, Expression `V(d,s)' having value -2.19579 has exceeded its lower bound `-",
+            "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_VCM.M_op, Expression `V(d,s)' having value -2.26755 has exceeded its lower bound `-1",
+            "WARNING (SPECTRE-4106): chkEOSvgs_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_i2, Expression `V(g,s)' having value 2.08705 has exceeded its upper bound `1.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_i2, Expression `V(d,g)' having value -2.17642 has exceeded its lower bound `-",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_op, Expression `V(d,g)' having value -2.19579 has exceeded its lower bound `-",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_VCM.M_op, Expression `V(d,g)' having value -2.26755 has exceeded its lower bound `-1",
+            "WARNING (SPECTRE-4105): chkEOSvdiso_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_op, Expression `V(d,iso)' having value -2.19579 has exceeded its lower boun"
+          ]
+        },
+        "logs_34/log_s1_2a_sha_ol_noise.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s1_2b_sha_cmfb_128cyc.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s1_3a_amp1_ol_stb.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 10,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s1_3b_stage1_129pt.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 12,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 1,
+          "soa_samples": [
+            "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_S1.U2.M239, Expression `V(d,s)' having value -1.98037 has exceeded its lower bound `-1.98'."
+          ]
+        },
+        "logs_34/log_s1_4_sar11_full_tran.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 30,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 26,
+          "soa_samples": [
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o4.Mt2n, Expression `V(d,g)' having value 1.98143 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o5.Mt2n, Expression `V(d,g)' having value 1.98141 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o3.Mt2n, Expression `V(d,g)' having value 1.98145 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o1.Mt2n, Expression `V(d,g)' having value 1.98147 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o6.Mt2n, Expression `V(d,g)' having value 1.98137 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o2.Mt2n, Expression `V(d,g)' having value 1.98146 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o3.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o4.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `",
+            "WARNING (SPECTRE-4105): chkEOSvdiso_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_dnd4.Mp, Expression `V(d,iso)' having value -1.98041 has exceeded its lower bound `-",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o6.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o0.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o7.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `"
+          ]
+        },
+        "logs_34/log_s2_1a_hybrid14_fft_mid.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s2_1b_hybrid14_fft_nyq.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 18,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s2_2_hybrid14_imd3.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s2_3_hybrid14_inl_dnl.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s3_1_full_xtor_top_fft.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s3_2_full_xtor_pkg_pwr.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 19,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s4_1_hrg_tdm_fullchain.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 19,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s5_1_pvt_ff_m40_1p98.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 49,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 2423820,
+          "soa_samples": [
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xp1.Mp, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xf1.Mp1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xn2.Mp1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xn1.Mp2, Expression `V(d,g)' having value 1.98 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xi1.Mp, Expression `V(d,g)' having value -1.98288 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xn1.Mn1, Expression `V(d,b)' having value 1.98 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xi2.Mn, Expression `V(d,b)' having value 1.98 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xi0.Mn, Expression `V(d,b)' having value 1.98292 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_CG.Xp1.Mn, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_CG.Xf1.Mn1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_CG.Xn2.Mn1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_CG.Xi1.Mn, Expression `V(d,g)' having value -1.98288 has exceeded its lower bound `-1.98'."
+          ]
+        },
+        "logs_34/log_s5_1_pvt_fs_27_1p80.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 23,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s5_1_pvt_sf_27_1p80.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 33,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 6,
+          "soa_samples": [
+            "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M324, Expression `V(s,b)' having value 1.98184 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(s,b)' having value 1.98185 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M328, Expression `V(d,b)' having value 1.98185 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,b)' having value 1.98184 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,g)' having value 1.98173 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvgs_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(g,s)' having value -1.98174 has exceeded its lower bound `-1.98"
+          ]
+        },
+        "logs_34/log_s5_1_pvt_ss_85_1p62.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 22,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s5_1_pvt_tt_27_1p80.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 34,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 6,
+          "soa_samples": [
+            "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M324, Expression `V(s,b)' having value 1.98455 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(s,b)' having value 1.98456 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M328, Expression `V(d,b)' having value 1.98456 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,b)' having value 1.98455 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,g)' having value 1.98495 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvgs_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(g,s)' having value -1.98496 has exceeded its lower bound `-1.98"
+          ]
+        },
+        "logs_34/log_s5_2_trannoise_fft.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "logs_34/log_s5_3_mc200_mismatch.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        }
+      },
+      "t2_logs": {
+        "log_k21_1a_bandgap_reg_trim_3p3v.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 17,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_k21_1d_core_opamps_hiz_1p8v.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 11,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        },
+        "log_k21_2a_top_dual_domain_dc.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 38,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 1023,
+          "soa_samples": [
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M3997, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I157.M173, Expression `V(d,g)' having value 2.20949 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U6.U12.M3613, Expression `V(d,g)' having value 2.63806 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U10.U5.M737, Expression `V(d,g)' having value 2.63824 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4015, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4007, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4028, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U13.M2909, Expression `V(d,g)' having value -2.52859 has exceeded its lower bound `-1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I103.M173, Expression `V(d,g)' having value 2.2091 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I156.M173, Expression `V(d,g)' having value 2.20946 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4022, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+            "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance U6.U12.M3613, Expression `V(g,s)' having value -2.68453 has exceeded its lower bound `-1.98'."
+          ]
+        },
+        "log_k21_2b_amp4_amp5_hiz_1p8v.txt": {
+          "exists": true,
+          "errors": 0,
+          "warnings": 9,
+          "soa_verified": true,
+          "has_spectre_17237": false,
+          "soa_violations": 0,
+          "soa_samples": []
+        }
+      },
+      "track1": {
+        "t21_1b_s3_2_zero_soa_qfn32": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 19,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 70,
+            "N": 64,
+            "fund_bin": 7,
+            "SNDR_dB": 71.23,
+            "ENOB": 11.54,
+            "SFDR_dB": 78.88,
+            "err_rms_LSB": 0.753,
+            "w_s1_opt": 552.3,
+            "ANA_MDAC_ENOB": 12.79,
+            "SAR11_rms_LSB": 0.697
+          },
+          "power": {
+            "exists": true,
+            "tran_file": "tran1.tran.tran",
+            "p_total_avg_mW": 12.195,
+            "rails": {
+              "V_VDD2_EXT:p": {
+                "i_avg_mA": 4.773,
+                "p_avg_mW": 8.592
+              },
+              "V_VDD1_EXT:p": {
+                "i_avg_mA": 2.002,
+                "p_avg_mW": 3.603
+              }
+            }
+          }
+        },
+        "t21_1c_s2_1b_zero_soa_sw3p0": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 20,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 113,
+            "SNDR_dB": 75.71,
+            "ENOB": 12.28,
+            "SFDR_dB": 84.69,
+            "err_rms_LSB": 0.416,
+            "w_s1_opt": 511.1
+          },
+          "power": {
+            "exists": false
+          }
+        },
+        "t21_1d_s3_1_zero_soa_pwr": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 17,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 70,
+            "N": 64,
+            "fund_bin": 7,
+            "SNDR_dB": 72.28,
+            "ENOB": 11.71,
+            "SFDR_dB": 80.64,
+            "err_rms_LSB": 0.667,
+            "w_s1_opt": 552.3,
+            "ANA_MDAC_ENOB": 13.04,
+            "SAR11_rms_LSB": 0.652
+          },
+          "power": {
+            "exists": true,
+            "tran_file": "tran1.tran.tran",
+            "p_total_avg_mW": 9.561,
+            "rails": {
+              "V_VDD2:p": {
+                "i_avg_mA": 4.815,
+                "p_avg_mW": 8.667
+              },
+              "V_VDD1:p": {
+                "i_avg_mA": 0.497,
+                "p_avg_mW": 0.894
+              }
+            }
+          }
+        },
+        "t21_4_pelgrom_mc200": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 9,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "mc": {
+            "exists": true,
+            "SHA_Vos_mV": {
+              "n": 201,
+              "mean": 0.0071,
+              "sigma": 0.6878
+            },
+            "AMP1_Vos_mV": {
+              "n": 201,
+              "mean": 0.0027,
+              "sigma": 0.5019
+            },
+            "CMP_Vos_mV": {
+              "n": 201,
+              "mean": 0.014,
+              "sigma": 2.6739
+            },
+            "BANBA_VCM_proc_V": {
+              "n": 202,
+              "mean": 0.9,
+              "sigma": 0.005
+            }
+          }
+        },
+        "t21_3_trannoise_seed1": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 18,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 23,
+            "SNDR_dB": 72.37,
+            "ENOB": 11.73,
+            "SFDR_dB": 83.52,
+            "err_rms_LSB": 0.619,
+            "w_s1_opt": 511.0
+          }
+        },
+        "t21_3_trannoise_seed2": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 18,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 23,
+            "SNDR_dB": 71.72,
+            "ENOB": 11.62,
+            "SFDR_dB": 84.15,
+            "err_rms_LSB": 0.667,
+            "w_s1_opt": 511.0
+          }
+        },
+        "t21_3_trannoise_seed3": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 18,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 23,
+            "SNDR_dB": 72.29,
+            "ENOB": 11.72,
+            "SFDR_dB": 86.14,
+            "err_rms_LSB": 0.624,
+            "w_s1_opt": 510.6
+          }
+        },
+        "t21_3_trannoise_seed4": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 18,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 23,
+            "SNDR_dB": 72.01,
+            "ENOB": 11.67,
+            "SFDR_dB": 84.34,
+            "err_rms_LSB": 0.646,
+            "w_s1_opt": 511.0
+          }
+        },
+        "t21_3_trannoise_seed5": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 17,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "fft": {
+            "exists": true,
+            "n_rows": 260,
+            "N": 256,
+            "fund_bin": 23,
+            "SNDR_dB": 72.71,
+            "ENOB": 11.78,
+            "SFDR_dB": 85.49,
+            "err_rms_LSB": 0.595,
+            "w_s1_opt": 510.6
+          }
+        }
+      },
+      "track2": {
+        "k21_1a": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 17,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "dc": {
+            "V_VDD:p": -0.003011065489741706,
+            "BG1_VREF2": 1.5943384179955,
+            "BG2_VREF2": 1.594361147881072,
+            "BG3_VREF2": 1.596420855961338,
+            "RG_VO": 2.716477889902266,
+            "X_REG.net43": 1.202474343261583,
+            "BG0_VREF2": 1.594225357959117
+          }
+        },
+        "k21_1d": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 11,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "AMP18": {
+            "A0_dB": 62.17,
+            "fu_MHz": 383.64,
+            "PM_ol_deg": 5.7,
+            "f_mdac_MHz": 65.61,
+            "PM_mdac_deg": 75.0
+          },
+          "AMP13": {
+            "A0_dB": 60.01,
+            "fu_MHz": 440.91,
+            "PM_ol_deg": -6.57,
+            "f_mdac_MHz": 194.4,
+            "PM_mdac_deg": 38.93
+          },
+          "AMP12": {
+            "A0_dB": 67.62,
+            "fu_MHz": 770.62,
+            "PM_ol_deg": -22.44,
+            "f_mdac_MHz": 391.5,
+            "PM_mdac_deg": 8.87
+          },
+          "AMP16": {
+            "A0_dB": 60.19,
+            "fu_MHz": 833.36,
+            "PM_ol_deg": -10.4,
+            "f_mdac_MHz": 355.88,
+            "PM_mdac_deg": 40.0
+          }
+        },
+        "k21_2a": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 38,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 1023,
+            "soa_samples": [
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M3997, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I157.M173, Expression `V(d,g)' having value 2.20949 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U6.U12.M3613, Expression `V(d,g)' having value 2.63806 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U10.U5.M737, Expression `V(d,g)' having value 2.63824 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4015, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4007, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4028, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U13.M2909, Expression `V(d,g)' having value -2.52859 has exceeded its lower bound `-1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I103.M173, Expression `V(d,g)' having value 2.2091 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I156.M173, Expression `V(d,g)' having value 2.20946 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4022, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+              "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance U6.U12.M3613, Expression `V(g,s)' having value -2.68453 has exceeded its lower bound `-1.98'."
+            ]
+          },
+          "I_VDD33_mA": 240.73,
+          "I_LVDD18_mA": 224.56,
+          "I_P_mA": 16.358,
+          "P_total_mW": 1228.06,
+          "dc": {
+            "V_VDD33:p": -0.2407297902261802,
+            "V_P:p": -0.01635768807428523,
+            "V_LVDD18:p": 0.2245595976543388,
+            "V_G:p": 0.03322798136689457,
+            "VREF3": 1.136336881980185e-08,
+            "LVDD1": 1.190798518202411e-12,
+            "LVDD2": 1.141272889938743,
+            "LVDD3": 0.9822247896726467,
+            "LVDD4": 1.812758562530961,
+            "VREF2": 0.8112361671008762,
+            "VREF1": 3.294372244338317,
+            "VREF": 2.684533568835329,
+            "VCM": 3.275853345256461
+          }
+        },
+        "k21_2b": {
+          "log": {
+            "exists": true,
+            "errors": 0,
+            "warnings": 9,
+            "soa_verified": true,
+            "has_spectre_17237": false,
+            "soa_violations": 0,
+            "soa_samples": []
+          },
+          "AMP4": {
+            "A0_dB": -2.32,
+            "fu_MHz": null,
+            "PM_ol_deg": null,
+            "f_mdac_MHz": null,
+            "PM_mdac_deg": null
+          },
+          "AMP5": {
+            "A0_dB": 44.59,
+            "fu_MHz": 640.53,
+            "PM_ol_deg": 88.74,
+            "f_mdac_MHz": 106.3,
+            "PM_mdac_deg": 125.21
+          }
+        }
+      }
+    }
+  },
+  "t21_1d_decomp": {
+    "n_rows": 70,
+    "s1_key": "code_s1_now",
+    "w_opt": 552.3,
+    "done_pct": 100.0,
+    "digital_adc": {
+      "N": 64,
+      "fbin": 7,
+      "SNDR_dB": 72.28,
+      "ENOB": 11.714,
+      "SFDR_dB": 80.64,
+      "err_rms_LSB": 0.667,
+      "top_spurs_dBc": [
+        [
+          19,
+          -80.64
+        ],
+        [
+          21,
+          -80.74
+        ],
+        [
+          27,
+          -81.3
+        ],
+        [
+          5,
+          -81.79
+        ],
+        [
+          1,
+          -84.09
+        ]
+      ]
+    },
+    "analog_mdac_pre_sar": {
+      "N": 64,
+      "fbin": 7,
+      "SNDR_dB": 80.25,
+      "ENOB": 13.038,
+      "SFDR_dB": 90.0,
+      "err_rms_LSB": 0.267,
+      "top_spurs_dBc": [
+        [
+          21,
+          -90.0
+        ],
+        [
+          19,
+          -90.12
+        ],
+        [
+          14,
+          -90.5
+        ],
+        [
+          25,
+          -90.86
+        ],
+        [
+          27,
+          -91.38
+        ]
+      ]
+    },
+    "sar11_rms_LSB": 0.652,
+    "sar11_max_LSB": 1.546,
+    "sar11_var_share_pct": 95.6
+  },
+  "t21_1b_decomp": {
+    "n_rows": 70,
+    "s1_key": "code_s1_now",
+    "w_opt": 552.3,
+    "done_pct": 100.0,
+    "digital_adc": {
+      "N": 64,
+      "fbin": 7,
+      "SNDR_dB": 71.23,
+      "ENOB": 11.54,
+      "SFDR_dB": 78.88,
+      "err_rms_LSB": 0.753,
+      "top_spurs_dBc": [
+        [
+          21,
+          -78.88
+        ],
+        [
+          19,
+          -79.38
+        ],
+        [
+          1,
+          -79.47
+        ],
+        [
+          27,
+          -80.59
+        ],
+        [
+          5,
+          -82.15
+        ]
+      ]
+    },
+    "analog_mdac_pre_sar": {
+      "N": 64,
+      "fbin": 7,
+      "SNDR_dB": 78.76,
+      "ENOB": 12.791,
+      "SFDR_dB": 81.58,
+      "err_rms_LSB": 0.317,
+      "top_spurs_dBc": [
+        [
+          21,
+          -81.58
+        ],
+        [
+          9,
+          -90.83
+        ],
+        [
+          1,
+          -90.99
+        ],
+        [
+          19,
+          -91.34
+        ],
+        [
+          15,
+          -93.13
+        ]
+      ]
+    },
+    "sar11_rms_LSB": 0.697,
+    "sar11_max_LSB": 1.602,
+    "sar11_var_share_pct": 85.7
+  },
+  "soa_forensics": {
+    "s5_1_pvt_ff_m40_1p98": {
+      "exists": true,
+      "total_soa": 2423820,
+      "unique_keys": 6811,
+      "top_keys": [
+        {
+          "key": "X_SAR.X_v8.X_dnd2.Mp | V(d,iso) | lower(-1.98)",
+          "count": 2097,
+          "peak_val": -1.98698
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd3.Mp | V(g,s) | lower(-1.98)",
+          "count": 2097,
+          "peak_val": -1.98698
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd2.Mp | V(d,s) | lower(-1.98)",
+          "count": 2097,
+          "peak_val": -1.98698
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0c.X_b1.Mn | V(d,b) | upper(1.98)",
+          "count": 1918,
+          "peak_val": 2.00786
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0c.X_b2.Mn | V(g,s) | upper(1.98)",
+          "count": 1918,
+          "peak_val": 2.00786
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0c.X_b1.Mn | V(d,s) | upper(1.98)",
+          "count": 1918,
+          "peak_val": 2.00786
+        },
+        {
+          "key": "X_SAR.X_v8.X_b5.X_ln.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1750,
+          "peak_val": 1.98063
+        },
+        {
+          "key": "X_SAR.X_v8.X_b5.X_ln.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1750,
+          "peak_val": 1.98063
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd3.Mn | V(d,b) | upper(1.98)",
+          "count": 1736,
+          "peak_val": 1.99056
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd4.Mn | V(g,s) | upper(1.98)",
+          "count": 1736,
+          "peak_val": 1.99056
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd3.Mn | V(d,s) | upper(1.98)",
+          "count": 1736,
+          "peak_val": 1.99056
+        },
+        {
+          "key": "X_SAR.X_v8.X_b11.X_lp.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1692,
+          "peak_val": 1.98069
+        },
+        {
+          "key": "X_SAR.X_v8.X_b11.X_lp.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1692,
+          "peak_val": 1.98069
+        },
+        {
+          "key": "X_CG.Xd_p22.Mn1 | V(d,b) | upper(1.98)",
+          "count": 1686,
+          "peak_val": 1.98088
+        },
+        {
+          "key": "X_CG.Xd_p22.Mn2 | V(g,s) | upper(1.98)",
+          "count": 1686,
+          "peak_val": 1.98088
+        },
+        {
+          "key": "X_CG.Xd_p22.Mn1 | V(d,s) | upper(1.98)",
+          "count": 1686,
+          "peak_val": 1.98088
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0c.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1685,
+          "peak_val": 1.98244
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0c.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1685,
+          "peak_val": 1.98244
+        },
+        {
+          "key": "X_SAR.X_v8.X_b1.X_lp.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1679,
+          "peak_val": 1.98276
+        },
+        {
+          "key": "X_SAR.X_v8.X_b1.X_lp.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1679,
+          "peak_val": 1.98276
+        },
+        {
+          "key": "X_SAR.X_v8.X_b7.X_ln.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1675,
+          "peak_val": 1.98063
+        },
+        {
+          "key": "X_SAR.X_v8.X_b7.X_ln.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1675,
+          "peak_val": 1.98063
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0d.Mp | V(d,iso) | lower(-1.98)",
+          "count": 1653,
+          "peak_val": -1.98077
+        },
+        {
+          "key": "X_SAR.X_v8.X_b0d.Mp | V(d,s) | lower(-1.98)",
+          "count": 1653,
+          "peak_val": -1.98077
+        },
+        {
+          "key": "X_SAR.X_v8.X_b2.X_lp.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1641,
+          "peak_val": 1.98525
+        },
+        {
+          "key": "X_SAR.X_v8.X_b2.X_lp.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1641,
+          "peak_val": 1.98525
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd3.Mp | V(d,g) | upper(1.98)",
+          "count": 1583,
+          "peak_val": 1.98632
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd3.Mn | V(d,g) | upper(1.98)",
+          "count": 1583,
+          "peak_val": 1.98632
+        },
+        {
+          "key": "X_SAR.X_v8.X_b1.X_ln.X_sb.Mn | V(d,b) | upper(1.98)",
+          "count": 1559,
+          "peak_val": 1.98501
+        },
+        {
+          "key": "X_SAR.X_v8.X_b1.X_ln.X_sb.Mn | V(d,s) | upper(1.98)",
+          "count": 1559,
+          "peak_val": 1.98501
+        }
+      ],
+      "by_hier": {
+        "X_SAR.X_v8": 2205007,
+        "X_ISH_PVT.U3": 61531,
+        "X_ISH_PVT.U6": 30931,
+        "X_CG.Xd_p22": 12705,
+        "X_CG.Xo_1c": 7512,
+        "X_CG.Xd_p2m": 7231,
+        "X_CG.Xo_1a": 6935,
+        "X_CG.Xo_1d": 6783,
+        "X_CG.Xo_10": 6218,
+        "X_CG.Xo_1b": 5755,
+        "X_REF.X_BUF_REFL": 3696,
+        "X_REF.X_BUF_REFH": 3688,
+        "X_ISH_PVT.I212": 3349,
+        "X_ISH_PVT.I211": 3227,
+        "X_ISH_PVT.I214": 3096,
+        "X_ISH_PVT.I203": 2996,
+        "X_ISH_PVT.I213": 2903,
+        "X_ISH_PVT.I205": 2887,
+        "X_REF.M_enp": 2883,
+        "X_ISH_PVT.I209": 2841
+      },
+      "samples": [
+        "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xp1.Mp, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xf1.Mp1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xn2.Mp1, Expression `V(d,g)' having value -1.98 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xn1.Mp2, Expression `V(d,g)' having value 1.98 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance X_CG.Xi1.Mp, Expression `V(d,g)' having value -1.98288 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xn1.Mn1, Expression `V(d,b)' having value 1.98 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xi2.Mn, Expression `V(d,b)' having value 1.98 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_CG.Xi0.Mn, Expression `V(d,b)' having value 1.98292 has exceeded its upper bound `1.98'."
+      ]
+    },
+    "s1_4_sar11_full_tran": {
+      "exists": true,
+      "total_soa": 26,
+      "unique_keys": 26,
+      "top_keys": [
+        {
+          "key": "X_SAR.X_v8.X_o4.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98143
+        },
+        {
+          "key": "X_SAR.X_v8.X_o5.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98141
+        },
+        {
+          "key": "X_SAR.X_v8.X_o3.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98145
+        },
+        {
+          "key": "X_SAR.X_v8.X_o1.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98147
+        },
+        {
+          "key": "X_SAR.X_v8.X_o6.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98137
+        },
+        {
+          "key": "X_SAR.X_v8.X_o2.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98146
+        },
+        {
+          "key": "X_SAR.X_v8.X_o3.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o4.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd4.Mp | V(d,iso) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o6.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o0.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o7.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o5.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_dnd4.Mp | V(d,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o8.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o9.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o10.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o11.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_dn3.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o1.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        },
+        {
+          "key": "X_SAR.X_v8.X_o7.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98579
+        },
+        {
+          "key": "X_SAR.X_v8.X_o8.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98582
+        },
+        {
+          "key": "X_SAR.X_v8.X_o9.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98587
+        },
+        {
+          "key": "X_SAR.X_v8.X_o10.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98594
+        },
+        {
+          "key": "X_SAR.X_v8.X_o11.Mt2n | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98598
+        },
+        {
+          "key": "X_SAR.X_v8.X_o2.X_clkb.Mp | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98041
+        }
+      ],
+      "by_hier": {
+        "X_SAR.X_v8": 26
+      },
+      "samples": [
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o4.Mt2n, Expression `V(d,g)' having value 1.98143 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o5.Mt2n, Expression `V(d,g)' having value 1.98141 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o3.Mt2n, Expression `V(d,g)' having value 1.98145 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o1.Mt2n, Expression `V(d,g)' having value 1.98147 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o6.Mt2n, Expression `V(d,g)' having value 1.98137 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o2.Mt2n, Expression `V(d,g)' having value 1.98146 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o3.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvgs_pch_svt_iso_1p8v: Instance X_SAR.X_v8.X_o4.X_clkb.Mp, Expression `V(g,s)' having value -1.98041 has exceeded its lower bound `-1.98'."
+      ]
+    },
+    "s1_1_banba_signoff": {
+      "exists": true,
+      "total_soa": 13,
+      "unique_keys": 13,
+      "top_keys": [
+        {
+          "key": "X_REF_LD.X_BUF_REFL.M_on | V(d,s) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.17645
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFL.M_on | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.17645
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFH.M_i2 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.19517
+        },
+        {
+          "key": "X_REF_LD.X_BUF_VCM.M_i2 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.26693
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFL.M_on | V(d,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.17645
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFH.M_op | V(d,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.19579
+        },
+        {
+          "key": "X_REF_LD.X_BUF_VCM.M_op | V(d,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.26755
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFL.M_i2 | V(g,s) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.08705
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFL.M_i2 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.17642
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFH.M_op | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.19579
+        },
+        {
+          "key": "X_REF_LD.X_BUF_VCM.M_op | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.26755
+        },
+        {
+          "key": "X_REF_LD.X_BUF_REFH.M_op | V(d,iso) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.19579
+        },
+        {
+          "key": "X_REF_LD.X_BUF_VCM.M_op | V(d,iso) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.26755
+        }
+      ],
+      "by_hier": {
+        "X_REF_LD.X_BUF_REFL": 5,
+        "X_REF_LD.X_BUF_REFH": 4,
+        "X_REF_LD.X_BUF_VCM": 4
+      },
+      "samples": [
+        "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,s)' having value 2.17645 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,g)' having value 2.17645 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_i2, Expression `V(d,g)' having value 2.19517 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_VCM.M_i2, Expression `V(d,g)' having value 2.26693 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_on, Expression `V(d,b)' having value 2.17645 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFH.M_op, Expression `V(d,s)' having value -2.19579 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_VCM.M_op, Expression `V(d,s)' having value -2.26755 has exceeded its lower bound `-1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvgs_pch_svt_iso_1p8v: Instance X_REF_LD.X_BUF_REFL.M_i2, Expression `V(g,s)' having value 2.08705 has exceeded its upper bound `1.98'."
+      ]
+    },
+    "s5_1_pvt_tt_27_1p80": {
+      "exists": true,
+      "total_soa": 6,
+      "unique_keys": 6,
+      "top_keys": [
+        {
+          "key": "X_ISH_PVT.U6.M324 | V(s,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98455
+        },
+        {
+          "key": "X_ISH_PVT.U6.I383.M3 | V(s,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98456
+        },
+        {
+          "key": "X_ISH_PVT.U6.M328 | V(d,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98456
+        },
+        {
+          "key": "X_ISH_PVT.U6.I384.M3 | V(d,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98455
+        },
+        {
+          "key": "X_ISH_PVT.U6.I384.M3 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98495
+        },
+        {
+          "key": "X_ISH_PVT.U6.I383.M3 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98496
+        }
+      ],
+      "by_hier": {
+        "X_ISH_PVT.U6": 6
+      },
+      "samples": [
+        "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M324, Expression `V(s,b)' having value 1.98455 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(s,b)' having value 1.98456 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M328, Expression `V(d,b)' having value 1.98456 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,b)' having value 1.98455 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,g)' having value 1.98495 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvgs_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(g,s)' having value -1.98496 has exceeded its lower bound `-1.98'."
+      ]
+    },
+    "s5_1_pvt_sf_27_1p80": {
+      "exists": true,
+      "total_soa": 6,
+      "unique_keys": 6,
+      "top_keys": [
+        {
+          "key": "X_ISH_PVT.U6.M324 | V(s,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98184
+        },
+        {
+          "key": "X_ISH_PVT.U6.I383.M3 | V(s,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98185
+        },
+        {
+          "key": "X_ISH_PVT.U6.M328 | V(d,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98185
+        },
+        {
+          "key": "X_ISH_PVT.U6.I384.M3 | V(d,b) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98184
+        },
+        {
+          "key": "X_ISH_PVT.U6.I384.M3 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 1.98173
+        },
+        {
+          "key": "X_ISH_PVT.U6.I383.M3 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98174
+        }
+      ],
+      "by_hier": {
+        "X_ISH_PVT.U6": 6
+      },
+      "samples": [
+        "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M324, Expression `V(s,b)' having value 1.98184 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvsb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(s,b)' having value 1.98185 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.M328, Expression `V(d,b)' having value 1.98185 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdb_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,b)' having value 1.98184 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I384.M3, Expression `V(d,g)' having value 1.98173 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvgs_nch_svt_iso_1p8v: Instance X_ISH_PVT.U6.I383.M3, Expression `V(g,s)' having value -1.98174 has exceeded its lower bound `-1.98'."
+      ]
+    },
+    "s1_3b_stage1_129pt": {
+      "exists": true,
+      "total_soa": 1,
+      "unique_keys": 1,
+      "top_keys": [
+        {
+          "key": "X_S1.U2.M239 | V(d,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -1.98037
+        }
+      ],
+      "by_hier": {
+        "X_S1.U2": 1
+      },
+      "samples": [
+        "WARNING (SPECTRE-4105): chkEOSvds_pch_svt_iso_1p8v: Instance X_S1.U2.M239, Expression `V(d,s)' having value -1.98037 has exceeded its lower bound `-1.98'."
+      ]
+    },
+    "k21_2a_top_dual_domain_dc": {
+      "exists": true,
+      "total_soa": 1023,
+      "unique_keys": 1023,
+      "top_keys": [
+        {
+          "key": "U2.U7.M3997 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63648
+        },
+        {
+          "key": "U8.U3.I157.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20949
+        },
+        {
+          "key": "U6.U12.M3613 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63806
+        },
+        {
+          "key": "U10.U5.M737 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63824
+        },
+        {
+          "key": "U2.U7.M4015 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63648
+        },
+        {
+          "key": "U2.U7.M4007 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63648
+        },
+        {
+          "key": "U2.U7.M4028 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63648
+        },
+        {
+          "key": "U11.U7.U13.M2909 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.52859
+        },
+        {
+          "key": "U8.U3.I103.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.2091
+        },
+        {
+          "key": "U8.U3.I156.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20946
+        },
+        {
+          "key": "U2.U7.M4022 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.63648
+        },
+        {
+          "key": "U6.U12.M3613 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        },
+        {
+          "key": "U11.U7.U13.M2937 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.56787
+        },
+        {
+          "key": "U8.U3.I135.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20915
+        },
+        {
+          "key": "U10.U5.M737 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        },
+        {
+          "key": "U8.U3.I155.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20944
+        },
+        {
+          "key": "U11.U7.U13.M3014 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.53619
+        },
+        {
+          "key": "U8.U3.I134.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20912
+        },
+        {
+          "key": "U8.U3.I154.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20942
+        },
+        {
+          "key": "U11.U7.U13.M2985 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.5677
+        },
+        {
+          "key": "U8.U3.I152.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.2094
+        },
+        {
+          "key": "U8.U3.I139.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20917
+        },
+        {
+          "key": "U8.U3.I149.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20934
+        },
+        {
+          "key": "U2.U7.M3997 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        },
+        {
+          "key": "U2.U7.M4015 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        },
+        {
+          "key": "U2.U7.M4007 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        },
+        {
+          "key": "U8.U3.I151.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20938
+        },
+        {
+          "key": "U11.U7.U13.M3030 | V(d,g) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.56147
+        },
+        {
+          "key": "U8.U3.I148.M173 | V(d,g) | upper(1.98)",
+          "count": 1,
+          "peak_val": 2.20932
+        },
+        {
+          "key": "U2.U7.M4028 | V(g,s) | lower(-1.98)",
+          "count": 1,
+          "peak_val": -2.68453
+        }
+      ],
+      "by_hier": {
+        "U8.U2": 297,
+        "U8.U3": 206,
+        "U10.U5": 205,
+        "U2.U7": 128,
+        "U6.U12": 85,
+        "U11.U7": 31,
+        "U11.U12": 18,
+        "U1.U1": 15,
+        "U1.U5": 14,
+        "U11.U8": 5,
+        "U3.U6": 4,
+        "U10.U4": 2,
+        "U11.U2": 2,
+        "U11.I728": 2,
+        "U3.M51": 2,
+        "U3.M657": 2,
+        "U6.M3642": 1,
+        "U11.I966": 1,
+        "U11.I724": 1,
+        "U3.M55": 1
+      },
+      "samples": [
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M3997, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U8.U3.I157.M173, Expression `V(d,g)' having value 2.20949 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U6.U12.M3613, Expression `V(d,g)' having value 2.63806 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U10.U5.M737, Expression `V(d,g)' having value 2.63824 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4015, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4007, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4106): chkEOSvdg_pch_svt_iso_1p8v: Instance U2.U7.M4028, Expression `V(d,g)' having value 2.63648 has exceeded its upper bound `1.98'.",
+        "WARNING (SPECTRE-4105): chkEOSvdg_pch_svt_iso_1p8v: Instance U11.U7.U13.M2909, Expression `V(d,g)' having value -2.52859 has exceeded its lower bound `-1.98'."
+      ]
+    }
+  },
+  "logs_34_summary": {
+    "log_s1_1_banba_signoff.txt": {
+      "bytes": 99218,
+      "err": 0,
+      "soa": 13
+    },
+    "log_s1_2a_sha_ol_noise.txt": {
+      "bytes": 27605,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s1_2b_sha_cmfb_128cyc.txt": {
+      "bytes": 25636,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s1_3a_amp1_ol_stb.txt": {
+      "bytes": 28015,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s1_3b_stage1_129pt.txt": {
+      "bytes": 30504,
+      "err": 0,
+      "soa": 1
+    },
+    "log_s1_4_sar11_full_tran.txt": {
+      "bytes": 42333,
+      "err": 0,
+      "soa": 26
+    },
+    "log_s2_1a_hybrid14_fft_mid.txt": {
+      "bytes": 35666,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s2_1b_hybrid14_fft_nyq.txt": {
+      "bytes": 35974,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s2_2_hybrid14_imd3.txt": {
+      "bytes": 34530,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s2_3_hybrid14_inl_dnl.txt": {
+      "bytes": 35465,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s3_1_full_xtor_top_fft.txt": {
+      "bytes": 35727,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s3_2_full_xtor_pkg_pwr.txt": {
+      "bytes": 35950,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s4_1_hrg_tdm_fullchain.txt": {
+      "bytes": 39302,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s5_1_pvt_ff_m40_1p98.txt": {
+      "bytes": 1058904784,
+      "err": 0,
+      "soa": 2423820
+    },
+    "log_s5_1_pvt_fs_27_1p80.txt": {
+      "bytes": 36623,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s5_1_pvt_sf_27_1p80.txt": {
+      "bytes": 38190,
+      "err": 0,
+      "soa": 6
+    },
+    "log_s5_1_pvt_ss_85_1p62.txt": {
+      "bytes": 34984,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s5_1_pvt_tt_27_1p80.txt": {
+      "bytes": 38028,
+      "err": 0,
+      "soa": 6
+    },
+    "log_s5_2_trannoise_fft.txt": {
+      "bytes": 34154,
+      "err": 0,
+      "soa": 0
+    },
+    "log_s5_3_mc200_mismatch.txt": {
+      "bytes": 241962,
+      "err": 0,
+      "soa": 0
+    }
+  },
+  "k20_1c_tail": [
+    "ends AMP5",
+    "",
+    "// K20-1c: K2c-Repaired AMP4 & AMP5 @ 1.80V (SOA-safe, closed-loop DC CMFB servo on AMP5 + fixed noi_a4!)",
+    "V_VDD (VDD! 0) vsource dc=1.800",
+    "V_P   (P!   0) vsource dc=1.800",
+    "V_G   (G!   0) vsource dc=0",
+    "",
+    "// 1) AMP4: IBNI VBNI1 VBNI2 VI_N VI_P VO_N VO_P _EN",
+    "V_A4_EB  (A4_EB  0) vsource dc=0",
+    "V_A4_BN1 (A4_BN1 0) vsource dc=0.950",
+    "V_A4_BN2 (A4_BN2 0) vsource dc=1.650",
+    "I_A4_IB  (VDD! A4_IBNI) isource dc=1.5m",
+    "V_A4_IP  (A4_VIP 0) vsource dc=0.900 mag=0.5",
+    "V_A4_IN  (A4_VIN 0) vsource dc=0.900 mag=-0.5",
+    "X_AMP4   (A4_IBNI A4_BN1 A4_BN2 A4_VIN A4_VIP A4_VON A4_VOP A4_EB) AMP4",
+    "C_A4_LP  (A4_VOP 0) capacitor c=1.0p",
+    "C_A4_LN  (A4_VON 0) capacitor c=1.0p",
+    "",
+    "// 2) AMP5 (Gain-Boosted SHA Core): closed-loop DC CMFB servo (open-loop AC for f>=1kHz!)",
+    "V_A5_BN1 (A5_BN1 0) vsource dc=0.800",
+    "V_A5_BN2 (A5_BN2 0) vsource dc=0.550",
+    "V_A5_BP1 (A5_BP1 0) vsource dc=1.100",
+    "V_A5_BP2 (A5_BP2 0) vsource dc=1.000",
+    "V_A5_VIN (A5_VCM 0) vsource dc=0.900",
+    "R_A5_CMP (A5_VOP A5_CM_S) resistor r=100k",
+    "R_A5_CMN (A5_VON A5_CM_S) resistor r=100k",
+    "V_A5_REF (A5_REF 0) vsource dc=0.900",
+    "V_A5_NOM (A5_NOM 0) vsource dc=0.650",
+    "E_A5_CM  (A5_CMD A5_NOM A5_CM_S A5_REF) vcvs gain=25.0",
+    "L_A5_CM  (A5_CMD A5_VCMFB) inductor l=1G",
+    "C_A5_CM  (A5_VCMFB 0) capacitor c=10u",
+    "V_A5_IP  (A5_VIP 0) vsource dc=0.900 mag=0.5",
+    "V_A5_IN  (A5_VIN 0) vsource dc=0.900 mag=-0.5",
+    "X_AMP5   (A5_BN1 A5_BN2 A5_BP1 A5_BP2 A5_VCMFB A5_VIN A5_VIP A5_VON A5_VOP A5_VCM) AMP5",
+    "C_A5_LP  (A5_VOP 0) capacitor c=4.0p",
+    "C_A5_LN  (A5_VON 0) capacitor c=4.0p",
+    "",
+    "simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 tnom=27 gmin=1e-12 checklimitdest=both",
+    "dc_op  dc homotopy=all",
+    "ac_fe  ac start=1k stop=5G dec=20",
+    "noi_a4 (A4_VOP A4_VON) noise start=1k stop=500M dec=20",
+    "save V_VDD:p A4_VOP A4_VON A5_VOP A5_VON A5_VCMFB",
+    "saveOptions options save=selected"
+  ],
+  "k21_2b_tail": [
+    "ends AMP5",
+    "",
+    "// K21-2b: Front-End AMP4 & AMP5 @ 1.80V with 100 MOhm High-Z CM-Sense (Unclamps AMP5 A0!)",
+    "V_VDD (VDD! 0) vsource dc=1.800",
+    "V_P   (P!   0) vsource dc=1.800",
+    "V_G   (G!   0) vsource dc=0",
+    "",
+    "// AMP4 (SH Preamp)",
+    "I_A4_IB (VDD! A4_IB)  isource dc=200u",
+    "V_A4_B1 (A4_B1  0)    vsource dc=1.100",
+    "V_A4_B2 (A4_B2  0)    vsource dc=1.600",
+    "V_A4_EB (A4_EB  0)    vsource dc=0",
+    "V_A4_IP (A4_VIP 0)    vsource dc=0.900 mag=0.5",
+    "V_A4_IN (A4_VIN 0)    vsource dc=0.900 mag=-0.5",
+    "X_AMP4  (A4_IB A4_B1 A4_B2 A4_VIN A4_VIP A4_VON A4_VOP A4_EB) AMP4",
+    "C_A4_P  (A4_VOP 0)    capacitor c=2.0p",
+    "C_A4_N  (A4_VON 0)    capacitor c=2.0p",
+    "",
+    "// AMP5 (SH Main Telescopic Gain-Boosted OTA) with 100 MOhm CM-sense",
+    "V_A5_BN1 (A5_BN1 0)   vsource dc=0.620",
+    "V_A5_BN2 (A5_BN2 0)   vsource dc=1.050",
+    "V_A5_BP1 (A5_BP1 0)   vsource dc=0.750",
+    "V_A5_BP2 (A5_BP2 0)   vsource dc=1.220",
+    "V_A5_VIN (A5_VREF 0)  vsource dc=0.900",
+    "V_A5_IP  (A5_VIP 0)   vsource dc=0.900 mag=0.5",
+    "V_A5_IN  (A5_VIN 0)   vsource dc=0.900 mag=-0.5",
+    "V_A5_NOM (A5_NOM 0)   vsource dc=0.650",
+    "V_A5_VCM (A5_VCM 0)   vsource dc=0.900",
+    "X_AMP5   (A5_BN1 A5_BN2 A5_BP1 A5_BP2 A5_CMFB A5_VIN A5_VIP A5_VON A5_VOP A5_VREF) AMP5",
+    "R_A5_CP  (A5_VOP A5_CMS) resistor r=100M",
+    "R_A5_CN  (A5_VON A5_CMS) resistor r=100M",
+    "E_A5_CM  (A5_CMD A5_NOM A5_CMS A5_VCM) vcvs gain=40.0",
+    "L_A5_CM  (A5_CMD A5_CMFB) inductor l=1G",
+    "C_A5_CM  (A5_CMFB 0) capacitor c=10u",
+    "C_A5_P   (A5_VOP 0) capacitor c=4.0p",
+    "C_A5_N   (A5_VON 0) capacitor c=4.0p",
+    "",
+    "simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 tnom=27 gmin=1e-12 checklimitdest=both",
+    "dc_op   dc homotopy=all",
+    "ac_fe   ac start=100 stop=5G dec=20",
+    "noi_a4  noise oprobe=V_A4_IP iprobe=V_A4_IP start=1k stop=500M dec=10",
+    "save V_VDD:p A4_VOP A4_VON A5_VOP A5_VON A5_CMFB",
+    "saveOptions options save=selected"
+  ]
+}

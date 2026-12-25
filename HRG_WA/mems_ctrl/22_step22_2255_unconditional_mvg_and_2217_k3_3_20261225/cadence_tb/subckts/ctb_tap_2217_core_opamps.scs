@@ -1,0 +1,8 @@
+// ctb_tap_2217_core_opamps.scs -- Internal SC-CMFB DC Servo Taps for tb_2217_k22_1d_core_opamps_mirror
+// Connects visual schematic probe nets A{18,13,12,16}_CMFB_TAP to each core MDAC opamp's internal
+// SC-CMFB control gate during frozen-clock (CLK=0) DC/AC open-loop verification.
+simulator lang=spectre
+R_TAP_A18_CMFB (A18_CMFB_TAP X_AMP18.net69)  resistor r=1m
+R_TAP_A13_CMFB (A13_CMFB_TAP X_AMP13.net101) resistor r=1m
+R_TAP_A12_CMFB (A12_CMFB_TAP X_AMP12.net124) resistor r=1m
+R_TAP_A16_CMFB (A16_CMFB_TAP X_AMP16.net104) resistor r=1m

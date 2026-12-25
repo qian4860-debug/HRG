@@ -1,0 +1,166 @@
+{
+  "total": 13,
+  "pass": 13,
+  "fail": 0,
+  "checks": [
+    {
+      "check": "01_utf8_no_bom_pure_lf",
+      "status": "PASS",
+      "detail": {
+        "files": 10,
+        "bom": [],
+        "crlf": []
+      }
+    },
+    {
+      "check": "02_python_ast_stdlib_only",
+      "status": "PASS",
+      "detail": {
+        "non_stdlib": []
+      }
+    },
+    {
+      "check": "03_skill_balance_guards_sync",
+      "status": "PASS",
+      "detail": {
+        "2255_oa": {
+          "balanced": true,
+          "final_depth": 0,
+          "has_golden_guard": true,
+          "fw_before_w": true
+        },
+        "2217_oa": {
+          "balanced": true,
+          "final_depth": 0,
+          "has_golden_guard": true,
+          "fw_before_w": true
+        }
+      }
+    },
+    {
+      "check": "04_bash_runner_flock_4arg_safe",
+      "status": "PASS",
+      "detail": {
+        "flock": true,
+        "tb_run_calls": 4,
+        "no_oa_self_tee": true
+      }
+    },
+    {
+      "check": "05_sar11_v9_and_patch_integrity",
+      "status": "PASS",
+      "detail": {
+        "c_done_dmp": true,
+        "v9_v8_v7_wrappers": true,
+        "patch_0p28u": true
+      }
+    },
+    {
+      "check": "06_track1_gen_real_step18",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "n_scs": 29,
+        "stdout": "[T22-GEN] fast=4, seeds=5, full34=20\n[T22-GEN] t22_1d stats={'r1_encode_mos': 4, 'r1b_encode_caps': 5, 'r2_clkbuf1_wpd_0p28u': 1, 'r3_stage1': 2, 'r4_clk_pre_1n': 0, 'cmfb_c88_gated': 0, 'f2_dac1_5v': 32, 'sar11_v9': 1, 's1_1_sleep_gate': 0}",
+        "stderr": ""
+      }
+    },
+    {
+      "check": "07_track1_all_5_soa_and_b3b_invariants",
+      "status": "PASS",
+      "detail": {
+        "bad_cl": [],
+        "bad_enc": [],
+        "bad_wpd": [],
+        "bad_sar": [],
+        "bad_cmfb": [],
+        "s21_b3b_tr80p": true,
+        "s22_1_banba_sleep_gate": true,
+        "s22_2_ff_1p89": true,
+        "s22_4_pvt_cmfb_gated": true
+      }
+    },
+    {
+      "check": "08_track2_gen_real_k2c_deck",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "manifest": {
+          "generated": [
+            "tb_k22_1a_bandgap_reg_trim_3p3v.scs",
+            "tb_k22_1d_core_opamps_mirror_1p8v.scs",
+            "tb_k22_2a_top_dual_domain_dc.scs",
+            "tb_k22_2b_amp4_amp5_hiz_1p8v.scs"
+          ],
+          "dual_domain_summary": {
+            "pure_3v3_count": 30,
+            "mixed_count": 1,
+            "pure_1v8_count": 201,
+            "core_vref_vcm_rerouted_to_lvdd18": 3,
+            "safety_1p8v_on_vdd33_count": 0,
+            "safety_1p8v_on_vdd33_samples": []
+          }
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "check": "09_track2_k3_3_mirror_hiz_vcm_vref_invariants",
+      "status": "PASS",
+      "detail": {
+        "1p8v_on_vdd33": 0,
+        "vref_vcm_rerouted": 3,
+        "m363_on_lvdd18": true,
+        "sense_1p25v": true,
+        "k1d_mirror_25u_400u": true,
+        "k2b_restored_1p5m_noise": true
+      }
+    },
+    {
+      "check": "10_post_auditor_real_step21_csv_replay",
+      "status": "PASS",
+      "detail": {
+        "b1_verdict": "FAST_AND_SOA6_PASS_RUN_BATCH2",
+        "b2_verdict": "PASS_UNCONDITIONAL_MVG_SCH",
+        "enobs": {
+          "1d": 11.71,
+          "1b": 11.54,
+          "1c": 12.28
+        },
+        "p_1d_mW": 12.6
+      }
+    },
+    {
+      "check": "11_cadence_tb_assets_lf_utf8_and_shell",
+      "status": "PASS",
+      "detail": {
+        "ctb_file_count": 28,
+        "bom": [],
+        "crlf": [],
+        "import_tb_run_calls": 1
+      }
+    },
+    {
+      "check": "12_cadence_tb_skill_ocean_and_pin_match",
+      "status": "PASS",
+      "detail": {
+        "ctb_il_balanced": true,
+        "ocean_files_count": 12,
+        "all_ocean_balanced": true,
+        "va_port_mismatches": [],
+        "checked_schematic_instances": 48,
+        "pin_mismatches": []
+      }
+    },
+    {
+      "check": "13_cadence_tb_ocean_soa_and_11tb_consistency",
+      "status": "PASS",
+      "detail": {
+        "built_visual_tbs": 11,
+        "ocean_matched_tbs": 11,
+        "all_11_matched": true,
+        "tap_issues": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+;;; ocn_run_2217_k22_2b.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2217_k22_2b_amp4_amp5_hiz
+;;; Restored k20_1c Biases (AMP4=1.5m/0.95/1.65; AMP5=0.80/0.55/1.10/1.00) + 100M High-Z AC!
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2217_k22_2b_amp4_amp5_hiz" "run_2217_k22_2b" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('ac ?start "100" ?stop "5G" ?dec "20")
+saveOption('save "selected")
+save('v "/A4_VOP" "/A4_VON" "/A5_VOP" "/A5_VON" "/A5_CMFB")
+run()
+selectResult('ac)
+foreach(sp list(
+    list("AMP4" "/A4_VOP" "/A4_VON")
+    list("AMP5" "/A5_VOP" "/A5_VON"))
+  let(( nm vp vn vd a0 ph0 f0 pm )
+    nm = nth(0 sp)  vp = nth(1 sp)  vn = nth(2 sp)
+    vd = vf(vp) - vf(vn)
+    a0 = value(dB20(vd) 100)
+    ph0 = value(phaseDegUnwrapped(vd) 100)
+    f0  = cross(dB20(vd) 0 1 "falling")
+    pm  = if(f0 180.0 + (value(phaseDegUnwrapped(vd) f0) - ph0) -999.0)
+    printf("[OCN-2217-K22-2b] %-5s A0=%.2f dB  UGBW=%.2f MHz  PM=%.2f deg\n"
+           nm a0 (if f0 f0/1e6 0.0) pm)))

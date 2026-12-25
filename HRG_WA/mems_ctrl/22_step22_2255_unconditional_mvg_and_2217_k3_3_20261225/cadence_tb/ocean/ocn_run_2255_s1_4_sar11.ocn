@@ -1,0 +1,12 @@
+;;; ocn_run_2255_s1_4_sar11.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2255_s1_4_sar11_v9
+;;; Verifies standalone 100% Transistor SAR11_FULL_180_V9 (C_done_dmp 32fF -> 0 SOA!) 33-step ramp!
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2255_s1_4_sar11_v9" "run_2255_s1_4_sar11" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('tran ?stop "3.860294118u" ?errpreset "moderate")
+saveOption('save "selected")
+save('v "/VIN_P" "/VIN_N" "/CLK1" "/DONE_OUT" "/B11" "/B10" "/B9" "/B0")
+save('i "/V_VDD2/PLUS" "/V_VDD1/PLUS")
+run()
+printf("[OCN-DONE] tb_2255_s1_4_sar11_v9 finished (check 0 SOA in log).\n")

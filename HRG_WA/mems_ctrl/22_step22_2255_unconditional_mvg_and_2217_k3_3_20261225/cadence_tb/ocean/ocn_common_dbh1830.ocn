@@ -1,0 +1,76 @@
+;;; ocn_common_dbh1830.ocn -- Shared Cadence OCEAN Setup for Step-22 Visual OA Testbenches
+;;; Configures DBH 1830AN18BA PDK models + Mandatory SOA Check (checklimitdest="both") +
+;;; Self-Contained Step-22 Subcircuits (SAR11_V9, BANBA_V9, CLK_GEN_V4, ctb_node_tap).
+;;;
+;;; Load from any ocn_run_*.ocn script or inside Virtuoso CIW:
+;;;   load("/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff/cadence_tb/ocean/ocn_common_dbh1830.ocn")
+
+procedure(ctbOcnInit(cellName rawSubDir extraDefFiles @optional (tbLib "mypipe_tb_sch"))
+  let(( step22Dir ctbDir pdkMod pdkSoa rawBase defFiles )
+    step22Dir = getShellEnvVar("STEP22_DIR")
+    unless(step22Dir
+      step22Dir = "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+    ctbDir = strcat(step22Dir "/cadence_tb")
+    rawBase = getShellEnvVar("CTB_RAW_ROOT")
+    unless(rawBase
+      rawBase = "/tmp/gate_s22_cadence_tb")
+
+    pdkMod = "/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs"
+    pdkSoa = "/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_SOA.scs"
+
+    envSetVal("asimenv.startup" "projectDir" 'string strcat(rawBase "/proj_" cellName))
+    simulator('spectre)
+    design(tbLib cellName "schematic")
+    resultsDir(strcat(rawBase "/" rawSubDir))
+
+    envOption(
+      'switchViewList list("spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga")
+      'stopViewList   list("spectre" "veriloga")
+    )
+
+    modelFile(
+      list(pdkMod "tt_svt018")
+      list(pdkMod "tt_svt050")
+      list(pdkMod "tt_lvt018")
+      list(pdkMod "tt_lvt050")
+      list(pdkMod "tt_dvt050")
+      list(pdkMod "tt_esd")
+      list(pdkMod "tt_bip")
+      list(pdkMod "typ_res")
+      list(pdkMod "typ_cap")
+      list(pdkMod "tt_mom")
+      list(pdkMod "tt_var")
+      list(pdkMod "tt_dio")
+      list(pdkMod "setup")
+      list(pdkMod "tt_bc018")
+      list(pdkSoa "")
+    )
+
+    defFiles = list(
+      strcat(step22Dir "/ckt_sar11_full_180_v9.scs")
+      strcat(ctbDir    "/subckts/ckt_bandgap_sub1v_180_v9.scs")
+      strcat(ctbDir    "/subckts/ckt_clk_gen_nonov_180_v4.scs")
+      strcat(ctbDir    "/subckts/ctb_tap_common.scs")
+    )
+    foreach(ef extraDefFiles
+      defFiles = append(defFiles list(strcat(ctbDir "/subckts/" ef))))
+    definitionFile(defFiles)
+
+    ;; Mandatory F1 Hard Gate: checklimitdest=both + APS multithread
+    option(
+      'checklimitdest "both"
+      'reltol "3e-4"
+      'vabstol "3e-7"
+      'iabstol "1e-12"
+      'gmin "1e-12"
+      'temp "27.0"
+      'tnom "27.0"
+    )
+    option(?categ 'turboOpts
+      'uniMode "APS"
+      'mtOption "Manual"
+      'numThreads "8"
+    )
+    printf("[OCN-INIT] Ready: %s/%s/schematic -> %s/%s (SOA checklimitdest=both)\n"
+           tbLib cellName rawBase rawSubDir)
+    t))

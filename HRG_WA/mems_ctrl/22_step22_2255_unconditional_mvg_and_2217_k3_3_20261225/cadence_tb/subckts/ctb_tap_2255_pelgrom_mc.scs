@@ -1,0 +1,14 @@
+// ctb_tap_2255_pelgrom_mc.scs -- Internal SC-CMFB Tap + Subckt-Based Pelgrom Statistics (Step-22)
+simulator lang=spectre
+R_TAP_A1MC_CMFB (A1MC_CMFB_TAP X_AMP1_MC.U2_VCMFB) resistor r=1m
+
+parameters pelgrom_u=0
+subckt PELGROM_VOS_UNIT (P N)
+    parameters sigma=1m
+    V_OS (P N) vsource dc=pelgrom_u*sigma
+ends PELGROM_VOS_UNIT
+statistics {
+    mismatch {
+        vary pelgrom_u dist=gauss std=1.0
+    }
+}

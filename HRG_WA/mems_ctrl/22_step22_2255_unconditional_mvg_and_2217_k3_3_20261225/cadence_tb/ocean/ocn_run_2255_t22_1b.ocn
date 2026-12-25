@@ -1,0 +1,12 @@
+;;; ocn_run_2255_t22_1b.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2255_t22_1b_s3_2_qfn32_top
+;;; Launches DC + 10.846 us QFN-32 PDN + Damped BYPASS + SAR11_V9 Transient FFT directly from OA schematic!
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2255_t22_1b_s3_2_qfn32_top" "run_2255_t22_1b" nil)
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('tran ?stop "10.84558824u" ?errpreset "moderate")
+saveOption('save "selected")
+save('v "/VDD2!" "/VDD1!" "/GND1!" "/AIN" "/_AIN" "/S1_VOP" "/S1_VON" "/REFH" "/REFL" "/VCM" "/CLK1" "/DONE_OUT")
+save('i "/V_VDD2_EXT/PLUS" "/V_VDD1_EXT/PLUS" "/V_GND1_EXT/PLUS")
+run()
+printf("[OCN-DONE] tb_2255_t22_1b_s3_2_qfn32_top finished.\n")

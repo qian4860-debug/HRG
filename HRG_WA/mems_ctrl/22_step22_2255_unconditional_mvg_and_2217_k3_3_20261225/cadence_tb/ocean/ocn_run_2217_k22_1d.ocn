@@ -1,0 +1,27 @@
+;;; ocn_run_2217_k22_1d.ocn -- Run Visual Schematic TB: mypipe_tb_sch/tb_2217_k22_1d_core_opamps_mirror
+;;; Mirror-Matched IBNI1:IBNI2 (AMP18=25u/400u, A13=150u/25u, A12=30u/120u, A16=100u/20u/30u) + 100M High-Z AC!
+load(strcat(or(getShellEnvVar("STEP22_DIR") "/mnt/data/anqi/aq_pipeline/mypipe/mypipe2255_tb/step22_signoff")
+            "/cadence_tb/ocean/ocn_common_dbh1830.ocn"))
+ctbOcnInit("tb_2217_k22_1d_core_opamps_mirror" "run_2217_k22_1d" list("ctb_tap_2217_core_opamps.scs"))
+analysis('dc ?saveOppoint t ?homotopy "all")
+analysis('ac ?start "100" ?stop "5G" ?dec "20")
+saveOption('save "selected")
+save('v "/A18_VOP" "/A18_VON" "/A13_VOP" "/A13_VON" "/A12_VOP" "/A12_VON" "/A16_VOP" "/A16_VON")
+run()
+selectResult('ac)
+foreach(sp list(
+    list("AMP18" "/A18_VOP" "/A18_VON" 18.0)
+    list("AMP13" "/A13_VOP" "/A13_VON" 12.0)
+    list("AMP12" "/A12_VOP" "/A12_VON" 12.0)
+    list("AMP16" "/A16_VOP" "/A16_VON" 12.0))
+  let(( nm vp vn mdb vd a0 ph0 f0 fm pm_ol pm_md )
+    nm = nth(0 sp)  vp = nth(1 sp)  vn = nth(2 sp)  mdb = nth(3 sp)
+    vd = vf(vp) - vf(vn)
+    a0 = value(dB20(vd) 100)
+    ph0 = value(phaseDegUnwrapped(vd) 100)
+    f0  = cross(dB20(vd) 0 1 "falling")
+    fm  = cross(dB20(vd) mdb 1 "falling")
+    pm_ol = if(f0 180.0 + (value(phaseDegUnwrapped(vd) f0) - ph0) -999.0)
+    pm_md = if(fm 180.0 + (value(phaseDegUnwrapped(vd) fm) - ph0) -999.0)
+    printf("[OCN-2217-K22-1d] %-5s A0=%.2f dB  UGBW=%.2f MHz (PM_ol=%.2f)  f_MDAC=%.2f MHz (PM_mdac=%.2f deg)\n"
+           nm a0 (if f0 f0/1e6 0.0) pm_ol (if fm fm/1e6 0.0) pm_md)))
