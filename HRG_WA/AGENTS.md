@@ -67,3 +67,11 @@
 用户明确要求建立 `mems_ctrl/` 文件夹（活跃主仓 `G:\学习资料\HRG\HRG_WA\mems_ctrl\` 与本工作区 `G:\HRG_WA\mems_ctrl\` 同步镜像）：
 1. 今后凡涉及对 Linux 服务器中 `mypipe2217`、`mypipe2255` 以及用户提出的其他需在服务器侧修改/运行的脚本、配置或仿真任务，**每一步必须在 `mems_ctrl/` 下新建独立连续编号子文件夹**（命名规范：`NN_<阶段或主题>_<对象>_<日期>/`），放入该步完整自包含的 `.il` / `.py` / `.sh` 脚本、部署手册 `README.md` 及退出门禁说明，禁止零散覆盖旧步骤目录。
 2. 总入口索引维护在 `mems_ctrl/README.md`；每次交付必须经过静态语法与 UTF-8 无 BOM + LF 换行检查，按本工程规范独立提交代码与文档并经代理同步至 GitHub。
+
+## Cadence 可视化仿真台架交付规范（2026-12-25 起强制生效）
+
+用户明确要求：**自 `mems_ctrl/21` 起，模仿 `techrevzwb` 中带有具体仿真电路的工程（如 `pipeline/Pipelined_ADC/Testbench_*`、`max640/MAX640_hhnec_tb`、`pipesar` Verilog-A 单元），今后每一个 `mems_ctrl/NN_.../` 交付包都必须内置可直接导入 Cadence Virtuoso 的可视化测试电路台架（`cadence_tb/`）**，彻底消除纯网表脚本带来的理解偏差：
+1. **独立 OA 仿真库**：在 `mypipe/cds.lib` 中登记可写测试台架库（如 `mypipe_tb_sch`，严禁污染黄金原库），并在 Virtuoso Library Manager 中可直接打开浏览。
+2. **Verilog-A 实单元导入**：随包内置所有用到的 `.va` 源码，并提供一键 SKILL 脚本自动在 OA 库内创建真实的 `veriloga` 视图（`veriloga.va` + `master.tag` + `vmsUpdateCellViews`/`ahdlUpdateViewInfo`）与网格对齐的 `symbol` 视图及 Spectre CDF。
+3. **可读可连线原理图台架（`tb_*`）**：关键仿真测试电路（顶层瞬态/FFT、封装 PDN、带隙/基准、主运放 AC/STB、失配 MC 等）必须使用 `dbCreateInst` + `schCreateWire` + `schCreateWireLabel` + `schCreateNoteLabel` 自动生成**真连线、带网络标签与参数注释的 Virtuoso OA `schematic` 视图**（经 `schCheck` + `dbSave` 零错误落盘），确保打开原理图即可直观看到 DUT、供电/偏置、参考旁路、负载/CMFB 及 Verilog-A 采集模块的全部连接细节；附加子电路同时提供 `symbol` + `spectre` 视图及可选 `spiceIn` 晶体管原理图导入脚本。
+4. **一键 ADE L / OCEAN 仿真入口**：每个可视化台架配齐可直接运行的 `.ocn`（OCEAN）启动脚本与模型/SOA 配置（强制 `checklimitdest=both`），并在总驱动脚本中暴露专门导入批次（如 `BATCH=TB_IMPORT`），支持既在 Virtuoso GUI 中直观查看/点击仿真，也可在命令行一键复现。
