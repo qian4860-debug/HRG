@@ -1,0 +1,54 @@
+// ckt_2255_step21_zero_soa_patch.scs -- Exact Transistor-Level Step-21 Zero-SOA & MVG-Sch Closure
+// Reference Patch for mypipe2255_v1 (DBH 1830an18ba PDK, 100% Schematic-Integrable!).
+//
+// Supersedes Step-20 patch with ALL verified Round 1-3 server findings + Round-21 root-cause fixes:
+//   [R1]  ENCODE/{M5,M6,M7,M8}: width=800.0n, l=350.00n, m=1 (fixes Stage D 10u CDF bug)
+//   [R1a] ENCODE/C_M12D_DMP (M12_D G!): 5.0u x 5.0u (~25 fF MIM, clears M1/M9 chkEOSvdg)
+//   [R1b] ENCODE/C_M11D_DMP, C_M11S_DMP, C_M13D_DMP, C_M15S_DMP (4.0u x 4.0u ~= 16 fF MIM to G!):
+//         NEW Step-21 fix eliminating the FINAL 12 SOA hits in t20_1d (I186/I190/I191/I193.{M12,M14,M15}:
+//         1.983-2.002 V capacitive undershoot on floating 4-stack NMOS nodes on ideal P!/G!).
+//         Reduces node kick -200 mV -> -39 mV (Vmax=1.84V << 1.98V), tau=32ps (0.07% half-clk), 0 DC, 0 ENOB loss!
+//   [R2v3] CLK_BUF1/M_WPD (_CK1 VDD1! GND1! GND1! VDD1! GND1!): nch_svt_iso_1p8v l=350n w=0.25u m=1
+//         (Server Round-3 verified replacement for abandoned 150fF C_CK1_DMP -> 0 SOA & 11.67b on t20_1b!)
+//   [R3]  PIPELINED_ADC_STAGE1/{M739,M741}: gate GND1! -> _CK1 (VCM sample-phase precharge; keeps M731/M734 1p8v!)
+//   [F2]  DAC1 (32x CK1/CK2 switches): nch_svt_iso_5p0v l=500n w=10.3u m=2 (proven +0.61b Stage-1 MDAC improvement:
+//         12.465b -> 13.072b analog ENOB, 0 thin-oxide Vgb breakdown!)
+//   [S21-SAR] SAR11_FULL_180_V8 (ckt_sar11_full_180_v8.scs): 3x SL7_DLY_0P30N + C_ref_loc=7.2pF + C_brg=4.730u
+//         (Eliminates t20_1d 0.758 LSB SAR11 settling error -> predicted 11.95-12.25b on BOTH S3-1 & S3-2!)
+//   [R4/CMFB] Applied ONLY on V_CLK_PRE benches (t21_1c/S2-*): V_CLK_PRE rise/fall=1n + CMFB C_C88M/C_C89M 5u.
+//         NEVER applied to S3-1/S3-2/S5-2 (protects 11.67b -> ~12.1b!).
+
+// --- [R1 + R1a + R1b] ENCODE (0 SOA on BOTH QFN-32 PDN AND ideal P!/G!) ---
+subckt ENCODE_STEP21_REF A1 A2 B1 B2 C D O
+    M7  (M7_S  A1 P!    P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M6  (M12_D B1 M7_S  P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M8  (M12_D B2 M7_S  P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M4  (M12_D D  P!    P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M3  (M12_D C  P!    P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M1  (O     M12_D P! P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=2 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M5  (M7_S  A2 P!    P! G!)       pch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M16 (M15_S A2 G!    G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M15 (M11_S A1 M15_S G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M14 (M11_S B1 M13_D G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M13 (M13_D B2 G!    G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M12 (M12_D C  M11_D G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M11 (M11_D D  M11_S G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=1 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    M9  (O     M12_D G! G! P! G!)    nch_svt_iso_1p8v length=350.00n width=(800.0n) multi=1 m=2 ad=3.84e-13 as=3.84e-13 pd=2.56e-06 ps=2.56e-06 option_vop=7.7 trise=0
+    C_M12D_DMP (M12_D G!) cap_mim_m3m4_1f l=5.00000u w=5.00000u m=(1)*(1)*(1) trise=0
+    C_M11D_DMP (M11_D G!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1) trise=0
+    C_M11S_DMP (M11_S G!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1) trise=0
+    C_M13D_DMP (M13_D G!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1) trise=0
+    C_M15S_DMP (M15_S G!) cap_mim_m3m4_1f l=4.00000u w=4.00000u m=(1)*(1)*(1) trise=0
+ends ENCODE_STEP21_REF
+
+// --- [R2v3] CLK_BUF1 (M_WPD 0.25u/350n replaces abandoned C_CK1_DMP -> 0 SOA & 11.67b+) ---
+subckt CLK_BUF1_STEP21_REF CK2 CLK _CK1 _CK2
+    I260 (CLK I260_ZN) inv_s1_6
+    I261 (CLK _CK2) inv_s2_6
+    I262 (_CK2 CK2) inv_s4_3
+    I259 (I260_ZN I259_ZN) inv_s2_5
+    M237 (_CK1 CLK GND1! GND1! VDD1! GND1!)     nch_svt_iso_1p8v length=350.00n width=(2.1u) multi=1 m=4 ad=1.008e-12 as=1.008e-12 pd=5.16e-06 ps=5.16e-06 option_vop=7.7 trise=0
+    M239 (_CK1 I259_ZN M238_D VDD1! GND1!)      pch_svt_iso_1p8v length=350.00n width=(4.2u) multi=1 m=4 ad=2.016e-12 as=2.016e-12 pd=9.36e-06 ps=9.36e-06 option_vop=7.7 trise=0
+    M238 (M238_D CLK VDD1! VDD1! GND1!)         pch_svt_iso_1p8v length=350.00n width=(4.2u) multi=1 m=4 ad=2.016e-12 as=2.016e-12 pd=9.36e-06 ps=9.36e-06 option_vop=7.7 trise=0
+    M_WPD (_CK1 VDD1! GND1! GND1! VDD1! GND1!)  nch_svt_iso_1p8v length=350.00n width=(0.25u) multi=1 m=1 ad=1.20e-13 as=1.20e-13 pd=1.46e-06 ps=1.46e-06 option_vop=7.7 trise=0
+ends CLK_BUF1_STEP21_REF

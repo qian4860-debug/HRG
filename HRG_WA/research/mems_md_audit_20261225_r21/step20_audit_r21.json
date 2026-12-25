@@ -1,0 +1,546 @@
+{
+  "audit_date": "2026-12-25",
+  "server_source": "G:\\HRG_WA\\MEMS_md\\aq_pipeline\\mypipe\\mypipe2255_tb",
+  "fft_decomposition": {
+    "S18_s3_1": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 71.084,
+        "ENOB": 11.516,
+        "SNR_dB": 73.977,
+        "THD_dB": -74.215,
+        "SFDR_dB": 75.04,
+        "err_rms_LSB": 0.767,
+        "harms": {
+          "HD2": -89.76,
+          "HD3": -75.04,
+          "HD4": -94.98,
+          "HD5": -87.08,
+          "HD6": -90.42,
+          "HD7": -104.88,
+          "HD8": -95.28,
+          "HD9": -87.03
+        },
+        "w_opt": 552.9
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 76.8,
+        "ENOB": 12.465,
+        "SNR_dB": 82.448,
+        "THD_dB": -78.18,
+        "SFDR_dB": 78.841,
+        "err_rms_LSB": 0.397,
+        "harms": {
+          "HD2": -98.29,
+          "HD3": -78.84,
+          "HD4": -92.95,
+          "HD5": -95.68,
+          "HD6": -92.07,
+          "HD7": -109.35,
+          "HD8": -94.98,
+          "HD9": -95.69
+        },
+        "w_opt": 552.9
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2221.34,
+        "rms_LSB": 0.619,
+        "max_LSB": 1.579,
+        "variance_share_pct": 65.2
+      },
+      "vres_cm_mean_mV": 865.87
+    },
+    "S18_s3_2": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 72.055,
+        "ENOB": 11.677,
+        "SNR_dB": 73.403,
+        "THD_dB": -77.793,
+        "SFDR_dB": 79.44,
+        "err_rms_LSB": 0.686,
+        "harms": {
+          "HD2": -104.59,
+          "HD3": -79.44,
+          "HD4": -89.96,
+          "HD5": -91.61,
+          "HD6": -100.25,
+          "HD7": -86.82,
+          "HD8": -101.2,
+          "HD9": -88.99
+        },
+        "w_opt": 552.4
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 78.066,
+        "ENOB": 12.675,
+        "SNR_dB": 83.821,
+        "THD_dB": -79.408,
+        "SFDR_dB": 80.091,
+        "err_rms_LSB": 0.343,
+        "harms": {
+          "HD2": -95.42,
+          "HD3": -80.09,
+          "HD4": -101.83,
+          "HD5": -101.29,
+          "HD6": -106.81,
+          "HD7": -94.38,
+          "HD8": -101.62,
+          "HD9": -91.05
+        },
+        "w_opt": 552.4
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2220.09,
+        "rms_LSB": 0.627,
+        "max_LSB": 1.46,
+        "variance_share_pct": 83.5
+      },
+      "vres_cm_mean_mV": 866.83
+    },
+    "S20_t20_1b_025_nocmfb": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 71.988,
+        "ENOB": 11.666,
+        "SNR_dB": 73.689,
+        "THD_dB": -76.882,
+        "SFDR_dB": 79.257,
+        "err_rms_LSB": 0.691,
+        "harms": {
+          "HD2": -96.88,
+          "HD3": -79.9,
+          "HD4": -92.14,
+          "HD5": -87.17,
+          "HD6": -102.32,
+          "HD7": -88.38,
+          "HD8": -93.55,
+          "HD9": -82.54
+        },
+        "w_opt": 552.5
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 79.394,
+        "ENOB": 12.896,
+        "SNR_dB": 84.59,
+        "THD_dB": -80.958,
+        "SFDR_dB": 81.384,
+        "err_rms_LSB": 0.295,
+        "harms": {
+          "HD2": -103.43,
+          "HD3": -81.38,
+          "HD4": -104.71,
+          "HD5": -105.22,
+          "HD6": -101.29,
+          "HD7": -95.12,
+          "HD8": -104.16,
+          "HD9": -96.58
+        },
+        "w_opt": 552.6
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2220.12,
+        "rms_LSB": 0.65,
+        "max_LSB": 1.542,
+        "variance_share_pct": 88.5
+      },
+      "vres_cm_mean_mV": 866.2
+    },
+    "S20_t20_1b_025_cmfb": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 70.686,
+        "ENOB": 11.449,
+        "SNR_dB": 72.505,
+        "THD_dB": -75.344,
+        "SFDR_dB": 77.131,
+        "err_rms_LSB": 0.804,
+        "harms": {
+          "HD2": -101.9,
+          "HD3": -77.13,
+          "HD4": -101.9,
+          "HD5": -83.44,
+          "HD6": -101.9,
+          "HD7": -88.22,
+          "HD8": -101.9,
+          "HD9": -84.48
+        },
+        "w_opt": 553.2
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 78.638,
+        "ENOB": 12.77,
+        "SNR_dB": 85.75,
+        "THD_dB": -79.576,
+        "SFDR_dB": 80.096,
+        "err_rms_LSB": 0.322,
+        "harms": {
+          "HD2": -107.98,
+          "HD3": -80.1,
+          "HD4": -105.67,
+          "HD5": -105.94,
+          "HD6": -107.92,
+          "HD7": -93.87,
+          "HD8": -108.97,
+          "HD9": -91.34
+        },
+        "w_opt": 553.2
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2222.35,
+        "rms_LSB": 0.728,
+        "max_LSB": 1.472,
+        "variance_share_pct": 81.9
+      },
+      "vres_cm_mean_mV": 866.35
+    },
+    "S20_t20_1c_sw3p0": {
+      "exists": true,
+      "nrows": 260,
+      "digital_adc": {
+        "N": 256,
+        "fbin": 113,
+        "SNDR_dB": 75.545,
+        "ENOB": 12.257,
+        "SNR_dB": 76.173,
+        "THD_dB": -84.255,
+        "SFDR_dB": 88.058,
+        "err_rms_LSB": 0.424,
+        "harms": {
+          "HD2": -96.97,
+          "HD3": -92.14,
+          "HD4": -104.35,
+          "HD5": -88.06,
+          "HD6": -92.54,
+          "HD7": -92.27,
+          "HD8": -103.57,
+          "HD9": -98.32
+        },
+        "col": "sar_prev",
+        "w_opt": 511.0
+      }
+    },
+    "S20_t20_1d_025_nocmfb": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 70.621,
+        "ENOB": 11.439,
+        "SNR_dB": 71.955,
+        "THD_dB": -76.399,
+        "SFDR_dB": 78.278,
+        "err_rms_LSB": 0.808,
+        "harms": {
+          "HD2": -85.77,
+          "HD3": -79.02,
+          "HD4": -89.87,
+          "HD5": -87.95,
+          "HD6": -95.93,
+          "HD7": -84.21,
+          "HD8": -96.55,
+          "HD9": -90.81
+        },
+        "w_opt": 552.6
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 80.455,
+        "ENOB": 13.072,
+        "SNR_dB": 84.232,
+        "THD_dB": -82.814,
+        "SFDR_dB": 87.865,
+        "err_rms_LSB": 0.26,
+        "harms": {
+          "HD2": -91.06,
+          "HD3": -87.87,
+          "HD4": -91.14,
+          "HD5": -95.96,
+          "HD6": -91.86,
+          "HD7": -98.05,
+          "HD8": -92.97,
+          "HD9": -93.21
+        },
+        "w_opt": 552.5
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2220.07,
+        "rms_LSB": 0.758,
+        "max_LSB": 1.76,
+        "variance_share_pct": 88.1
+      },
+      "vres_cm_mean_mV": 865.14
+    },
+    "S20_t20_1d_025_cmfb": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 70.53,
+        "ENOB": 11.424,
+        "SNR_dB": 71.823,
+        "THD_dB": -76.422,
+        "SFDR_dB": 78.32,
+        "err_rms_LSB": 0.817,
+        "harms": {
+          "HD2": -93.52,
+          "HD3": -78.5,
+          "HD4": -88.72,
+          "HD5": -87.84,
+          "HD6": -90.71,
+          "HD7": -84.92,
+          "HD8": -92.95,
+          "HD9": -91.73
+        },
+        "w_opt": 552.7
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 80.101,
+        "ENOB": 13.013,
+        "SNR_dB": 83.402,
+        "THD_dB": -82.839,
+        "SFDR_dB": 85.724,
+        "err_rms_LSB": 0.271,
+        "harms": {
+          "HD2": -92.94,
+          "HD3": -85.72,
+          "HD4": -94.85,
+          "HD5": -93.79,
+          "HD6": -93.88,
+          "HD7": -96.0,
+          "HD8": -93.44,
+          "HD9": -98.02
+        },
+        "w_opt": 552.7
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2220.4,
+        "rms_LSB": 0.801,
+        "max_LSB": 2.025,
+        "variance_share_pct": 96.0
+      },
+      "vres_cm_mean_mV": 865.18
+    },
+    "S20_t20_1d_042_nocmfb": {
+      "exists": true,
+      "nrows": 70,
+      "digital_adc": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 70.261,
+        "ENOB": 11.379,
+        "SNR_dB": 71.607,
+        "THD_dB": -76.006,
+        "SFDR_dB": 77.184,
+        "err_rms_LSB": 0.843,
+        "harms": {
+          "HD2": -91.44,
+          "HD3": -78.22,
+          "HD4": -87.86,
+          "HD5": -85.13,
+          "HD6": -88.58,
+          "HD7": -89.3,
+          "HD8": -90.23,
+          "HD9": -89.68
+        },
+        "w_opt": 552.7
+      },
+      "analog_mdac_presar": {
+        "N": 64,
+        "fbin": 7,
+        "SNDR_dB": 79.31,
+        "ENOB": 12.882,
+        "SNR_dB": 82.297,
+        "THD_dB": -82.345,
+        "SFDR_dB": 85.34,
+        "err_rms_LSB": 0.297,
+        "harms": {
+          "HD2": -95.14,
+          "HD3": -85.34,
+          "HD4": -96.66,
+          "HD5": -93.01,
+          "HD6": -92.84,
+          "HD7": -97.92,
+          "HD8": -90.67,
+          "HD9": -94.66
+        },
+        "w_opt": 552.6
+      },
+      "sar11_backend_err": {
+        "gain_LSB_per_V": 2220.33,
+        "rms_LSB": 0.776,
+        "max_LSB": 1.804,
+        "variance_share_pct": 84.7
+      },
+      "vres_cm_mean_mV": 865.19
+    }
+  },
+  "t20_1d_soa_hits": [
+    "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I191.M12, Expression `V(d,s)' having value 1.98599 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I193.M14, Expression `V(d,g)' having value -1.98793 has exceeded its lower bound `-1.98'.",
+    "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I186.M14, Expression `V(d,g)' having value -1.98573 has exceeded its lower bound `-1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I193.M12, Expression `V(d,s)' having value 2.00173 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I186.M12, Expression `V(d,s)' having value 1.99897 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I190.M14, Expression `V(d,g)' having value -1.98308 has exceeded its lower bound `-1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvds_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I190.M12, Expression `V(d,s)' having value 1.99828 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvgs_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I186.M14, Expression `V(g,s)' having value 1.98444 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4105): chkEOSvdg_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I191.M15, Expression `V(d,g)' having value -1.9924 has exceeded its lower bound `-1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvgs_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I193.M14, Expression `V(g,s)' having value 1.99346 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvgs_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I191.M15, Expression `V(g,s)' having value 1.99154 has exceeded its upper bound `1.98'.",
+    "WARNING (SPECTRE-4106): chkEOSvgs_nch_svt_iso_1p8v: Instance X_S1.U7.U1.I190.M14, Expression `V(g,s)' having value 1.99498 has exceeded its upper bound `1.98'."
+  ],
+  "oa_2217_gap_check": {
+    "summary_line": "K2C_2217_OA_SUMMARY lib=mypipe2217_b1 caps=41 res=762 mos_5v=19 chk=230+52 DRY_RUN=0",
+    "contains_inv_5p0v_s20": false,
+    "contains_buf_5p0v_s20": false,
+    "verdict": "OA wrote caps=41/res=762/mos_5v=19 ONLY; 15 inv_5p0v_s20/buf_5p0v_s20 instances NOT yet written to OA!"
+  },
+  "gate_masters_2217_3v3": {
+    "SH_BIAS": [
+      {
+        "inst": "I306",
+        "nets": "_EN net10",
+        "orig_master": "inv_s0_9"
+      }
+    ],
+    "REGULATOR": [
+      {
+        "inst": "I177",
+        "nets": "VO_SEL _VO_SEL",
+        "orig_master": "inv_s0_3"
+      }
+    ],
+    "RES_ADJ4": [
+      {
+        "inst": "I607",
+        "nets": "net56 net60",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I570",
+        "nets": "ADJ6 net58",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I569",
+        "nets": "ADJ0 net56",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I571",
+        "nets": "ADJ5 net54",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I572",
+        "nets": "ADJ3 net52",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I573",
+        "nets": "ADJ4 net50",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I574",
+        "nets": "ADJ1 net48",
+        "orig_master": "inv_s0_3"
+      },
+      {
+        "inst": "I575",
+        "nets": "ADJ2 net46",
+        "orig_master": "inv_s0_3"
+      }
+    ],
+    "RES_ADJ3": [
+      {
+        "inst": "I8",
+        "nets": "ADJ4 net31",
+        "orig_master": "buf_s0_1"
+      },
+      {
+        "inst": "I4",
+        "nets": "ADJ0 net29",
+        "orig_master": "buf_s0_1"
+      },
+      {
+        "inst": "I5",
+        "nets": "ADJ1 net27",
+        "orig_master": "buf_s0_1"
+      },
+      {
+        "inst": "I6",
+        "nets": "ADJ2 net25",
+        "orig_master": "buf_s0_1"
+      },
+      {
+        "inst": "I7",
+        "nets": "ADJ3 net23",
+        "orig_master": "buf_s0_1"
+      }
+    ],
+    "_orig_subckt_headers": {
+      "buf_s0_1": [
+        "subckt buf_s0_1 I Z",
+        "    M3 (Z net9 P! P! G!) pch_svt_iso_1p8v length=180n width=(4.00u) multi=1 m=1 ad=1.9200e-12 as=1.9200e-12 pd=8.9600e-06 ps=8.9600e-06 option_vop=7.7 trise=0",
+        "    M4 (net9 I P! P! G!) pch_svt_iso_1p8v length=180n width=(4.00u) multi=1 m=1 ad=1.9200e-12 as=1.9200e-12 pd=8.9600e-06 ps=8.9600e-06 option_vop=7.7 trise=0",
+        "    M1 (Z net9 G! G! P! G!) nch_svt_iso_1p8v length=180n width=(2.00u) multi=1 m=1 ad=9.6000e-13 as=9.6000e-13 pd=4.9600e-06 ps=4.9600e-06 option_vop=7.7 trise=0",
+        "    M2 (net9 I G! G! P! G!) nch_svt_iso_1p8v length=180n width=(2.00u) multi=1 m=1 ad=9.6000e-13 as=9.6000e-13 pd=4.9600e-06 ps=4.9600e-06 option_vop=7.7 trise=0",
+        "ends buf_s0_1"
+      ],
+      "inv_s0_3": [
+        "subckt inv_s0_3 I ZN",
+        "    M2 (ZN I P! P! G!) pch_svt_iso_1p8v length=180n width=(4.00u) multi=1 m=1 ad=1.9200e-12 as=1.9200e-12 pd=8.9600e-06 ps=8.9600e-06 option_vop=7.7 trise=0",
+        "    M1 (ZN I G! G! P! G!) nch_svt_iso_1p8v length=180n width=(2.00u) multi=1 m=1 ad=9.6000e-13 as=9.6000e-13 pd=4.9600e-06 ps=4.9600e-06 option_vop=7.7 trise=0",
+        "ends inv_s0_3"
+      ],
+      "inv_s0_9": [
+        "subckt inv_s0_9 I ZN",
+        "    M252 (ZN I P! P! G!) pch_svt_iso_1p8v length=180n width=(4.00u) multi=1 m=1 ad=1.9200e-12 as=1.9200e-12 pd=8.9600e-06 ps=8.9600e-06 option_vop=7.7 trise=0",
+        "    M251 (ZN I G! G! P! G!) nch_svt_iso_1p8v length=180n width=(2.00u) multi=1 m=1 ad=9.6000e-13 as=9.6000e-13 pd=4.9600e-06 ps=4.9600e-06 option_vop=7.7 trise=0",
+        "ends inv_s0_9"
+      ]
+    }
+  },
+  "pelgrom_2255_diffpairs": {
+    "SHA": {
+      "header": "subckt SHA ADJ10 ADJ11 IREF VCMFB VI_N VI_P VO_N VO_P _EN",
+      "input_mos": [
+        "M171 (M170_S VI_P M171_S GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350n width=(15.4u) multi=1 m=24 ad=7.392e-12 as=7.392e-12 pd=3.176e-05 ps=3.176e-05 option_vop=7.7 trise=0",
+        "M420 (M178_S VI_N M171_S GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350n width=(15.4u) multi=1 m=24 ad=7.392e-12 as=7.392e-12 pd=3.176e-05 ps=3.176e-05 option_vop=7.7 trise=0"
+      ]
+    },
+    "AMPLIFIER1": {
+      "header": "subckt AMPLIFIER1 ADJ10 ADJ11 ADJ12 ADJ13 ADJ14 ADJ15 ADJ16 ADJ17 CLK EN EN1 IREF VIN VI_N VI_P VO_N VO_P",
+      "input_mos": [
+        "M749 (M733_S VI_P M743_D GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350n width=(43.3u) multi=1 m=17 ad=2.0784e-11 as=2.0784e-11 pd=8.756e-05 ps=8.756e-05 option_vop=7.7 trise=0",
+        "M746 (M733_D VI_N M743_D GND1! VDD2! GND1!) nch_svt_iso_1p8v length=350n width=(43.3u) multi=1 m=17 ad=2.0784e-11 as=2.0784e-11 pd=8.756e-05 ps=8.756e-05 option_vop=7.7 trise=0"
+      ]
+    }
+  }
+}

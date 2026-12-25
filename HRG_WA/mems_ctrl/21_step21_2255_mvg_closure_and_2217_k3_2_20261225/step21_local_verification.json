@@ -1,0 +1,133 @@
+{
+  "total": 10,
+  "pass": 10,
+  "fail": 0,
+  "checks": [
+    {
+      "check": "01_utf8_no_bom_pure_lf",
+      "status": "PASS",
+      "detail": {
+        "files": 10,
+        "bom": [],
+        "crlf": []
+      }
+    },
+    {
+      "check": "02_python_ast_stdlib_only",
+      "status": "PASS",
+      "detail": {
+        "non_stdlib": []
+      }
+    },
+    {
+      "check": "03_skill_balance_guards_sync",
+      "status": "PASS",
+      "detail": {
+        "2255_oa": {
+          "balanced": true,
+          "final_depth": 0,
+          "has_golden_guard": true,
+          "fw_before_w": true
+        },
+        "2217_oa": {
+          "balanced": true,
+          "final_depth": 0,
+          "has_golden_guard": true,
+          "fw_before_w": true
+        }
+      }
+    },
+    {
+      "check": "04_bash_runner_4arg_safe_defaults",
+      "status": "PASS",
+      "detail": {
+        "tb_run_calls": 4,
+        "no_oa_self_tee": true
+      }
+    },
+    {
+      "check": "05_sar11_v8_circuit_integrity",
+      "status": "PASS",
+      "detail": {
+        "xd3": true,
+        "c_ref_loc": true,
+        "c_brg_4p730u": true,
+        "v7_wrapper": true
+      }
+    },
+    {
+      "check": "06_track1_gen_real_step18",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "n_scs": 29,
+        "stdout": "[T21-GEN] fast=4, seeds=5, full34=20\n[T21-GEN] t21_1d patch stats = {'r1_encode_mos': 4, 'r1b_encode_caps': 5, 'r2_clkbuf1_wpd': 1, 'r3_stage1': 2, 'r4_edge': 0, 'cmfb_c88_gated': 0, 'f2_dac1_5v': 32, 'sar11_v8': 1}",
+        "stderr": ""
+      }
+    },
+    {
+      "check": "07_track1_generated_invariants",
+      "status": "PASS",
+      "detail": {
+        "bad_cl": [],
+        "bad_enc": [],
+        "bad_wpd": [],
+        "bad_v7": [],
+        "bad_cmfb": [],
+        "t1c_aux2_split": true,
+        "t4_dual_mc": true
+      }
+    },
+    {
+      "check": "08_track2_gen_real_k2c_deck",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "manifest": {
+          "generated": [
+            "tb_k21_1a_bandgap_reg_trim_3p3v.scs",
+            "tb_k21_1d_core_opamps_hiz_1p8v.scs",
+            "tb_k21_2a_top_dual_domain_dc.scs",
+            "tb_k21_2b_amp4_amp5_hiz_1p8v.scs"
+          ],
+          "dual_domain_summary": {
+            "pure_3v3_count": 32,
+            "mixed_count": 0,
+            "pure_1v8_count": 200,
+            "mixed_subckts": [],
+            "safety_1p8v_on_vdd33_count": 0,
+            "safety_1p8v_on_vdd33_samples": []
+          }
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "check": "09_track2_dual_domain_and_hiz_invariants",
+      "status": "PASS",
+      "detail": {
+        "1p8v_on_vdd33": 0,
+        "k1a_no_1k_short": true,
+        "k1d_100M_hiz": true,
+        "s20_b1_res_wrapper_in_all": true
+      }
+    },
+    {
+      "check": "10_post_auditor_real_csv_pavg_mc_ac_decoupling",
+      "status": "PASS",
+      "detail": {
+        "rc": 0,
+        "stdout": "[STEP21-AUDIT] 6/7 PASS (fail=0, t1_17237=0, t1_soa=0, verdict=FAST_GATE_PASS_RUN_BATCH2)",
+        "p_1d_mW": 12.6,
+        "AMP18": {
+          "A0_dB": 90.0,
+          "fu_MHz": 223.61,
+          "PM_ol_deg": 47.98,
+          "f_mdac_MHz": 39.15,
+          "PM_mdac_deg": 80.65
+        },
+        "verdict": "FAST_GATE_PASS_RUN_BATCH2"
+      }
+    }
+  ]
+}
