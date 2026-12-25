@@ -138,8 +138,9 @@ def fix_r3_stage1_vcm_precharge(txt: str) -> tuple:
 
 
 def fix_r4_clk_edge(txt: str) -> tuple:
-    txt2, n = re.subn(r"(V_CLK_PRE\b[^\n]*?\brise=)(?:80p|200p)(\s+fall=)(?:80p|200p)\b", r"\g<1>1n\g<2>1n", txt)
-    return txt2, n
+    txt2, n1 = re.subn(r"(V_CLK_PRE\b[^\n]*?\brise=)(?:80p|200p)(\s+fall=)(?:80p|200p)\b", r"\g<1>1n\g<2>1n", txt)
+    txt3, n2 = re.subn(r"(va_clk_stim_v4\b[^\n]*?\btr=)80e-12\b", r"\g<1>200e-12", txt2)
+    return txt3, n1 + n2
 
 
 def upgrade_dac1_switches_to_5p0v(txt: str, w_5v: str = "10.3u", l_5v: str = "500n") -> tuple:
@@ -230,7 +231,7 @@ def apply_all_step21_fixes(txt: str, sar11_v8_path: str) -> tuple:
     txt, n_r2 = fix_r2_clk_buf1_wpd(txt)
     txt, n_r3 = fix_r3_stage1_vcm_precharge(txt)
     txt, n_r4 = fix_r4_clk_edge(txt)
-    if "V_CLK_PRE" in txt:
+    if "V_CLK_PRE" in txt or "va_clk_stim_v4" in txt:
         txt, n_cmfb = fix_cmfb_c88_dmp(txt)
     else:
         n_cmfb = 0
@@ -259,34 +260,39 @@ def build_t21_4_pelgrom_mc200(tb_s5_3_txt: str, sar11_v8_path: str) -> str:
     """
     txt, _ = apply_all_step21_fixes(tb_s5_3_txt, sar11_v8_path)
 
-    # Inject Pelgrom parameters + statistics block right before V_VDD2
+    # Inject Spectre 21.1 subckt-based Pelgrom mismatch unit + statistics block right before V_VDD2
+    # CRITICAL SPECTRE 21.1 FIX: Spectre 21.1 treats `statistics { mismatch { vary ... } }` as
+    # STRICTLY subckt-based! Wrapping V_OS inside `subckt PELGROM_VOS_UNIT` guarantees 3 independent
+    # Gaussian random variables (0 risk of "Non-referenced mismatch parameters / random variables: 0")!
     pelgrom_hdr = """
-// Step-21 F7 Closure: Explicit Pelgrom Local-Mismatch Statistics (DBH 180nm A_VT=5.0 mV*um)
+// Step-21 F7 Closure: Subckt-Based Pelgrom Local-Mismatch Unit (DBH 180nm A_VT=5.0 mV*um)
 //   SHA        (M171/M420: W=15.4u L=0.35u m=24 -> WLm=129.36 um^2) -> sigma_Vos = 0.70 mV (incl. load 1.6x)
 //   AMPLIFIER1 (M749/M746: W=43.3u L=0.35u m=17 -> WLm=257.64 um^2) -> sigma_Vos = 0.50 mV (incl. load 1.6x)
 //   SAR11_COMP (M_in1/2:   W=8.0u  L=0.24u m=4  -> WLm=7.68   um^2) -> sigma_Vos = 2.70 mV (incl. latch 1.5x)
-parameters mis_sha=0 mis_a1=0 mis_cmp=0
+parameters pelgrom_u=0
+subckt PELGROM_VOS_UNIT (P N)
+    parameters sigma=1m
+    V_OS (P N) vsource dc=pelgrom_u*sigma
+ends PELGROM_VOS_UNIT
 statistics {
     mismatch {
-        vary mis_sha dist=gauss std=0.70m
-        vary mis_a1  dist=gauss std=0.50m
-        vary mis_cmp dist=gauss std=2.70m
+        vary pelgrom_u dist=gauss std=1.0
     }
 }
 """
     txt = txt.replace("V_VDD2 (", pelgrom_hdr + "\nV_VDD2 (", 1)
 
-    # Insert series mismatch source V_MIS_SHA on X_SHA VI_P input
+    # Insert subckt-based mismatch source X_MIS_SHA on X_SHA VI_P input
     txt = re.sub(
         r"(X_SHA\s+\([^\n]*?\bVI_N\s+)VI_P(\s+VO_N\b)",
-        r"V_MIS_SHA (VI_P_MIS VI_P) vsource dc=mis_sha\n\1VI_P_MIS\2",
+        r"X_MIS_SHA (VI_P_MIS VI_P) PELGROM_VOS_UNIT sigma=0.70m\n\1VI_P_MIS\2",
         txt,
         count=1,
     )
-    # Insert series mismatch source V_MIS_CMP + readout probe CMP_VOS on X_CMP C_INP input
+    # Insert subckt-based mismatch source X_MIS_CMP + readout probe CMP_VOS on X_CMP C_INP input
     txt = re.sub(
         r"(X_CMP\s+\(C_CLK\s+)C_INP(\s+C_INN\b)",
-        r"V_MIS_CMP (C_INP_MIS C_INP) vsource dc=mis_cmp\nE_CMP_OS (CMP_VOS 0 C_INP_MIS C_INP) vcvs gain=1.0\n\1C_INP_MIS\2",
+        r"X_MIS_CMP (C_INP_MIS C_INP) PELGROM_VOS_UNIT sigma=2.70m\nE_CMP_OS (CMP_VOS 0 C_INP_MIS C_INP) vcvs gain=1.0\n\1C_INP_MIS\2",
         txt,
         count=1,
     )
@@ -310,7 +316,7 @@ L_A1_FBP (A1_VON A1_VIP) inductor l=1G
 L_A1_FBN (A1_VOP A1_VIN) inductor l=1G
 C_A1_LP  (A1_VOP 0) capacitor c=2.0p
 C_A1_LN  (A1_VON 0) capacitor c=2.0p
-V_MIS_A1 (A1_VIP_MIS A1_VIP) vsource dc=mis_a1
+X_MIS_A1 (A1_VIP_MIS A1_VIP) PELGROM_VOS_UNIT sigma=0.50m
 X_CMFB_A1MC (A1_VOP A1_VON X_AMP1_MC.U2_VCMFB 0) va_cmfb_ideal_v4 vcm_ref=0.900 v_nom=0.58 v_span=0.45 a_cm=3.0 f_pole=10e6 pol=1.0
 X_AMP1_MC (A1_A10 A1_A11 A1_A12 A1_A13 A1_A14 A1_A15 A1_A16 A1_A17 A1_CLK A1_EN A1_EN1 A1_IREF A1_VCM A1_VIN A1_VIP_MIS A1_VON A1_VOP) AMPLIFIER1
 """

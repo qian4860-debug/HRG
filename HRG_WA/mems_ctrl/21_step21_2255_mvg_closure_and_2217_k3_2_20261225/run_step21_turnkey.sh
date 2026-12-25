@@ -28,6 +28,7 @@ BATCH="${BATCH:-0}"
 DRY_RUN="${DRY_RUN:-1}"
 APPLY_OA="${APPLY_OA:-0}"
 PHASE1B_INPUT_SH="${PHASE1B_INPUT_SH:-0}"
+CLEAN_BATCH2_RAW="${CLEAN_BATCH2_RAW:-1}"
 
 if [ -f "${STEP18_DIR}/step18_env.sh" ]; then
   # shellcheck disable=SC1091
@@ -127,11 +128,17 @@ if [ "${BATCH}" = "2" ]; then
   for i in 1 2 3 4 5; do
     tag="t21_3_trannoise_seed${i}"
     run_spectre_bench "${tag}" "${OUT_BEN}/tb_${tag}.scs" "${OUT_RES}/log_${tag}.txt"
+    if [ "${CLEAN_BATCH2_RAW}" = "1" ]; then
+      rm -rf "${RAW_ROOT}/raw_${tag}" "${OUT_BEN}"/*.ahdlSimDB "${SCRIPT_DIR}"/*.ahdlSimDB 2>/dev/null || true
+    fi
   done
   for scs in "${OUT_BEN}"/benches_34/tb_*.scs; do
     bn="$(basename "${scs}" .scs)"
     tag="${bn#tb_}"
     run_spectre_bench "s34_${tag}" "${scs}" "${OUT_RES}/logs_34/log_${tag}.txt"
+    if [ "${CLEAN_BATCH2_RAW}" = "1" ]; then
+      rm -rf "${RAW_ROOT}/raw_s34_${tag}" "${OUT_BEN}/benches_34"/*.ahdlSimDB "${SCRIPT_DIR}"/*.ahdlSimDB 2>/dev/null || true
+    fi
   done
   python3 "${SCRIPT_DIR}/tb_post_step21_signoff.py" \
     --res-dir "${OUT_RES}" --raw-root "${RAW_ROOT}" \

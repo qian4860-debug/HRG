@@ -67,20 +67,40 @@ procedure(k32Create5vGateCell(dstLib srcLib srcCell newCell dry)
         dbClose(srcSym)
         cv = dbOpenCellViewByType(dstLib newCell "schematic" "schematic" "a")
         when(cv
-          ;; (a) Retie any schematic wire label or global power symbol "P!" -> "VDD!"
+          ;; (a) Retie any schematic wire label "P!" -> "VDD!" AND replace ALIB/basic "P" power symbols -> mypipe2217_ALIB/VDD!
+          ;; CRITICAL PRE-FLIGHT FIX: inv_s0_3 & buf_s0_1 use mypipe2217_ALIB/P power symbols; if not swapped to
+          ;; mypipe2217_ALIB/VDD before schCheck(cv), schCheck silently reverts the power wire back to P! (1.8V)!
           foreach(s cv~>shapes
             when(and(equal(s~>objType "label") equal(s~>theLabel "P!"))
               s~>theLabel = "VDD!"))
-          ;; Replace any 1-pin global power instance whose net is "P!" or cell is "vdd" with label/net VDD!
-          foreach(i0 cv~>instances
-            when(and(i0~>libName equal(i0~>libName "basic")
-                     or(equal(i0~>cellName "vdd") equal(i0~>cellName "P!")))
-              foreach(it i0~>instTerms
-                when(and(it~>net equal(it~>net~>name "P!"))
-                  let(( vddNet )
+          let(( pwrTargets pnm pInst pXy pOri vddMas newP vddNet )
+            pwrTargets = nil
+            foreach(i0 cv~>instances
+              when(or(equal(i0~>cellName "P") equal(i0~>cellName "P!") equal(i0~>cellName "vdd"))
+                pwrTargets = cons(i0~>name pwrTargets)))
+            vddMas = dbOpenCellViewByType("mypipe2217_ALIB" "VDD" "symbol" "schematicSymbol" "r")
+            unless(vddMas
+              vddMas = dbOpenCellViewByType("LTC2217_ALIB" "VDD" "symbol" "schematicSymbol" "r"))
+            foreach(pnm pwrTargets
+              pInst = dbGetInstByName(cv pnm)
+              when(pInst
+                pXy  = pInst~>xy
+                pOri = pInst~>orient
+                if( vddMas then
+                  progn(
+                    dbDeleteObject(pInst)
+                    newP = dbCreateInst(cv vddMas pnm pXy pOri)
                     vddNet = dbFindNetByName(cv "VDD!")
                     unless(vddNet vddNet = dbCreateNet(cv "VDD!"))
-                    dbAddInstTermToNet(it vddNet))))))
+                    foreach(it newP~>instTerms
+                      dbAddInstTermToNet(it vddNet)))
+                else
+                  foreach(it pInst~>instTerms
+                    when(and(it~>net equal(it~>net~>name "P!"))
+                      vddNet = dbFindNetByName(cv "VDD!")
+                      unless(vddNet vddNet = dbCreateNet(cv "VDD!"))
+                      dbAddInstTermToNet(it vddNet))))))
+            when(vddMas dbClose(vddMas)))
           ;; (b) Upgrade every 1p8v MOSFET -> 5p0v AND remap any terminal net "P!" -> "VDD!"
           targets = nil
           foreach(i0 cv~>instances

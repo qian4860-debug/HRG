@@ -115,7 +115,7 @@ def main():
         sk2255["balanced"] and sk2255["has_golden_guard"] and sk2255["fw_before_w"]
         and sk2217["balanced"] and sk2217["has_golden_guard"] and sk2217["fw_before_w"]
         and ("M_WPD" in t2255_il and "C_M11D_DMP" in t2255_il and "APPLY_2255_STEP21_OA_DONE" in t2255_il)
-        and ("inv_5p0v_s20" in t2217_il and "buf_5p0v_s20" in t2217_il and "FIX_2217_K3_2_OA_DONE" in t2217_il)
+        and ("inv_5p0v_s20" in t2217_il and "buf_5p0v_s20" in t2217_il and "mypipe2217_ALIB" in t2217_il and "FIX_2217_K3_2_OA_DONE" in t2217_il)
     )
     add("03_skill_balance_guards_sync", ok_sk, {"2255_oa": sk2255, "2217_oa": sk2217})
 
@@ -126,6 +126,7 @@ def main():
     ok_sh = (
         'DRY_RUN="${DRY_RUN:-1}"' in sh_txt
         and 'APPLY_OA="${APPLY_OA:-0}"' in sh_txt
+        and 'CLEAN_BATCH2_RAW="${CLEAN_BATCH2_RAW:-1}"' in sh_txt
         and len(tb_run_calls) == 4
         and all(len(c.split()) >= 6 for c in tb_run_calls)
         and no_oa_tee
@@ -173,7 +174,7 @@ def main():
                 bad_wpd.append(p.name)
             if "ckt_sar11_full_180_v7.scs" in t:
                 bad_v7.append(p.name)
-            if "V_CLK_PRE" not in t and "C_C88M_DMP" in t:
+            if "V_CLK_PRE" not in t and "va_clk_stim_v4" not in t and "C_C88M_DMP" in t:
                 bad_cmfb.append(p.name)
 
         t1c_txt = (out_t1 / "tb_t21_1c_s2_1b_zero_soa_sw3p0.scs").read_text(encoding="utf-8")
@@ -181,8 +182,10 @@ def main():
         ok_t1_inv = (
             not bad_cl and not bad_enc and not bad_wpd and not bad_v7 and not bad_cmfb
             and "_aux2.csv" in t1c_txt
+            and "tr=200e-12" in t1c_txt
             and "mc_pelgrom montecarlo" in t4_txt and "mc_proc montecarlo" in t4_txt
-            and "V_MIS_SHA" in t4_txt and "V_MIS_A1" in t4_txt and "V_MIS_CMP" in t4_txt
+            and "subckt PELGROM_VOS_UNIT" in t4_txt
+            and "X_MIS_SHA" in t4_txt and "X_MIS_A1" in t4_txt and "X_MIS_CMP" in t4_txt
         )
         add("07_track1_generated_invariants", ok_t1_inv, {
             "bad_cl": bad_cl, "bad_enc": bad_enc, "bad_wpd": bad_wpd, "bad_v7": bad_v7, "bad_cmfb": bad_cmfb,
