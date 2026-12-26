@@ -1,0 +1,51 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Sat Dec 26 20:22:14 2026
+****************************************
+
+
+   max_delay/setup ('adc_clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_b2/sub_q_reg[29]/D         7.63           8.07 r        -0.44  (VIOLATED)
+   u_b2/sub_q_reg[30]/D         7.63           8.07 r        -0.44  (VIOLATED)
+   u_b2/sub_q_reg[31]/D         7.63           8.07 r        -0.44  (VIOLATED)
+   u_b2/sub_q_reg[23]/D         7.61           8.05 r        -0.44  (VIOLATED)
+   u_b2/sub_q_reg[25]/D         7.67           8.11 f        -0.43  (VIOLATED)
+   u_b2/sub_q_reg[27]/D         7.68           8.11 f        -0.43  (VIOLATED)
+   u_b2/sub_q_reg[22]/D         7.61           8.04 r        -0.43  (VIOLATED)
+   u_b2/sub_q_reg[28]/D         7.63           8.05 r        -0.42  (VIOLATED)
+   u_b2/sub_q_reg[21]/D         7.66           8.08 f        -0.42  (VIOLATED)
+   u_b2/sub_q_reg[26]/D         7.63           8.03 r        -0.40  (VIOLATED)
+   u_b2/sub_q_reg[19]/D         7.66           8.01 f        -0.35  (VIOLATED)
+   u_b2/sub_q_reg[20]/D         7.66           8.01 f        -0.35  (VIOLATED)
+   u_b2/sub_q_reg[17]/D         7.60           7.92 f        -0.32  (VIOLATED)
+   u_b2/sub_q_reg[24]/D         7.61           7.93 r        -0.32  (VIOLATED)
+   u_b2/dwa_therm_reg[3]/D      7.60           7.92 r        -0.31  (VIOLATED)
+   u_b2/sub_q_reg[15]/D         7.66           7.97 f        -0.31  (VIOLATED)
+   u_b2/dwa_therm_reg[0]/D      7.62           7.90 f        -0.28  (VIOLATED)
+   u_b8/wake_cnt_reg[31]/D      7.63           7.88 r        -0.25  (VIOLATED)
+   u_b2/dwa_therm_reg[2]/D      7.68           7.93 f        -0.25  (VIOLATED)
+   u_b2/sub_q_reg[11]/D         7.60           7.83 f        -0.23  (VIOLATED)
+   u_b8/wake_cnt_reg[30]/D      7.64           7.86 f        -0.22  (VIOLATED)
+   u_b2/sub_q_reg[18]/D         7.66           7.86 f        -0.20  (VIOLATED)
+   u_b2/sub_q_reg[14]/D         7.66           7.85 f        -0.19  (VIOLATED)
+   u_b2/sub_q_reg[16]/D         7.66           7.80 f        -0.14  (VIOLATED)
+   u_b8/wake_cnt_reg[28]/D      7.64           7.76 f        -0.13  (VIOLATED)
+   u_b2/dwa_therm_reg[14]/D     7.59           7.70 f        -0.11  (VIOLATED)
+   u_b8/dcs_cnt_reg[31]/D       7.64           7.72 f        -0.09  (VIOLATED)
+   u_b8/wake_cnt_reg[29]/D      7.62           7.70 r        -0.08  (VIOLATED)
+   u_b2/dwa_therm_reg[1]/D      7.61           7.69 r        -0.08  (VIOLATED)
+   u_b2/dwa_therm_reg[13]/D     7.60           7.65 f        -0.05  (VIOLATED)
+   u_b2/sub_q_reg[13]/D         7.62           7.66 f        -0.04  (VIOLATED)
+   u_b2/dwa_therm_reg[11]/D     7.60           7.64 f        -0.04  (VIOLATED)
+   u_b4/data_out_reg[0]/D       7.61           7.61 r        -0.01  (VIOLATED)
+
+
+1

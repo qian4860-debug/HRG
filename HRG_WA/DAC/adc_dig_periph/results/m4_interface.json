@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-27T04:24:55",
+  "b4": {
+    "rne_ties_ok": true,
+    "pos_overload_ok": true,
+    "pos_edge_no_overload_ok": true,
+    "neg_tie_even_ok": true,
+    "neg_overload_ok": true,
+    "zero_twoscomp": 0,
+    "zero_offset_binary": 32768,
+    "zero_offset_gray": 49152,
+    "formats_ok": true
+  },
+  "b6": {
+    "pn9_bit_period": 511,
+    "pn9_period_ok": true,
+    "pn23_bit_period": 8.388607E+6,
+    "pn23_period_ok": true,
+    "pn9_word16_period": 511,
+    "pn9_word16_period_ok": true,
+    "pn9_first_word": 18799,
+    "pn23_parallel_alignment_ok": true,
+    "bist_mux_ok": true
+  },
+  "b7": {
+    "demux_da": [
+      1,
+      1,
+      3,
+      3,
+      5,
+      5,
+      7,
+      7
+    ],
+    "demux_db": [
+      0,
+      2,
+      2,
+      4,
+      4,
+      6,
+      6,
+      8
+    ],
+    "logical_data": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "demux_da_ok": true,
+    "demux_db_ok": true,
+    "demux_oe_ok": true,
+    "full_cmos_db_hiz": true,
+    "lvds_lp_ok": true,
+    "lvds_std_ddr_ok": true
+  },
+  "b8": {
+    "startup_active_at_12": true,
+    "first_pipe_clr": true,
+    "first_active_data_valid": false,
+    "second_data_valid": true,
+    "startup_wake_cycles": 11,
+    "startup_pipe_pulses": 1,
+    "nap_ok": true,
+    "nap_wake_cycles": 4,
+    "nap_wake_ok": true,
+    "oe_hiz_ok": true,
+    "dcs_off_locked0": true,
+    "dcs_active_lock_at": 3,
+    "dcs_active_lock_ok": true,
+    "gyro_nap_ok": true,
+    "gyro_wake_cycles": 4,
+    "gyro_pipe_clear_ok": true
+  },
+  "b9": {
+    "pin_truth_16_ok": true,
+    "dith_rand_ok": true
+  },
+  "gates": {
+    "b4_boundary_ok": true,
+    "b6_periods_ok": true,
+    "b7_modes_ok": true,
+    "b8_fsm_ok": true,
+    "b9_pins_ok": true
+  }
+}

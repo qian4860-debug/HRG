@@ -1,0 +1,88 @@
+ 
+****************************************
+Report : area
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Sat Dec 26 20:22:13 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'pipe_adc_dig_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Warning: A non-unate path in clock network for clock 'adc_clk'
+ from pin 'u_b7/U40/Y' is detected. (TIM-052)
+Library(s) Used:
+
+    DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C (File: /mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/IP/DBH_STD_1830AN18BA_HD1P8V_ISO_24Q2_V3.9.10/LIBERTY/DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C.db)
+
+Number of ports:                         3707
+Number of nets:                         14839
+Number of cells:                        11223
+Number of combinational cells:           9349
+Number of sequential cells:              1836
+Number of macros/black boxes:               0
+Number of buf/inv:                       1708
+Number of references:                      20
+
+Combinational area:             146459.351774
+Buf/Inv area:                    13566.335793
+Noncombinational area:           85033.269108
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                231492.620882
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  ---------------------------------------------------------------------------------------
+pipe_adc_dig_top                  231492.6209    100.0     226.1056    250.2528  0.0000  pipe_adc_dig_top
+u_b0                                3031.5712      1.3     702.4640   1903.2384  0.0000  adc_raw_sync_align_CHIP_ID0
+u_b0/add_51                          425.8688      0.2     425.8688      0.0000  0.0000  adc_raw_sync_align_CHIP_ID0_DW01_inc_0
+u_b1                               41825.1453     18.1    8267.1231      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0
+u_b1/add_0_root_add_0_root_add_69   4368.4479      1.9    4368.4479      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_47
+u_b1/add_13_root_add_0_root_add_69
+                                    1846.1632      0.8    1846.1632      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_18
+u_b1/add_1_root_add_0_root_add_69   2320.3264      1.0    2320.3264      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_6
+u_b1/add_2_root_add_0_root_add_69   2269.8368      1.0    2269.8368      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_7
+u_b1/add_36                         4662.6047      2.0    4662.6047      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_54
+u_b1/add_36_2                       4623.0911      2.0    4623.0911      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_46
+u_b1/add_36_3                       5055.5455      2.2    5055.5455      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_49
+u_b1/add_38                         1958.1184      0.8    1958.1184      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_35
+u_b1/add_5_root_add_0_root_add_69   2684.7296      1.2    2684.7296      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_14
+u_b1/add_6_root_add_0_root_add_69   1483.9552      0.6    1483.9552      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_add_15
+u_b1/sub_37_S2                      2285.2032      1.0    2285.2032      0.0000  0.0000  adc_dec_weight_recomb_CHIP_ID0_DW01_sub_9
+u_b2                               46037.7339     19.9   10497.4462   5270.6753  0.0000  adc_dither_engine_DLY_DEPTH2
+u_b2/add_0_root_add_0_root_add_70_4
+                                    6210.2207      2.7    6210.2207      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_add_21
+u_b2/add_1_root_add_0_root_add_70_4
+                                    6115.8271      2.6    6115.8271      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_add_22
+u_b2/add_70                         3813.0623      1.6    3813.0623      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_add_10
+u_b2/add_70_2                       5597.7599      2.4    5597.7599      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_add_23
+u_b2/sll_85                         1091.0144      0.5    1091.0144      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_ash_0
+u_b2/sub_71_S2                      2467.4048      1.1    2467.4048      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_sub_21
+u_b2/sub_75                         4550.6495      2.0    4550.6495      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_sub_20
+u_b2/sub_78                          423.6736      0.2     423.6736      0.0000  0.0000  adc_dither_engine_DLY_DEPTH2_DW01_dec_0
+u_b3                               15309.3247      6.6    3499.1487   4623.0913  0.0000  adc_cal_lms_engine_CHIP_ID0
+u_b3/add_63                         3723.0591      1.6    3723.0591      0.0000  0.0000  adc_cal_lms_engine_CHIP_ID0_DW01_add_4
+u_b3/add_87                          425.8688      0.2     425.8688      0.0000  0.0000  adc_cal_lms_engine_CHIP_ID0_DW01_inc_1
+u_b3/add_90                          425.8688      0.2     425.8688      0.0000  0.0000  adc_cal_lms_engine_CHIP_ID0_DW01_inc_0
+u_b3/sla_59                         2612.2880      1.1    2612.2880      0.0000  0.0000  adc_cal_lms_engine_CHIP_ID0_DW01_ash_1
+u_b4                                3055.7184      1.3    1492.7360    673.9264  0.0000  adc_of_format_unit_N_OUT14
+u_b4/add_1_root_add_38_2             889.0560      0.4     889.0560      0.0000  0.0000  adc_of_format_unit_N_OUT14_DW01_add_0
+u_b5                                 390.7456      0.2     390.7456      0.0000  0.0000  adc_emi_scrambler_N_OUT14
+u_b6                                5678.9824      2.5    2535.4560   2717.6577  0.0000  adc_bist_patgen_N_OUT14
+u_b6/add_74                          425.8688      0.2     425.8688      0.0000  0.0000  adc_bist_patgen_N_OUT14_DW01_inc_0
+u_b7                                3154.5024      1.4    1145.8944   2008.6081  0.0000  adc_out_if_formatter_N_OUT14
+u_b8                                6985.1265      3.0    2230.3232   2897.6641  0.0000  adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_DCS_LOCK_CLKS100
+u_b8/r110                           1014.1824      0.4    1014.1824      0.0000  0.0000  adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_DCS_LOCK_CLKS100_DW01_inc_0
+u_b8/sub_83                          842.9568      0.4     842.9568      0.0000  0.0000  adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_DCS_LOCK_CLKS100_DW01_dec_0
+u_b9                              105547.4120     45.6   40859.2570  64688.1550  0.0000  adc_cfg_spi_top_CHIP_ID0
+--------------------------------  -----------  -------  -----------  ----------  ------  ---------------------------------------------------------------------------------------
+Total                                                   146459.3518  85033.2691  0.0000
+
+1

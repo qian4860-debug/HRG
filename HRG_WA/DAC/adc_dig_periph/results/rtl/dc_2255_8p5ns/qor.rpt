@@ -1,0 +1,96 @@
+ 
+****************************************
+Report : qor
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Sat Dec 26 20:23:31 2026
+****************************************
+
+
+  Timing Path Group 'adc_clk'
+  -----------------------------------
+  Levels of Logic:              59.00
+  Critical Path Length:          8.13
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      8.50
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'spi_sclk'
+  -----------------------------------
+  Levels of Logic:               8.00
+  Critical Path Length:          5.89
+  Critical Path Slack:          43.81
+  Critical Path Clk Period:     50.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         38
+  Hierarchical Port Count:       3473
+  Leaf Cell Count:              10959
+  Buf/Inv Cell Count:            1665
+  Buf Cell Count:                 266
+  Inv Cell Count:                1399
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      9223
+  Sequential Cell Count:         1736
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   143500.222301
+  Noncombinational Area: 84554.715515
+  Buf/Inv Area:          13035.097404
+  Total Buffer Area:          2561.80
+  Total Inverter Area:       10473.30
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            228054.937817
+  Design Area:          228054.937817
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         11702
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: mems
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    5.88
+  Logic Optimization:                 22.74
+  Mapping Optimization:               28.67
+  -----------------------------------------
+  Overall Compile Time:               60.24
+  Overall Compile Wall Clock Time:    60.97
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

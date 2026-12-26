@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-27T04:24:21",
+  "N": 200000,
+  "mu_shift": 15,
+  "gear_fast": true,
+  "alpha": [
+    {
+      "alpha0": 0.75,
+      "trajectory": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final": 1,
+      "error_final": 0,
+      "converged_flag": true
+    },
+    {
+      "alpha0": 0.9,
+      "trajectory": [
+        0.999603271484375,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final": 1,
+      "error_final": 0,
+      "converged_flag": true
+    },
+    {
+      "alpha0": 1.1,
+      "trajectory": [
+        0.999908447265625,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final": 1,
+      "error_final": 0,
+      "converged_flag": true
+    }
+  ],
+  "weight": [
+    {
+      "drift": -0.015,
+      "true_q8": 1676.3776550292969,
+      "trajectory_lsb": [
+        0.5571746826171875,
+        0.00189208984375,
+        0.00189208984375,
+        0.00189208984375,
+        0.00189208984375,
+        0.00189208984375,
+        0.00189208984375
+      ],
+      "final_error_lsb": 0.00189208984375,
+      "converged_flag": true
+    },
+    {
+      "drift": 0.015,
+      "true_q8": 1727.4348449707031,
+      "trajectory_lsb": [
+        -0.5571746826171875,
+        -0.00189208984375,
+        -0.00189208984375,
+        -0.00189208984375,
+        -0.00189208984375,
+        -0.00189208984375,
+        -0.00189208984375
+      ],
+      "final_error_lsb": -0.00189208984375,
+      "converged_flag": true
+    }
+  ],
+  "joint": [
+    {
+      "name": "background",
+      "rms_error_before_lsb": 6.0184466903999034,
+      "rms_error_tail_lsb": 0.014905142565041904,
+      "residual_power_reduction_db": 52.1229656738295,
+      "alpha_at_5k": 1.0001678466796875,
+      "alpha_at_50k": 0.9995880126953125,
+      "alpha_final": 1.0009307861328125,
+      "alpha_initial": 0.9499969482421875,
+      "w_final_lsb": 1727.4332733154297,
+      "w_initial_lsb": 1701.90625,
+      "w_true_lsb": 1727.4348449707031,
+      "converged_flag": false
+    },
+    {
+      "name": "foreground_only",
+      "rms_error_before_lsb": 235.34974484014771,
+      "rms_error_tail_lsb": 235.17041353127956,
+      "residual_power_reduction_db": 0.006620978953561161,
+      "alpha_at_5k": 0.9499969482421875,
+      "alpha_at_50k": 0.9499969482421875,
+      "alpha_final": 0.9499969482421875,
+      "alpha_initial": 0.9499969482421875,
+      "w_final_lsb": 1701.90625,
+      "w_initial_lsb": 1701.90625,
+      "w_true_lsb": 1727.4348449707031,
+      "converged_flag": false
+    },
+    {
+      "name": "frozen",
+      "rms_error_before_lsb": 235.34974484014771,
+      "rms_error_tail_lsb": 235.17041353127956,
+      "residual_power_reduction_db": 0.006620978953561161,
+      "alpha_at_5k": 0.9499969482421875,
+      "alpha_at_50k": 0.9499969482421875,
+      "alpha_final": 0.9499969482421875,
+      "alpha_initial": 0.9499969482421875,
+      "w_final_lsb": 1701.90625,
+      "w_initial_lsb": 1701.90625,
+      "w_true_lsb": 1727.4348449707031,
+      "converged_flag": true
+    }
+  ],
+  "background_vs_foreground_gain_db": 52.116344694875934,
+  "gates": {
+    "alpha_converges_all": true,
+    "weight_converges_all": true,
+    "joint_background_improves": true,
+    "freeze_stops_adaptation": true
+  }
+}

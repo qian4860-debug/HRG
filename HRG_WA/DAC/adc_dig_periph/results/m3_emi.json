@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-27T04:24:45",
+  "note": "unit-current first-order toggle surrogate; no IBIS/package extraction",
+  "roundtrip": [
+    {
+      "name": "ABP=0_RAND=1",
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "name": "ABP=1_RAND=0",
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "name": "ABP=0_RAND=0",
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "name": "ABP=1_RAND=1",
+      "codes": 65536,
+      "mismatches": 0
+    }
+  ],
+  "midrail": {
+    "off_flips": 16,
+    "off_up": 1,
+    "off_down": 15,
+    "off_imbalance": 14,
+    "abp_flips": 16,
+    "abp_up": 7,
+    "abp_down": 9,
+    "abp_imbalance": 2,
+    "imbalance_reduction_x": 7
+  },
+  "tone": [
+    {
+      "level_dbfs": -40,
+      "name": "off",
+      "fund_bin": 257,
+      "worst_spur_bin": 28527,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 13,
+      "mean_abs_feedback": 1.1689784084840162,
+      "rms_feedback": 1.7930760415274156,
+      "fund_over_spur_db": -13.191437893975792,
+      "spur_suppression_vs_off_db": 0
+    },
+    {
+      "level_dbfs": -40,
+      "name": "ABP",
+      "fund_bin": 257,
+      "worst_spur_bin": 15677,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 4,
+      "mean_abs_feedback": 1.3186694132906081,
+      "rms_feedback": 1.6009410141920932,
+      "fund_over_spur_db": -36.950754859486736,
+      "spur_suppression_vs_off_db": 23.759316965510944
+    },
+    {
+      "level_dbfs": -40,
+      "name": "RAND",
+      "fund_bin": 257,
+      "worst_spur_bin": 29044,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 13,
+      "mean_abs_feedback": 3.0961318379491876,
+      "rms_feedback": 4.220465529973267,
+      "fund_over_spur_db": -79.302272986726109,
+      "spur_suppression_vs_off_db": 66.110835092750321
+    },
+    {
+      "level_dbfs": -40,
+      "name": "ABP_RAND",
+      "fund_bin": 257,
+      "worst_spur_bin": 30587,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 9,
+      "mean_abs_feedback": 1.8194705119401846,
+      "rms_feedback": 2.3861551021489373,
+      "fund_over_spur_db": -59.280330777304435,
+      "spur_suppression_vs_off_db": 46.08889288332864
+    },
+    {
+      "level_dbfs": -1,
+      "name": "off",
+      "fund_bin": 257,
+      "worst_spur_bin": 22359,
+      "max_bit_flips_per_sample": 15,
+      "max_common_mode_step": 10,
+      "mean_abs_feedback": 1.9082169832913711,
+      "rms_feedback": 2.4325336187215219,
+      "fund_over_spur_db": -24.823837424151218,
+      "spur_suppression_vs_off_db": 0
+    },
+    {
+      "level_dbfs": -1,
+      "name": "ABP",
+      "fund_bin": 257,
+      "worst_spur_bin": 10537,
+      "max_bit_flips_per_sample": 15,
+      "max_common_mode_step": 9,
+      "mean_abs_feedback": 1.9631494621194781,
+      "rms_feedback": 2.4788138688460681,
+      "fund_over_spur_db": -32.371237623127719,
+      "spur_suppression_vs_off_db": 7.5474001989765007
+    },
+    {
+      "level_dbfs": -1,
+      "name": "RAND",
+      "fund_bin": 257,
+      "worst_spur_bin": 29401,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 12,
+      "mean_abs_feedback": 2.1393606469825284,
+      "rms_feedback": 2.7325341647957764,
+      "fund_over_spur_db": -46.025466457906433,
+      "spur_suppression_vs_off_db": 21.201629033755214
+    },
+    {
+      "level_dbfs": -1,
+      "name": "ABP_RAND",
+      "fund_bin": 257,
+      "worst_spur_bin": 26113,
+      "max_bit_flips_per_sample": 16,
+      "max_common_mode_step": 13,
+      "mean_abs_feedback": 2.1651789120317386,
+      "rms_feedback": 2.7527634422537886,
+      "fund_over_spur_db": -57.463373314632136,
+      "spur_suppression_vs_off_db": 32.639535890480914
+    }
+  ],
+  "gates": {
+    "roundtrip_zero_all": true,
+    "midrail_abp_imbalance_reduction_ge_6x": true,
+    "lowlevel_abp_spur_suppression_ge_10db": true,
+    "lowlevel_rand_spur_suppression_ge_10db": true
+  }
+}

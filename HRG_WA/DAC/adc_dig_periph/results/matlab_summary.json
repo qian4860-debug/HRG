@@ -1,0 +1,29 @@
+{
+  "all_pass": true,
+  "m0_primary_pass": true,
+  "m1": {
+    "tpdf_sfdr_gain_db": 8.3594051196106989,
+    "tpdf_noise_floor_delta_db": -0.021560315989916035,
+    "sfdr_gain_ge_8db": true,
+    "noise_rise_lt_0p5db": true
+  },
+  "m2": {
+    "alpha_converges_all": true,
+    "weight_converges_all": true,
+    "joint_background_improves": true,
+    "freeze_stops_adaptation": true
+  },
+  "m3": {
+    "roundtrip_zero_all": true,
+    "midrail_abp_imbalance_reduction_ge_6x": true,
+    "lowlevel_abp_spur_suppression_ge_10db": true,
+    "lowlevel_rand_spur_suppression_ge_10db": true
+  },
+  "m4": {
+    "b4_boundary_ok": true,
+    "b6_periods_ok": true,
+    "b7_modes_ok": true,
+    "b8_fsm_ok": true,
+    "b9_pins_ok": true
+  }
+}

@@ -1,0 +1,7 @@
+create_clock -name adc_clk -period 8.000 [get_ports clk]
+set_clock_uncertainty 0.25 [get_clocks adc_clk]
+create_clock -name spi_sclk -period 50.000 [get_ports spi_sclk]
+set_clock_groups -asynchronous -group [get_clocks adc_clk] -group [get_clocks spi_sclk]
+set_input_delay 0.35 -clock adc_clk [remove_from_collection [all_inputs] [get_ports {clk spi_sclk}]]
+set_output_delay 0.35 -clock adc_clk [all_outputs]
+set_load 0.02 [all_outputs]

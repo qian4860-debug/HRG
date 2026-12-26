@@ -1,0 +1,1573 @@
+ 
+****************************************
+check_design summary:
+Version:     L-2016.03-SP1
+Date:        Sat Dec 26 20:23:31 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                    474
+    Unconnected ports (LINT-28)                                   371
+    Feedthrough (LINT-29)                                          41
+    Shorted outputs (LINT-31)                                      11
+    Constant outputs (LINT-52)                                     51
+
+Cells                                                             539
+    Connected to power or ground (LINT-32)                        502
+    Nets connected to multiple pins on same cell (LINT-33)         37
+--------------------------------------------------------------------------------
+
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 'sar_bits_in[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 'sar_bits_in[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', port 'sar_bits[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', port 'sar_bits[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', port 's1[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', port 's1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', port 's1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', port 's1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', port 's1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_bist_patgen_N_OUT14', port 'user_pat[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_bist_patgen_N_OUT14', port 'user_pat[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_clkphase[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_ash_1', port 'DATA_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_ash_1', port 'SH[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_ash_1', port 'SH[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_ash_1', port 'SH_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_ash_0', port 'DATA_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_ash_0', port 'SH_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_18', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_18', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[34]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[33]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'A[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[34]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[33]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'B[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'B[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'A[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_51', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_57', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_57', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_57', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[39]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[34]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[33]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'DIFF[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_27', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[34]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[33]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[34]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[38]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[37]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[36]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[35]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'A[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'SUM[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_emi_scrambler_N_OUT14', input port 'data_in[0]' is connected directly to output port 'data_out[0]'. (LINT-29)
+Warning: In design 'adc_emi_scrambler_N_OUT14', input port 'of_in' is connected directly to output port 'of_out'. (LINT-29)
+Warning: In design 'adc_out_if_formatter_N_OUT14', input port 'cfg_outmode[1]' is connected directly to output port 'lvds_mode_en'. (LINT-29)
+Warning: In design 'adc_out_if_formatter_N_OUT14', input port 'cfg_termon' is connected directly to output port 'lvds_term_on'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[8]' is connected directly to output port 'SUM[8]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[7]' is connected directly to output port 'SUM[7]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[6]' is connected directly to output port 'SUM[6]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_6', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', input port 'A[11]' is connected directly to output port 'SUM[10]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_7', input port 'B[12]' is connected directly to output port 'SUM[11]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[6]' is connected directly to output port 'SUM[6]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_14', input port 'B[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[7]' is connected directly to output port 'SUM[7]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[6]' is connected directly to output port 'SUM[6]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_15', input port 'B[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_10', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_57', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_25', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_27', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_sub_8', input port 'B[0]' is connected directly to output port 'DIFF[0]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', input port 'B[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_add_28', input port 'B[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to output port 'db_data[14]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to output port 'db_data[15]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to output port 'da_data[14]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to output port 'da_data[15]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to output port 'out_data[14]'. (LINT-31)
+Warning: In design 'adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_DCS_LOCK_CLKS100', output port 'ana_core_en' is connected directly to output port 'fsm_state[1]'. (LINT-31)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[58]'. (LINT-31)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[59]'. (LINT-31)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[60]'. (LINT-31)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[61]'. (LINT-31)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[62]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'clear_diag' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'sar_bits[13]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'sar_bits[12]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[31]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[30]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[29]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[28]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[27]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[26]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[25]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[24]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[23]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[22]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[21]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[20]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[19]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[18]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[17]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[16]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[15]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[14]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[13]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[12]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[11]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[10]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[9]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[8]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[7]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[6]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[5]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[4]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[3]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[2]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[1]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'offset_q8[0]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[191]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[190]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[189]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[188]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[187]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[186]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[185]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[184]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[183]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[182]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[181]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[180]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[179]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[178]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[177]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[176]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[175]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[174]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[173]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[172]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[171]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[170]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[169]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[168]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[167]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[166]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[165]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[164]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[163]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[162]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[161]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[160]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[159]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[158]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[157]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[156]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[155]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[154]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[153]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[152]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[151]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[150]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[149]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[148]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[147]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[146]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[145]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[144]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[143]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[142]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[141]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[140]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[139]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[138]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[137]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[136]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[135]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[134]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[133]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[132]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[131]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[130]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[129]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[128]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[127]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[126]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[125]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[124]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[123]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[122]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[121]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[120]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[119]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[118]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[117]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[116]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[115]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[114]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[113]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[112]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[111]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[110]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[109]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[108]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[107]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[106]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[105]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[104]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[103]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[102]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[101]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[100]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[99]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[98]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[97]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[96]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[95]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[94]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[93]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[92]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[91]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[90]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[89]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[88]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[87]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[86]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[85]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[84]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[83]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[82]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[81]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[80]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[79]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[78]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[77]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[76]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[75]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[74]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[73]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[72]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[71]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[70]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[69]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[68]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[67]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[66]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[65]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[64]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[63]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[62]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[61]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[60]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[59]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[58]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[57]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[56]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[55]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[54]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[53]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[52]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[51]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[50]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[49]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[48]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[47]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[46]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[45]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[44]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[43]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[42]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[41]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[40]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[39]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[38]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[37]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[36]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[35]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[34]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[33]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[32]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[31]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[30]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[29]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[28]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[27]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[26]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[25]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[24]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[23]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[22]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[21]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[20]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[19]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[18]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[17]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[16]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[15]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[14]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[13]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[12]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[11]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[10]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[9]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[8]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[7]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[6]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[5]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[4]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[3]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[2]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[1]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'lut_flat[0]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b6' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'restart' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[63]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[62]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[61]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[60]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[59]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[58]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[57]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[56]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[55]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[54]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[53]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[52]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[51]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[50]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[49]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[48]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[47]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[46]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[45]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[44]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[43]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[42]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[41]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[40]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[36]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[33]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[32]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[31]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[30]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[29]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[28]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[27]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[26]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[25]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[24]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[23]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[22]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[21]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[20]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[19]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[18]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[17]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_13_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[8]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_6_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_5_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[9]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[8]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[10]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[9]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[8]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[7]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_2_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[9]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[8]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[7]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_1_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_0_root_add_0_root_add_69' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[31]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[30]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[29]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[28]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[27]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[26]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[25]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[18]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[17]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[15]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[14]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[13]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[12]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[11]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[10]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[9]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[8]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[7]' is connected to logic 1. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_38' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'add_36' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[31]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[30]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[29]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[28]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[27]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[26]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[25]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[18]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[17]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[15]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[14]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[13]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[12]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[11]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[10]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[9]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[8]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[6]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[5]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[4]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', a pin on submodule 'sub_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sll_85' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'DATA_TC' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sll_85' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH_TC' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_75' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_70_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_0_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_0_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_0_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[39]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[38]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[37]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[36]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[35]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[34]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[33]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[32]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[31]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[30]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[29]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[28]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[27]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[26]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[25]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[24]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[23]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[22]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[21]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[20]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[19]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[18]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[17]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[16]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[15]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[14]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[13]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[12]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[11]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[10]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[9]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[8]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[6]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[5]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[4]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'sub_71_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[3]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[2]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', a pin on submodule 'add_1_root_add_0_root_add_70_4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', a pin on submodule 'sla_59' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'DATA_TC' is connected to logic 0. 
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', a pin on submodule 'sla_59' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH[5]' is connected to logic 0. 
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', a pin on submodule 'sla_59' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH[4]' is connected to logic 0. 
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', a pin on submodule 'sla_59' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH_TC' is connected to logic 0. 
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', a pin on submodule 'add_63' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[32]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[31]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[30]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[29]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[28]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[27]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[26]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[25]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[24]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[23]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[22]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[21]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[20]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[19]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[18]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[17]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[16]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[15]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[14]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[13]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[12]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[11]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[10]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[9]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[8]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[7]' is connected to logic 0. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[6]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 1. 
+Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 1. 
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
+   Net 's1_code[3]' is connected to pins 's1_bin[3]', 's1_therm[3]''.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
+   Net 's1_code[2]' is connected to pins 's1_bin[2]', 's1_therm[2]''.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
+   Net 's1_code[1]' is connected to pins 's1_bin[1]', 's1_therm[1]''.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
+   Net 's1_code[0]' is connected to pins 's1_bin[0]', 's1_therm[0]''.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'offset_q8[31]', 'offset_q8[30]'', 'offset_q8[29]', 'offset_q8[28]', 'offset_q8[27]', 'offset_q8[26]', 'offset_q8[25]', 'offset_q8[24]', 'offset_q8[23]', 'offset_q8[22]', 'offset_q8[21]', 'offset_q8[20]', 'offset_q8[19]', 'offset_q8[18]', 'offset_q8[17]', 'offset_q8[16]', 'offset_q8[15]', 'offset_q8[14]', 'offset_q8[13]', 'offset_q8[12]', 'offset_q8[11]', 'offset_q8[10]', 'offset_q8[9]', 'offset_q8[8]', 'offset_q8[7]', 'offset_q8[6]', 'offset_q8[5]', 'offset_q8[4]', 'offset_q8[3]', 'offset_q8[2]', 'offset_q8[1]', 'offset_q8[0]', 'lut_flat[191]', 'lut_flat[190]', 'lut_flat[189]', 'lut_flat[188]', 'lut_flat[187]', 'lut_flat[186]', 'lut_flat[185]', 'lut_flat[184]', 'lut_flat[183]', 'lut_flat[182]', 'lut_flat[181]', 'lut_flat[180]', 'lut_flat[179]', 'lut_flat[178]', 'lut_flat[177]', 'lut_flat[176]', 'lut_flat[175]', 'lut_flat[174]', 'lut_flat[173]', 'lut_flat[172]', 'lut_flat[171]', 'lut_flat[170]', 'lut_flat[169]', 'lut_flat[168]', 'lut_flat[167]', 'lut_flat[166]', 'lut_flat[165]', 'lut_flat[164]', 'lut_flat[163]', 'lut_flat[162]', 'lut_flat[161]', 'lut_flat[160]', 'lut_flat[159]', 'lut_flat[158]', 'lut_flat[157]', 'lut_flat[156]', 'lut_flat[155]', 'lut_flat[154]', 'lut_flat[153]', 'lut_flat[152]', 'lut_flat[151]', 'lut_flat[150]', 'lut_flat[149]', 'lut_flat[148]', 'lut_flat[147]', 'lut_flat[146]', 'lut_flat[145]', 'lut_flat[144]', 'lut_flat[143]', 'lut_flat[142]', 'lut_flat[141]', 'lut_flat[140]', 'lut_flat[139]', 'lut_flat[138]', 'lut_flat[137]', 'lut_flat[136]', 'lut_flat[135]', 'lut_flat[134]', 'lut_flat[133]', 'lut_flat[132]', 'lut_flat[131]', 'lut_flat[130]', 'lut_flat[129]', 'lut_flat[128]', 'lut_flat[127]', 'lut_flat[126]', 'lut_flat[125]', 'lut_flat[124]', 'lut_flat[123]', 'lut_flat[122]', 'lut_flat[121]', 'lut_flat[120]', 'lut_flat[119]', 'lut_flat[118]', 'lut_flat[117]', 'lut_flat[116]', 'lut_flat[115]', 'lut_flat[114]', 'lut_flat[113]', 'lut_flat[112]', 'lut_flat[111]', 'lut_flat[110]', 'lut_flat[109]', 'lut_flat[108]', 'lut_flat[107]', 'lut_flat[106]', 'lut_flat[105]', 'lut_flat[104]', 'lut_flat[103]', 'lut_flat[102]', 'lut_flat[101]', 'lut_flat[100]', 'lut_flat[99]', 'lut_flat[98]', 'lut_flat[97]', 'lut_flat[96]', 'lut_flat[95]', 'lut_flat[94]', 'lut_flat[93]', 'lut_flat[92]', 'lut_flat[91]', 'lut_flat[90]', 'lut_flat[89]', 'lut_flat[88]', 'lut_flat[87]', 'lut_flat[86]', 'lut_flat[85]', 'lut_flat[84]', 'lut_flat[83]', 'lut_flat[82]', 'lut_flat[81]', 'lut_flat[80]', 'lut_flat[79]', 'lut_flat[78]', 'lut_flat[77]', 'lut_flat[76]', 'lut_flat[75]', 'lut_flat[74]', 'lut_flat[73]', 'lut_flat[72]', 'lut_flat[71]', 'lut_flat[70]', 'lut_flat[69]', 'lut_flat[68]', 'lut_flat[67]', 'lut_flat[66]', 'lut_flat[65]', 'lut_flat[64]', 'lut_flat[63]', 'lut_flat[62]', 'lut_flat[61]', 'lut_flat[60]', 'lut_flat[59]', 'lut_flat[58]', 'lut_flat[57]', 'lut_flat[56]', 'lut_flat[55]', 'lut_flat[54]', 'lut_flat[53]', 'lut_flat[52]', 'lut_flat[51]', 'lut_flat[50]', 'lut_flat[49]', 'lut_flat[48]', 'lut_flat[47]', 'lut_flat[46]', 'lut_flat[45]', 'lut_flat[44]', 'lut_flat[43]', 'lut_flat[42]', 'lut_flat[41]', 'lut_flat[40]', 'lut_flat[39]', 'lut_flat[38]', 'lut_flat[37]', 'lut_flat[36]', 'lut_flat[35]', 'lut_flat[34]', 'lut_flat[33]', 'lut_flat[32]', 'lut_flat[31]', 'lut_flat[30]', 'lut_flat[29]', 'lut_flat[28]', 'lut_flat[27]', 'lut_flat[26]', 'lut_flat[25]', 'lut_flat[24]', 'lut_flat[23]', 'lut_flat[22]', 'lut_flat[21]', 'lut_flat[20]', 'lut_flat[19]', 'lut_flat[18]', 'lut_flat[17]', 'lut_flat[16]', 'lut_flat[15]', 'lut_flat[14]', 'lut_flat[13]', 'lut_flat[12]', 'lut_flat[11]', 'lut_flat[10]', 'lut_flat[9]', 'lut_flat[8]', 'lut_flat[7]', 'lut_flat[6]', 'lut_flat[5]', 'lut_flat[4]', 'lut_flat[3]', 'lut_flat[2]', 'lut_flat[1]', 'lut_flat[0]'.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b9'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'stat_in[63]', 'stat_in[62]'', 'stat_in[61]', 'stat_in[60]', 'stat_in[59]', 'stat_in[58]', 'stat_in[57]', 'stat_in[56]', 'stat_in[55]', 'stat_in[54]', 'stat_in[53]', 'stat_in[52]', 'stat_in[51]', 'stat_in[50]', 'stat_in[49]', 'stat_in[48]', 'stat_in[47]', 'stat_in[46]', 'stat_in[45]', 'stat_in[44]', 'stat_in[43]', 'stat_in[42]', 'stat_in[41]', 'stat_in[40]', 'stat_in[36]', 'stat_in[33]', 'stat_in[32]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_13_root_add_0_root_add_69'. (LINT-33)
+   Net 'n13' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_6_root_add_0_root_add_69'. (LINT-33)
+   Net 'n413' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_6_root_add_0_root_add_69'. (LINT-33)
+   Net 'n436' is connected to pins 'A[7]', 'A[6]'', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_5_root_add_0_root_add_69'. (LINT-33)
+   Net 'n411' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_5_root_add_0_root_add_69'. (LINT-33)
+   Net 'n414' is connected to pins 'A[16]', 'A[15]'', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_2_root_add_0_root_add_69'. (LINT-33)
+   Net 'n412' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_2_root_add_0_root_add_69'. (LINT-33)
+   Net 'n430' is connected to pins 'B[9]', 'B[8]'', 'B[7]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_69'. (LINT-33)
+   Net 'n430' is connected to pins 'B[8]', 'B[7]'', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_36_2'. (LINT-33)
+   Net 'n431' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_0_root_add_0_root_add_69'. (LINT-33)
+   Net 'w1_term[31]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_38'. (LINT-33)
+   Net 'n67' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]', 'B[14]', 'B[13]', 'B[12]', 'B[11]', 'B[10]', 'B[9]', 'B[8]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'sub_37_S2'. (LINT-33)
+   Net 'n67' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]', 'A[6]', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sll_85'. (LINT-33)
+   Net 'n3' is connected to pins 'DATA_TC', 'SH_TC''.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70'. (LINT-33)
+   Net 'n29' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70'. (LINT-33)
+   Net 'n52' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]', 'B[33]', 'B[32]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sub_75'. (LINT-33)
+   Net 'substerm[31]' is connected to pins 'B[31]', 'B[30]'', 'B[29]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
+   Net 'n50' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
+   Net 'n749' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
+   Net 'n27' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sub_71_S2'. (LINT-33)
+   Net 'n754' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]', 'A[30]', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]', 'A[6]', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_70_4'. (LINT-33)
+   Net 'n49' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]'.
+Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_70_4'. (LINT-33)
+   Net 'n749' is connected to pins 'A[3]', 'A[2]'', 'A[1]', 'A[0]'.
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
+   Net 'N139' is connected to pins 'A[32]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]'.
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
+   Net 'n20' is connected to pins 'A[31]', 'A[18]'', 'A[17]', 'A[16]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]'.
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
+   Net 'n19' is connected to pins 'A[21]', 'A[20]'', 'A[19]', 'A[15]'.
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
+   Net 'n44' is connected to pins 'DATA_TC', 'SH_TC''.
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_63'. (LINT-33)
+   Net 'alpha_q16[31]' is connected to pins 'A[32]', 'A[31]''.
+Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to more than one pin on submodule 'add_1_root_add_38_2'. (LINT-33)
+   Net 'sub_q[31]' is connected to pins 'A[32]', 'A[31]''.
+Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to more than one pin on submodule 'add_1_root_add_38_2'. (LINT-33)
+   Net 'sub_q[8]' is connected to pins 'A[8]', 'CI''.
+Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to more than one pin on submodule 'add_1_root_add_38_2'. (LINT-33)
+   Net 'n5' is connected to pins 'B[32]', 'B[31]'', 'B[30]', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]', 'B[14]', 'B[13]', 'B[12]', 'B[11]', 'B[10]', 'B[9]', 'B[8]', 'B[7]'.
+Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to more than one pin on submodule 'add_1_root_add_38_2'. (LINT-33)
+   Net '*Logic1*' is connected to pins 'B[6]', 'B[5]'', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'out_data[14]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'da_data[15]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'da_data[14]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'db_data[15]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'db_data[14]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[15]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[14]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[13]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[12]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[11]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[10]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[9]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[8]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[7]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[6]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[5]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[4]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[3]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[2]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[1]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'pipe_adc_dig_top', output port 'bubble_err_cnt[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'sar_bits_out[13]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'sar_bits_out[12]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_event' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_count_sample[3]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_count_sample[2]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_count_sample[1]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_count_sample[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[15]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[14]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[13]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[12]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[11]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[10]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[9]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[8]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[7]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[6]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[5]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[4]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[3]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[2]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[1]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_raw_sync_align_CHIP_ID0', output port 'bubble_err_cnt[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[62]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[61]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[60]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[59]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[58]' is connected directly to 'logic 0'. (LINT-52)
+1
