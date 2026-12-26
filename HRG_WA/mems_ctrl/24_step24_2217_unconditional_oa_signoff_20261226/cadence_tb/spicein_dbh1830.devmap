@@ -1,0 +1,50 @@
+-- spicein_dbh1830.devmap -- Cadence Virtuoso spiceIn Device Map for DBH 1830AN18BA
+-- Maps transistor-level Spectre subcircuits (ckt_sar11_full_180_v8.scs, ckt_bandgap_sub1v_180_v9.scs,
+-- ckt_clk_gen_nonov_180_v4.scs) into navigable OA schematics in library mypipe_step21_xtor_sch.
+--
+-- Syntax: devMap := <spice_model> <oa_lib> <oa_cell> <oa_view>
+--         propMap := <spice_param> <oa_cdf_param>
+--         termMap := <spice_term> <oa_term>
+
+devSelect := nch_svt_iso_1p8v 1830an18ba nch_svt_iso_1p8v symbol
+  propMap := length l
+  propMap := width fw
+  propMap := m m
+
+devSelect := pch_svt_iso_1p8v 1830an18ba pch_svt_iso_1p8v symbol
+  propMap := length l
+  propMap := width fw
+  propMap := m m
+
+devSelect := nch_svt_iso_5p0v 1830an18ba nch_svt_iso_5p0v symbol
+  propMap := length l
+  propMap := width fw
+  propMap := m m
+
+devSelect := pch_svt_iso_5p0v 1830an18ba pch_svt_iso_5p0v symbol
+  propMap := length l
+  propMap := width fw
+  propMap := m m
+
+devSelect := cap_mim_m3m4_1f 1830an18ba cap_mim_m3m4_1f symbol
+  propMap := l l
+  propMap := w w
+  propMap := m m
+
+devSelect := res_pp1_hsr_1k 1830an18ba res_pp1_hsr_1k symbol
+  propMap := segL segL
+  propMap := segW segW
+  propMap := seg seg
+  propMap := m m
+
+devSelect := pnp_l_10v 1830an18ba pnp_l_10v symbol
+  propMap := m m
+
+devSelect := resistor analogLib res symbol
+  propMap := r r
+
+devSelect := capacitor analogLib cap symbol
+  propMap := c c
+
+devSelect := inductor analogLib ind symbol
+  propMap := l l
