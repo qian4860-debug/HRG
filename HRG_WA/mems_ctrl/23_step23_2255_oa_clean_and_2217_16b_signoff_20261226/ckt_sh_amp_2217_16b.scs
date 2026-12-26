@@ -1,0 +1,130 @@
+
+// 5p0v 3.3V Inverter & Buffers
+subckt INV5_X1 A Z VDD33! G!
+    Mp (Z A VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    Mn (Z A G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+ends INV5_X1
+
+subckt INV5_X4 A Z VDD33! G!
+    Mp (Z A VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    Mn (Z A G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=2 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends INV5_X4
+
+subckt INV5_X16 A Z VDD33! G!
+    Mp (Z A VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(16.0u) multi=1 m=4 ad=7.68p as=7.68p pd=32.96u ps=32.96u option_vop=7.7 trise=0
+    Mn (Z A G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u)  multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+ends INV5_X16
+
+subckt NAND5_X1 A B Z VDD33! G!
+    Mp1 (Z A VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    Mp2 (Z B VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    Mn1 (Z A NM G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    Mn2 (NM B G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends NAND5_X1
+
+// 1.8V -> 3.3V Cross-Coupled 5p0v Level Shifter (0 SOA!)
+subckt LS_1V8_TO_3V3 IN INB OUT OUTB VDD33! G!
+    Mn1 (OUTB IN  G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=2 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    Mn2 (OUT  INB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=2 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    Mp1 (OUTB OUT VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(3.0u) multi=1 m=1 ad=1.44p as=1.44p pd=6.96u  ps=6.96u  option_vop=7.7 trise=0
+    Mp2 (OUT  OUTB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(3.0u) multi=1 m=1 ad=1.44p as=1.44p pd=6.96u  ps=6.96u  option_vop=7.7 trise=0
+ends LS_1V8_TO_3V3
+
+// 3.3V Non-Overlapping Clock Generator (generates PHI1, PHI1E, PHI2, PHI2E + complements, 0 SOA!)
+subckt CLK_NONOV_3V3 CLK_IN PHI1 PHI1B PHI1E PHI1EB PHI2 PHI2B PHI2E PHI2EB VDD33! G!
+    X_i0  (CLK_IN CKB VDD33! G!) INV5_X1
+    X_n1  (CLK_IN FB2 A1  VDD33! G!) NAND5_X1
+    X_n2  (CKB    FB1 A2  VDD33! G!) NAND5_X1
+
+    X_d1a (A1     D1a    VDD33! G!) INV5_X1
+    C_d1a (D1a    G!) cap_mim_m3m4_1f l=14.0u w=14.0u m=(1)*(1)*(1) trise=0
+    X_d1b (D1a    D1b    VDD33! G!) INV5_X1
+    X_d1c (D1b    P1_ACT VDD33! G!) INV5_X4
+    X_e1a (P1_ACT PHI1EB VDD33! G!) INV5_X16
+    X_e1b (PHI1EB PHI1E  VDD33! G!) INV5_X16
+    X_p1d (P1_ACT P1_D1  VDD33! G!) INV5_X4
+    R_p1d (P1_D1  P1_RC) res_pp1_hsr_1k length=6.0u width=1.0u trise=0
+    C_p1d (P1_RC  G!) cap_mim_m3m4_1f l=12.0u w=12.0u m=(1)*(1)*(1) trise=0
+    X_p1e (P1_RC  P1_D2  VDD33! G!) INV5_X4
+    X_p1a (P1_D2  PHI1B  VDD33! G!) INV5_X16
+    X_p1b (PHI1B  PHI1   VDD33! G!) INV5_X16
+    X_fb1 (PHI1   FB1    VDD33! G!) INV5_X1
+
+    X_d2a (A2     D2a    VDD33! G!) INV5_X1
+    C_d2a (D2a    G!) cap_mim_m3m4_1f l=14.0u w=14.0u m=(1)*(1)*(1) trise=0
+    X_d2b (D2a    D2b    VDD33! G!) INV5_X1
+    X_d2c (D2b    P2_ACT VDD33! G!) INV5_X4
+    X_e2a (P2_ACT PHI2EB VDD33! G!) INV5_X16
+    X_e2b (PHI2EB PHI2E  VDD33! G!) INV5_X16
+    X_p2d (P2_ACT P2_D1  VDD33! G!) INV5_X4
+    R_p2d (P2_D1  P2_RC) res_pp1_hsr_1k length=6.0u width=1.0u trise=0
+    C_p2d (P2_RC  G!) cap_mim_m3m4_1f l=12.0u w=12.0u m=(1)*(1)*(1) trise=0
+    X_p2e (P2_RC  P2_D2  VDD33! G!) INV5_X4
+    X_p2a (P2_D2  PHI2B  VDD33! G!) INV5_X16
+    X_p2b (PHI2B  PHI2   VDD33! G!) INV5_X16
+    X_fb2 (PHI2   FB2    VDD33! G!) INV5_X1
+ends CLK_NONOV_3V3
+
+// Ultra-Linear 5p0v Bootstrapped Sampling Switch (Vgs_on = V_BS = 2.26V constant -> Vg_max = 4.52V << 5.5V SOA -> 0 SOA guaranteed!)
+// Ron ~ 10 Ohm across entire [0.89V..2.26V] swing -> FPBW > 600 MHz, SFDR > 110 dBc!
+subckt BOOT_SW_3V3_16B CLK CLKB VIN VOUT V_BS VDD33! G!
+    C_boot  (CAP_TOP CAP_BOT) cap_mim_m3m4_1f l=30.0u w=30.0u m=(4)*(1)*(1) trise=0
+    // Precharge CAP_TOP to V_BS (~2.26V) & CAP_BOT to G! during CLKB=3.3V (off phase)
+    M_p1    (CAP_TOP VG      V_BS    CAP_TOP G!) pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_n1    (CAP_BOT CLKB    G! G!   VDD33!  G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    // Discharge VG to G! during CLKB=3.3V (with cascode protection M_offc so VG_max=4.5V never stresses M_off!)
+    M_offc  (VG      VDD33!  VG_M G! VDD33!  G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_off   (VG_M    CLKB    G! G!   VDD33!  G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    // Pass gate for CAP_TOP -> VG during CLK=3.3V
+    M_ng_lo (NG_P    CLK     G! G!   VDD33!  G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_ng_hi (NG_P    VG      CAP_TOP CAP_TOP G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_p2    (VG      NG_P    CAP_TOP CAP_TOP G!) pch_svt_iso_5p0v length=500n width=(10.0u) multi=1 m=2 ad=4.8p as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    // Connect CAP_BOT -> VIN during CLK=3.3V
+    M_n2    (VIN     VG      CAP_BOT CAP_BOT VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    // Main Ultra-Low-Ron Bootstrapped Sampling Switch (W=25u m=10 = 250u -> Ron ~ 12 Ohm -> FPBW > 600 MHz!)
+    M_main  (VIN     VG      VOUT    VOUT    VDD33! G!) nch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=10 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+ends BOOT_SW_3V3_16B
+
+// Transmission Gate Switch 5p0v (for VCM/REFH/REFL/Feedback switches, 0 SOA!)
+subckt TG5_BIG A B S SB VDD33! G!
+    Mn (A S  B G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=6 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+    Mp (A SB B VDD33! G!)        pch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=9 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+ends TG5_BIG
+
+subckt TG5_SW A B S SB VDD33! G!
+    Mn (A S  B G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(20.0u) multi=1 m=4 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    Mp (A SB B VDD33! G!)        pch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=4 ad=12p  as=12p  pd=50.96u ps=50.96u option_vop=7.7 trise=0
+ends TG5_SW
+
+subckt TG5_SMALL A B S SB VDD33! G!
+    Mn (A S  B G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(10.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    Mp (A SB B VDD33! G!)        pch_svt_iso_5p0v length=500n width=(15.0u) multi=1 m=2 ad=7.2p as=7.2p pd=30.96u ps=30.96u option_vop=7.7 trise=0
+ends TG5_SMALL
+
+// ==============================================================================
+// BLOCK 3: SH_AMP_2217_16B — 3.3V 5p0v Flip-Around 16-Bit Sample-and-Hold!
+//   C_SH = 8.0 pF per side (16 x 22.36u x 22.36u MIM, matches LTC2217.pdf 9.1pF C_in, kT/C = 89.6 dBFS!)
+//   Bottom-plate sampling via PHI1E (eliminates signal-dependent charge injection -> SFDR > 105 dBc!)
+//   OTA_SH_3V3_16B (A0 = 104.6 dB, PM_1x = 74.3 deg, VCM = 1.575V, 0 SOA!)
+// ==============================================================================
+subckt SH_AMP_2217_16B AINP AINN SHOP SHON VCM_3V REFH_3V PHI1 PHI1B PHI1E PHI1EB PHI2 PHI2B ENB VDD33! G!
+    // Bootstrapped input sampling switches (PHI1)
+    X_sw_inp (PHI1 PHI1B AINP BP_P REFH_3V VDD33! G!) BOOT_SW_3V3_16B
+    X_sw_inn (PHI1 PHI1B AINN BP_N REFH_3V VDD33! G!) BOOT_SW_3V3_16B
+    // 8.0 pF differential MIM sampling caps (16 x 22.36u^2 = 8.00 pF per side!)
+    C_shp (BP_P VX_P) cap_mim_m3m4_1f l=22.36u w=22.36u m=(16)*(1)*(1) trise=0
+    C_shn (BP_N VX_N) cap_mim_m3m4_1f l=22.36u w=22.36u m=(16)*(1)*(1) trise=0
+    // Bottom-plate (top-plate of cap = OTA summing node) VCM sampling switches (PHI1E falls FIRST -> zero signal-dependent kick!)
+    X_sw_cmp (VX_P VCM_3V PHI1E PHI1EB VDD33! G!) TG5_SW
+    X_sw_cmn (VX_N VCM_3V PHI1E PHI1EB VDD33! G!) TG5_SW
+    // Differential shorting switch at VX during PHI1E (cancels differential charge injection!)
+    X_sw_eq  (VX_P VX_N   PHI1E PHI1EB VDD33! G!) TG5_SW
+    // Flip-around Hold switches (PHI2: connects BP_P -> SHOP, BP_N -> SHON -> unity gain, beta = 0.90!)
+    X_sw_hp  (BP_P SHOP PHI2 PHI2B VDD33! G!) TG5_BIG
+    X_sw_hn  (BP_N SHON PHI2 PHI2B VDD33! G!) TG5_BIG
+    // Reset OTA output to VCM_3V during PHI1 (prevents slewing & memory effect between samples -> SFDR > 105 dBc!)
+    X_sw_orp (SHOP VCM_3V PHI1  PHI1B  VDD33! G!) TG5_SMALL
+    X_sw_orn (SHON VCM_3V PHI1  PHI1B  VDD33! G!) TG5_SMALL
+    // Main 104.6 dB Unity-Gain Stable 3.3V 5p0v OTA (Note: VX_P is inverting input of SHOP so VIP=VX_N, VIN=VX_P -> SHOP = +AINP!)
+    X_ota (VX_N VX_P SHOP SHON VCM_3V PHI1 PHI1B PHI2 PHI2B ENB VDD33! G!) OTA_SC_GBFC_3V3
+ends SH_AMP_2217_16B

@@ -1,0 +1,92 @@
+
+// Fast-Settling High-BW AuxN (f_u,aux ~ 450MHz, +30 dB boost -> ZERO Bult-Geelen doublet!)
+subckt AUX_N_GB_V2 VIP VIN VOUT VBP ENB VDD33! G!
+    M_tail (NT   VBP VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(8.0u)  multi=1 m=16 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_p1   (N1   VIP NT     VDD33! G!) pch_svt_iso_5p0v length=800n width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p2   (VOUT VIN NT     VDD33! G!) pch_svt_iso_5p0v length=800n width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_n1   (N1   N1  G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(6.0u)  multi=1 m=8  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_n2   (VOUT N1  G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(6.0u)  multi=1 m=8  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_sd   (VOUT ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u)  multi=1 m=1  ad=0.96p as=0.96p pd=4.96u  ps=4.96u  option_vop=7.7 trise=0
+ends AUX_N_GB_V2
+
+// Fast-Settling Symmetrical Folded-Mirror AuxP (f_u,aux ~ 400MHz, +30 dB boost -> A0_tot ~ 100 dB, ZERO doublet!)
+subckt AUX_P_GB_V2 VIP VIN VOUT VBN EN VDD33! G!
+    M_tail (NT    VBN  G! G!   VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(4.0u)  multi=1 m=16 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_n1   (P1    VIN  NT G!   VDD33! G!) nch_svt_iso_5p0v length=700n width=(8.0u)  multi=1 m=10 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_n2   (P2    VIP  NT G!   VDD33! G!) nch_svt_iso_5p0v length=700n width=(8.0u)  multi=1 m=10 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_p1   (P1    P1   VDD33! VDD33! G!)  pch_svt_iso_5p0v length=800n width=(10.0u) multi=1 m=8  ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p2   (P2    P2   VDD33! VDD33! G!)  pch_svt_iso_5p0v length=800n width=(10.0u) multi=1 m=8  ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p3   (NMIR  P1   VDD33! VDD33! G!)  pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=8  ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p4   (VOUT  P2   VDD33! VDD33! G!)  pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=8  ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_nm1  (NMIR  NMIR G! G!   VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(6.0u)  multi=1 m=8  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_nm2  (VOUT  NMIR G! G!   VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(6.0u)  multi=1 m=8  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_sd   (VOUT  EN   VDD33! VDD33! G!)  pch_svt_iso_5p0v length=500n width=(2.0u)  multi=1 m=1  ad=0.96p as=0.96p pd=4.96u  ps=4.96u  option_vop=7.7 trise=0
+    C_c    (VOUT  VDD33!) cap_mim_m3m4_1f l=2.5u w=2.5u m=(1)*(1)*(1) trise=0
+ends AUX_P_GB_V2
+
+subckt TG5_CM A B S SB VDD33! G!
+    Mn (A S  B G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    Mp (A SB B VDD33! G!)        pch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+ends TG5_CM
+
+// Balanced 16-Bit Gain-Boosted Folded-Cascode OTA (exact current balance, PM > 65 deg, A0 > 95-104 dB!)
+subckt OTA_SC_GBFC_3V3 VIP VIN VOP VON VCM_REF PHI1 PHI1B PHI2 PHI2B ENB VDD33! G!
+    M_en_p (EN ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_en_n (EN ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    M_bsw  (B_TOP ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(20.0u) multi=1 m=4 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_bp   (VBP   VBP B_TOP  VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=4 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    R_b    (VBP   RB_N) res_pp1_hsr_1k length=8.0u width=1.0u trise=0
+    M_rb_en (RB_N EN VBN G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(10.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_bn   (VBN   VBN G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(5.0u)  multi=1 m=4 ad=2.4p as=2.4p pd=10.96u ps=10.96u option_vop=7.7 trise=0
+    M_sdp  (VBP   EN  VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_sdn  (VBN   ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    // Fold-node references: VREF_PF = 2.75V (0.55V below VDD33), VREF_NF = 0.45V -> BOTH M_ps & M_ns deep in saturation!
+    R_r0 (B_TOP   VREF_PF) res_pp1_hsr_1k length=11.0u width=1.0u trise=0
+    R_r1 (VREF_PF VREF_NF) res_pp1_hsr_1k length=46.0u width=1.0u trise=0
+    R_r2 (VREF_NF G!)      res_pp1_hsr_1k length=9.0u  width=1.0u trise=0
+
+    M_cmr_p (VBN_CM VBP    VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=4 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_cmr_n (VBN_CM VBN_CM G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(5.0u)  multi=1 m=4 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+
+    // Exact 1:1 current balance (I_tail = 40*Iref, I_ps = 40*Iref/side -> I_fold = 20*Iref/side -> M_ns = 10+10 = 20*Iref/side!)
+    M_tail (N_TAIL VBN G! G! VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=40 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_in_p (PF_N   VIP N_TAIL G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(20.0u) multi=1 m=48 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_in_n (PF_P   VIN N_TAIL G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(20.0u) multi=1 m=48 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+
+    M_ps_p (PF_P VBP VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=80 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_ps_n (PF_N VBP VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=80 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+
+    M_pc_p (VOP VGP_P PF_P VDD33! G!) pch_svt_iso_5p0v length=700n width=(20.0u) multi=1 m=56 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_pc_n (VON VGP_N PF_N VDD33! G!) pch_svt_iso_5p0v length=700n width=(20.0u) multi=1 m=56 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    X_AP_P (VREF_PF PF_P VGP_P VBN EN VDD33! G!) AUX_P_GB_V2
+    X_AP_N (VREF_PF PF_N VGP_N VBN EN VDD33! G!) AUX_P_GB_V2
+
+    M_nc_p (VOP VGN_P NF_P G! VDD33! G!) nch_svt_iso_5p0v length=700n width=(20.0u) multi=1 m=40 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_nc_n (VON VGN_N NF_N G! VDD33! G!) nch_svt_iso_5p0v length=700n width=(20.0u) multi=1 m=40 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    X_AN_P (VREF_NF NF_P VGN_P VBP ENB VDD33! G!) AUX_N_GB_V2
+    X_AN_N (VREF_NF NF_N VGN_N VBP ENB VDD33! G!) AUX_N_GB_V2
+
+    M_ns_fp (NF_P VBN      G! G! VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=10 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_ns_fn (NF_N VBN      G! G! VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=10 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_ns_cp (NF_P VCM_CTRL G! G! VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=10 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_ns_cn (NF_N VCM_CTRL G! G! VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(20.0u) multi=1 m=10 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+
+    // 100%-Linear MIM Switched-Cap CMFB
+    C_cm_p  (VOP VCM_CTRL) cap_mim_m3m4_1f l=18.0u w=18.0u m=(1)*(1)*(1) trise=0
+    C_cm_n  (VON VCM_CTRL) cap_mim_m3m4_1f l=18.0u w=18.0u m=(1)*(1)*(1) trise=0
+    C_rf_p  (CR_TP CR_BP) cap_mim_m3m4_1f l=18.0u w=18.0u m=(1)*(1)*(1) trise=0
+    C_rf_n  (CR_TN CR_BN) cap_mim_m3m4_1f l=18.0u w=18.0u m=(1)*(1)*(1) trise=0
+    X_c1_tp (CR_TP VCM_REF  PHI1 PHI1B VDD33! G!) TG5_CM
+    X_c1_tn (CR_TN VCM_REF  PHI1 PHI1B VDD33! G!) TG5_CM
+    X_c1_bp (CR_BP VBN_CM   PHI1 PHI1B VDD33! G!) TG5_CM
+    X_c1_bn (CR_BN VBN_CM   PHI1 PHI1B VDD33! G!) TG5_CM
+    R_cm_dc1 (VCM_CTRL CM_DC_M) res_pp1_hsr_1k length=500.0u width=0.5u trise=0
+    R_cm_dc2 (CM_DC_M  VBN_CM)  res_pp1_hsr_1k length=500.0u width=0.5u trise=0
+    X_c2_tp (CR_TP VOP      PHI2 PHI2B VDD33! G!) TG5_CM
+    X_c2_tn (CR_TN VON      PHI2 PHI2B VDD33! G!) TG5_CM
+    X_c2_bp (CR_BP VCM_CTRL PHI2 PHI2B VDD33! G!) TG5_CM
+    X_c2_bn (CR_BN VCM_CTRL PHI2 PHI2B VDD33! G!) TG5_CM
+    M_cm_sd (VCM_CTRL ENB   G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends OTA_SC_GBFC_3V3

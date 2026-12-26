@@ -1,0 +1,52 @@
+{
+  "passed": 9,
+  "total": 9,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "kit_required_files_25",
+      "pass": true,
+      "detail": "present=25/25 missing=[]"
+    },
+    {
+      "name": "utf8_nobom_and_pure_lf",
+      "pass": true,
+      "detail": "files=25 bad_lf=[] bad_bom=[]"
+    },
+    {
+      "name": "python_py_compile",
+      "pass": true,
+      "detail": "py_files=3 errs=[]"
+    },
+    {
+      "name": "skill_ocean_paren_balance",
+      "pass": true,
+      "detail": "files=8 bad=[]"
+    },
+    {
+      "name": "ocean_checklimitdest_both",
+      "pass": true,
+      "detail": "ocean=2 bad=[]"
+    },
+    {
+      "name": "golden_lib_read_only_guard",
+      "pass": true,
+      "detail": "violations=[]"
+    },
+    {
+      "name": "2217_subckt_reachability_43_plus_top",
+      "pass": true,
+      "detail": "reachable=43 + Top_Signoff = 44 cells, overrides={'BANBA_REF_2217_DUAL': {'r_ctat_l': 4.6024999999999994e-05, 'r_scale': 0.9635}}"
+    },
+    {
+      "name": "veriloga_zero_loading_passive_only",
+      "pass": true,
+      "detail": "active_va=[]"
+    },
+    {
+      "name": "live_server_audit_14of14",
+      "pass": true,
+      "detail": "14/14 live checks PASS"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+`include "disciplines.vams"
+module va_2217_bus_capture_v2(clk_s, pre_rst, ainp, ainn, s1p, s1n,
+  t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,
+  b13,b12,b11,b10,b9,b8,b7,b6,b5,b4,b3,b2,b1,b0, done_in, gnd);
+  input clk_s, pre_rst, ainp, ainn, s1p, s1n;
+  input t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15;
+  input b13,b12,b11,b10,b9,b8,b7,b6,b5,b4,b3,b2,b1,b0, done_in, gnd;
+  electrical clk_s, pre_rst, ainp, ainn, s1p, s1n;
+  electrical t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15;
+  electrical b13,b12,b11,b10,b9,b8,b7,b6,b5,b4,b3,b2,b1,b0, done_in, gnd;
+  parameter string out_file = "adc2217.csv";
+  parameter real t_start = 600e-9;
+  integer fd, idx, s1_k_held, sar_w, dn;
+  real vres_held, vin_held;
+  analog begin
+    @(initial_step) begin
+      fd = $fopen(out_file, "w");
+      $fwrite(fd, "idx,t_s,vin_V,vres_V,s1_k,sar_w,done\n");
+      idx = 0; s1_k_held = 0; vres_held = 0.0; vin_held = 0.0;
+    end
+    // Capture Stage-1 thermometer code + settled residue right as CLK_SAR FALLS (exact sampling instant of SAR13!)
+    @(cross(V(clk_s, gnd) - 0.9, -1)) begin
+      s1_k_held = ((V(t1,gnd)>1.65)?1:-1)  + ((V(t2,gnd)>1.65)?1:-1)  + ((V(t3,gnd)>1.65)?1:-1)
+                + ((V(t4,gnd)>1.65)?1:-1)  + ((V(t5,gnd)>1.65)?1:-1)  + ((V(t6,gnd)>1.65)?1:-1)
+                + ((V(t7,gnd)>1.65)?1:-1)  + ((V(t8,gnd)>1.65)?1:-1)  + ((V(t9,gnd)>1.65)?1:-1)
+                + ((V(t10,gnd)>1.65)?1:-1) + ((V(t11,gnd)>1.65)?1:-1) + ((V(t12,gnd)>1.65)?1:-1)
+                + ((V(t13,gnd)>1.65)?1:-1) + ((V(t14,gnd)>1.65)?1:-1) + ((V(t15,gnd)>1.65)?1:-1);
+      vres_held = V(s1p, s1n);
+      vin_held  = V(ainp, ainn);
+    end
+    // Capture completed SAR13 output bits + DONE right as PRE_RST starts rising (0.20V, BEFORE RST_NB resets latches!)
+    @(cross(V(pre_rst, gnd) - 0.20, +1)) begin
+      sar_w = ((V(b13,gnd)>0.9)?4096:-4096) + ((V(b12,gnd)>0.9)?2048:-2048) + ((V(b11,gnd)>0.9)?1024:-1024)
+            + ((V(b10,gnd)>0.9)?512:-512)   + ((V(b9,gnd)>0.9)?256:-256)    + ((V(b8,gnd)>0.9)?128:-128)
+            + ((V(b7,gnd)>0.9)?128:-128)    + ((V(b6,gnd)>0.9)?64:-64)      + ((V(b5,gnd)>0.9)?32:-32)
+            + ((V(b4,gnd)>0.9)?16:-16)      + ((V(b3,gnd)>0.9)?8:-8)        + ((V(b2,gnd)>0.9)?4:-4)
+            + ((V(b1,gnd)>0.9)?2:-2)        + ((V(b0,gnd)>0.9)?1:-1);
+      dn = (V(done_in,gnd) > 0.9) ? 1 : 0;
+      if ($abstime >= t_start) begin
+        $fwrite(fd, "%d,%.12e,%.8e,%.8e,%d,%d,%d\n", idx, $abstime, vin_held, vres_held, s1_k_held, sar_w, dn);
+        idx = idx + 1;
+      end
+    end
+    @(final_step) $fclose(fd);
+  end
+endmodule

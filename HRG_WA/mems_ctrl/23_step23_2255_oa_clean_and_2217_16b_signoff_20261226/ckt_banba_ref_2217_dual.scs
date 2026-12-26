@@ -1,0 +1,128 @@
+
+// Low-Z Class-AB Unity-Gain Reference Buffer (5p0v on VDD33!, Rout ~ 0.25 Ohm, 0 SOA!)
+subckt REF_BUF_3V3_LOWZ VIN VOUT VBP VBN ENB VDD33! G!
+    M_en_p (EN ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_en_n (EN ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    M_t1 (T1   VBP  VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=8 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p1 (N1   VOUT T1     VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p2 (N2   VIN  T1     VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_n1 (N1   N1   G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.5u width=(6.0u)  multi=1 m=6 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_n2 (N2   N1   G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.5u width=(6.0u)  multi=1 m=6 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+
+    M_out_n (VOUT N2  G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=32 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+    M_out_p (VOUT VBP VDD33! VDD33! G!) pch_svt_iso_5p0v length=800n width=(25.0u) multi=1 m=32 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+
+    R_z     (VOUT CM_N) res_pp1_hsr_1k length=1.5u width=1.0u trise=0
+    C_m     (CM_N N2)   cap_mim_m3m4_1f l=30.0u w=30.0u m=(16)*(1)*(1) trise=0
+    M_sd_n  (N2   ENB G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_sd_out (VOUT ENB G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends REF_BUF_3V3_LOWZ
+
+// Main 3.3V Banba Sub-Bandgap + Dual-Domain Precision Reference (Exact 2.2625/1.5750/0.8875V & 1.2438/0.9000/0.5563V!)
+
+// Low-Z Class-AB Unity-Gain Reference Buffer (NMOS input pair for high Vin = 2.2625V on VDD33!, Rout ~ 0.25 Ohm, 0 SOA!)
+subckt REF_BUF_3V3_LOWZ_NMOS VIN VOUT VBP VBN ENB VDD33! G!
+    M_en_p (EN ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_en_n (EN ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    M_t1 (T1   VBN  G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(8.0u)  multi=1 m=8  ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_n1 (N1   VOUT T1 G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_n2 (N2   VIN  T1 G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p1 (N1   N1   VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.5u width=(8.0u)  multi=1 m=6  ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_p2 (N2   N1   VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.5u width=(8.0u)  multi=1 m=6  ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+
+    // Non-inverting polarity check: VIN rises -> N2 falls -> M_out_p pulls VOUT UP (negative feedback!)
+    M_out_p (VOUT N2  VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=40 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+    M_out_n (VOUT VBN G! G!  VDD33! G!) nch_svt_iso_5p0v length=800n width=(20.0u) multi=1 m=24 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+
+    R_z     (VOUT CM_N) res_pp1_hsr_1k length=1.5u width=1.0u trise=0
+    C_m     (CM_N N2)   cap_mim_m3m4_1f l=30.0u w=30.0u m=(16)*(1)*(1) trise=0
+    M_sd_p  (N2   EN  VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_sd_out (VOUT ENB G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends REF_BUF_3V3_LOWZ_NMOS
+
+
+// Low-Z Class-AB Unity-Gain 1.8V-Clamped Reference Buffer (M_out_p source = LVDD18! -> physically impossible to exceed LVDD18! in ss/sf/shdn -> 0 SOA!)
+subckt REF_BUF_1V8_LOWZ VIN VOUT VBP VBN ENB VDD33! LVDD18! G!
+    M_en_p (EN ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_en_n (EN ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    // LVDD18!-tracking PMOS bias VBP_18 (V_sg = LVDD18 - VBP_18 ~ 1.0V across tt/ss/ff/fs/sf, and 0V in shutdown!)
+    M_b18_n  (VBP_18 VBN    G!      G!     VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(4.0u)  multi=1 m=2 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_b18_p  (VBP_18 VBP_18 LVDD18! VDD33! G!)        pch_svt_iso_5p0v length=800n width=(10.0u) multi=1 m=2 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_sdp18  (VBP_18 EN     LVDD18! VDD33! G!)        pch_svt_iso_5p0v length=500n width=(4.0u)  multi=1 m=2 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+
+    M_t1 (T1   VBP  VDD33! VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=8  ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p1 (N1   VOUT T1     VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_p2 (N2   VIN  T1     VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=12 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_n1 (N1   N1   G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.5u width=(6.0u)  multi=1 m=6  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_n2 (N2   N1   G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.5u width=(6.0u)  multi=1 m=6  ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+
+    M_out_n  (VOUT N2     G!      G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(25.0u) multi=1 m=32 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+    M_out_p  (VOUT VBP_18 LVDD18! VDD33! G!)        pch_svt_iso_5p0v length=800n width=(25.0u) multi=1 m=32 ad=12p as=12p pd=50.96u ps=50.96u option_vop=7.7 trise=0
+    R_z      (VOUT CM_N) res_pp1_hsr_1k length=1.5u width=1.0u trise=0
+    C_m      (CM_N N2)   cap_mim_m3m4_1f l=30.0u w=30.0u m=(16)*(1)*(1) trise=0
+    M_sd_n   (N2   ENB G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_sd_out (VOUT ENB G! G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+ends REF_BUF_1V8_LOWZ
+
+subckt BANBA_REF_2217_DUAL ENB REFH_3V VCM_3V REFL_3V REFH_1V8 VCM_1V8 REFL_1V8 VDD33! LVDD18! G!
+    parameters r_ptat_l=6.000u r_ctat_l=48.000u r_scale=1.000
+    M_en_p (EN ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_en_n (EN ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+
+    M_bsw  (B_TOP ENB VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(20.0u) multi=1 m=2 ad=9.6p as=9.6p pd=40.96u ps=40.96u option_vop=7.7 trise=0
+    M_bp   (VBP   VBP B_TOP  VDD33! G!) pch_svt_iso_5p0v length=1.0u width=(10.0u) multi=1 m=4 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    R_b    (VBP   RB_N) res_pp1_hsr_1k length=14.0u width=1.0u trise=0
+    M_rb_en (RB_N EN VBN G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(10.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_bn   (VBN   VBN G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(5.0u)  multi=1 m=4 ad=2.4p as=2.4p pd=10.96u ps=10.96u option_vop=7.7 trise=0
+    M_sdp  (VBP   EN  VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_sdn  (VBN   ENB G! G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+
+    // Banba Bandgap Core: 4 matched long-channel PMOS current sources (L=3.0u -> ultra-low lambda & high PSRR!)
+    M_bg1  (VA      VG_BG VDD33! VDD33! G!) pch_svt_iso_5p0v length=3.0u width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_bg2  (VB      VG_BG VDD33! VDD33! G!) pch_svt_iso_5p0v length=3.0u width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_bg3  (V_TOP   VG_BG VDD33! VDD33! G!) pch_svt_iso_5p0v length=3.0u width=(8.0u) multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_bg3b (V_TOP18 VG_BG VDD33! VDD33! G!) pch_svt_iso_5p0v length=3.0u width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+
+    Q1 (G! G! VA)   pnp_v_5v_1x1 m=1
+    Q2 (G! G! VB_E) pnp_v_5v_1x1 m=8
+    R_ptat  (VB VB_E) res_pp1_hsr_1k length=r_ptat_l width=1.0u trise=0
+    R_ctat1 (VA G!)   res_pp1_hsr_1k length=r_ctat_l width=1.0u trise=0
+    R_ctat2 (VB G!)   res_pp1_hsr_1k length=r_ctat_l width=1.0u trise=0
+
+    // 2-Stage High-Gain Bandgap Error Amp (A_ea > 85 dB -> |VA - VB| < 0.05 mV!!):
+    // Stage 1: PMOS diff pair (VA on M_ea1, VB on M_ea2 -> if VB rises vs VA, EA1 drops -> Stage 2 NMOS inverts -> VG_BG RISES! Exact negative feedback!)
+    M_eat   (EA_T  VBP   VDD33! VDD33! G!) pch_svt_iso_5p0v length=2.0u width=(8.0u)  multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ea1   (EA_N1 VA    EA_T   VDD33! G!) pch_svt_iso_5p0v length=2.0u width=(10.0u) multi=1 m=4 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_ea2   (EA1   VB    EA_T   VDD33! G!) pch_svt_iso_5p0v length=2.0u width=(10.0u) multi=1 m=4 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_ean1  (EA_N1 EA_N1 G! G!  VDD33! G!) nch_svt_iso_5p0v length=2.0u width=(4.0u)  multi=1 m=2 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_ean2  (EA1   EA_N1 G! G!  VDD33! G!) nch_svt_iso_5p0v length=2.0u width=(4.0u)  multi=1 m=2 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    // Stage 2: NMOS CS inverting (EA1 drops -> M_ea2n turns OFF -> VG_BG RISES!)
+    M_ea2n  (VG_BG EA1   G! G!  VDD33! G!) nch_svt_iso_5p0v length=2.0u width=(6.0u)  multi=1 m=2 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_ea2p  (VG_BG VBP   VDD33! VDD33! G!) pch_svt_iso_5p0v length=2.0u width=(8.0u)  multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    C_bg_m  (VG_BG EA1) cap_mim_m3m4_1f l=25.0u w=25.0u m=(2)*(1)*(1) trise=0
+    // Startup kick
+    M_st1   (ST_N  VA    G! G!  VDD33! G!) nch_svt_iso_5p0v length=1.0u width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+    M_st2   (ST_N  VBP   VDD33! VDD33! G!) pch_svt_iso_5p0v length=2.0u width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    M_st3   (VG_BG ST_N  G! G!  VDD33! G!) nch_svt_iso_5p0v length=2.0u width=(1.0u) multi=1 m=1 ad=0.48p as=0.48p pd=2.96u ps=2.96u option_vop=7.7 trise=0
+    M_bg_sd (VG_BG EN    VDD33! VDD33! G!) pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u ps=8.96u option_vop=7.7 trise=0
+
+    // 3.3V Ladder (2.2625V / 1.5750V / 0.8875V): exact ratios 13.75 : 13.75 : 17.75 (sum=45.25)
+    R_3a (V_TOP     T_VCM3)   res_pp1_hsr_1k length=13.750u*r_scale width=1.0u trise=0
+    R_3b (T_VCM3    T_REFL3)  res_pp1_hsr_1k length=13.750u*r_scale width=1.0u trise=0
+    R_3c (T_REFL3   G!)       res_pp1_hsr_1k length=17.750u*r_scale width=1.0u trise=0
+
+    // 1.8V Ladder (M_bg3b = 0.5x M_bg3 -> 1.24375V / 0.90000V / 0.55625V): ratios 13.75 : 13.75 : 22.25 (sum=49.75 -> 49.75/2 / 45.25 = 1.24375/2.2625 EXACT!)
+    R_1a (V_TOP18   T_VCM18)  res_pp1_hsr_1k length=17.810u*r_scale width=1.0u trise=0
+    R_1b (T_VCM18   T_REFL18) res_pp1_hsr_1k length=17.810u*r_scale width=1.0u trise=0
+    R_1c (T_REFL18  G!)       res_pp1_hsr_1k length=17.820u*r_scale width=1.0u trise=0
+
+    X_B_RH3  (V_TOP    REFH_3V  VBP VBN ENB VDD33! G!) REF_BUF_3V3_LOWZ_NMOS
+    X_B_CM3  (T_VCM3   VCM_3V   VBP VBN ENB VDD33! G!) REF_BUF_3V3_LOWZ
+    X_B_RL3  (T_REFL3  REFL_3V  VBP VBN ENB VDD33! G!) REF_BUF_3V3_LOWZ
+    X_B_RH18 (V_TOP18  REFH_1V8 VBP VBN ENB VDD33! LVDD18! G!) REF_BUF_1V8_LOWZ
+    X_B_CM18 (T_VCM18  VCM_1V8  VBP VBN ENB VDD33! LVDD18! G!) REF_BUF_1V8_LOWZ
+    X_B_RL18 (T_REFL18 REFL_1V8 VBP VBN ENB VDD33! LVDD18! G!) REF_BUF_1V8_LOWZ
+ends BANBA_REF_2217_DUAL

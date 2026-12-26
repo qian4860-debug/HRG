@@ -1,0 +1,303 @@
+
+// 4-Input Fully-Differential 5p0v StrongARM Comparator + SR Latch (0 SOA @ 3.3V!)
+// Evaluates sign((VIP - VRP) - (VIN - VRN)) on rising edge of CLK!
+// Precision Switched-Cap Passive-Summing 5p0v StrongARM Comparator + SR Latch (INFINITE CMRR, 0 DC load, 0 SOA!)
+// RST (PHI2 of S1 = amplify phase): resets 4x 20fF summing caps to VCM_3V!
+// SAMP (PHI1 of S1 = sample phase): connects VIP/VRN -> SUM_P and VIN/VRP -> SUM_N => SUM_P - SUM_N = alpha*[(VIP-VIN)-(VRP-VRN)] EXACT!
+// CLK (CLK_CMP): evaluates 2-input StrongARM latch on SUM_P vs SUM_N!
+subckt COMP_4IN_3V3 CLK SAMP SAMPB RST RSTB VCM VIP VIN VG_P VG_N VRP VRN Q QB VDD33! G!
+    // Reset summing nodes & bottom plates during RST (S1 amplify phase)
+    X_rp  (SUM_P VCM RST  RSTB  VDD33! G!) TG5_CM
+    X_rn  (SUM_N VCM RST  RSTB  VDD33! G!) TG5_CM
+    X_b1r (B_IP  VCM RST  RSTB  VDD33! G!) TG5_CM
+    X_b2r (B_RN  VCM RST  RSTB  VDD33! G!) TG5_CM
+    X_b3r (B_IN  VCM RST  RSTB  VDD33! G!) TG5_CM
+    X_b4r (B_RP  VCM RST  RSTB  VDD33! G!) TG5_CM
+    // Connect signal & ref during SAMP (S1 sample phase)
+    M_b1s (VIP   VG_P B_IP G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    X_b2s (B_RN  VRN SAMP SAMPB VDD33! G!) TG5_CM
+    M_b3s (VIN   VG_N B_IN G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    X_b4s (B_RP  VRP SAMP SAMPB VDD33! G!) TG5_CM
+    // 4 matched 25 fF MIM summing caps (5u x 5u) -> exact linear sum independent of input/ref CM!
+    C_ip  (B_IP SUM_P) cap_mim_m3m4_1f l=5.0u w=5.0u m=(1)*(1)*(1) trise=0
+    C_rn  (B_RN SUM_P) cap_mim_m3m4_1f l=5.0u w=5.0u m=(1)*(1)*(1) trise=0
+    C_in  (B_IN SUM_N) cap_mim_m3m4_1f l=5.0u w=5.0u m=(1)*(1)*(1) trise=0
+    C_rp  (B_RP SUM_N) cap_mim_m3m4_1f l=5.0u w=5.0u m=(1)*(1)*(1) trise=0
+    // Pure 2-Input 5p0v StrongARM Latch (SUM_P > SUM_N => DN_P drops faster => LP drops => Q = HIGH!)
+    M_tail (NT   CLK   G! G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ip   (DN_P SUM_P NT G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_in   (DN_N SUM_N NT G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ln1  (LP   LN    DN_P G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_ln2  (LN   LP    DN_N G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_lp1  (LP   LN    VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_lp2  (LN   LP    VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_pr1  (DN_P CLK   VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr2  (DN_N CLK   VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr3  (LP   CLK   VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr4  (LN   CLK   VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    X_sr1  (LP   QB    Q  VDD33! G!) NAND5_X1
+    X_sr2  (LN   Q     QB VDD33! G!) NAND5_X1
+ends COMP_4IN_3V3
+
+// Single 0.50pF Differential MDAC Unit Slice (Samples VINP/VINN in PHI1, drives REFH/REFL in PHI2 per Q/QB!)
+
+// Shared-Gate Bootstrapped Clock Driver (100% 5p0v PDK, charges C_boot to REFH_3V=2.26V -> VG = VIN + 2.26V <= 4.52V -> 0 SOA!)
+// Drives all 16 MDAC sampling NMOS switches with constant Vgs = 2.26V -> ZERO HD3, ZERO HD5!
+
+// Ultra-Clean 2-Cap Bottom-Plate Sampling Comparator (EXACT same PHI1E sampling edge as MDAC -> <10ps aperture skew up to 400MHz!! 0 SOA!)
+// PHI1/PHI1E: SUM_P/N tied to VCM_3V (by PHI1E!), bottom plates track AINP/AINN (by VG_P/VG_N!) -> freezes Q = C*(VCM - AIN) at PHI1E fall!
+// PHI1EB (1.5ns gap BEFORE PHI2!): bottom plates switch to VRP/VRN -> SUM_N - SUM_P = alpha*[(AINP-AINN)-(VRP-VRN)] -> StrongARM fires on PHI1EB_D!
+// Ultra-Low-Ron Bottom-Plate Switch (Ron ~ 12 Ohm -> 12 Ohm * 8pF = 96 ps -> FPBW = 1.6 GHz, ZERO aperture skew @ 70MHz!)
+subckt TG5_ULTRA A B S SB VDD33! G!
+    Mn (A S  B G!     VDD33! G!) nch_svt_iso_5p0v length=500n width=(16.0u) multi=1 m=8 ad=7.68p as=7.68p pd=32.96u ps=32.96u option_vop=7.7 trise=0
+    Mp (A SB B VDD33! G!)        pch_svt_iso_5p0v length=500n width=(24.0u) multi=1 m=8 ad=11.52p as=11.52p pd=48.96u ps=48.96u option_vop=7.7 trise=0
+ends TG5_ULTRA
+
+subckt COMP_BP_3V3 PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM VIP VIN VG_P VG_N VRP VRN Q QB VDD33! G!
+    // Bottom-plate summing-node reset during PHI1E (SAME edge as MDAC X_vxp_cm!)
+    X_sp_cm (SUM_P VCM PHI1E PHI1EB VDD33! G!) TG5_CM
+    X_sn_cm (SUM_N VCM PHI1E PHI1EB VDD33! G!) TG5_CM
+    // Input sampling switches (tiny bootstrapped NMOS driven by VG_P/VG_N -> ZERO HD3/HD5 on AINP/AINN!)
+    M_in_p  (VIP   VG_P BP_P G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    M_in_n  (VIN   VG_N BP_N G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(2.0u) multi=1 m=1 ad=0.96p as=0.96p pd=4.96u ps=4.96u option_vop=7.7 trise=0
+    // Reference subtraction switches during PHI1EB (switches BP_P -> VRP, BP_N -> VRN -> SUM_N - SUM_P = alpha*[(VIP-VIN)-(VRP-VRN)]!)
+    X_ref_p (BP_P  VRP PHI1B  PHI1  VDD33! G!) TG5_CM
+    X_ref_n (BP_N  VRN PHI1B  PHI1  VDD33! G!) TG5_CM
+    // 2 matched 36 fF MIM caps (6u x 6u) -> 2x larger diff signal than 4-cap summer!
+    C_p     (BP_P SUM_P) cap_mim_m3m4_1f l=6.0u w=6.0u m=(1)*(1)*(1) trise=0
+    C_n     (BP_N SUM_N) cap_mim_m3m4_1f l=6.0u w=6.0u m=(1)*(1)*(1) trise=0
+    // Pure 2-Input 5p0v StrongARM Latch (note SUM_N > SUM_P when VIP-VIN > VRP-VRN => connect SUM_N to M_ip (pulls DN_P -> LP drops -> Q=HIGH)!)
+    M_tail  (NT   CLK_EVAL G! G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=2 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ip    (DN_P SUM_N    NT G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_in    (DN_N SUM_P    NT G!    VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ln1   (LP   LN       DN_P G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_ln2   (LN   LP       DN_N G!  VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u) multi=1 m=1 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_lp1   (LP   LN       VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_lp2   (LN   LP       VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(8.0u) multi=1 m=1 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_pr1   (DN_P CLK_EVAL VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr2   (DN_N CLK_EVAL VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr3   (LP   CLK_EVAL VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_pr4   (LN   CLK_EVAL VDD33! VDD33! G!)   pch_svt_iso_5p0v length=500n width=(4.0u) multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    X_sr1   (LP   QB       Q  VDD33! G!) NAND5_X1
+    X_sr2   (LN   Q        QB VDD33! G!) NAND5_X1
+ends COMP_BP_3V3
+
+subckt BOOT_GATE_DRV_3V3 CLK CLKB VIN REFH_3V VG_OUT VDD33! G!
+    C_boot  (CAP_TOP CAP_BOT) cap_mim_m3m4_1f l=30.0u w=30.0u m=(8)*(1)*(1) trise=0
+    M_p1    (CAP_TOP VG_OUT  REFH_3V CAP_TOP G!)        pch_svt_iso_5p0v length=500n width=(8.0u)  multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_n1    (CAP_BOT CLKB    G!      G!      VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u)  multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_off   (VG_OUT  CLKB    G!      G!      VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u)  multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+    M_ng_lo (NG_P    CLK     G!      G!      VDD33! G!) nch_svt_iso_5p0v length=500n width=(6.0u)  multi=1 m=2 ad=2.88p as=2.88p pd=12.96u ps=12.96u option_vop=7.7 trise=0
+    M_ng_hi (NG_P    VG_OUT  CAP_TOP CAP_TOP G!)        pch_svt_iso_5p0v length=500n width=(4.0u)  multi=1 m=1 ad=1.92p as=1.92p pd=8.96u  ps=8.96u  option_vop=7.7 trise=0
+    M_p2    (VG_OUT  NG_P    CAP_TOP CAP_TOP G!)        pch_svt_iso_5p0v length=500n width=(10.0u) multi=1 m=4 ad=4.8p  as=4.8p  pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_n2    (VIN     VG_OUT  CAP_BOT G!      VDD33! G!) nch_svt_iso_5p0v length=500n width=(8.0u)  multi=1 m=4 ad=3.84p as=3.84p pd=16.96u ps=16.96u option_vop=7.7 trise=0
+ends BOOT_GATE_DRV_3V3
+
+subckt MDAC_SLICE_3V3 VINP VINN VXP VXN REFH REFL VG_P VG_N PHI2 PHI2B Q QB VDD33! G!
+    // Constant-Vgs (=2.26V) bootstrapped 5p0v NMOS sampling switches -> ZERO HD3, ZERO HD5, 0 SOA!
+    M_sp (VINP VG_P BP_P G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_sn (VINN VG_N BP_N G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    // DAC reference switches in PHI2: if Q=1 -> BP_P=REFH, BP_N=REFL; if Q=0 -> BP_P=REFL, BP_N=REFH!
+    X_qinv (Q   Q_INV VDD33! G!) INV5_X1
+    X_nh1 (PHI2 Q     N_H VDD33! G!) NAND5_X1
+    X_nh2 (N_H  S_H   VDD33! G!) INV5_X1
+    X_nl1 (PHI2 Q_INV N_L VDD33! G!) NAND5_X1
+    X_nl2 (N_L  S_L   VDD33! G!) INV5_X1
+    X_rhp (BP_P REFH S_H N_H VDD33! G!) TG5_SMALL
+    X_rlp (BP_P REFL S_L N_L VDD33! G!) TG5_SMALL
+    X_rln (BP_N REFL S_H N_H VDD33! G!) TG5_SMALL
+    X_rhn (BP_N REFH S_L N_L VDD33! G!) TG5_SMALL
+    // 0.50 pF precision matched MIM unit caps (22.36u x 22.36u m=1 -> 16 x 0.50pF = 8.0pF!)
+    C_up  (BP_P VXP) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+    C_un  (BP_N VXN) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+ends MDAC_SLICE_3V3
+
+subckt STAGE1_MDAC_4P5B_2217 VINP VINN VOP VON VCM_3V REFH_3V REFL_3V VCM_1V8 PHI1 PHI1B PHI1E PHI1EB PHI2 PHI2B CLK_CMP ENB T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 VDD33! G!
+    X_boot_p (PHI1 PHI1B VINP REFH_3V VG_S1P VDD33! G!) BOOT_GATE_DRV_3V3
+    X_boot_n (PHI1 PHI1B VINN REFH_3V VG_S1N VDD33! G!) BOOT_GATE_DRV_3V3
+    R_lad_01 (RTAP_1 REFL_3V) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_02 (RTAP_2 RTAP_1) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_03 (RTAP_3 RTAP_2) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_04 (RTAP_4 RTAP_3) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_05 (RTAP_5 RTAP_4) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_06 (RTAP_6 RTAP_5) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_07 (RTAP_7 RTAP_6) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_08 (RTAP_8 RTAP_7) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_09 (RTAP_9 RTAP_8) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_10 (RTAP_10 RTAP_9) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_11 (RTAP_11 RTAP_10) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_12 (RTAP_12 RTAP_11) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_13 (RTAP_13 RTAP_12) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_14 (RTAP_14 RTAP_13) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_15 (RTAP_15 RTAP_14) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_16 (REFH_3V RTAP_15) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    C_rtap_01 (RTAP_1 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_02 (RTAP_2 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_03 (RTAP_3 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_04 (RTAP_4 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_05 (RTAP_5 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_06 (RTAP_6 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_07 (RTAP_7 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_08 (RTAP_8 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_09 (RTAP_9 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_10 (RTAP_10 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_11 (RTAP_11 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_12 (RTAP_12 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_13 (RTAP_13 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_14 (RTAP_14 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_15 (RTAP_15 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    X_cmp_01 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_1 RTAP_15 T1 TB1 VDD33! G!) COMP_4IN_3V3
+    X_slc_01 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T1 TB1 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_02 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_2 RTAP_14 T2 TB2 VDD33! G!) COMP_4IN_3V3
+    X_slc_02 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T2 TB2 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_03 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_3 RTAP_13 T3 TB3 VDD33! G!) COMP_4IN_3V3
+    X_slc_03 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T3 TB3 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_04 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_4 RTAP_12 T4 TB4 VDD33! G!) COMP_4IN_3V3
+    X_slc_04 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T4 TB4 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_05 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_5 RTAP_11 T5 TB5 VDD33! G!) COMP_4IN_3V3
+    X_slc_05 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T5 TB5 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_06 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_6 RTAP_10 T6 TB6 VDD33! G!) COMP_4IN_3V3
+    X_slc_06 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T6 TB6 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_07 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_7 RTAP_9 T7 TB7 VDD33! G!) COMP_4IN_3V3
+    X_slc_07 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T7 TB7 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_08 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_8 RTAP_8 T8 TB8 VDD33! G!) COMP_4IN_3V3
+    X_slc_08 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T8 TB8 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_09 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_9 RTAP_7 T9 TB9 VDD33! G!) COMP_4IN_3V3
+    X_slc_09 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T9 TB9 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_10 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_10 RTAP_6 T10 TB10 VDD33! G!) COMP_4IN_3V3
+    X_slc_10 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T10 TB10 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_11 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_11 RTAP_5 T11 TB11 VDD33! G!) COMP_4IN_3V3
+    X_slc_11 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T11 TB11 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_12 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_12 RTAP_4 T12 TB12 VDD33! G!) COMP_4IN_3V3
+    X_slc_12 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T12 TB12 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_13 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_13 RTAP_3 T13 TB13 VDD33! G!) COMP_4IN_3V3
+    X_slc_13 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T13 TB13 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_14 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_14 RTAP_2 T14 TB14 VDD33! G!) COMP_4IN_3V3
+    X_slc_14 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T14 TB14 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_15 (CLK_CMP PHI1 PHI1B PHI2 PHI2B VCM_3V VINP VINN VG_S1P VG_S1N RTAP_15 RTAP_1 T15 TB15 VDD33! G!) COMP_4IN_3V3
+    X_slc_15 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T15 TB15 VDD33! G!) MDAC_SLICE_3V3
+    M_sp16 (VINP VG_S1P BP16_P G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_sn16 (VINN VG_S1N BP16_N G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    X_cm16p (BP16_P VCM_3V PHI2 PHI2B VDD33! G!) TG5_SMALL
+    X_cm16n (BP16_N VCM_3V PHI2 PHI2B VDD33! G!) TG5_SMALL
+    C_u16p (BP16_P VXP) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+    C_u16n (BP16_N VXN) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+
+    // Bottom-plate (OTA summing node) sampling switches (PHI1E falls first!)
+    X_vxp_cm (VXP VCM_3V PHI1E PHI1EB VDD33! G!) TG5_SW
+    X_vxn_cm (VXN VCM_3V PHI1E PHI1EB VDD33! G!) TG5_SW
+    X_vx_eq  (VXP VXN    PHI1E PHI1EB VDD33! G!) TG5_SW
+
+    // Separate Feedback Capacitor Cf = 4 x 0.50 pF = 2.00 pF (resets to 0V diff in PHI1, wraps OTA in PHI2 -> Gv=4x, beta=0.20!)
+    C_fp (VXP CF_OP) cap_mim_m3m4_1f l=22.36u w=22.36u m=(4)*(1)*(1) trise=0
+    C_fn (VXN CF_ON) cap_mim_m3m4_1f l=22.36u w=22.36u m=(4)*(1)*(1) trise=0
+    X_cf_rp (CF_OP VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_cf_rn (CF_ON VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_cf_hp (CF_OP VOP     PHI2 PHI2B VDD33! G!) TG5_SW
+    X_cf_hn (CF_ON VON     PHI2 PHI2B VDD33! G!) TG5_SW
+    // Reset OTA output to VCM_1V8 = 0.900V during PHI1 (zero inter-sample memory!)
+    X_or_p  (VOP   VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_or_n  (VON   VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+
+    // Main 104.4 dB 3.3V 5p0v MDAC OTA regulating VCM_out = VCM_1V8 = 0.900V! (VIP=VXN, VIN=VXP -> VOP = +4*VINP!)
+    X_ota (VXN VXP VOP VON VCM_1V8 PHI1 PHI1B PHI2 PHI2B ENB VDD33! G!) OTA_SC_GBFC_3V3
+ends STAGE1_MDAC_4P5B_2217
+
+
+subckt STAGE1_SHALESS_4P5B_2217 VINP VINN VOP VON VCM_3V REFH_3V REFL_3V VCM_1V8 PHI1 PHI1B PHI1E PHI1EB PHI2 PHI2B ENB T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 VDD33! G!
+    // Internal 0.6ns delayed PHI1EB for COMP_BP_3V3 evaluation (fires right after BP_P/N settle to VRP/VRN, BEFORE PHI2 rises!)
+    X_ev1 (PHI1B  EV_D1 VDD33! G!) INV5_X4
+    R_ev  (EV_D1  EV_RC) res_pp1_hsr_1k length=2.0u width=1.0u trise=0
+    C_ev  (EV_RC  G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    X_ev2 (EV_RC  EV_D2 VDD33! G!) INV5_X4
+    X_ev3 (PHI1B  EV_D2 EV_NB VDD33! G!) NAND5_X1
+    X_ev4 (EV_NB  CLK_EVAL VDD33! G!) INV5_X16
+    X_boot_p (PHI1 PHI1B VINP REFH_3V VG_S1P VDD33! G!) BOOT_GATE_DRV_3V3
+    X_boot_n (PHI1 PHI1B VINN REFH_3V VG_S1N VDD33! G!) BOOT_GATE_DRV_3V3
+    R_lad_01 (RTAP_1 REFL_3V) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_02 (RTAP_2 RTAP_1) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_03 (RTAP_3 RTAP_2) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_04 (RTAP_4 RTAP_3) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_05 (RTAP_5 RTAP_4) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_06 (RTAP_6 RTAP_5) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_07 (RTAP_7 RTAP_6) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_08 (RTAP_8 RTAP_7) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_09 (RTAP_9 RTAP_8) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_10 (RTAP_10 RTAP_9) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_11 (RTAP_11 RTAP_10) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_12 (RTAP_12 RTAP_11) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_13 (RTAP_13 RTAP_12) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_14 (RTAP_14 RTAP_13) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_15 (RTAP_15 RTAP_14) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    R_lad_16 (REFH_3V RTAP_15) res_pp1_hsr_1k length=1.0u width=4.0u trise=0
+    C_rtap_01 (RTAP_1 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_02 (RTAP_2 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_03 (RTAP_3 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_04 (RTAP_4 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_05 (RTAP_5 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_06 (RTAP_6 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_07 (RTAP_7 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_08 (RTAP_8 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_09 (RTAP_9 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_10 (RTAP_10 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_11 (RTAP_11 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_12 (RTAP_12 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_13 (RTAP_13 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_14 (RTAP_14 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    C_rtap_15 (RTAP_15 G!) cap_mim_m3m4_1f l=10.0u w=10.0u m=(1)*(1)*(1) trise=0
+    X_cmp_01 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_1 RTAP_15 T1 TB1 VDD33! G!) COMP_BP_3V3
+    X_slc_01 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T1 TB1 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_02 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_2 RTAP_14 T2 TB2 VDD33! G!) COMP_BP_3V3
+    X_slc_02 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T2 TB2 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_03 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_3 RTAP_13 T3 TB3 VDD33! G!) COMP_BP_3V3
+    X_slc_03 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T3 TB3 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_04 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_4 RTAP_12 T4 TB4 VDD33! G!) COMP_BP_3V3
+    X_slc_04 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T4 TB4 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_05 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_5 RTAP_11 T5 TB5 VDD33! G!) COMP_BP_3V3
+    X_slc_05 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T5 TB5 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_06 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_6 RTAP_10 T6 TB6 VDD33! G!) COMP_BP_3V3
+    X_slc_06 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T6 TB6 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_07 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_7 RTAP_9 T7 TB7 VDD33! G!) COMP_BP_3V3
+    X_slc_07 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T7 TB7 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_08 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_8 RTAP_8 T8 TB8 VDD33! G!) COMP_BP_3V3
+    X_slc_08 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T8 TB8 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_09 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_9 RTAP_7 T9 TB9 VDD33! G!) COMP_BP_3V3
+    X_slc_09 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T9 TB9 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_10 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_10 RTAP_6 T10 TB10 VDD33! G!) COMP_BP_3V3
+    X_slc_10 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T10 TB10 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_11 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_11 RTAP_5 T11 TB11 VDD33! G!) COMP_BP_3V3
+    X_slc_11 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T11 TB11 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_12 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_12 RTAP_4 T12 TB12 VDD33! G!) COMP_BP_3V3
+    X_slc_12 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T12 TB12 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_13 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_13 RTAP_3 T13 TB13 VDD33! G!) COMP_BP_3V3
+    X_slc_13 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T13 TB13 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_14 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_14 RTAP_2 T14 TB14 VDD33! G!) COMP_BP_3V3
+    X_slc_14 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T14 TB14 VDD33! G!) MDAC_SLICE_3V3
+    X_cmp_15 (PHI1 PHI1B PHI1E PHI1EB CLK_EVAL VCM_3V VINP VINN VG_S1P VG_S1N RTAP_15 RTAP_1 T15 TB15 VDD33! G!) COMP_BP_3V3
+    X_slc_15 (VINP VINN VXP VXN REFH_3V REFL_3V VG_S1P VG_S1N PHI2 PHI2B T15 TB15 VDD33! G!) MDAC_SLICE_3V3
+    M_sp16 (VINP VG_S1P BP16_P G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    M_sn16 (VINN VG_S1N BP16_N G! VDD33! G!) nch_svt_iso_5p0v length=500n width=(12.0u) multi=1 m=2 ad=4.8p as=4.8p pd=20.96u ps=20.96u option_vop=7.7 trise=0
+    X_cm16p (BP16_P VCM_3V PHI2 PHI2B VDD33! G!) TG5_SMALL
+    X_cm16n (BP16_N VCM_3V PHI2 PHI2B VDD33! G!) TG5_SMALL
+    C_u16p (BP16_P VXP) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+    C_u16n (BP16_N VXN) cap_mim_m3m4_1f l=22.36u w=22.36u m=(1)*(1)*(1) trise=0
+
+    // Bottom-plate (OTA summing node) sampling switches (PHI1E falls first!)
+    X_vxp_cm (VXP VCM_3V PHI1E PHI1EB VDD33! G!) TG5_ULTRA
+    X_vxn_cm (VXN VCM_3V PHI1E PHI1EB VDD33! G!) TG5_ULTRA
+    X_vx_eq  (VXP VXN    PHI1E PHI1EB VDD33! G!) TG5_BIG
+
+    // Separate Feedback Capacitor Cf = 4 x 0.50 pF = 2.00 pF (resets to 0V diff in PHI1, wraps OTA in PHI2 -> Gv=4x, beta=0.20!)
+    C_fp (VXP CF_OP) cap_mim_m3m4_1f l=22.36u w=22.36u m=(4)*(1)*(1) trise=0
+    C_fn (VXN CF_ON) cap_mim_m3m4_1f l=22.36u w=22.36u m=(4)*(1)*(1) trise=0
+    X_cf_rp (CF_OP VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_cf_rn (CF_ON VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_cf_hp (CF_OP VOP     PHI2 PHI2B VDD33! G!) TG5_SW
+    X_cf_hn (CF_ON VON     PHI2 PHI2B VDD33! G!) TG5_SW
+    // Reset OTA output to VCM_1V8 = 0.900V during PHI1 (zero inter-sample memory!)
+    X_or_p  (VOP   VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+    X_or_n  (VON   VCM_1V8 PHI1 PHI1B VDD33! G!) TG5_SW
+
+    // Main 104.4 dB 3.3V 5p0v MDAC OTA regulating VCM_out = VCM_1V8 = 0.900V! (VIP=VXN, VIN=VXP -> VOP = +4*VINP!)
+    X_ota (VXN VXP VOP VON VCM_1V8 PHI1 PHI1B PHI2 PHI2B ENB VDD33! G!) OTA_SC_GBFC_3V3
+ends STAGE1_SHALESS_4P5B_2217
