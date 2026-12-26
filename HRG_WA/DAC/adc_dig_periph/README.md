@@ -125,7 +125,7 @@ bash $B/src/tb/run_vcs_all.sh $B/work_final
   与 B7 Demux/LVDS 定向通过；B8 Wake/Nap/DCS/Gyro + pipeline clear 全通过；Pin-Strap
   16/16。B9 SPI 的 1000 次异步相位试验：0 torn、0 value error、1000/1000 shadow readback。
 - **M5/RTL**：12/12 顶层向量 **219,264 样本 0 误码、0 额外 valid**，2255 首有效在输入后
-  第 5 吞（c=4），2217 第 7 吞（c=6）。4 个 VCS 回归全 PASS，见
+  第 5 拍（c=4），2217 第 7 拍（c=6）。4 个 VCS 回归全 PASS，见
   `results/rtl/vcs_final/summary.txt`。长向量 `v11_2217_lms_alpha_200k` 包含 200,000 拍
   真实 B2/B3 循环，RTL 末态 alpha=0.001953、w1=1701.90625 与 MATLAB 一致。
 

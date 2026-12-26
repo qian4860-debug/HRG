@@ -87,6 +87,8 @@
 | 71 | 2026-12-26 23:14 | `我看到有很多ahdlsimdb文件放在了home/anqi路径下，是这个任务产生的吗，是的话归档到aq_pipeline中的合适文件夹中。` | 服务器 `/home/anqi/*.ahdlSimDB` 溯源取证与按 `aq_pipeline/archive/` 规范打包校验归档 | 逐项核查确认 `/home/anqi/` 顶层全部 **318 个 `*.ahdlSimDB`**（`2026-12-25` 75 个 + `2026-12-26` 243 个，共 `118.55 MB`，0 个非本任务残留）均为 Step-22/23/24 通过 SSH 默认 `$PWD=/home/anqi` 调用 Spectre 所生 Verilog-A CMI 编译缓存；依 `aq_pipeline/archive/` 既有 `.tar.gz` 规范（同时维持 `aq_pipeline` 布局审计 `clutter.ahdlSimDB_dirs == 0`），经无活跃仿真进程检查与全成员逐一校验后，归档为 `/mnt/data/anqi/aq_pipeline/archive/ahdlsimdb_home_step22_24_20261226.tar.gz`（`29.88 MB`, `9,206` 项, `sha256=6d09505a...`）并附清单一并写入 `MANIFEST_ahdlsimdb_home_step22_24_20261226.txt`，随后安全清理 `/home/anqi/*.ahdlSimDB` 至 **`0`**（并如实提示同期残留的空目录 `$RAW`/`$RES` 及 `workspace/anqi/google/step22_signoff/` 内的 46 个工作区缓存） | `301ccfd` |
 | 72 | 2026-12-27 01:35 | `.商用手册中的外围数字块，根据全网文献、专利、资料以及本地学习资料中的文件夹中的各种资料中的记载给出进行matlab建模与RTL编写的计划` | 商用高速 ADC 外围数字块（LTC2217/LTC2255 + LTC2185/AD9650 扩展）全网专利/文献/本地资料全景调研 + MATLAB 定点建模（M0–M5）与可综合 Verilog RTL（R0–R5）全栈计划 | 通读 `LTC2217.pdf` / `LTC2255.pdf` 完整数字章节、清点 `techrevzwb` 逆向库缺失项、挖掘 `G:\学习资料\资料\SAR ADC综合\`（`LMS_ADF_2p5.m`、`SAR_ccliu_10b_rd.m`、`antismear.m`）与 `HRG_WA` 现有 `spiRegSlave.v` / Step-23·24 纯 OA CSV 资产，并结合全网 7 项已核验专利（`US6894631B1`、`US7432752B1`、`US8390497B2`、`US8648741B2`、`US8810443B2`、`US9331709B2`、`US20080084340A1`）与 IEEE JSSC/TCAS/ITU-T O.150/ADI AN-877 文献，定案双芯统一参数化架构 **`pipe_adc_dig_top`（`B0–B9` 十大外围数字模块 + 严守纯综合 RTL 与模拟 Pad/DCS/Dither-DAC 边界）**，制定无时间轴 **M0→M5 MATLAB 位精确建模计划**与 **R0→R5 RTL 编写、0-LSB 回归、Vivado Artix-7 / DBH 180 nm 综合（`3.2–9.2 kGE`）及 Cadence AMS 闭环计划**，产出专题方案 [`google_md/55`](55_商用ADC手册外围数字块MATLAB建模与RTL编写全栈计划_LTC2217_LTC2255_20261227.md) | 本次 |
 
+| 73 | 2026-12-27 04:30 | `ssh到anqi@192.168.1.3后，在服务器属于你的/home/anqi/workspace/anqi/dsh中完成以下计划中的任务…matlab仿真在本机HRG_WA的dac文件夹中进行，RTL的构建和前仿在服务器anqi的aq_pipeline中进行…采用scoreboard的方式对功能全盘验证。` | 按报告 55 实施 B0–B9 MATLAB M0–M5 与服务器 aq_pipeline RTL/VCS/DC；生成 12 组 219,264 样本黄金向量 | ① MATLAB 全套通过：M0 真实 OA 回放 Q16.8 SINAD 差≈0、最大码差 0/0.00075 LSB；M1 TPDF amp3 −25 dBFS SFDR +8.36 dB、SNDR +0.022 dB；M2 alpha 0.75/0.90/1.10→1.000000、W1 ±1.5% 稳态误差0.00189 LSB、联合残余功率降52.12 dB；M3 65536×4编解码0误、中轨ABP不平衡7×、低电平surrogate抑制23.76/66.11 dB；M4 PN9=511、PN23=8,388,607、B8/B9真值表PASS。② RTL 四回归 PASS：顶层12/12 219,264样本0误（2255 latency5/2217 latency7）、SPI CDC1000次0撕裂/0错、PN9/PN23 BER、B8/B7定向全过。③ DC 180nm：8ns WNS −0.44ns未达125MHz，8.5ns WNS/TNS0无违例，面积228,055 μm²；Vivado/AMS未做。明示 LUT写回、低延迟旁路、模拟失配行为边界 | 本次 |
+
 ---
 
 ## 沟通条目
@@ -2102,3 +2104,28 @@
 
 - 专题计划报告：[`google_md/55_商用ADC手册外围数字块MATLAB建模与RTL编写全栈计划_LTC2217_LTC2255_20261227.md`](55_商用ADC手册外围数字块MATLAB建模与RTL编写全栈计划_LTC2217_LTC2255_20261227.md)。
 - 索引与台账更新：[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 72 与沟通 72）。
+
+---
+
+### 沟通 73 · 商用 ADC 外围数字块 B0–B9 MATLAB/RTL 全栈实施（2026-12-27）
+
+**用户原文（关键要求）**
+
+> ssh到anqi@192.168.1.3后，在服务器属于你的/home/anqi/workspace/anqi/dsh中完成以下计划中的任务：…matlab仿真在本机HRG_WA的dac文件夹中进行，RTL的构建和前仿在服务器anqi的aq_pipeline中进行，通盘读mypipe2217、2255全套工程，前仿流程借鉴202610acc，采用scoreboard的方式对功能全盘验证。
+
+**做了什么**
+
+1. 在 `G:\HRG_WA\DAC\adc_dig_periph` 实现并跑通 MATLAB R2025a：B0–B9 core、16份真实 OA CSV 归档与规范逆映射回放、FFT/直方图/SSN指标、12组冻结向量（219,264样本，含200,000拍LMS）。`run_all_matlab(true)` → `all_pass=1`。
+2. 在服务器 `/home/anqi/workspace/aq_pipeline/adc_dig_periph_build` 用 VCS O-2018.09-SP2 跑四个自校验 TB：12/12顶层scoreboard 219,264样本0误、SPI CDC 1000次0撕裂、RX/PN9/PN23回环BER与B8/B7定向全 PASS；`results/rtl/vcs_final/summary.txt` 保存原始文本。
+3. 用 DC L-2016.03-SP1 + DBH 1830an18ba SS 库综合：通过移位加/平衡树/数据宽度收窄把125MHz WNS从−14.63ns优化到−0.44ns；8.5ns周期 WNS/TNS=0、hold0、面积228,055μm²。**未虚报125MHz通过**，Vivado/AMS/LUT写回/低延迟旁路未做。
+4. 交付报告与源码/结果：`google_md/56_商用ADC外围数字块MATLAB建模与RTL实施及前仿签核报告_LTC2217_LTC2255_20261227.md`、`DAC/adc_dig_periph/README.md`、`docs/IMPLEMENTATION_STATUS.md`、`docs/REGISTER_MAP.md`、`docs/VECTOR_FORMAT.md`；服务器 dsh 与本机/主仓同步。
+
+**核心结论**
+
+- 功能前仿已全绿；125MHz时序还差0.44ns、117.65MHz可闭合；M1/M2/M3的模拟/封装相关数字均为行为或一阶代理，不可当晶体管实测。
+- 修复并记录：OA SAR规范逆映射；W1×s1与alpha×d移位加；Q16.16权重守卫；Sign-LMS符号/截断/小码保护/计数饱和；31-bit LFSR每拍8步白化；SPI CS边沿复位与0xFF→7bit别名0x7F；B9 DITHER字节保留位打包修正；最终整数RNE相对Q16.8的损失披露。
+
+**产出文件与提交**
+
+- 代码/模型/向量/结果首提交：`c4c4b52`（`feat(adc): implement ...`）。
+- 报告与台账：`google_md/56_...md`、`google_md/README.md` 新增索引行56、本文件索引行73与沟通73（docs提交见Git历史）。
