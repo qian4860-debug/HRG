@@ -1,0 +1,24 @@
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 20:51 2026
+[VEC] v01_2255_oa_real_core              chip=2255 n=   256 lat=5 PASS (alpha=1.000000 w1q8=553.5000)
+[VEC] v02_2255_pn9_demux                 chip=2255 n=   512 lat=5 PASS (alpha=1.000000 w1q8=553.5000)
+[VEC] v03_2255_abp_rand                  chip=2255 n=  1024 lat=5 PASS (alpha=1.000000 w1q8=553.5000)
+[VEC] v04_2255_tpdf_dwa                  chip=2255 n=  2048 lat=5 PASS (alpha=1.000000 w1q8=553.5000)
+[VEC] v05_2255_lms_alpha                 chip=2255 n=  8192 lat=5 PASS (alpha=0.064331 w1q8=553.5000)
+[VEC] v06_2255_pn23_lvds_gray            chip=2255 n=  1024 lat=5 PASS (alpha=1.000000 w1q8=553.5000)
+[VEC] v07_2217_oa_real_core              chip=2217 n=    64 lat=7 PASS (alpha=1.000000 w1q8=1701.9062)
+[VEC] v08_2217_pn23_lvds                 chip=2217 n=  1024 lat=7 PASS (alpha=1.000000 w1q8=1701.9062)
+[VEC] v09_2217_uniform_dwa_abp_rand      chip=2217 n=  4096 lat=7 PASS (alpha=1.000000 w1q8=1701.9062)
+[VEC] v10_2217_ramp_ddr_lvds             chip=2217 n=   512 lat=7 PASS (alpha=1.000000 w1q8=1701.9062)
+[VEC] v11_2217_lms_alpha_200k            chip=2217 n=200000 lat=7 PASS (alpha=0.001953 w1q8=1701.9062)
+[VEC] v12_2217_custom_gray               chip=2217 n=   512 lat=7 PASS (alpha=1.000000 w1q8=1701.9062)
+============================================================
+SCOREBOARD vectors=12 samples=219264 errors=0
+ALL_VECTORS_PASS
+$finish called from file "/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/tb/tb_pipe_adc_dig_top.sv", line 282.
+$finish at simulation time           2196406000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2196406000 ps
+CPU Time:      1.220 seconds;       Data structure size:   4.6Mb
+Sat Dec 26 20:51:24 2026

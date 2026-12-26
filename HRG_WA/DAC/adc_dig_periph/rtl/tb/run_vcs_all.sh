@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # Reproducible VCS O-2018.09-SP2 front-end regression used in aq_pipeline.
+# Compile flags follow /mnt/data/anqi/202610acc/1channel/IC/vcs/Makefile:
+#   -cpp g++-4.8 -cc gcc-4.8 -LDFLAGS -Wl,--no-as-needed -full64 -notice
+#   -debug_acc+all -j8 -timescale=1ns/1ps -sverilog -rdynamic -fgp
+#   optional Verdi novas.tab/pli.a +vcs+lic+wait
 # Usage: bash rtl/tb/run_vcs_all.sh [work_dir]
 set -uo pipefail
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,8 +14,12 @@ if [ -f /home/anqi/workspace/anqi/dsh/env.sh ]; then
     source /home/anqi/workspace/anqi/dsh/env.sh >/dev/null 2>&1 || true
 fi
 VCSOPTS=(-cpp g++-4.8 -cc gcc-4.8 -LDFLAGS -Wl,--no-as-needed -full64
-         -notice -sverilog -timescale=1ns/1ps +vcs+lic+wait
-         +incdir+$SRC_DIR/inc +incdir+$SRC_DIR/core)
+         -notice -debug_acc+all -j8 -timescale=1ns/1ps -sverilog -rdynamic -fgp
+         +vcs+lic+wait +incdir+$SRC_DIR/inc +incdir+$SRC_DIR/core)
+if [ -n "${VERDI_HOME:-}" ] && [ -f "$VERDI_HOME/share/PLI/VCS/LINUX64/novas.tab" ]; then
+    VCSOPTS+=(-P "$VERDI_HOME/share/PLI/VCS/LINUX64/novas.tab"
+              "$VERDI_HOME/share/PLI/VCS/LINUX64/pli.a")
+fi
 overall=0
 
 compile_run() {

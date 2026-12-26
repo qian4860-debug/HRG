@@ -1,0 +1,78 @@
+
+Warning-[LNX_OS_VERUN] Unsupported Linux version
+  Linux version 'Red Hat Enterprise Linux release 7.9' is not supported on 
+  'x86_64' officially, assuming linux compatibility by default. Set 
+  VCS_ARCH_OVERRIDE to linux or suse32 to override.
+  Please refer to release notes for information on supported platforms.
+
+
+Warning-[LINX_KRNL] Unsupported Linux kernel
+  Linux kernel '5.15.0-204-generic' is not supported.
+  Supported versions are 2.4* or 2.6*.
+
+
+Warning-[UNKWN_OPTVSIM] Unknown option passed
+  Ignoring unknown option '-rdynamic' passed to 'vcs' and continuing 
+  compilation.
+
+*** Using c compiler gcc-4.8 instead of cc ...
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+                         Chronologic VCS (TM)
+       Version O-2018.09-SP2_Full64 -- Sat Dec 26 20:51:21 2026
+               Copyright (c) 1991-2018 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_bist_patgen.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_cal_lms_engine.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_cfg_spi_top.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_dec_weight_recomb.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_dither_engine.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_emi_scrambler.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_of_format_unit.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_out_if_formatter.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_pwr_clk_ctrl_fsm.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/adc_raw_sync_align.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/pipe_adc_dig_top.v'
+Parsing included file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/inc/adc_dig_params.vh'.
+Back to file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/core/pipe_adc_dig_top.v'.
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/rx_fpga/adc_rx_descrambler.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/rx_fpga/adc_rx_prbs_chk.v'
+Parsing design file '/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/tb/tb_pipe_adc_dig_top.sv'
+Top Level Modules:
+       tb_pipe_adc_dig_top
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+
+Note-[VCS_PARAL] Parallel code-gen enabled
+  VCS is running with parallel code generation(-j)...
+
+7 modules and 0 UDP read.
+Generating code for _VCSgd_YkEeK
+recompiling module adc_cfg_spi_top
+Generating code for _VCSgd_gxIcI
+recompiling module adc_dither_engine
+Generating code for _VCSgd_reYIK
+Generating code for _VCSgd_msY9F
+recompiling module adc_dec_weight_recomb
+Generating code for _VCSgd_LtwFb
+recompiling module adc_cal_lms_engine
+Generating code for _VCSgd_zBQgQ
+recompiling module adc_pwr_clk_ctrl_fsm
+Generating code for _VCSgd_qJnmD
+recompiling module tb_pipe_adc_dig_top
+Generating code for _VCSgd_h5wqY
+recompiling module adc_raw_sync_align
+All of 7 modules done
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+/opt/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs: line 3312: dc: command not found
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++-4.8  -o ../simv    -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ -Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -Wl,--no-as-needed -rdynamic  -Wl,-rpath=/opt/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib -L/opt/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib   objs/amcQw_d.o  _4112532_archive_1.so _4112556_archive_1.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o          -lzerosoft_rt_stubs -lvirsim -lerrorinf -lsnpsmalloc -lvfs /opt/synopsys/verdi/Verdi_O-2018.09-SP2/share/PLI/VCS/LINUX64/pli.a    -lvcsnew -lsimprofile -luclinative /opt/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib/vcs_tls.o   -Wl,-whole-archive -lvcsucli -Wl,-no-whole-archive       _vcs_pli_stub_.o   /opt/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib/vcs_save_restore_new.o /opt/synopsys/verdi/Verdi_O-2018.09-SP2/share/PLI/VCS/LINUX64/pli.a -ldl -lm  -lc -lpthread -ldl 
+../simv up to date

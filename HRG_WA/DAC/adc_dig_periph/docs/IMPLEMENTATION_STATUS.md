@@ -5,6 +5,25 @@ R2025a；服务器 `anqi@192.168.1.3` 的 Synopsys VCS O-2018.09-SP2
 （`g++-4.8/gcc-4.8`）与 DC L-2016.03-SP1，标准单元库
 `DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C.db`。
 
+## 2026-12-27 复跑确认：沿用 `202610acc` 的 VCS 调用方法
+
+按用户新指示再次核对 `/mnt/data/anqi/202610acc/1channel/IC/vcs/Makefile` 的编译参数，
+`rtl/tb/run_vcs_all.sh` 已补齐为同款：`-cpp g++-4.8 -cc gcc-4.8 -LDFLAGS
+-Wl,--no-as-needed -full64 -notice -debug_acc+all -j8 -timescale=1ns/1ps -sverilog
+-rdynamic -fgp +vcs+lic+wait`，并在 `VERDI_HOME` 存在时加 Verdi
+`novas.tab/pli.a`。在 `anqi@192.168.1.3` 上通过
+`/home/anqi/workspace/anqi/dsh/env.sh` 加载 VCS/Verdi 环境后，对四个 TB 全新编译并重跑，
+结果仍为：
+
+- `vectors`：12/12 PASS，219,264 样本 0 误码；
+- `spi_cdc`：1000 trials、0 torn/value/readback 错误；
+- `rx_loopback`：65,536×4 穷举 0 误，PN9/PN23 回环与注错计数通过；
+- `b8_b7_directed`：Nap/Wake/DCS/Gyro/clear 与 B7 全模式通过。
+
+工作目录：`/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/work_vcs_202610acc_method/`；
+日志归档：`results/rtl/vcs_202610acc_method/summary.txt`。VCS 二进制与许可证均正常，
+本次不是复用旧结果，而是 `VCS_RC=0 / SIM_RC=0 / overall exit=0` 的重新编译仿真。
+
 ## M0–M5
 
 运行命令与日志：`results/m0_oa_replay.json`、`m1_dither.json`、`m2_lms.json`、
