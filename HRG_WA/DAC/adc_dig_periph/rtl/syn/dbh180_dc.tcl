@@ -17,6 +17,8 @@ set_app_var hdlin_keep_signal_name all
 
 set rtl_files [list]
 foreach f [lsort [glob $SRC/core/*.v]] { lappend rtl_files $f }
+# 202610acc new SPI stack is vendored verbatim in this subdirectory.
+foreach f [lsort [glob $SRC/core/spi_202610acc_new/*.v]] { lappend rtl_files $f }
 analyze -format verilog -library WORK $rtl_files
 elaborate pipe_adc_dig_top -library WORK
 current_design pipe_adc_dig_top

@@ -2,20 +2,20 @@
 ****************************************
 check_design summary:
 Version:     L-2016.03-SP1
-Date:        Sat Dec 26 20:23:31 2026
+Date:        Sun Dec 27 06:24:00 2026
 ****************************************
 
                    Name                                            Total
 --------------------------------------------------------------------------------
-Inputs/Outputs                                                    474
-    Unconnected ports (LINT-28)                                   371
+Inputs/Outputs                                                    507
+    Unconnected ports (LINT-28)                                   401
     Feedthrough (LINT-29)                                          41
-    Shorted outputs (LINT-31)                                      11
-    Constant outputs (LINT-52)                                     51
+    Shorted outputs (LINT-31)                                      12
+    Constant outputs (LINT-52)                                     53
 
-Cells                                                             539
-    Connected to power or ground (LINT-32)                        502
-    Nets connected to multiple pins on same cell (LINT-33)         37
+Cells                                                             753
+    Connected to power or ground (LINT-32)                        712
+    Nets connected to multiple pins on same cell (LINT-33)         41
 --------------------------------------------------------------------------------
 
 Warning: In design 'adc_raw_sync_align_CHIP_ID0', port 's1_therm[14]' is not connected to any nets. (LINT-28)
@@ -49,6 +49,37 @@ Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[3]' is not 
 Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[2]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[1]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_out_if_formatter_N_OUT14', port 'cfg_dco_dly[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[63]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[62]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[61]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[60]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[59]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[58]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[57]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[56]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[55]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[54]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[53]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[52]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[51]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[50]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[49]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[48]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[47]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[46]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[45]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[44]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[43]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[42]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[41]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', port 'stat_in[40]' is not connected to any nets. (LINT-28)
+Warning: In design 'RWRegPG2', port 'intWData[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'RWRegPG2', port 'rAddr[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'SPIRegSlave_120_f0_DW01_inc_0', port 'A[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'SPIRegSlave_120_f0_DW01_inc_3', port 'A[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'SPIRegSlave_120_f0_DW01_inc_3', port 'SUM[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'SPIRegSlave_120_f0_DW01_inc_3', port 'SUM[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'SPIRegSlave_120_f0_DW01_inc_4', port 'A[9]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[32]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[31]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_of_format_unit_N_OUT14_DW01_add_0', port 'B[30]' is not connected to any nets. (LINT-28)
@@ -187,13 +218,13 @@ Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'B[30]' is n
 Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'B[29]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'CI' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dither_engine_DLY_DEPTH2_DW01_sub_14', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'A[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CO' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'B[1]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'B[0]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'CI' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_36', port 'CO' is not connected to any nets. (LINT-28)
-Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'A[31]' is not connected to any nets. (LINT-28)
-Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CI' is not connected to any nets. (LINT-28)
-Warning: In design 'adc_cal_lms_engine_CHIP_ID0_DW01_add_4', port 'CO' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'A[1]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'A[0]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'B[2]' is not connected to any nets. (LINT-28)
@@ -203,7 +234,6 @@ Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'CI' is no
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'SUM[1]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'SUM[0]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_41', port 'CO' is not connected to any nets. (LINT-28)
-Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[30]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[29]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[28]' is not connected to any nets. (LINT-28)
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0_DW01_add_46', port 'B[27]' is not connected to any nets. (LINT-28)
@@ -441,6 +471,7 @@ Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is conn
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[60]'. (LINT-31)
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[61]'. (LINT-31)
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[63]' is connected directly to output port 'cfg_bus[62]'. (LINT-31)
+Warning: In design 'SPIRegSlave_120_f0', output port 'rwRegAddr[7]' is connected directly to output port 'rwFifoWData[15]'. (LINT-31)
 Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
    Pin 'clear_diag' is connected to logic 0. 
 Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b1' is connected to logic 1 or logic 0. (LINT-32)
@@ -1445,6 +1476,426 @@ Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_
    Pin 'B[1]' is connected to logic 1. 
 Warning: In design 'adc_of_format_unit_N_OUT14', a pin on submodule 'add_1_root_add_38_2' is connected to logic 1 or logic 0. (LINT-32)
    Pin 'B[0]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'burstMode' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'RWMixEn' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutByteCnt[3]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutByteCnt[2]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutByteCnt[1]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutByteCnt[0]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[119]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[118]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[117]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[116]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[115]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[114]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[113]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[112]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[111]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[110]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[109]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[108]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[107]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[106]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[105]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[104]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[103]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[102]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[101]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[100]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[99]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[98]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[97]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[96]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[95]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[94]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[93]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[92]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[91]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[90]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[89]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[88]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[87]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[86]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[85]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[84]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[83]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[82]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[81]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[80]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[79]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[78]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[77]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[76]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[75]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[74]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[73]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[72]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[71]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[70]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[69]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[68]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[67]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[66]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[65]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[64]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[63]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[62]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[61]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[60]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[59]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[58]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[57]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[56]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[55]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[54]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[53]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[52]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[51]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[50]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[49]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[48]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[47]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[46]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[45]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[44]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[43]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[42]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[41]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'roRegData[40]' is connected to logic 1. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[111]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[110]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[109]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[108]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[107]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[106]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[105]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[104]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[103]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[102]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[101]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[100]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[99]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[98]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[97]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[96]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[95]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[94]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[93]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[92]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[91]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[90]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[89]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[88]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[87]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[86]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[85]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[84]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[83]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[82]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[81]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[80]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[79]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[78]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[77]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[76]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[75]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[74]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[73]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[72]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[71]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[70]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[69]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[68]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[67]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[66]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[65]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[64]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[63]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[62]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[61]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[60]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[59]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[58]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[57]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[56]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[55]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[54]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[53]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[52]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[51]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[50]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[49]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[48]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[47]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[46]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[45]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[44]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[43]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[42]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[41]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[40]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[39]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[38]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[37]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[36]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[35]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[34]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[33]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[32]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[31]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[30]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[29]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[28]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[27]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[26]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[25]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[24]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[23]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[22]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[21]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[20]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[19]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[18]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[17]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[16]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[15]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[14]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[13]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[12]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[11]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[10]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[9]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[8]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[7]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[6]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[5]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[4]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[3]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[2]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[1]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_spi_slave' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'readOutData[0]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'wData[15]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intREn' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intPageSel' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intWData[15]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intWData[14]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intWData[13]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intWData[12]' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'intUsePgReg' is connected to logic 0. 
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', a pin on submodule 'u_rwreg' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'rAddr[7]' is connected to logic 0. 
+Warning: In design 'SPIRegSlave_120_f0', a pin on submodule 'add_196' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[9]' is connected to logic 0. 
+Warning: In design 'SPIRegSlave_120_f0', a pin on submodule 'add_79' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[7]' is connected to logic 0. 
+Warning: In design 'SPIRegSlave_120_f0', a pin on submodule 'r160' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[9]' is connected to logic 0. 
 Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
    Net 's1_code[3]' is connected to pins 's1_bin[3]', 's1_therm[3]''.
 Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
@@ -1458,25 +1909,25 @@ Warning: In design 'pipe_adc_dig_top', the same net is connected to more than on
 Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b9'. (LINT-33)
    Net '*Logic0*' is connected to pins 'stat_in[63]', 'stat_in[62]'', 'stat_in[61]', 'stat_in[60]', 'stat_in[59]', 'stat_in[58]', 'stat_in[57]', 'stat_in[56]', 'stat_in[55]', 'stat_in[54]', 'stat_in[53]', 'stat_in[52]', 'stat_in[51]', 'stat_in[50]', 'stat_in[49]', 'stat_in[48]', 'stat_in[47]', 'stat_in[46]', 'stat_in[45]', 'stat_in[44]', 'stat_in[43]', 'stat_in[42]', 'stat_in[41]', 'stat_in[40]', 'stat_in[36]', 'stat_in[33]', 'stat_in[32]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_13_root_add_0_root_add_69'. (LINT-33)
-   Net 'n13' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
+   Net 'n4' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_6_root_add_0_root_add_69'. (LINT-33)
-   Net 'n413' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]'.
+   Net 'n418' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_6_root_add_0_root_add_69'. (LINT-33)
-   Net 'n436' is connected to pins 'A[7]', 'A[6]'', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
+   Net 'n441' is connected to pins 'A[7]', 'A[6]'', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_5_root_add_0_root_add_69'. (LINT-33)
-   Net 'n411' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]'.
+   Net 'n416' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_5_root_add_0_root_add_69'. (LINT-33)
-   Net 'n414' is connected to pins 'A[16]', 'A[15]'', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]'.
+   Net 'n419' is connected to pins 'A[16]', 'A[15]'', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_2_root_add_0_root_add_69'. (LINT-33)
-   Net 'n412' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
+   Net 'n417' is connected to pins 'A[31]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_2_root_add_0_root_add_69'. (LINT-33)
-   Net 'n430' is connected to pins 'B[9]', 'B[8]'', 'B[7]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+   Net 'n435' is connected to pins 'B[9]', 'B[8]'', 'B[7]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_69'. (LINT-33)
-   Net 'n430' is connected to pins 'B[8]', 'B[7]'', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+   Net 'n435' is connected to pins 'B[8]', 'B[7]'', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_36_2'. (LINT-33)
-   Net 'n431' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
+   Net 'n436' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_0_root_add_0_root_add_69'. (LINT-33)
-   Net 'w1_term[31]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]'.
+   Net 'n30' is connected to pins 'B[30]', 'B[29]'', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_38'. (LINT-33)
    Net 'n67' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]', 'B[14]', 'B[13]', 'B[12]', 'B[11]', 'B[10]', 'B[9]', 'B[8]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
 Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected to more than one pin on submodule 'sub_37_S2'. (LINT-33)
@@ -1484,29 +1935,29 @@ Warning: In design 'adc_dec_weight_recomb_CHIP_ID0', the same net is connected t
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sll_85'. (LINT-33)
    Net 'n3' is connected to pins 'DATA_TC', 'SH_TC''.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70'. (LINT-33)
-   Net 'n29' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]'.
+   Net 'n30' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70'. (LINT-33)
-   Net 'n52' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]', 'B[33]', 'B[32]'.
+   Net 'n40' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]', 'B[33]', 'B[32]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sub_75'. (LINT-33)
    Net 'substerm[31]' is connected to pins 'B[31]', 'B[30]'', 'B[29]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
-   Net 'n50' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]'.
+   Net 'n29' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
-   Net 'n749' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
+   Net 'n731' is connected to pins 'A[1]', 'A[0]'', 'B[2]', 'B[1]', 'B[0]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_70_2'. (LINT-33)
-   Net 'n27' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]'.
+   Net 'n39' is connected to pins 'B[39]', 'B[38]'', 'B[37]', 'B[36]', 'B[35]', 'B[34]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'sub_71_S2'. (LINT-33)
-   Net 'n754' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]', 'A[30]', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]', 'A[6]', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
+   Net 'n736' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]', 'A[34]', 'A[33]', 'A[32]', 'A[31]', 'A[30]', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[18]', 'A[17]', 'A[16]', 'A[15]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]', 'A[6]', 'A[5]', 'A[4]', 'A[3]', 'A[2]', 'A[1]', 'A[0]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_70_4'. (LINT-33)
-   Net 'n49' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]'.
+   Net 'n37' is connected to pins 'A[39]', 'A[38]'', 'A[37]', 'A[36]', 'A[35]'.
 Warning: In design 'adc_dither_engine_DLY_DEPTH2', the same net is connected to more than one pin on submodule 'add_1_root_add_0_root_add_70_4'. (LINT-33)
-   Net 'n749' is connected to pins 'A[3]', 'A[2]'', 'A[1]', 'A[0]'.
+   Net 'n731' is connected to pins 'A[3]', 'A[2]'', 'A[1]', 'A[0]'.
 Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
-   Net 'N139' is connected to pins 'A[32]', 'A[30]'', 'A[29]', 'A[28]', 'A[27]', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]'.
+   Net 'n20' is connected to pins 'A[32]', 'A[27]'', 'A[26]', 'A[25]', 'A[24]', 'A[23]', 'A[22]', 'A[21]', 'A[20]', 'A[19]', 'A[15]'.
 Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
-   Net 'n20' is connected to pins 'A[31]', 'A[18]'', 'A[17]', 'A[16]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]'.
+   Net 'n21' is connected to pins 'A[31]', 'A[18]'', 'A[17]', 'A[16]', 'A[14]', 'A[13]', 'A[12]', 'A[11]', 'A[10]', 'A[9]', 'A[8]', 'A[7]'.
 Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
-   Net 'n19' is connected to pins 'A[21]', 'A[20]'', 'A[19]', 'A[15]'.
+   Net 'N139' is connected to pins 'A[30]', 'A[29]'', 'A[28]'.
 Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'sla_59'. (LINT-33)
    Net 'n44' is connected to pins 'DATA_TC', 'SH_TC''.
 Warning: In design 'adc_cal_lms_engine_CHIP_ID0', the same net is connected to more than one pin on submodule 'add_63'. (LINT-33)
@@ -1519,6 +1970,14 @@ Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to mo
    Net 'n5' is connected to pins 'B[32]', 'B[31]'', 'B[30]', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]', 'B[14]', 'B[13]', 'B[12]', 'B[11]', 'B[10]', 'B[9]', 'B[8]', 'B[7]'.
 Warning: In design 'adc_of_format_unit_N_OUT14', the same net is connected to more than one pin on submodule 'add_1_root_add_38_2'. (LINT-33)
    Net '*Logic1*' is connected to pins 'B[6]', 'B[5]'', 'B[4]', 'B[3]', 'B[2]', 'B[1]', 'B[0]'.
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', the same net is connected to more than one pin on submodule 'u_spi_slave'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'burstMode', 'RWMixEn'', 'readOutByteCnt[0]', 'roRegData[119]', 'roRegData[118]', 'roRegData[117]', 'roRegData[116]', 'roRegData[115]', 'roRegData[114]', 'roRegData[113]', 'roRegData[112]', 'roRegData[111]', 'roRegData[110]', 'roRegData[109]', 'roRegData[108]', 'roRegData[107]', 'roRegData[106]', 'roRegData[105]', 'roRegData[104]', 'roRegData[103]', 'roRegData[102]', 'roRegData[101]', 'roRegData[100]', 'roRegData[99]', 'roRegData[98]', 'roRegData[97]', 'roRegData[96]', 'roRegData[95]', 'roRegData[94]', 'roRegData[93]', 'roRegData[92]', 'roRegData[91]', 'roRegData[90]', 'roRegData[89]', 'roRegData[88]', 'roRegData[87]', 'roRegData[86]', 'roRegData[85]', 'roRegData[84]', 'roRegData[83]', 'roRegData[82]', 'roRegData[81]', 'roRegData[80]', 'roRegData[79]', 'roRegData[78]', 'roRegData[77]', 'roRegData[76]', 'roRegData[75]', 'roRegData[74]', 'roRegData[73]', 'roRegData[72]', 'roRegData[71]', 'roRegData[70]', 'roRegData[69]', 'roRegData[68]', 'roRegData[67]', 'roRegData[66]', 'roRegData[65]', 'roRegData[64]', 'roRegData[63]', 'roRegData[62]', 'roRegData[61]', 'roRegData[60]', 'roRegData[59]', 'roRegData[58]', 'roRegData[57]', 'roRegData[56]', 'roRegData[55]', 'roRegData[54]', 'roRegData[53]', 'roRegData[52]', 'roRegData[51]', 'roRegData[50]', 'roRegData[49]', 'roRegData[48]', 'roRegData[47]', 'roRegData[46]', 'roRegData[45]', 'roRegData[44]', 'roRegData[43]', 'roRegData[41]', 'readOutData[111]', 'readOutData[110]', 'readOutData[109]', 'readOutData[108]', 'readOutData[107]', 'readOutData[106]', 'readOutData[105]', 'readOutData[104]', 'readOutData[103]', 'readOutData[102]', 'readOutData[101]', 'readOutData[100]', 'readOutData[99]', 'readOutData[98]', 'readOutData[97]', 'readOutData[96]', 'readOutData[95]', 'readOutData[94]', 'readOutData[93]', 'readOutData[92]', 'readOutData[91]', 'readOutData[90]', 'readOutData[89]', 'readOutData[88]', 'readOutData[87]', 'readOutData[86]', 'readOutData[85]', 'readOutData[84]', 'readOutData[83]', 'readOutData[82]', 'readOutData[81]', 'readOutData[80]', 'readOutData[79]', 'readOutData[78]', 'readOutData[77]', 'readOutData[76]', 'readOutData[75]', 'readOutData[74]', 'readOutData[73]', 'readOutData[72]', 'readOutData[71]', 'readOutData[70]', 'readOutData[69]', 'readOutData[68]', 'readOutData[67]', 'readOutData[66]', 'readOutData[65]', 'readOutData[64]', 'readOutData[63]', 'readOutData[62]', 'readOutData[61]', 'readOutData[60]', 'readOutData[59]', 'readOutData[58]', 'readOutData[57]', 'readOutData[56]', 'readOutData[55]', 'readOutData[54]', 'readOutData[53]', 'readOutData[52]', 'readOutData[51]', 'readOutData[50]', 'readOutData[49]', 'readOutData[48]', 'readOutData[47]', 'readOutData[46]', 'readOutData[45]', 'readOutData[44]', 'readOutData[43]', 'readOutData[42]', 'readOutData[41]', 'readOutData[40]', 'readOutData[39]', 'readOutData[38]', 'readOutData[37]', 'readOutData[36]', 'readOutData[35]', 'readOutData[34]', 'readOutData[33]', 'readOutData[32]', 'readOutData[31]', 'readOutData[30]', 'readOutData[29]', 'readOutData[28]', 'readOutData[27]', 'readOutData[26]', 'readOutData[25]', 'readOutData[24]', 'readOutData[23]', 'readOutData[22]', 'readOutData[21]', 'readOutData[20]', 'readOutData[19]', 'readOutData[18]', 'readOutData[17]', 'readOutData[16]', 'readOutData[15]', 'readOutData[14]', 'readOutData[13]', 'readOutData[12]', 'readOutData[11]', 'readOutData[10]', 'readOutData[9]', 'readOutData[8]', 'readOutData[7]', 'readOutData[6]', 'readOutData[5]', 'readOutData[4]', 'readOutData[3]', 'readOutData[2]', 'readOutData[1]', 'readOutData[0]'.
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', the same net is connected to more than one pin on submodule 'u_spi_slave'. (LINT-33)
+   Net '*Logic1*' is connected to pins 'readOutByteCnt[3]', 'readOutByteCnt[2]'', 'readOutByteCnt[1]', 'roRegData[42]', 'roRegData[40]'.
+Warning: In design 'adc_cfg_spi_top_CHIP_ID0', the same net is connected to more than one pin on submodule 'u_rwreg'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'intREn', 'intPageSel'', 'intUsePgReg'.
+Warning: In design 'RWRegPG2', the same net is connected to more than one pin on submodule 'instFifo'. (LINT-33)
+   Net 'n6714' is connected to pins 'wNrst', 'rNrst''.
 Warning: In design 'pipe_adc_dig_top', output port 'out_data[15]' is connected directly to 'logic 0'. (LINT-52)
 Warning: In design 'pipe_adc_dig_top', output port 'out_data[14]' is connected directly to 'logic 0'. (LINT-52)
 Warning: In design 'pipe_adc_dig_top', output port 'da_data[15]' is connected directly to 'logic 0'. (LINT-52)
@@ -1570,4 +2029,6 @@ Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[61]' is conn
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[60]' is connected directly to 'logic 0'. (LINT-52)
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[59]' is connected directly to 'logic 0'. (LINT-52)
 Warning: In design 'adc_cfg_spi_top_CHIP_ID0', output port 'cfg_bus[58]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'SPIRegSlave_120_f0', output port 'rwRegAddr[7]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'SPIRegSlave_120_f0', output port 'rwFifoWData[15]' is connected directly to 'logic 0'. (LINT-52)
 1

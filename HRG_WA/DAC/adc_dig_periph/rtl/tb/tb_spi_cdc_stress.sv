@@ -1,8 +1,10 @@
-// 1000 async-phase SPI writes, shadow reads, status reads and 0xFF commits.
+// B9 SPI regression for the 202610acc 3channels_newspi "new version":
+// non-burst 2-byte frames {RW,ADDR[6:0]} + data, three 112-byte pages,
+// page select 0x70, direct RO 0x71..0x7F, async-FIFO CDC to sysClk.
 `timescale 1ns/1ps
 module tb_spi_cdc_stress;
     reg clk = 1'b0;
-    always #4 clk = ~clk;             // 125 MHz ADC clock
+    always #4 clk = ~clk;             // 125 MHz sysClk
     reg rst_n;
     reg spi_sclk, spi_cs_n, spi_mosi;
     wire spi_miso;
@@ -12,8 +14,9 @@ module tb_spi_cdc_stress;
     wire [63:0] cfg_bus;
     reg dbg_we = 0;
     reg [7:0] dbg_addr = 0, dbg_wdata = 0;
-    integer atomic_errors = 0, value_errors = 0, read_errors = 0;
-    integer phase_errors = 0, trials = 0, reads = 0;
+    integer transient_errors = 0, write_errors = 0, read_errors = 0;
+    integer boot_errors = 0, page_errors = 0, trials = 0, reads = 0;
+    integer bytes_written = 0;
     reg monitor = 0;
     reg [63:0] mon_old, mon_new;
     adc_cfg_spi_top #(.CHIP_ID(1)) dut (
@@ -27,9 +30,9 @@ module tb_spi_cdc_stress;
     always @(posedge clk) begin
         #1;
         if (monitor && cfg_bus !== mon_old && cfg_bus !== mon_new) begin
-            atomic_errors = atomic_errors + 1;
-            if (atomic_errors < 8)
-                $display("[SPI CDC] TORN cfg_bus=%016h old=%016h new=%016h",
+            transient_errors = transient_errors + 1;
+            if (transient_errors < 8)
+                $display("[SPI NEW] non-byte transient cfg_bus=%016h old=%016h new=%016h",
                     cfg_bus, mon_old, mon_new);
         end
     end
@@ -39,52 +42,59 @@ module tb_spi_cdc_stress;
                         r4, r3, r2, r1[3:0]};
         end
     endfunction
-    task automatic spi_xfer(input [15:0] tx, output [7:0] rx,
-                            input integer half);
-        integer i;
-        reg [7:0] rv;
+
+    // Upstream spi_bit/spi_xfer style: slave samples MOSI on SCLK rise and
+    // shifts MISO on SCLK fall; master samples MISO just after the rise.
+    task automatic spi_byte(input [7:0] tx, output [7:0] rx, input integer half);
+        integer b;
+        reg rb;
         begin
-            rv = 8'h00;
-            @(negedge clk);
-            spi_sclk = 1'b0;
-            spi_cs_n = 1'b0;
-            #(half);
-            for (i = 15; i >= 0; i = i - 1) begin
-                spi_sclk = 1'b0;
-                spi_mosi = tx[i];
+            rx = 8'h00;
+            for (b = 7; b >= 0; b = b - 1) begin
+                spi_mosi = tx[b];
                 #(half);
                 spi_sclk = 1'b1;
-                #1;
-                if (i <= 8 && i >= 1)
-                    rv = {rv[6:0], spi_miso};
+                #1 rb = spi_miso;
                 #(half - 1);
+                spi_sclk = 1'b0;
+                rx[b] = rb;
             end
-            spi_sclk = 1'b0;
-            spi_cs_n = 1'b1;
-            #(half);
-            rx = rv;
         end
     endtask
-    task automatic spi_write(input [7:0] addr, input [7:0] data,
+    task automatic spi_write7(input [6:0] addr, input [7:0] data,
+                              input integer half);
+        reg [7:0] rx;
+        begin
+            spi_cs_n = 1'b1; #(half);
+            spi_cs_n = 1'b0; #(half);
+            spi_byte({1'b0, addr}, rx, half);
+            spi_byte(data, rx, half);
+            spi_cs_n = 1'b1; #(half);
+        end
+    endtask
+    task automatic spi_read7(input [6:0] addr, output [7:0] data,
                              input integer half);
         reg [7:0] rx;
         begin
-            spi_xfer({1'b0, addr[6:0], data}, rx, half);
+            spi_cs_n = 1'b1; #(half);
+            spi_cs_n = 1'b0; #(half);
+            spi_byte({1'b1, addr}, rx, half);
+            spi_byte(8'h00, data, half);
+            spi_cs_n = 1'b1; #(half);
         end
     endtask
-    task automatic spi_read(input [7:0] addr, output [7:0] data,
-                            input integer half);
-        reg [7:0] rx;
+    task automatic select_page(input [1:0] page, input integer half);
         begin
-            spi_xfer({1'b1, addr[6:0], 8'h00}, rx, half);
-            data = rx;
+            spi_write7(7'h70, {6'b0, page}, half);
+            repeat (12) @(posedge clk);
         end
     endtask
 
     reg [7:0] nv [1:8];
+    reg [7:0] expb [1:8];
     reg [7:0] rdv;
-    reg [63:0] expected;
-    integer t, j, half, waits;
+    reg [63:0] expected, partial;
+    integer t, j, half, waits, ri;
     reg [7:0] idv;
     initial begin
         mode_pin=0; lvds_pin=0; dith_pin=0; rand_pin=0;
@@ -93,80 +103,92 @@ module tb_spi_cdc_stress;
         rst_n=1'b1; #3; rst_n=1'b0;
         repeat(6) @(posedge clk);
         @(negedge clk); rst_n=1'b1;
-        #20;
-        fork
-            begin : init_seed
-                integer dummy;
-                dummy = $urandom(32'h4C544332);
-            end
-        join
-        // Read chip ID and RO status bytes.
-        spi_read(8'h00, idv, 25);
-        if (idv !== 8'h07) begin
-            read_errors = read_errors + 1;
-            $display("[SPI CDC] ID read got %02h expected 07", idv);
+        // Boot FSM programs page0 bytes1..8 through RWRegPG2 intWEn.
+        repeat(40) @(posedge clk);
+        expb[1]=8'h00; expb[2]=8'h00; expb[3]=8'h00; expb[4]=8'h00;
+        expb[5]=8'h02; expb[6]=8'h00; expb[7]=8'h5A; expb[8]=8'hA5;
+        expected = pack_cfg(expb[1],expb[2],expb[3],expb[4],expb[5],expb[6],expb[7],expb[8]);
+        if (cfg_bus !== expected) begin
+            boot_errors = boot_errors + 1;
+            $display("[SPI NEW] boot defaults mismatch cfg=%016h exp=%016h", cfg_bus, expected);
         end
-        for (j = 0; j < 8; j = j + 1) begin
-            spi_read(8'h50 + j[7:0], rdv, 25);
+        // New RO window: 0x71..0x75 = stat_in[39:0], 0x76 = CHIP_ID(2217=07).
+        for (j = 0; j < 5; j = j + 1) begin
+            spi_read7(7'h71 + j[6:0], rdv, 25);
             if (rdv !== stat_in[j*8 +: 8]) begin
                 read_errors = read_errors + 1;
-                $display("[SPI CDC] STAT[%02h] got %02h expected %02h",
-                    8'h50+j, rdv, stat_in[j*8 +: 8]);
+                $display("[SPI NEW] RO[%02h]=%02h expected %02h",
+                    8'h71+j, rdv, stat_in[j*8 +: 8]);
             end
         end
+        spi_read7(7'h76, idv, 25);
+        if (idv !== 8'h07) begin
+            read_errors = read_errors + 1;
+            $display("[SPI NEW] CHIP_ID RO got %02h expected 07", idv);
+        end
+
         for (t = 0; t < 1000; t = t + 1) begin
-            // Random launch phase relative to the 8 ns ADC clock.
-            #($urandom_range(0, 23));
+            #($urandom_range(0, 23));   // random phase to 8 ns sysClk
             half = 25 + $urandom_range(0, 6);
-            mon_old = cfg_bus;
             for (j = 1; j <= 8; j = j + 1) begin
                 nv[j] = $urandom;
-                spi_write(j[7:0], nv[j], half);
+                mon_old = cfg_bus;
+                expb[j] = nv[j];
+                partial = pack_cfg(expb[1],expb[2],expb[3],expb[4],
+                                   expb[5],expb[6],expb[7],expb[8]);
+                mon_new = partial;
+                monitor = 1'b1;
+                spi_write7(j[6:0], nv[j], half);
+                waits = 0;
+                while (cfg_bus !== partial && waits < 96) begin
+                    @(posedge clk); #2;
+                    waits = waits + 1;
+                end
+                monitor = 1'b0;
+                bytes_written = bytes_written + 1;
+                if (cfg_bus !== partial) begin
+                    write_errors = write_errors + 1;
+                    if (write_errors < 10)
+                        $display("[SPI NEW] byte commit timeout t=%0d addr=%0d waits=%0d cfg=%016h exp=%016h",
+                            t, j, waits, cfg_bus, partial);
+                end
             end
-            // Shadow writes alone must never disturb active configuration.
-            if (cfg_bus !== mon_old) begin
-                value_errors = value_errors + 1;
-                $display("[SPI CDC] shadow write leaked to active at trial %0d", t);
-            end
-            expected = pack_cfg(nv[1],nv[2],nv[3],nv[4],nv[5],nv[6],nv[7],nv[8]);
-            mon_old = cfg_bus;
-            mon_new = expected;
-            monitor = 1'b1;
-            spi_write(8'hFF, 8'h01, half);
-            waits = 0;
-            while (cfg_bus !== expected && waits < 64) begin
-                @(posedge clk); #2;
-                waits = waits + 1;
-            end
-            monitor = 1'b0;
-            if (cfg_bus !== expected) begin
-                value_errors = value_errors + 1;
-                $display("[SPI CDC] commit mismatch t=%0d waits=%0d exp=%016h got=%016h",
-                    t, waits, expected, cfg_bus);
-            end
-            // Read back a random shadow byte and verify the MISO path.
-            j = 1 + $urandom_range(0, 7);
-            spi_read(j[7:0], rdv, half);
+            // New 2-byte read-back: command {1,addr}, second byte is data.
+            ri = 1 + $urandom_range(0, 7);
+            spi_read7(ri[6:0], rdv, half);
             reads = reads + 1;
-            if (rdv !== nv[j]) begin
+            if (rdv !== expb[ri]) begin
                 read_errors = read_errors + 1;
-                if (read_errors < 10)
-                    $display("[SPI CDC] readback t=%0d addr=%0d got=%02h exp=%02h",
-                        t, j, rdv, nv[j]);
-            end
-            if ((t % 50) == 49) begin
-                // Recheck ID after many async clocks.
-                spi_read(8'h00, idv, 25);
-                if (idv !== 8'h07) read_errors = read_errors + 1;
-                if ((t % 100) == 99) spi_read(8'h53, rdv, 25);
+                if (read_errors < 12)
+                    $display("[SPI NEW] readback t=%0d addr=%0d got=%02h exp=%02h",
+                        t, ri, rdv, expb[ri]);
             end
             trials = trials + 1;
         end
+
+        // Upstream 3-page register file isolation through our B9 wrapper.
+        select_page(2'd0, 25);
+        spi_write7(7'h20, 8'hA0, 25); repeat(12) @(posedge clk);
+        spi_read7(7'h20, rdv, 25);
+        if (rdv !== 8'hA0) page_errors = page_errors + 1;
+        select_page(2'd1, 25);
+        spi_write7(7'h20, 8'hB1, 25); repeat(12) @(posedge clk);
+        spi_read7(7'h20, rdv, 25);
+        if (rdv !== 8'hB1) page_errors = page_errors + 1;
+        select_page(2'd2, 25);
+        spi_write7(7'h20, 8'hC2, 25); repeat(12) @(posedge clk);
+        spi_read7(7'h20, rdv, 25);
+        if (rdv !== 8'hC2) page_errors = page_errors + 1;
+        select_page(2'd0, 25);
+        spi_read7(7'h20, rdv, 25);
+        if (rdv !== 8'hA0) page_errors = page_errors + 1;
+
         $display("============================================================");
-        $display("SPI_CDC trials=%0d shadow_reads=%0d atomic_errors=%0d value_errors=%0d read_errors=%0d phase_errors=%0d",
-            trials, reads, atomic_errors, value_errors, read_errors, phase_errors);
-        if (trials == 1000 && atomic_errors == 0 && value_errors == 0 &&
-            read_errors == 0 && phase_errors == 0)
+        $display("SPI_202610ACC_NEW trials=%0d bytes=%0d reads=%0d boot_err=%0d transient_err=%0d write_err=%0d read_err=%0d page_err=%0d",
+            trials, bytes_written, reads, boot_errors, transient_errors,
+            write_errors, read_errors, page_errors);
+        if (trials == 1000 && boot_errors == 0 && transient_errors == 0 &&
+            write_errors == 0 && read_errors == 0 && page_errors == 0)
             $display("SPI_CDC_STRESS_PASS");
         else
             $display("SPI_CDC_STRESS_FAIL");

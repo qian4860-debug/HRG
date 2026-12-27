@@ -15,7 +15,7 @@ DC 综合实际在 `/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/` 进�
 | 黄金向量 | 12 组 `{cfg,in,exp}.hex`、manifest 与 SHA-256 | **冻结**，共 219,264 个采样点 |
 | 可综合 RTL | `rtl/core/` 十大模块 + `pipe_adc_dig_top`，`rtl/rx_fpga/` 解扰与 PN 检查器 | 完成；VCS O-2018.09-SP2 无编译 Error |
 | 前仿 | 12 组顶层 scoreboard、RX 回环/穷举、SPI CDC 1000 次、B8/B7 定向 | **全部 PASS** |
-| DC 180 nm | DBH 1830an18ba SS 1.62 V/125 ℃，125 MHz 目标 | **接近但未完全达标**：8 ns WNS −0.44 ns；8.5 ns 周期（117.6 MHz）WNS/TNS=0，无违例 |
+| DC 180 nm | DBH 1830an18ba SS 1.62 V/125 ℃，125 MHz 目标，含202610acc新版SPI栈 | **接近但未完全达标**：8 ns WNS −0.39 ns；8.5 ns周期（117.6 MHz）WNS/TNS=0，无违例 |
 | Artix-7 / Vivado 2025.1 | 本机与服务器均未安装 Vivado | **未执行**，不能给出 Artix-7 签核结论 |
 | Cadence AMS 整芯联调 R5 | 未修改或占用黄金 OA 库；本轮未执行 AMS 全芯仿真 | **未执行** |
 
@@ -38,7 +38,7 @@ adc_dig_periph/
 │   ├── inc/adc_dig_params.vh
 │   ├── core/                # 10 模块 + 参数化顶层
 │   ├── rx_fpga/             # descrambler + PN checker
-│   ├── tb/                  # 四个测试平台 + run_vcs_all.sh
+│   ├── tb/                  # 五个测试平台（含上游新版SPI原测试）+ run_vcs_all.sh
 │   └── syn/                 # DC Tcl / SDC
 └── results/                 # M0–M5 JSON、VCS 日志、DC 报告与原始 QoR
 ```
@@ -84,12 +84,16 @@ bash $B/src/tb/run_vcs_all.sh $B/work_final
    ≈0、最大码差 ≤0.0008 LSB。若把结果再 RNE 成最终 14/16-bit 整数码，2255 SINAD 会从
    70.805 变 70.073 dB（−0.732 dB）、2217 从 79.936 变 80.204 dB（+0.268 dB），最大码差
    0.5/0.469 LSB。这一最终量化损失没有隐藏。
-7. **B9 SPI 16-bit 帧为 `{RW(read=1), ADDR[6:0], DATA[7:0]}`**，与计划给出的位域一致，
-   所以只能直接寻址 0x00–0x7F。逻辑 `0xFF` Shadow Transfer 在线上用 7-bit 别名 **0x7F**
-   实现；其余关键寄存器都在此范围内。SCLK 域用 CS 上升沿异步清移位计数（否则主机不提供
-   空闲 SCLK 边沿时帧计数不复位），配置 CDC 用“SPI 域快照保持 + 翻转请求 + adc 域 3 级
-   同步 + ack 翻转”握手。顶层还有一个可综合 `dbg_we/addr/wdata` 并行维护口供向量测试加载
-   配置；它不是模拟 IO，也不替代 SPI。
+7. **B9 SPI 已改用用户指定的 202610acc `3channels_newspi` 新版本**：
+   `rtl/core/spi_202610acc_new/` 原样引入2026-11-11 的 `spiRegSlave.v`（新
+   `readOutByteCnt[3:0]`/112-bit MSB-aligned readout 修正）、`rwRegPG2.v` 及
+   `AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl`，并直接实例化，不再使用本项目旧自写 SPI 的
+   `0xFF`/7-bit别名或旧 8-bit地址帧。新协议为 `burstMode=0` 的2字节帧
+   `{RW,ADDR[6:0]}+数据/读回`，3×112-byte页、0x70页选、0x71–0x7F直接 RO；
+   写通过 `RWRegPG2` 异步FIFO跨到 `adc_clk`，读为 `rwRegData`，**逐字节提交、不再有
+   多字节原子 shadow transfer**。Pin-Strap 默认由复位后内部写口装入 page0 的
+   ADC配置字节1…8；顶层 `dbg_we/addr/wdata` 是仅向量测试用的粘滞 overlay，不替代 SPI。
+   详见 `docs/REGISTER_MAP.md` 与 vendored SPI 来源/SHA-256说明。
 8. **B8**：复位直接进入 `ST_WAKE` 并装 `WAKE_SLEEP_CLKS`；向量 TB 用参数覆盖成 4 拍启动。
    `GYRO_WIN_MODE & win_gate_in` 与 SHDN Nap 共用 ST_NAP（保 BG），退出后 Wake 完成并产生
    一拍 `pipe_clr`；顶级有效流水在 `pipe_clr` 时清空，但保留校准系数。
@@ -123,9 +127,10 @@ bash $B/src/tb/run_vcs_all.sh $B/work_final
   （3.25×），未达 6×；“7×”只对上述中轨最坏跳变成立。
 - **M4**：RNE tie/过欠饱和/格式切换全通过；PN9 bit period 511、PN23 8,388,607；B6 全模式
   与 B7 Demux/LVDS 定向通过；B8 Wake/Nap/DCS/Gyro + pipeline clear 全通过；Pin-Strap
-  16/16。B9 SPI 的 1000 次异步相位试验：0 torn、0 value error、1000/1000 shadow readback。
+  16/16。B9 新 SPI 回归：1000 trials、8000字节写、1000次读回、boot/byte/transient/read/page
+  错误全0；上游原版 `tb_spi_frame` N=3/2/1 的 readoutByteCnt=14/11/8 计33字节全过。
 - **M5/RTL**：12/12 顶层向量 **219,264 样本 0 误码、0 额外 valid**，2255 首有效在输入后
-  第 5 拍（c=4），2217 第 7 拍（c=6）。4 个 VCS 回归全 PASS，见
+  第 5 拍（c=4），2217 第 7 拍（c=6）。5 个 VCS 回归全 PASS，见
   `results/rtl/vcs_final/summary.txt`。长向量 `v11_2217_lms_alpha_200k` 包含 200,000 拍
   真实 B2/B3 循环，RTL 末态 alpha=0.001953、w1=1701.90625 与 MATLAB 一致。
 
@@ -133,14 +138,15 @@ bash $B/src/tb/run_vcs_all.sh $B/work_final
 
 | 约束 | WNS / TNS（adc_clk） | Hold | 面积（μm²） | 单元数/Latch |
 |---|---|---|---|---|
-| 8.0 ns（125 MHz）目标 | **−0.44 ns / −8.64 ns，TNS<0** | 0 | 231,493 | 11061 leaf / 1736 FF / 无 Latch 报错 |
-| 8.5 ns（117.65 MHz） | **0.00 ns / 0.00 ns，无违例** | 0 | 228,055 | 10959 leaf / 1736 FF |
+| 8.0 ns（125 MHz）目标 | **−0.39 ns / −7.22 ns，31条违例路径** | 0 | 386,329 | 17603 leaf / 3711 FF / 无 Latch 报错 |
+| 8.5 ns（117.65 MHz） | **0.00 ns / 0.00 ns，无违例** | 0 | 383,304 | 17360 leaf / 3711 FF |
 
-结论：RTL 逻辑正确性门禁达成；**125 MHz 时序门禁差 0.44 ns 未达成**，不能报告
+结论：RTL 逻辑正确性门禁达成；**125 MHz 时序门禁差 0.39 ns 未达成**，不能报告
 “125 MHz 正 WNS”。当前网表在 117.6 MHz 约束下无约束违例，覆盖 105 MSPS 采样率但
-不是 125 MSPS。面积 0.228 mm² 明显大于计划初估 0.08–0.12 mm²，主要因为 B9 的
-256 字节双域完整寄存器组（105.5k μm²，46%）与为逐位一致保留的宽 B1/B2/B3 数据通路；
-这不是最终优化/版图后面积。未做 Vivado Artix-7 OOC、未做布局布线/后仿、未做
+不是 125 MSPS。采用202610acc新版SPI栈后面积 **0.383 mm²**，明显大于旧自写SPI时的
+0.228 mm²与计划初估；其中 `u_b9` 约260.5k μm²（68%），其 `RWRegPG2`三页
+3×112×8位寄存器文件约243.2k μm²（63.4%），包含异步FIFO BRAM。这是原样采用新版
+SPI的实测代价，不是最终优化/版图后面积。未做 Vivado Artix-7 OOC、未做布局布线/后仿、未做
 2217 参数单独综合，也没有功耗签核数字（计划中的 mW/kGE 仍是早期估算）。
 
 ## 7. 结论

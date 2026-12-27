@@ -1,7 +1,8 @@
-// B9: 4-level pin-strap defaults + 16-bit SPI + atomic shadow transfer.
-// 16 clocks carry {RW(read=1), ADDR[6:0], DATA[7:0]}.  The logical 0xFF
-// transfer register is mapped to the 7-bit wire alias 0x7F (the only way an
-// 8-bit address fits the specified 16-bit frame).
+// B9 configuration centre, using the 202610acc 3channels_newspi SPI version
+// verbatim: SPIRegSlave(new readOutByteCnt edition) + RWRegPG2 + AsyncFifo.
+// Protocol: burstMode=0 2-byte frames {RW,ADDR[6:0]} + data, three 112-byte
+// pages (0x00-0x6F), page select 0x70, direct RO 0x71-0x7F.
+// Page0 bytes 0x01..0x08 are the ADC digital-periphery config registers.
 module adc_cfg_spi_top #(
     parameter CHIP_ID = 0
 ) (
@@ -21,25 +22,80 @@ module adc_cfg_spi_top #(
     input  wire [63:0] stat_in,
     output wire [63:0] cfg_bus
 );
-    localparam [3:0] CHIP_ID4 = (CHIP_ID == 1) ? 4'h7 : 4'h5;
-    reg [7:0] shadow [0:255];
-    reg [7:0] snap   [0:255];
-    reg [7:0] active [0:255];
-    reg [15:0] shreg;
-    reg [4:0] bitcnt;
-    reg [7:0] miso_r;
-    reg req_tog;
-    reg ack_tog;
-    reg req_sync1, req_sync2;
-    reg ack_sync1, ack_sync2;
-    reg [63:0] stat_sync1, stat_sync2;
-    wire [7:0] hdr_addr = {shreg[5:0], spi_mosi};
-    wire hdr_rw = shreg[6];
-    wire [15:0] frame = {shreg[14:0], spi_mosi};
-    reg [7:0] rd_byte;
-    wire [7:0] r1, r2, r3, r4, r5, r6, r7, r8;
-    integer i;
+    wire nSck = ~spi_sclk;
+    wire [7:0] rwRegAddr;
+    wire [7:0] rwRegData;
+    wire rwFifoWEn;
+    wire [15:0] rwFifoWData;
+    wire rwFifoFull;
+    wire roRegREn_unused, readOutREn_unused, roRegLock_unused;
+    wire [7:0] chip_id_byte = (CHIP_ID == 1) ? 8'h07 : 8'h05;
+    // New SPIRegSlave direct RO window: 0x71..0x75 = stat_in[39:0],
+    // 0x76 = CHIP_ID, 0x77..0x7F = 0.
+    wire [119:0] ro_data120 = {72'd0, chip_id_byte, stat_in[39:0]};
+    wire [895:0] spi_pg0;
+    wire [895:0] spi_pg1_unused;
+    wire [895:0] spi_pg2_unused;
+    wire [119:0] spi_exreg_unused;
+    wire [7:0] int_rdata_unused;
+    wire int_wdone_unused;
 
+    // ------------------------------------------------------------------
+    // Unmodified upstream new SPI slave (byte-identical source vendored in
+    // core/spi_202610acc_new/spiRegSlave.v).
+    // ------------------------------------------------------------------
+    SPIRegSlave #(
+        .RO_REG_SIZE(120),
+        .INS_READ_OUT(8'hF0)
+    ) u_spi_slave (
+        .nrst(rst_n),
+        .burstMode(1'b0),
+        .RWMixEn(1'b0),
+        .readOutByteCnt(4'd14),
+        .sclk(spi_sclk),
+        .nSck(nSck),
+        .csn(spi_cs_n),
+        .mosi(spi_mosi),
+        .miso(spi_miso),
+        .rwRegAddr(rwRegAddr),
+        .rwRegData(rwRegData),
+        .roRegREn(roRegREn_unused),
+        .readOutREn(readOutREn_unused),
+        .roRegLockData(roRegLock_unused),
+        .roRegData(ro_data120),
+        .readOutData(112'd0),
+        .rwFifoFull(rwFifoFull),
+        .rwFifoWEn(rwFifoWEn),
+        .rwFifoWData(rwFifoWData)
+    );
+
+    // Upstream async-FIFO-backed 3-page register file. SPI writes enter on
+    // nSck and are committed to sysClk domain regFile; reads return rData.
+    wire boot_intWEn;
+    wire [15:0] boot_wdata;
+    RWRegPG2 u_rwreg (
+        .sysClk(clk),
+        .nrst(rst_n),
+        .wFifoClk(nSck),
+        .wFifoFull(rwFifoFull),
+        .wFifowEn(rwFifoWEn),
+        .wData(rwFifoWData),
+        .intWEn(boot_intWEn),
+        .intREn(1'b0),
+        .intPageSel(1'b0),
+        .intWData(boot_wdata),
+        .intWDone(int_wdone_unused),
+        .intUsePgReg(1'b0),
+        .rAddr(rwRegAddr),
+        .rData(rwRegData),
+        .configRegPG0(spi_pg0),
+        .configRegPG1(spi_pg1_unused),
+        .configRegPG2(spi_pg2_unused),
+        .exConfigReg(spi_exreg_unused)
+    );
+
+    // Pin-strap reset values are loaded into page0 through the new register
+    // file's internal write port. Sequence: write strobe, accept, commit.
     function [7:0] reset_byte;
         input [7:0] addr;
         input [1:0] mpin;
@@ -59,108 +115,69 @@ module adc_cfg_spi_top #(
             endcase
         end
     endfunction
-
-    // ---------------- SPI sclk domain (async assert reset) ----------------
-    always @(posedge spi_sclk or posedge spi_cs_n or negedge rst_n) begin
-        if (!rst_n) begin
-            for (i = 0; i < 256; i = i + 1) begin
-                shadow[i] <= reset_byte(i[7:0], mode_pin, lvds_pin, dith_pin, rand_pin);
-                snap[i] <= reset_byte(i[7:0], mode_pin, lvds_pin, dith_pin, rand_pin);
-            end
-            shreg <= 16'd0;
-            bitcnt <= 5'd0;
-            miso_r <= 8'd0;
-            req_tog <= 1'b0;
-            ack_sync1 <= 1'b0;
-            ack_sync2 <= 1'b0;
-            stat_sync1 <= 64'd0;
-            stat_sync2 <= 64'd0;
-        end else if (spi_cs_n) begin
-            // Frame boundary: CS rising resets bit count even without an idle
-            // SCLK edge (synthesizable async protocol reset).
-            shreg <= 16'd0;
-            bitcnt <= 5'd0;
-            miso_r <= 8'd0;
-        end else begin
-            ack_sync1 <= ack_tog;
-            ack_sync2 <= ack_sync1;
-            stat_sync1 <= stat_in;
-            stat_sync2 <= stat_sync1;
-            if (bitcnt < 5'd16) begin
-                shreg <= {shreg[14:0], spi_mosi};
-                if (bitcnt == 5'd7 && hdr_rw)
-                    miso_r <= rd_byte;
-                if (bitcnt == 5'd15 && !frame[15]) begin
-                    if (frame[14:8] == 7'h7F) begin
-                        if (frame[7:0] == 8'h01 && req_tog == ack_sync2) begin
-                            for (i = 0; i < 256; i = i + 1)
-                                snap[i] <= shadow[i];
-                            req_tog <= ~req_tog;
-                        end
-                    end else if (frame[14:8] != 7'h00) begin
-                        shadow[frame[14:8]] <= frame[7:0];
-                    end
-                end
-                bitcnt <= bitcnt + 5'd1;
-            end
-        end
-    end
-
-    // Read mux is evaluated for the header address.  RO status is a
-    // double-flop synchronized view; config reads return the SPI shadow.
-    always @* begin
-        rd_byte = 8'h00;
-        if (hdr_addr == 8'h00)
-            rd_byte = {4'h0, CHIP_ID4};
-        else if (hdr_addr == 8'hFF)
-            rd_byte = 8'h00;
-        else if (hdr_addr >= 8'h50 && hdr_addr <= 8'h57) begin
-            case (hdr_addr)
-                8'h50: rd_byte = stat_sync2[7:0];
-                8'h51: rd_byte = stat_sync2[15:8];
-                8'h52: rd_byte = stat_sync2[23:16];
-                8'h53: rd_byte = stat_sync2[31:24];
-                8'h54: rd_byte = stat_sync2[39:32];
-                8'h55: rd_byte = stat_sync2[47:40];
-                8'h56: rd_byte = stat_sync2[55:48];
-                8'h57: rd_byte = stat_sync2[63:56];
-                default: rd_byte = 8'h00;
-            endcase
-        end
-        else
-            rd_byte = shadow[hdr_addr];
-    end
-    assign spi_miso = (bitcnt >= 5'd8 && bitcnt < 5'd16) ?
-                       miso_r[5'd15 - bitcnt] : 1'b0;
-
-    // ---------------- adc_clk domain: atomic snapshot load ----------------
+    reg boot_active;
+    reg [1:0] boot_phase;
+    reg [3:0] boot_idx;
+    reg boot_intWEn_r;
+    reg [15:0] boot_wdata_r;
+    assign boot_intWEn = boot_intWEn_r;
+    assign boot_wdata = boot_wdata_r;
     always @(posedge clk) begin
         if (!rst_n) begin
-            for (i = 0; i < 256; i = i + 1)
-                active[i] <= reset_byte(i[7:0], mode_pin, lvds_pin, dith_pin, rand_pin);
-            req_sync1 <= 1'b0;
-            req_sync2 <= 1'b0;
-            ack_tog <= 1'b0;
+            boot_active <= 1'b1;
+            boot_phase <= 2'd0;
+            boot_idx <= 4'd1;
+            boot_intWEn_r <= 1'b0;
+            boot_wdata_r <= 16'd0;
         end else begin
-            req_sync1 <= req_tog;
-            req_sync2 <= req_sync1;
-            if (req_sync2 != ack_tog) begin
-                for (i = 0; i < 256; i = i + 1)
-                    active[i] <= snap[i];
-                ack_tog <= req_sync2;
+            boot_intWEn_r <= 1'b0;
+            if (boot_active) begin
+                case (boot_phase)
+                    2'd0: begin
+                        boot_wdata_r <= {1'b0, 3'b000, boot_idx,
+                            reset_byte({4'b0000, boot_idx}, mode_pin, lvds_pin,
+                                       dith_pin, rand_pin)};
+                        boot_intWEn_r <= 1'b1;
+                        boot_phase <= 2'd1;
+                    end
+                    2'd1: boot_phase <= 2'd2;
+                    default: begin
+                        if (boot_idx == 4'd8) begin
+                            boot_active <= 1'b0;
+                        end else begin
+                            boot_idx <= boot_idx + 4'd1;
+                            boot_phase <= 2'd0;
+                        end
+                    end
+                endcase
             end
-            if (dbg_we && dbg_addr != 8'hFF)
-                active[dbg_addr] <= dbg_wdata;
         end
     end
-    assign r1 = active[8'h01];
-    assign r2 = active[8'h02];
-    assign r3 = active[8'h03];
-    assign r4 = active[8'h04];
-    assign r5 = active[8'h05];
-    assign r6 = active[8'h06];
-    assign r7 = active[8'h07];
-    assign r8 = active[8'h08];
+
+    // The vector-suite maintenance port is a debug-only overlay. Real chip
+    // configuration always comes from the new SPI register file above.
+    reg [7:0] dbg_bank [1:8];
+    reg dbg_override;
+    integer di;
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            dbg_override <= 1'b0;
+            for (di = 1; di <= 8; di = di + 1)
+                dbg_bank[di] <= 8'h00;
+        end else if (dbg_we && dbg_addr >= 8'h01 && dbg_addr <= 8'h08) begin
+            dbg_bank[dbg_addr] <= dbg_wdata;
+            dbg_override <= 1'b1;
+        end
+    end
+
+    wire [7:0] r1 = dbg_override ? dbg_bank[1] : spi_pg0[8*1 +: 8];
+    wire [7:0] r2 = dbg_override ? dbg_bank[2] : spi_pg0[8*2 +: 8];
+    wire [7:0] r3 = dbg_override ? dbg_bank[3] : spi_pg0[8*3 +: 8];
+    wire [7:0] r4 = dbg_override ? dbg_bank[4] : spi_pg0[8*4 +: 8];
+    wire [7:0] r5 = dbg_override ? dbg_bank[5] : spi_pg0[8*5 +: 8];
+    wire [7:0] r6 = dbg_override ? dbg_bank[6] : spi_pg0[8*6 +: 8];
+    wire [7:0] r7 = dbg_override ? dbg_bank[7] : spi_pg0[8*7 +: 8];
+    wire [7:0] r8 = dbg_override ? dbg_bank[8] : spi_pg0[8*8 +: 8];
     // DITHER byte bit3 is reserved; pack {sub,amp[1:0],dwa,tpdf,en} contiguously.
     wire [5:0] r5_cfg = {r5[6], r5[5:4], r5[2:0]};
     assign cfg_bus = {6'b0, r8, r7, r6, r5_cfg, r4, r3, r2, r1[3:0]};

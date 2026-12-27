@@ -89,6 +89,8 @@
 
 | 73 | 2026-12-27 04:30 | `ssh到anqi@192.168.1.3后，在服务器属于你的/home/anqi/workspace/anqi/dsh中完成以下计划中的任务…matlab仿真在本机HRG_WA的dac文件夹中进行，RTL的构建和前仿在服务器anqi的aq_pipeline中进行…采用scoreboard的方式对功能全盘验证。` | 按报告 55 实施 B0–B9 MATLAB M0–M5 与服务器 aq_pipeline RTL/VCS/DC；生成 12 组 219,264 样本黄金向量 | ① MATLAB 全套通过：M0 真实 OA 回放 Q16.8 SINAD 差≈0、最大码差 0/0.00075 LSB；M1 TPDF amp3 −25 dBFS SFDR +8.36 dB、SNDR +0.022 dB；M2 alpha 0.75/0.90/1.10→1.000000、W1 ±1.5% 稳态误差0.00189 LSB、联合残余功率降52.12 dB；M3 65536×4编解码0误、中轨ABP不平衡7×、低电平surrogate抑制23.76/66.11 dB；M4 PN9=511、PN23=8,388,607、B8/B9真值表PASS。② RTL 四回归 PASS：顶层12/12 219,264样本0误（2255 latency5/2217 latency7）、SPI CDC1000次0撕裂/0错、PN9/PN23 BER、B8/B7定向全过。③ DC 180nm：8ns WNS −0.44ns未达125MHz，8.5ns WNS/TNS0无违例，面积228,055 μm²；Vivado/AMS未做。明示 LUT写回、低延迟旁路、模拟失配行为边界 | 本次 |
 
+| 74 | 2026-12-27 14:08 | `SPI采用202610acc中的新版本` | B9 SPI 由旧自写16-bit帧替换为202610acc `3channels_newspi` 新版本栈，重跑VCS/综合与文档 | 原样引入2026-11-11新版 `spiRegSlave.v`（新增 `readOutByteCnt[3:0]`、112-bit MSB对齐修正）+ `rwRegPG2.v`+`AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl`；B9直接实例化，新协议为burstMode=0两字节帧、3×112B页、0x70页选、0x71–0x7F直接RO，写经异步FIFO到sysClk（逐字节、取消旧0xFF原子transfer），Pin-Strap默认经intWEn装入。VCS：12向量219,264样本0误仍过；新SPI压力1000 trials/8000字节/1000读回，boot/transient/write/read/page错误全0；上游原版 `tb_spi_frame` N=3/2/1共33字节全过；RX/B8B7仍PASS。DC新版SPI：8ns WNS−0.39ns/TNS−7.22ns未达125MHz；8.5ns WNS/TNS0无违例，面积383,304μm²（u_b9约260.5k，其中RWRegPG2 243.2k）；报告56/README/REGISTER_MAP已同步修订 | 本次 |
+
 ---
 
 ## 沟通条目
@@ -2129,3 +2131,31 @@
 
 - 代码/模型/向量/结果首提交：`c4c4b52`（`feat(adc): implement ...`）。
 - 报告与台账：`google_md/56_...md`、`google_md/README.md` 新增索引行56、本文件索引行73与沟通73（docs提交见Git历史）。
+
+---
+
+### 沟通 74 · SPI 改用 202610acc `3channels_newspi` 新版本（2026-12-27）
+
+**用户原文**
+
+> SPI采用202610acc中的新版本
+
+**做了什么**
+
+1. 核对 `/mnt/data/anqi/202610acc/3channels_newspi/src/`：`spiReg/spiRegSlave.v` 为2026-11-11 9968-byte版，相对1channel旧版新增 `readOutByteCnt[3:0]`、`readOutData[111:0]` MSB对齐和 `readOutIdx=14-curInsByteCnt`；与同期3channels_comp版本字节相同。`rwRegPG2.v`、`AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl` 一并逐字节引入 `rtl/core/spi_202610acc_new/`，SHA-256与上游路径写入该目录README。
+2. 重写 `adc_cfg_spi_top.v`：直接实例化 vendored `SPIRegSlave` + `RWRegPG2`；协议为burstMode=0两字节帧 `{RW,ADDR[6:0]}+data/dummy`，三页112-byte RW寄存器、0x70页选、0x71–0x7F直接RO；写经异步FIFO逐字节进入sysClk域；复位后小FSM用 `intWEn` 把Pin-Strap默认值装入page0字节1…8；`dbg_*`保留为向量测试粘滞overlay。旧自写16-bit0xFF原子框架已移除。
+3. 重写 `tb_spi_cdc_stress.sv` 并原样加入上游 `tb_spi_frame_202610acc.v`，更新 `run_vcs_all.sh` 及DC Tcl（递归纳入新SPI源文件）。
+4. aq_pipeline重新VCS与DC：`work_vcs_202610acc_newspi/summary.txt` 5个TB全PASS；`work_dc_2255`/`work_dc_2255_8p5` 新报告替换旧结果；docs/README/report56同步标注旧SPI数值为历史。
+
+**结果**
+
+- 新SPI压力：`SPI_202610ACC_NEW trials=1000 bytes=8000 reads=1000 boot_err=0 transient_err=0 write_err=0 read_err=0 page_err=0`，`SPI_CDC_STRESS_PASS`。
+- 上游新版readout scoreboard：N=3/2/1 bytes14/11/8，`pass=33 fail=0`，`ALL SCOREBOARDS PASSED`。
+- 12组顶层向量仍12/12、219,264样本0误；RX/B8B7仍PASS；共5个VCS回归。
+- DC（新版SPI栈）：8.0ns WNS −0.39ns/TNS−7.22ns/31条违例/面积386,328.86μm²；8.5ns WNS/TNS0/无违例/面积383,303.87μm²，覆盖117.6MHz但125MHz仍未达。新版u_b9约260.5k μm²（68%），RWRegPG2约243.2k μm²（63.4%），面积比旧自写SPI增加约68%。
+
+**产出文件与提交**
+
+- `DAC/adc_dig_periph/rtl/core/spi_202610acc_new/*.v`（上游原样）、`rtl/core/adc_cfg_spi_top.v`、`rtl/tb/tb_spi_cdc_stress.sv`、`rtl/tb/tb_spi_frame_202610acc.v`、`rtl/tb/run_vcs_all.sh`、`rtl/syn/dbh180_dc.tcl`。
+- 更新 `docs/REGISTER_MAP.md`、`docs/IMPLEMENTATION_STATUS.md`、`README.md`、`results/rtl/vcs_202610acc_newspi/*`、`results/rtl/dc_2255_8p0ns/*`、`results/rtl/dc_2255_8p5ns/*`、报告56修订段。
+- 提交见本轮 Git 历史。

@@ -1,0 +1,20 @@
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 27 06:18 2026
+[SCB] ===============================================
+[SCB]  SPIRegSlave read-out frame scoreboard
+[SCB]  golden : byte[k] == readOutData[(13-k)*8 +: 8], k = 0..N-1
+[SCB] ===============================================
+[SCB] N=3 bytes=14 : e7 0c 0b 0a 09 08 07 06 05 04 03 02 01 00
+[SCB] N=2 bytes=11 : e7 0c 0b 0a 09 08 07 06 05 04 03
+[SCB] N=1 bytes=8 : e7 0c 0b 0a 09 08 07 06
+[SCB] -----------------------------------------------
+[SCB]  pass=33 fail=0
+[SCB]  RESULT : ALL SCOREBOARDS PASSED
+[SCB] ===============================================
+$finish called from file "/home/anqi/workspace/aq_pipeline/adc_dig_periph_build/src/tb/tb_spi_frame_202610acc.v", line 157.
+$finish at simulation time              6260000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 6260000 ps
+CPU Time:      0.140 seconds;       Data structure size:   0.0Mb
+Sun Dec 27 06:18:39 2026

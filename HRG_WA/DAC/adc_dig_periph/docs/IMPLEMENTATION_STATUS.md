@@ -5,6 +5,34 @@ R2025a；服务器 `anqi@192.168.1.3` 的 Synopsys VCS O-2018.09-SP2
 （`g++-4.8/gcc-4.8`）与 DC L-2016.03-SP1，标准单元库
 `DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C.db`。
 
+## 2026-12-27 变更：B9 SPI 改用 202610acc `3channels_newspi` 新版本
+
+按用户后续指示 “SPI采用202610acc中的新版本”，B9 已替换为此前自写的旧 SPI 协议：
+`rtl/core/spi_202610acc_new/` 原样引入2026-11-11 `spiRegSlave.v`（`readOutByteCnt[3:0]`、
+`readOutData[111:0]` MSB对齐修正）与 `rwRegPG2.v`、`AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl`；
+`adc_cfg_spi_top.v` 直接实例化 `SPIRegSlave`+`RWRegPG2`。原版上游 SHA-256/差异及新协议
+见 [REGISTER_MAP.md](REGISTER_MAP.md) 和 `rtl/core/spi_202610acc_new/README.md`。
+
+- 新 SPI 为 burstMode=0 两字节帧 `{RW,ADDR[6:0]}+data/dummy`、三页112-byte寄存器、
+  0x70页选、0x71–0x7F直接 RO；写经异步 FIFO 到 sysClk 寄存器文件，读回来自同一文件。
+  旧的 16-bit 7-bit地址/0xFF shadow原子transfer不再存在；新版本是逐字节提交，不能声称
+  多字节原子切换。Pin-Strap默认由B9上电小FSM通过 `RWRegPG2.intWEn` 装入 page0 字节1…8。
+- `results/rtl/vcs_202610acc_newspi/summary.txt`：vectors 12/12 **219,264 样本0误**
+  仍通过（debug overlay路径）；新SPI压力 `SPI_202610ACC_NEW trials=1000 bytes=8000
+  reads=1000 boot_err=0 transient_err=0 write_err=0 read_err=0 page_err=0`；
+  上游原版 `tb_spi_frame` N=3/2/1 readoutByteCnt=14/11/8 的 **pass=33 fail=0**；
+  RX/B8/B7 回归仍全PASS。共5个VCS测试平台，均用 `rtl/tb/run_vcs_all.sh`
+  的202610acc VCS参数。
+- 新的RO窗口：0x71–0x72 DONE_MISS、0x73–0x74 BUBBLE、0x75状态、0x76 CHIP_ID、
+  0x77–0x7F 0；旧0x00 ID/0x50–0x57 RO地址停用。`LOW_LAT_EN`、LUT写回等其它未完成项
+  不因SPI更换而改变。
+- 新版SPI的DC复综合（同步更新 `results/rtl/dc_2255_8p0ns`、`dc_2255_8p5ns`）：
+  8.0 ns 关键路径8.02 ns、**WNS −0.39 ns / TNS −7.22 ns / 31条违例**、面积386,328.86 μm²、
+  leaf17603/FF3711；8.5 ns 关键路径8.19 ns、**WNS/TNS0、hold0、无违例**、面积383,303.87 μm²、
+  leaf17360/FF3711。`u_b9` 260.5k μm²（68%），其中 `RWRegPG2` 243.2k μm²（63.4%）
+  为新版三页寄存器文件+异步FIFO带来的面积。8.0/8.5 报告均为包含 vendored SPI 源文件的
+  完整综合，无 unresolved reference。下文的旧QoR表是SPI替换前的历史记录，最终口径以本段为准。
+
 ## 2026-12-27 复跑确认：沿用 `202610acc` 的 VCS 调用方法
 
 按用户新指示再次核对 `/mnt/data/anqi/202610acc/1channel/IC/vcs/Makefile` 的编译参数，
@@ -87,8 +115,8 @@ R2025a；服务器 `anqi@192.168.1.3` 的 Synopsys VCS O-2018.09-SP2
 
 - `LOW_LAT_EN` 2–3 拍低延迟旁路未实现（RTL bit 保留）。
 - B3 自动化仅 alpha/W1；LUT_S1 输入存在但顶层接0，无前台拟合/16项写回。
-- B9高地址权重/LUT区没有完整按计划0x10–0x4F实现可写数据通路；0xFF传输使用
-  16-bit帧7-bit线上别名0x7F（详见REGISTER_MAP）。
+- B9高地址权重/LUT区没有完整按计划0x10–0x4F实现可写ADC功能映射；新版 SPI 的
+  3×112-byte RW寄存器文件都物理可读写，但仅 page0 地址1…8映射到ADC数字外围配置。
 - B7 90°/270°相移与真实Pad/LVDS/DAC/DCS模拟宏未由数字RTL实现（计划也划归模拟宏，
   但整芯物理联调未做）。
 - M1未引入OA晶体管失配/比较器失调；M2不是全核心瞬态；M3不是封装IBIS。计划中

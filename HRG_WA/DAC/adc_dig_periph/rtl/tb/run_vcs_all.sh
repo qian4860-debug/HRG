@@ -54,10 +54,25 @@ compile_run vectors tb_pipe_adc_dig_top "${CORE[@]}" "${RX[@]}" "$SRC_DIR/tb/tb_
 rc=$?; [ $rc -ne 0 ] && overall=1
 grep -E '^\[VEC\]|SCOREBOARD|ALL_VECTORS_PASS|FAIL' "$WORK_DIR/vectors/sim.out" | tail -18
 
-echo "=== SPI CDC stress (1000 asynchronous trials) ==="
-compile_run spi_cdc tb_spi_cdc_stress "$SRC_DIR/core/adc_cfg_spi_top.v" "$SRC_DIR/tb/tb_spi_cdc_stress.sv"
+echo "=== SPI new 202610acc version (2-byte frame, async FIFO CDC, 1000 trials) ==="
+compile_run spi_cdc tb_spi_cdc_stress \
+    "$SRC_DIR/core/adc_cfg_spi_top.v" \
+    "$SRC_DIR/core/spi_202610acc_new/spiRegSlave.v" \
+    "$SRC_DIR/core/spi_202610acc_new/rwRegPG2.v" \
+    "$SRC_DIR/core/spi_202610acc_new/asyncFifo.v" \
+    "$SRC_DIR/core/spi_202610acc_new/fifoTPRAM.v" \
+    "$SRC_DIR/core/spi_202610acc_new/wCtlr.v" \
+    "$SRC_DIR/core/spi_202610acc_new/rCtrl.v" \
+    "$SRC_DIR/tb/tb_spi_cdc_stress.sv"
 rc=$?; [ $rc -ne 0 ] && overall=1
-grep -E 'SPI_CDC|SPI_CDC_STRESS' "$WORK_DIR/spi_cdc/sim.out" | tail -4
+grep -E 'SPI_202610ACC_NEW|SPI_CDC_STRESS' "$WORK_DIR/spi_cdc/sim.out" | tail -4
+
+echo "=== Upstream 202610acc new-SPIRegSlave readOutByteCnt/112-bit MSB-aligned frame scoreboard ==="
+compile_run spi_upstream_frame tb_spi_frame \
+    "$SRC_DIR/core/spi_202610acc_new/spiRegSlave.v" \
+    "$SRC_DIR/tb/tb_spi_frame_202610acc.v"
+rc=$?; [ $rc -ne 0 ] && overall=1
+grep -E '^\[SCB\]|ALL SCOREBOARDS' "$WORK_DIR/spi_upstream_frame/sim.out" | tail -8
 
 echo "=== RX loopback: exhaustive codec + PN9/PN23 BER ==="
 compile_run rx_loopback tb_rx_loopback_bist \
