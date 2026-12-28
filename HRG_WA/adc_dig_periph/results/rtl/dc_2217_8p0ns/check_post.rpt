@@ -1,0 +1,650 @@
+ 
+****************************************
+check_design summary:
+Version:     L-2016.03-SP1
+Date:        Mon Dec 28 09:04:23 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                    329
+    Unconnected ports (LINT-28)                                   289
+    Feedthrough (LINT-29)                                          13
+    Shorted outputs (LINT-31)                                      27
+
+Cells                                                             163
+    Connected to power or ground (LINT-32)                        109
+    Nets connected to multiple pins on same cell (LINT-33)         28
+    Hier pins without driver and load (LINT-60)                    26
+--------------------------------------------------------------------------------
+
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'stat_in[33]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'stat_in[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'reg_pwr_ctrl[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'reg_pwr_ctrl[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'reg_pwr_ctrl[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'reg_pwr_ctrl[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cfg_spi_top_CHIP_ID1', port 'reg_dither[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 's1_bin[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 's1_bin[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 's1_bin[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 's1_bin[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'bubble_event' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'bubble_count_sample[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'bubble_count_sample[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'bubble_count_sample[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'bubble_count_sample[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_raw_sync_align_CHIP_ID1', port 'done_miss_pulse' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', port 's1_out[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', port 's1_out[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', port 's1_out[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', port 's1_out[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', port 's1_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_cal_lms_engine_CHIP_ID1', port 'cal_count[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_bist_patgen_N_OUT16', port 'restart' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i0[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i2[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'i3[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'y[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'y[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'y[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_4', port 'y[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i0[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i2[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_1', port 'i3[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i0[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i0[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i0[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i0[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_0', port 'i2[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i0[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i2[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'i3[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'y[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'y[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'y[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_2', port 'y[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i0[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i1[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i2[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'i3[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'y[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'y[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'y[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_b1_sum4_3', port 'y[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'adc_emi_scrambler_N_OUT16', input port 'data_in[0]' is connected directly to output port 'data_out[0]'. (LINT-29)
+Warning: In design 'adc_emi_scrambler_N_OUT16', input port 'of_in' is connected directly to output port 'of_out'. (LINT-29)
+Warning: In design 'adc_out_if_formatter_N_OUT16', input port 'cfg_outmode[1]' is connected directly to output port 'lvds_mode_en'. (LINT-29)
+Warning: In design 'adc_out_if_formatter_N_OUT16', input port 'cfg_termon' is connected directly to output port 'lvds_term_on'. (LINT-29)
+Warning: In design 'adc_out_if_formatter_N_OUT16', input port 'cfg_clkphase[0]' is connected directly to output port 'clkout_quad_en'. (LINT-29)
+Warning: In design 'adc_b1_sum4_1', input port 'i3[3]' is connected directly to output port 'y[3]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_1', input port 'i3[2]' is connected directly to output port 'y[2]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_1', input port 'i3[1]' is connected directly to output port 'y[1]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_1', input port 'i3[0]' is connected directly to output port 'y[0]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_0', input port 'i3[3]' is connected directly to output port 'y[3]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_0', input port 'i3[2]' is connected directly to output port 'y[2]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_0', input port 'i3[1]' is connected directly to output port 'y[1]'. (LINT-29)
+Warning: In design 'adc_b1_sum4_0', input port 'i3[0]' is connected directly to output port 'y[0]'. (LINT-29)
+Warning: In design 'adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_WAKE_GYRO_CLKS4_DCS_LOCK_CLKS100', output port 'ana_core_en' is connected directly to output port 'fsm_state[1]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_4', output port 'y[25]' is connected directly to output port 'y[24]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_4', output port 'y[25]' is connected directly to output port 'y[22]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_4', output port 'y[25]' is connected directly to output port 'y[21]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_4', output port 'y[25]' is connected directly to output port 'y[23]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_1', output port 'y[25]' is connected directly to output port 'y[24]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_1', output port 'y[25]' is connected directly to output port 'y[22]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_1', output port 'y[25]' is connected directly to output port 'y[20]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_1', output port 'y[25]' is connected directly to output port 'y[21]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_1', output port 'y[25]' is connected directly to output port 'y[23]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[24]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[22]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[20]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[18]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[16]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[15]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[17]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[19]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[21]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_2', output port 'y[25]' is connected directly to output port 'y[23]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[24]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[22]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[20]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[18]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[19]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[21]'. (LINT-31)
+Warning: In design 'adc_b1_sum4_3', output port 'y[25]' is connected directly to output port 'y[23]'. (LINT-31)
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[33]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b9' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'stat_in[32]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 's1_bin[3]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 's1_bin[2]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 's1_bin[1]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 's1_bin[0]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', a pin on submodule 'u_b6' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'restart' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_0' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[18]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[17]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[15]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[14]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i0[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[18]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[17]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[15]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[14]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[13]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i1[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[3]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[2]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[1]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i2[0]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[24]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[23]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[22]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[21]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[20]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[19]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[18]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[17]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[16]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[15]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[14]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[13]' is connected to logic 0. 
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', a pin on submodule 'u_sum4_3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'i3[12]' is connected to logic 0. 
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b9'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'stat_in[33]', 'stat_in[32]''.
+Warning: In design 'pipe_adc_dig_top', the same net is connected to more than one pin on submodule 'u_b0'. (LINT-33)
+   Net '*Logic0*' is connected to pins 's1_bin[3]', 's1_bin[2]'', 's1_bin[1]', 's1_bin[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[0][25]' is connected to pins 'i0[25]', 'i0[24]'', 'i0[23]', 'i0[22]', 'i0[21]', 'i0[20]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[0][12]' is connected to pins 'i0[18]', 'i0[17]'', 'i0[16]', 'i0[15]', 'i0[14]', 'i0[13]', 'i0[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'i0[3]', 'i0[2]'', 'i0[1]', 'i0[0]', 'i1[3]', 'i1[2]', 'i1[1]', 'i1[0]', 'i2[3]', 'i2[2]', 'i2[1]', 'i2[0]', 'i3[3]', 'i3[2]', 'i3[1]', 'i3[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[1][25]' is connected to pins 'i1[25]', 'i1[24]'', 'i1[23]', 'i1[22]', 'i1[21]', 'i1[20]', 'i1[19]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[1][12]' is connected to pins 'i1[17]', 'i1[16]'', 'i1[15]', 'i1[14]', 'i1[13]', 'i1[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[2][25]' is connected to pins 'i2[25]', 'i2[24]'', 'i2[23]', 'i2[22]', 'i2[21]', 'i2[20]', 'i2[19]', 'i2[18]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[2][12]' is connected to pins 'i2[16]', 'i2[15]'', 'i2[14]', 'i2[13]', 'i2[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[3][25]' is connected to pins 'i3[25]', 'i3[24]'', 'i3[23]', 'i3[22]', 'i3[21]', 'i3[20]', 'i3[19]', 'i3[18]', 'i3[17]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_0'. (LINT-33)
+   Net 'sterm[3][12]' is connected to pins 'i3[15]', 'i3[14]'', 'i3[13]', 'i3[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[4][25]' is connected to pins 'i0[25]', 'i0[24]'', 'i0[23]', 'i0[22]', 'i0[21]', 'i0[20]', 'i0[19]', 'i0[18]', 'i0[17]', 'i0[16]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[4][12]' is connected to pins 'i0[14]', 'i0[13]'', 'i0[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'i0[3]', 'i0[2]'', 'i0[1]', 'i0[0]', 'i1[3]', 'i1[2]', 'i1[1]', 'i1[0]', 'i2[3]', 'i2[2]', 'i2[1]', 'i2[0]', 'i3[3]', 'i3[2]', 'i3[1]', 'i3[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[5][25]' is connected to pins 'i1[25]', 'i1[24]'', 'i1[23]', 'i1[22]', 'i1[21]', 'i1[20]', 'i1[19]', 'i1[18]', 'i1[17]', 'i1[16]', 'i1[15]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[5][12]' is connected to pins 'i1[13]', 'i1[12]''.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[6][25]' is connected to pins 'i2[25]', 'i2[24]'', 'i2[23]', 'i2[22]', 'i2[21]', 'i2[20]', 'i2[19]', 'i2[18]', 'i2[17]', 'i2[16]', 'i2[15]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[6][12]' is connected to pins 'i2[13]', 'i2[12]''.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_1'. (LINT-33)
+   Net 'sterm[7][25]' is connected to pins 'i3[25]', 'i3[24]'', 'i3[23]', 'i3[22]', 'i3[21]', 'i3[20]', 'i3[19]', 'i3[18]', 'i3[17]', 'i3[16]', 'i3[15]', 'i3[14]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_2'. (LINT-33)
+   Net 'sterm[8][25]' is connected to pins 'i0[25]', 'i0[24]'', 'i0[23]', 'i0[22]', 'i0[21]', 'i0[20]', 'i0[19]', 'i0[18]', 'i0[17]', 'i0[16]', 'i0[15]', 'i0[14]', 'i0[13]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_2'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'i0[3]', 'i0[2]'', 'i0[1]', 'i0[0]', 'i1[3]', 'i1[2]', 'i1[1]', 'i1[0]', 'i2[3]', 'i2[2]', 'i2[1]', 'i2[0]', 'i3[3]', 'i3[2]', 'i3[1]', 'i3[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_2'. (LINT-33)
+   Net 'sterm[9][25]' is connected to pins 'i1[25]', 'i1[24]'', 'i1[23]', 'i1[22]', 'i1[21]', 'i1[20]', 'i1[19]', 'i1[18]', 'i1[17]', 'i1[16]', 'i1[15]', 'i1[14]', 'i1[13]', 'i1[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_2'. (LINT-33)
+   Net 'sterm[10][12]' is connected to pins 'i2[25]', 'i2[24]'', 'i2[23]', 'i2[22]', 'i2[21]', 'i2[20]', 'i2[19]', 'i2[18]', 'i2[17]', 'i2[16]', 'i2[15]', 'i2[14]', 'i2[13]', 'i2[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_2'. (LINT-33)
+   Net 'sterm[11][12]' is connected to pins 'i3[25]', 'i3[24]'', 'i3[23]', 'i3[22]', 'i3[21]', 'i3[20]', 'i3[19]', 'i3[18]', 'i3[17]', 'i3[16]', 'i3[15]', 'i3[14]', 'i3[13]', 'i3[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_3'. (LINT-33)
+   Net 'sterm[12][12]' is connected to pins 'i0[25]', 'i0[13]'', 'i0[12]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_3'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'i0[3]', 'i0[2]'', 'i0[1]', 'i0[0]', 'i1[3]', 'i1[2]', 'i1[1]', 'i1[0]', 'i2[3]', 'i2[2]', 'i2[1]', 'i2[0]'.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_3'. (LINT-33)
+   Net 'sterm[13][12]' is connected to pins 'i1[25]', 'i1[12]''.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', the same net is connected to more than one pin on submodule 'u_sum4_3'. (LINT-33)
+   Net 'lut_term[25]' is connected to pins 'i3[25]', 'i3[11]''.
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i0[3]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i0[2]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i0[1]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i0[0]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[24]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[23]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[22]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[21]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[20]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[19]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[3]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[2]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[1]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i1[0]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[23]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[22]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[21]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[20]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[19]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[18]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[17]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[16]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[3]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[2]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[1]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adc_dec_weight_recomb_CHIP_ID1', input pin 'i2[0]' of hierarchical cell 'u_sum4_top' has no internal loads and is not connected to any nets. (LINT-60)
+1

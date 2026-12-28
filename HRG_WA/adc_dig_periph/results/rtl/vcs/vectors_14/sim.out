@@ -1,0 +1,26 @@
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 28 08:59 2026
+[VEC] v01_2255_oa_real_core        chip=2255 cyc=  265 lat=5 spi=17 alpha=1.00000 w1=1107.000 -> PASS
+[VEC] v02_2255_pn9_demux           chip=2255 cyc=  521 lat=5 spi=17 alpha=1.00000 w1=1107.000 -> PASS
+[VEC] v03_2255_abp_rand_of         chip=2255 cyc= 1033 lat=5 spi=17 alpha=1.00000 w1=1107.000 -> PASS
+[VEC] v04_2255_tpdf_dwa_lut        chip=2255 cyc= 2057 lat=5 spi=61 alpha=1.00000 w1=1107.000 -> PASS
+[VEC] v05_2255_lms_live_sig        chip=2255 cyc=16393 lat=5 spi=17 alpha=0.84100 w1=1120.618 -> PASS
+[VEC] v06_2255_low_lat_tdm         chip=2255 cyc=  519 lat=3 spi=17 alpha=1.00000 w1=1107.000 -> PASS
+[VEC] v07_2217_oa_real_core        chip=2217 cyc=   75 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v08_2217_bubble_done_miss    chip=2217 cyc=  267 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v09_2217_uniform_dwa_lut     chip=2217 cyc= 4107 lat=7 spi=63 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v10_2217_pn23_lvds_gray      chip=2217 cyc= 1035 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v11_2217_ramp_ddr_lvds       chip=2217 cyc=  523 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v12_2217_lms_joint_64k       chip=2217 cyc=65547 lat=7 spi=17 alpha=0.88831 w1=1727.061 -> PASS
+[VEC] v13_2217_custom_gray         chip=2217 cyc=  523 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+[VEC] v14_2217_low_lat_tdm         chip=2217 cyc=  519 lat=3 spi=17 alpha=1.00000 w1=1701.906 -> PASS
+============================================================
+SCOREBOARD vectors=14 cycles=93384 errors=0
+ALL_14_VECTORS_PASS
+$finish called from file "/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_pipe_adc_dig_top.sv", line 334.
+$finish at simulation time            937368000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 937368000 ps
+CPU Time:      0.360 seconds;       Data structure size:   1.7Mb
+Mon Dec 28 08:59:30 2026

@@ -1,0 +1,17 @@
+Notice: timing checks disabled with +notimingcheck at compile-time
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 28 09:04 2026
+[GATE] v07_2217_oa_real_core        cyc=   75 lat=7 errors=0 -> PASS
+[GATE] v08_2217_bubble_done_miss    cyc=  267 lat=7 errors=0 -> PASS
+[GATE] v09_2217_uniform_dwa_lut     cyc= 4107 lat=7 errors=0 -> PASS
+[GATE] v14_2217_low_lat_tdm         cyc=  519 lat=3 errors=0 -> PASS
+============================================================
+GATE_SIM chip=1 vecs=4 cycles=4968 errors=0
+GATE_SIM_PASS
+$finish called from file "/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_gate_oa_verify.sv", line 151.
+$finish at simulation time            137760000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 137760000 ps
+CPU Time:      0.410 seconds;       Data structure size:   1.5Mb
+Mon Dec 28 09:04:59 2026

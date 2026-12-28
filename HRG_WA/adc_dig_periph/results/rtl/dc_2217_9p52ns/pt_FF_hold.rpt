@@ -1,0 +1,180 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-nets
+	-slack_lesser_than 999.00
+	-max_paths 5
+	-transition_time
+	-sort_by slack
+Design : pipe_adc_dig_top
+Version: O-2018.06-SP1
+Date   : Mon Dec 28 09:02:43 2026
+****************************************
+
+
+  Startpoint: u_b9/spi_bit_cnt_reg_0_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_bit_cnt_reg_0_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                  Fanout  Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  u_b9/spi_bit_cnt_reg_0_/CK (ISO_FD2D1C)         0.00       0.00       0.00 r
+  u_b9/spi_bit_cnt_reg_0_/QN (ISO_FD2D1C)         0.03       0.18       0.18 f
+  u_b9/n1998 (net)                          1 
+  u_b9/spi_bit_cnt_reg_0_/D (ISO_FD2D1C)          0.03       0.00       0.18 f
+  data arrival time                                                     0.18
+
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  clock reconvergence pessimism                              0.00       0.00
+  clock uncertainty                                          0.15       0.15
+  u_b9/spi_bit_cnt_reg_0_/CK (ISO_FD2D1C)                               0.15 r
+  library hold time                                          0.01       0.16
+  data required time                                                    0.16
+  -----------------------------------------------------------------------------
+  data required time                                                    0.16
+  data arrival time                                                    -0.18
+  -----------------------------------------------------------------------------
+  slack (MET)                                                           0.02
+
+
+  Startpoint: u_b9/sh_wsar_reg_9__0_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_wsar_reg_9__0_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                  Fanout  Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  u_b9/sh_wsar_reg_9__0_/CK (ISO_FD2D1C)          0.00       0.00       0.00 r
+  u_b9/sh_wsar_reg_9__0_/QN (ISO_FD2D1C)          0.03       0.20       0.20 r
+  u_b9/n751 (net)                           2 
+  u_b9/U529/Y (ISO_AOI22D0C)                      0.03       0.05       0.24 f
+  u_b9/n1681 (net)                          1 
+  u_b9/sh_wsar_reg_9__0_/D (ISO_FD2D1C)           0.03       0.00       0.24 f
+  data arrival time                                                     0.24
+
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  clock reconvergence pessimism                              0.00       0.00
+  clock uncertainty                                          0.15       0.15
+  u_b9/sh_wsar_reg_9__0_/CK (ISO_FD2D1C)                                0.15 r
+  library hold time                                          0.01       0.16
+  data required time                                                    0.16
+  -----------------------------------------------------------------------------
+  data required time                                                    0.16
+  data arrival time                                                    -0.24
+  -----------------------------------------------------------------------------
+  slack (MET)                                                           0.09
+
+
+  Startpoint: u_b9/sh_wsar_reg_9__1_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_wsar_reg_9__1_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                  Fanout  Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  u_b9/sh_wsar_reg_9__1_/CK (ISO_FD2D1C)          0.00       0.00       0.00 r
+  u_b9/sh_wsar_reg_9__1_/QN (ISO_FD2D1C)          0.03       0.20       0.20 r
+  u_b9/n752 (net)                           2 
+  u_b9/U924/Y (ISO_AOI22D0C)                      0.03       0.05       0.24 f
+  u_b9/n1682 (net)                          1 
+  u_b9/sh_wsar_reg_9__1_/D (ISO_FD2D1C)           0.03       0.00       0.24 f
+  data arrival time                                                     0.24
+
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  clock reconvergence pessimism                              0.00       0.00
+  clock uncertainty                                          0.15       0.15
+  u_b9/sh_wsar_reg_9__1_/CK (ISO_FD2D1C)                                0.15 r
+  library hold time                                          0.01       0.16
+  data required time                                                    0.16
+  -----------------------------------------------------------------------------
+  data required time                                                    0.16
+  data arrival time                                                    -0.24
+  -----------------------------------------------------------------------------
+  slack (MET)                                                           0.09
+
+
+  Startpoint: u_b9/sh_wsar_reg_9__2_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_wsar_reg_9__2_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                  Fanout  Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  u_b9/sh_wsar_reg_9__2_/CK (ISO_FD2D1C)          0.00       0.00       0.00 r
+  u_b9/sh_wsar_reg_9__2_/QN (ISO_FD2D1C)          0.03       0.20       0.20 r
+  u_b9/n753 (net)                           2 
+  u_b9/U1448/Y (ISO_AOI22D0C)                     0.03       0.05       0.24 f
+  u_b9/n1683 (net)                          1 
+  u_b9/sh_wsar_reg_9__2_/D (ISO_FD2D1C)           0.03       0.00       0.24 f
+  data arrival time                                                     0.24
+
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  clock reconvergence pessimism                              0.00       0.00
+  clock uncertainty                                          0.15       0.15
+  u_b9/sh_wsar_reg_9__2_/CK (ISO_FD2D1C)                                0.15 r
+  library hold time                                          0.01       0.16
+  data required time                                                    0.16
+  -----------------------------------------------------------------------------
+  data required time                                                    0.16
+  data arrival time                                                    -0.24
+  -----------------------------------------------------------------------------
+  slack (MET)                                                           0.09
+
+
+  Startpoint: u_b9/sh_wsar_reg_9__3_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_wsar_reg_9__3_
+               (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                  Fanout  Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  u_b9/sh_wsar_reg_9__3_/CK (ISO_FD2D1C)          0.00       0.00       0.00 r
+  u_b9/sh_wsar_reg_9__3_/QN (ISO_FD2D1C)          0.03       0.20       0.20 r
+  u_b9/n754 (net)                           2 
+  u_b9/U1434/Y (ISO_AOI22D0C)                     0.03       0.05       0.24 f
+  u_b9/n1684 (net)                          1 
+  u_b9/sh_wsar_reg_9__3_/D (ISO_FD2D1C)           0.03       0.00       0.24 f
+  data arrival time                                                     0.24
+
+  clock spi_sclk (rise edge)                      0.00       0.00       0.00
+  clock network delay (ideal)                                0.00       0.00
+  clock reconvergence pessimism                              0.00       0.00
+  clock uncertainty                                          0.15       0.15
+  u_b9/sh_wsar_reg_9__3_/CK (ISO_FD2D1C)                                0.15 r
+  library hold time                                          0.01       0.16
+  data required time                                                    0.16
+  -----------------------------------------------------------------------------
+  data required time                                                    0.16
+  data arrival time                                                    -0.24
+  -----------------------------------------------------------------------------
+  slack (MET)                                                           0.09
+
+Warning: report_timing has satisfied the max_paths criteria. There are 1815 further endpoints which have paths of interest with slack less than   999.00 that were not considered when generating this report. (UITE-502)
+
+1

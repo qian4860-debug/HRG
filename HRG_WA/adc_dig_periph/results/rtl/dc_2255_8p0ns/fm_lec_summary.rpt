@@ -1,0 +1,204 @@
+**************************************************
+Report         : guidance
+                 -summary 
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+architecture_netlist:          6          0          0          0          6
+boundary            :         29          0          0          0         29
+boundary_netlist    :          6          0          0          0          6
+change_names        :         78          1          0          0         79
+constant            :         74          0          0          0         74
+constraints         :         26          0          0          0         26
+datapath            :         29          0          0          0         29
+environment         :          4          0          0          0          4
+instance_map        :         11          0          0          0         11
+inv_push            :          5          0          0          0          5
+mark                :         22          0          0          0         22
+merge               :         20          0          0          0         20
+reg_constant        :         60          0          0          0         60
+reg_merging         :          1          0          0          0          1
+replace             :         45          3          0          0         48
+uniquify            :         22          0          0          0         22
+ununiquify          :          1          0          0          0          1
+
+Note: If verification succeeds you can safely ignore unaccepted guidance commands.
+
+SVF files read:
+      /home/anqi/workspace/anqi/google/adc_dig_periph_work/results/dc_2255_8p0ns/pipe_adc_dig_top.svf
+
+SVF files produced:
+  /mnt/data/anqi/anqi/google/adc_dig_periph_work/results/dc_2255_8p0ns/formality_svf/
+    svf.txt
+**************************************************
+Report         : matched_points
+                 -status unread 
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+
+13 Matched points:
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[10]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[10]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[11]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[11]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[12]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[12]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[13]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[13]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[14]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[14]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[4]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[4]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[5]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[5]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[6]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[6]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[7]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[7]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[8]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[8]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/s1_code[9]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/s1_code[9]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/sar_bits[12]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/sar_bits[12]
+
+  Ref  Port       Name(Last) r:/WORK/pipe_adc_dig_top/sar_bits[13]
+  Impl Port       Name(Last) i:/WORK/pipe_adc_dig_top/sar_bits[13]
+
+ [BBNet: multiply-driven net
+  BBox:  black-box
+  BBPin: black-box pin
+  Block: hierarchical block
+  BlPin: hierarchical block pin
+  Cut:   cut-point
+  DFF:   non-constant DFF register
+  DFF0:  constant 0 DFF register
+  DFF1:  constant 1 DFF register
+  DFFX:  constant X DFF register
+  DFF0X: constrained 0X DFF register
+  DFF1X: constrained 1X DFF register
+  LAT:   non-constant latch register
+  LAT0:  constant 0 latch register
+  LAT1:  constant 1 latch register
+  LATX:  constant X latch register
+  LAT0X: constrained 0X latch register
+  LAT1X: constrained 1X latch register
+  LATCG: clock-gating latch register
+  TLA:   transparent latch register
+  TLA0X: transparent constrained 0X latch register
+  TLA1X: transparent constrained 1X latch register
+  Loop:  cycle break point
+  Net:   matchable net
+  Port:  primary (top-level) port
+  Und:   undriven signal cut-point
+  Unk:   unknown signal cut-point
+
+  Func:  matched by function
+  Name:  matched by name
+  Topo:  matched by topology
+  User:  matched by user
+
+  Last:  matched during most recent matching]
+
+**************************************************
+Report         : unmatched_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+
+No unmatched points.
+
+**************************************************
+Report         : failing_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+
+No failing compare points.
+
+**************************************************
+Report         : aborted_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+
+No aborted compare points.
+
+**************************************************
+Report         : status
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:01:19 2026
+**************************************************
+
+***************************** Synopsys Auto Setup Summary ******************************
+
+!!! Synopsys Auto Setup Mode was enabled. !!!
+!!! Verification results are valid assuming the following setup constraints: !!!
+
+### RTL Interpretation Setup
+   set hdlin_ignore_parallel_case false
+   set hdlin_ignore_full_case false
+   set hdlin_error_on_mismatch_message false
+   set hdlin_ignore_embedded_configuration true
+
+### Undriven Signal Handling Setup
+   set verification_set_undriven_signals synthesis
+
+### Test Logic Setup
+   set verification_verify_directly_undriven_output false
+   For details see report_dont_verify_points and report_constants
+
+
+For further details on Synopsys Auto Setup Mode: Type man synopsys_auto_setup
+****************************************************************************************
+
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+   ATTENTION: synopsys_auto_setup mode was enabled.
+              See Synopsys Auto Setup Summary for details.
+----------------------------------------------------------
+ Reference design: r:/WORK/pipe_adc_dig_top
+ Implementation design: i:/WORK/pipe_adc_dig_top
+ 1681 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0     202    1479       0    1681
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1

@@ -1,0 +1,129 @@
+**************************************************
+Report         : guidance
+                 -summary 
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+architecture_netlist:          8          0          0          0          8
+boundary            :         35          0          0          0         35
+boundary_netlist    :          8          0          0          0          8
+change_names        :         77          1          0          0         78
+constant            :          7          0          0          0          7
+constraints         :         30          0          0          0         30
+datapath            :         34          1          0          0         35
+environment         :          4          0          0          0          4
+instance_map        :         11          0          0          0         11
+inv_push            :         10          0          0          0         10
+mark                :         22          0          0          0         22
+merge               :         24          1          0          0         25
+reg_constant        :         12          0          0          0         12
+replace             :         77          1          0          0         78
+uniquify            :         26          1          0          0         27
+ununiquify          :          1          0          0          0          1
+
+Note: If verification succeeds you can safely ignore unaccepted guidance commands.
+
+SVF files read:
+      /home/anqi/workspace/anqi/google/adc_dig_periph_work/results/dc_2217_9p52ns/pipe_adc_dig_top.svf
+
+SVF files produced:
+  /mnt/data/anqi/anqi/google/adc_dig_periph_work/results/dc_2217_9p52ns/formality_svf/
+    svf.txt
+**************************************************
+Report         : matched_points
+                 -status unread 
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+
+No matched points.
+
+**************************************************
+Report         : unmatched_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+
+No unmatched points.
+
+**************************************************
+Report         : failing_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+
+No failing compare points.
+
+**************************************************
+Report         : aborted_points
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+
+No aborted compare points.
+
+**************************************************
+Report         : status
+
+Reference      : r:/WORK/pipe_adc_dig_top
+Implementation : i:/WORK/pipe_adc_dig_top
+Version        : O-2018.06-SP1
+Date           : Mon Dec 28 09:03:01 2026
+**************************************************
+
+***************************** Synopsys Auto Setup Summary ******************************
+
+!!! Synopsys Auto Setup Mode was enabled. !!!
+!!! Verification results are valid assuming the following setup constraints: !!!
+
+### RTL Interpretation Setup
+   set hdlin_ignore_parallel_case false
+   set hdlin_ignore_full_case false
+   set hdlin_error_on_mismatch_message false
+   set hdlin_ignore_embedded_configuration true
+
+### Undriven Signal Handling Setup
+   set verification_set_undriven_signals synthesis
+
+### Test Logic Setup
+   set verification_verify_directly_undriven_output false
+   For details see report_dont_verify_points and report_constants
+
+
+For further details on Synopsys Auto Setup Mode: Type man synopsys_auto_setup
+****************************************************************************************
+
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+   ATTENTION: synopsys_auto_setup mode was enabled.
+              See Synopsys Auto Setup Summary for details.
+----------------------------------------------------------
+ Reference design: r:/WORK/pipe_adc_dig_top
+ Implementation design: i:/WORK/pipe_adc_dig_top
+ 1796 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0     202    1594       0    1796
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1

@@ -1,0 +1,401 @@
+{
+  "vcs": {
+    "vectors_14": {
+      "pass": true,
+      "tail": [
+        "[VEC] v12_2217_lms_joint_64k       chip=2217 cyc=65547 lat=7 spi=17 alpha=0.88831 w1=1727.061 -> PASS",
+        "[VEC] v13_2217_custom_gray         chip=2217 cyc=  523 lat=7 spi=17 alpha=1.00000 w1=1701.906 -> PASS",
+        "[VEC] v14_2217_low_lat_tdm         chip=2217 cyc=  519 lat=3 spi=17 alpha=1.00000 w1=1701.906 -> PASS",
+        "============================================================",
+        "SCOREBOARD vectors=14 cycles=93384 errors=0",
+        "ALL_14_VECTORS_PASS",
+        "$finish called from file \"/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_pipe_adc_dig_top.sv\", line 334.",
+        "$finish at simulation time            937368000",
+        "           V C S   S i m u l a t i o n   R e p o r t ",
+        "Time: 937368000 ps",
+        "CPU Time:      0.360 seconds;       Data structure size:   1.7Mb",
+        "Mon Dec 28 08:59:30 2026"
+      ]
+    },
+    "spi_cdc_stress": {
+      "pass": true,
+      "tail": [
+        "Chronologic VCS simulator copyright 1991-2018",
+        "Contains Synopsys proprietary information.",
+        "============================================================",
+        "SPI_CDC_STRESS trials=1000 pin64_err=0 tear_err=0 commit_err=0 read_err=0 rst_err=0",
+        "SPI_CDC_STRESS_PASS",
+        "$finish called from file \"/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_spi_cdc_stress.sv\", line 195.",
+        "$finish at simulation time          16856829000",
+        "           V C S   S i m u l a t i o n   R e p o r t ",
+        "Time: 16856829000 ps",
+        "CPU Time:      0.380 seconds;       Data structure size:   0.0Mb",
+        "Mon Dec 28 08:59:31 2026"
+      ]
+    },
+    "rx_loopback": {
+      "pass": true,
+      "tail": [
+        "[RX] exhaustive codec modes=8 codes=65536 errors=0",
+        "[RX] PN9 self-lock x4 phases (0/17/137/500) + fault/relock: errs=0",
+        "[RX] PN23 mid-stream(off=137) locked=1 checked=100014 errors=0",
+        "============================================================",
+        "RX_LOOPBACK errors=0",
+        "RX_LOOPBACK_BIST_PASS",
+        "$finish called from file \"/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_rx_loopback_bist.sv\", line 136.",
+        "$finish at simulation time           1350701000",
+        "           V C S   S i m u l a t i o n   R e p o r t ",
+        "Time: 1350701000 ps",
+        "CPU Time:      0.260 seconds;       Data structure size:   0.0Mb",
+        "Mon Dec 28 08:59:33 2026"
+      ]
+    },
+    "b8_b7_pads": {
+      "pass": true,
+      "tail": [
+        "Chronologic VCS simulator copyright 1991-2018",
+        "Contains Synopsys proprietary information.",
+        "============================================================",
+        "B8_B7_DIRECTED errors=0",
+        "B8_B7_DIRECTED_PASS",
+        "$finish called from file \"/home/anqi/workspace/anqi/google/adc_dig_periph_work/rtl/tb/tb_b8_fsm_b7_if.sv\", line 154.",
+        "$finish at simulation time               277000",
+        "           V C S   S i m u l a t i o n   R e p o r t ",
+        "Time: 277000 ps",
+        "CPU Time:      0.140 seconds;       Data structure size:   0.0Mb",
+        "Mon Dec 28 08:59:35 2026"
+      ]
+    }
+  },
+  "dc_pt_fm": {
+    "dc_2255_8p0ns": {
+      "syn_v_sha256": "1852b3cd71e873fe7378a9fdc97dee5198648aed5af13ae6de9f453ca6a4c30c",
+      "syn_v_bytes": 741266,
+      "crit_path_ns": "7.59",
+      "wns_ns": "0.00",
+      "tns_ns": "0.00",
+      "viol_paths": "0",
+      "hold_viol": "0",
+      "spi_crit_ns": "4.59",
+      "leaf_cells": "9236",
+      "seq_cells": "1479",
+      "total_area_um2": "173741.299913",
+      "comb_area_um2": "106805.259756",
+      "seq_area_um2": "66936.040157",
+      "tim_052_count": 0,
+      "lint_28_post": 414,
+      "lint_31_post": 51,
+      "pt_ss_setup_slack": "0.00",
+      "pt_ss_violated": false,
+      "pt_ff_hold_slack": "0.02",
+      "pt_ff_violated": false,
+      "fm_succeeded": true,
+      "fm_passing_pts": "1681",
+      "fm_failing_pts": null,
+      "fm_aborted_pts": null,
+      "fm_elapsed": "17 seconds ( 0.00 hours )",
+      "hier_areas": {
+        "pipe_adc_dig_top": {
+          "abs_um2": 173741.2999,
+          "pct": 100.0,
+          "comb_um2": 1009.792,
+          "seq_um2": 41.7088
+        },
+        "u_b0": {
+          "abs_um2": 2502.528,
+          "pct": 1.4,
+          "comb_um2": 1071.2576,
+          "seq_um2": 1431.2704
+        },
+        "u_b1": {
+          "abs_um2": 33020.1983,
+          "pct": 19.0,
+          "comb_um2": 18885.3055,
+          "seq_um2": 1126.1376
+        },
+        "u_b2": {
+          "abs_um2": 27290.7264,
+          "pct": 15.7,
+          "comb_um2": 22347.1358,
+          "seq_um2": 4943.5905
+        },
+        "u_b3": {
+          "abs_um2": 31185.0111,
+          "pct": 17.9,
+          "comb_um2": 23460.1021,
+          "seq_um2": 7724.909
+        },
+        "u_b4": {
+          "abs_um2": 1363.2192,
+          "pct": 0.8,
+          "comb_um2": 1363.2192,
+          "seq_um2": 0.0
+        },
+        "u_b5": {
+          "abs_um2": 285.376,
+          "pct": 0.2,
+          "comb_um2": 285.376,
+          "seq_um2": 0.0
+        },
+        "u_b6": {
+          "abs_um2": 5411.168,
+          "pct": 3.1,
+          "comb_um2": 2783.5136,
+          "seq_um2": 2627.6545
+        },
+        "u_b7": {
+          "abs_um2": 3163.2832,
+          "pct": 1.8,
+          "comb_um2": 1161.2608,
+          "seq_um2": 2002.0225
+        },
+        "u_b8": {
+          "abs_um2": 2836.1984,
+          "pct": 1.6,
+          "comb_um2": 1620.0576,
+          "seq_um2": 1216.1408
+        },
+        "u_b9": {
+          "abs_um2": 65632.0904,
+          "pct": 37.8,
+          "comb_um2": 19809.4845,
+          "seq_um2": 45822.6059
+        }
+      }
+    },
+    "dc_2217_9p52ns": {
+      "syn_v_sha256": "9eb8e783071e38ac8b8e5ab733ad95ad713b03fa567bbe82c2fbc012a89af7a9",
+      "syn_v_bytes": 779893,
+      "crit_path_ns": "9.13",
+      "wns_ns": "0.00",
+      "tns_ns": "0.00",
+      "viol_paths": "0",
+      "hold_viol": "0",
+      "spi_crit_ns": "4.41",
+      "leaf_cells": "9541",
+      "seq_cells": "1594",
+      "total_area_um2": "192677.095381",
+      "comb_area_um2": "120371.595995",
+      "seq_area_um2": "72305.499386",
+      "tim_052_count": 0,
+      "lint_28_post": 292,
+      "lint_31_post": 28,
+      "pt_ss_setup_slack": "0.00",
+      "pt_ss_violated": false,
+      "pt_ff_hold_slack": "0.02",
+      "pt_ff_violated": false,
+      "fm_succeeded": true,
+      "fm_passing_pts": "1796",
+      "fm_failing_pts": null,
+      "fm_aborted_pts": null,
+      "fm_elapsed": "17 seconds ( 0.00 hours )",
+      "hier_areas": {
+        "pipe_adc_dig_top": {
+          "abs_um2": 192677.0954,
+          "pct": 100.0,
+          "comb_um2": 1174.432,
+          "seq_um2": 1780.3072
+        },
+        "u_b0": {
+          "abs_um2": 5551.6608,
+          "pct": 2.9,
+          "comb_um2": 3330.1184,
+          "seq_um2": 2221.5425
+        },
+        "u_b1": {
+          "abs_um2": 38844.064,
+          "pct": 20.2,
+          "comb_um2": 23589.6191,
+          "seq_um2": 1126.1376
+        },
+        "u_b2": {
+          "abs_um2": 31922.5985,
+          "pct": 16.6,
+          "comb_um2": 26921.9328,
+          "seq_um2": 5000.6657
+        },
+        "u_b3": {
+          "abs_um2": 31081.8367,
+          "pct": 16.1,
+          "comb_um2": 23365.7085,
+          "seq_um2": 7716.1282
+        },
+        "u_b4": {
+          "abs_um2": 1470.784,
+          "pct": 0.8,
+          "comb_um2": 1470.784,
+          "seq_um2": 0.0
+        },
+        "u_b5": {
+          "abs_um2": 445.6256,
+          "pct": 0.2,
+          "comb_um2": 445.6256,
+          "seq_um2": 0.0
+        },
+        "u_b6": {
+          "abs_um2": 5876.5504,
+          "pct": 3.0,
+          "comb_um2": 3082.0608,
+          "seq_um2": 2794.4897
+        },
+        "u_b7": {
+          "abs_um2": 3426.7073,
+          "pct": 1.8,
+          "comb_um2": 1174.432,
+          "seq_um2": 2252.2753
+        },
+        "u_b8": {
+          "abs_um2": 2836.1984,
+          "pct": 1.5,
+          "comb_um2": 1620.0576,
+          "seq_um2": 1216.1408
+        },
+        "u_b9": {
+          "abs_um2": 68266.3305,
+          "pct": 35.4,
+          "comb_um2": 20068.5181,
+          "seq_um2": 48197.8124
+        }
+      }
+    },
+    "dc_2217_8p0ns": {
+      "syn_v_sha256": "2ca12c98cd677a41acc5eb2822056d498e00d620600b8cff96be348bb7fdb6ba",
+      "syn_v_bytes": 802336,
+      "crit_path_ns": "7.60",
+      "wns_ns": "0.00",
+      "tns_ns": "0.00",
+      "viol_paths": "0",
+      "hold_viol": "0",
+      "spi_crit_ns": "4.41",
+      "leaf_cells": "10012",
+      "seq_cells": "1594",
+      "total_area_um2": "191895.604040",
+      "comb_area_um2": "119660.350943",
+      "seq_area_um2": "72235.253098",
+      "tim_052_count": 0,
+      "lint_28_post": 290,
+      "lint_31_post": 28,
+      "pt_ss_setup_slack": "0.00",
+      "pt_ss_violated": false,
+      "pt_ff_hold_slack": "0.02",
+      "pt_ff_violated": false,
+      "fm_succeeded": true,
+      "fm_passing_pts": "1796",
+      "fm_failing_pts": null,
+      "fm_aborted_pts": null,
+      "fm_elapsed": "20 seconds ( 0.01 hours )",
+      "hier_areas": {
+        "pipe_adc_dig_top": {
+          "abs_um2": 191895.604,
+          "pct": 100.0,
+          "comb_um2": 1580.544,
+          "seq_um2": 1543.2256
+        },
+        "u_b0": {
+          "abs_um2": 5643.8593,
+          "pct": 2.9,
+          "comb_um2": 3347.68,
+          "seq_um2": 2296.1793
+        },
+        "u_b1": {
+          "abs_um2": 41210.4895,
+          "pct": 21.5,
+          "comb_um2": 24177.9327,
+          "seq_um2": 1126.1376
+        },
+        "u_b2": {
+          "abs_um2": 27308.288,
+          "pct": 14.2,
+          "comb_um2": 22382.259,
+          "seq_um2": 4926.0289
+        },
+        "u_b3": {
+          "abs_um2": 31847.9615,
+          "pct": 16.6,
+          "comb_um2": 24131.8333,
+          "seq_um2": 7716.1282
+        },
+        "u_b4": {
+          "abs_um2": 1628.8384,
+          "pct": 0.8,
+          "comb_um2": 1628.8384,
+          "seq_um2": 0.0
+        },
+        "u_b5": {
+          "abs_um2": 331.4752,
+          "pct": 0.2,
+          "comb_um2": 331.4752,
+          "seq_um2": 0.0
+        },
+        "u_b6": {
+          "abs_um2": 5834.8416,
+          "pct": 3.0,
+          "comb_um2": 3040.352,
+          "seq_um2": 2794.4897
+        },
+        "u_b7": {
+          "abs_um2": 3529.8816,
+          "pct": 1.8,
+          "comb_um2": 1277.6064,
+          "seq_um2": 2252.2753
+        },
+        "u_b8": {
+          "abs_um2": 2836.1984,
+          "pct": 1.5,
+          "comb_um2": 1620.0576,
+          "seq_um2": 1216.1408
+        },
+        "u_b9": {
+          "abs_um2": 68600.0009,
+          "pct": 35.7,
+          "comb_um2": 20235.3533,
+          "seq_um2": 48364.6476
+        }
+      }
+    }
+  },
+  "gate_sim": {
+    "gate_2255": {
+      "pass": true,
+      "lines": [
+        "[GATE] v01_2255_oa_real_core        cyc=  265 lat=5 errors=0 -> PASS",
+        "[GATE] v04_2255_tpdf_dwa_lut        cyc= 2057 lat=5 errors=0 -> PASS",
+        "[GATE] v06_2255_low_lat_tdm         cyc=  519 lat=3 errors=0 -> PASS",
+        "GATE_SIM chip=0 vecs=3 cycles=2841 errors=0",
+        "GATE_SIM_PASS"
+      ]
+    },
+    "gate_2217_9p52": {
+      "pass": true,
+      "lines": [
+        "[GATE] v07_2217_oa_real_core        cyc=   75 lat=7 errors=0 -> PASS",
+        "[GATE] v08_2217_bubble_done_miss    cyc=  267 lat=7 errors=0 -> PASS",
+        "[GATE] v09_2217_uniform_dwa_lut     cyc= 4107 lat=7 errors=0 -> PASS",
+        "[GATE] v14_2217_low_lat_tdm         cyc=  519 lat=3 errors=0 -> PASS",
+        "GATE_SIM chip=1 vecs=4 cycles=4968 errors=0",
+        "GATE_SIM_PASS"
+      ]
+    },
+    "gate_2217_8p0": {
+      "pass": true,
+      "lines": [
+        "[GATE] v07_2217_oa_real_core        cyc=   75 lat=7 errors=0 -> PASS",
+        "[GATE] v08_2217_bubble_done_miss    cyc=  267 lat=7 errors=0 -> PASS",
+        "[GATE] v09_2217_uniform_dwa_lut     cyc= 4107 lat=7 errors=0 -> PASS",
+        "[GATE] v14_2217_low_lat_tdm         cyc=  519 lat=3 errors=0 -> PASS",
+        "GATE_SIM chip=1 vecs=4 cycles=4968 errors=0",
+        "GATE_SIM_PASS"
+      ]
+    }
+  },
+  "golden_oa_check": {
+    "mypipe2255": "2026-12-02 04:39:36",
+    "mypipe2217": "2026-12-02 04:38:00",
+    "mypipe2255_v1": "2026-12-26 08:49:02",
+    "mypipe2217_b1": "2026-12-26 14:03:48",
+    "mypipe2255_ALIB": "2026-12-02 05:43:25",
+    "mypipe2255_DLIB": "2026-12-02 03:47:59",
+    "mypipe2217_ALIB": "2026-12-02 05:43:25",
+    "mypipe2217_DLIB": "2026-12-01 08:18:57"
+  }
+}

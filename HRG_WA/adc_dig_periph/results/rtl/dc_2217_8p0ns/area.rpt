@@ -1,0 +1,60 @@
+ 
+****************************************
+Report : area
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Mon Dec 28 09:04:23 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'pipe_adc_dig_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C (File: /mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/IP/DBH_STD_1830AN18BA_HD1P8V_ISO_24Q2_V3.9.10/LIBERTY/DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C.db)
+
+Number of ports:                         2467
+Number of nets:                         13116
+Number of cells:                        10072
+Number of combinational cells:           8418
+Number of sequential cells:              1639
+Number of macros/black boxes:               0
+Number of buf/inv:                       1425
+Number of references:                      28
+
+Combinational area:             119660.350943
+Buf/Inv area:                     9639.123053
+Noncombinational area:           72235.253098
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                191895.604040
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------------------------------------------------------
+pipe_adc_dig_top                  191895.6040    100.0    1580.5440   1543.2256  0.0000  pipe_adc_dig_top
+u_b0                                5643.8593      2.9    3347.6800   2296.1793  0.0000  adc_raw_sync_align_CHIP_ID1
+u_b1                               41210.4895     21.5   24177.9327   1126.1376  0.0000  adc_dec_weight_recomb_CHIP_ID1
+u_b1/u_sum4_0                       3134.7456      1.6    3134.7456      0.0000  0.0000  adc_b1_sum4_4
+u_b1/u_sum4_1                       2781.3184      1.4    2781.3184      0.0000  0.0000  adc_b1_sum4_3
+u_b1/u_sum4_2                       1971.2896      1.0    1971.2896      0.0000  0.0000  adc_b1_sum4_2
+u_b1/u_sum4_3                       2893.2736      1.5    2893.2736      0.0000  0.0000  adc_b1_sum4_1
+u_b1/u_sum4_top                     5125.7920      2.7    5125.7920      0.0000  0.0000  adc_b1_sum4_0
+u_b2                               27308.2880     14.2   22382.2590   4926.0289  0.0000  adc_dither_engine_DLY_DEPTH2
+u_b3                               31847.9615     16.6   24131.8333   7716.1282  0.0000  adc_cal_lms_engine_CHIP_ID1
+u_b4                                1628.8384      0.8    1628.8384      0.0000  0.0000  adc_of_format_unit_N_OUT16
+u_b5                                 331.4752      0.2     331.4752      0.0000  0.0000  adc_emi_scrambler_N_OUT16
+u_b6                                5834.8416      3.0    3040.3520   2794.4897  0.0000  adc_bist_patgen_N_OUT16
+u_b7                                3529.8816      1.8    1277.6064   2252.2753  0.0000  adc_out_if_formatter_N_OUT16
+u_b8                                2836.1984      1.5    1620.0576   1216.1408  0.0000  adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_WAKE_GYRO_CLKS4_DCS_LOCK_CLKS100
+u_b9                               68600.0009     35.7   20235.3533  48364.6476  0.0000  adc_cfg_spi_top_CHIP_ID1
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------------------------------------------------------
+Total                                                   119660.3509  72235.2531  0.0000
+
+1

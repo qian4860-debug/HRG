@@ -1,0 +1,1894 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Mon Dec 28 09:00:57 2026
+****************************************
+
+Operating Conditions: SS125_1P62   Library: DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C
+Wire Load Model Mode: top
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/w1_q16_reg[26]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)       0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)        0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)           2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                 0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                 0.04      0.21       0.74 f
+  u_b3/n401 (net)                3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                0.09      0.13       0.86 r
+  u_b3/n287 (net)                2                   0.00       0.86 r
+  u_b3/U1079/A (ISO_ND3D2C)                0.09      0.00       0.86 r
+  u_b3/U1079/Y (ISO_ND3D2C)                0.14      0.21       1.07 f
+  u_b3/n415 (net)                4                   0.00       1.07 f
+  u_b3/U488/A (ISO_CKIVD1C)                0.14      0.00       1.07 f
+  u_b3/U488/Y (ISO_CKIVD1C)                0.13      0.22       1.29 r
+  u_b3/n407 (net)                3                   0.00       1.29 r
+  u_b3/U494/B (ISO_ND2ID2C)                0.13      0.00       1.29 r
+  u_b3/U494/Y (ISO_ND2ID2C)                0.12      0.19       1.48 f
+  u_b3/n357 (net)                3                   0.00       1.48 f
+  u_b3/U321/A (ISO_IVD4C)                  0.12      0.00       1.48 f
+  u_b3/U321/Y (ISO_IVD4C)                  0.11      0.19       1.67 r
+  u_b3/n346 (net)                8                   0.00       1.67 r
+  u_b3/U29/A (ISO_ND3D4C)                  0.11      0.00       1.67 r
+  u_b3/U29/Y (ISO_ND3D4C)                  0.12      0.16       1.83 f
+  u_b3/n302 (net)                4                   0.00       1.83 f
+  u_b3/U24/A (ISO_CKIVD2C)                 0.12      0.00       1.83 f
+  u_b3/U24/Y (ISO_CKIVD2C)                 0.07      0.13       1.96 r
+  u_b3/n297 (net)                2                   0.00       1.96 r
+  u_b3/U1085/A (ISO_ND2D2C)                0.07      0.00       1.96 r
+  u_b3/U1085/Y (ISO_ND2D2C)                0.10      0.14       2.10 f
+  u_b3/n299 (net)                2                   0.00       2.10 f
+  u_b3/U238/A (ISO_XN2D2C)                 0.10      0.00       2.10 f
+  u_b3/U238/Y (ISO_XN2D2C)                 0.08      0.21       2.31 f
+  u_b3/n298 (net)                1                   0.00       2.31 f
+  u_b3/U164/A (ISO_MX2D2C)                 0.08      0.00       2.31 f
+  u_b3/U164/Y (ISO_MX2D2C)                 0.07      0.28       2.59 f
+  u_b3/n541 (net)                3                   0.00       2.59 f
+  u_b3/U15/A (ISO_IVD2C)                   0.07      0.00       2.59 f
+  u_b3/U15/Y (ISO_IVD2C)                   0.08      0.14       2.72 r
+  u_b3/n787 (net)                4                   0.00       2.72 r
+  u_b3/U1086/B (ISO_XO2D2C)                0.08      0.00       2.72 r
+  u_b3/U1086/Y (ISO_XO2D2C)                0.12      0.18       2.91 f
+  u_b3/n380 (net)                4                   0.00       2.91 f
+  u_b3/U1089/B0 (ISO_AOI22D1C)             0.12      0.00       2.91 f
+  u_b3/U1089/Y (ISO_AOI22D1C)              0.15      0.27       3.18 r
+  u_b3/n309 (net)                1                   0.00       3.18 r
+  u_b3/U1096/A (ISO_ND3D2C)                0.15      0.00       3.18 r
+  u_b3/U1096/Y (ISO_ND3D2C)                0.13      0.20       3.38 f
+  u_b3/n474 (net)                4                   0.00       3.38 f
+  u_b3/U1167/A (ISO_ND2D1C)                0.13      0.00       3.38 f
+  u_b3/U1167/Y (ISO_ND2D1C)                0.09      0.11       3.49 r
+  u_b3/n442 (net)                1                   0.00       3.49 r
+  u_b3/U1169/A (ISO_ND3D1C)                0.09      0.00       3.49 r
+  u_b3/U1169/Y (ISO_ND3D1C)                0.16      0.22       3.71 f
+  u_b3/n572 (net)                2                   0.00       3.71 f
+  u_b3/U10/A (ISO_NR2D2C)                  0.16      0.00       3.71 f
+  u_b3/U10/Y (ISO_NR2D2C)                  0.19      0.29       4.01 r
+  u_b3/n601 (net)                3                   0.00       4.01 r
+  u_b3/U1173/B (ISO_ND2D4C)                0.19      0.00       4.01 r
+  u_b3/U1173/Y (ISO_ND2D4C)                0.11      0.17       4.18 f
+  u_b3/n714 (net)                8                   0.00       4.18 f
+  u_b3/U126/A (ISO_NR2D6C)                 0.11      0.00       4.18 f
+  u_b3/U126/Y (ISO_NR2D6C)                 0.15      0.22       4.41 r
+  u_b3/n782 (net)               11                   0.00       4.41 r
+  u_b3/U623/A (ISO_ND3D1C)                 0.15      0.00       4.41 r
+  u_b3/U623/Y (ISO_ND3D1C)                 0.14      0.22       4.62 f
+  u_b3/n784 (net)                1                   0.00       4.62 f
+  u_b3/U622/A (ISO_XO2D1C)                 0.14      0.00       4.62 f
+  u_b3/U622/Y (ISO_XO2D1C)                 0.15      0.19       4.81 r
+  u_b3/n786 (net)                1                   0.00       4.81 r
+  u_b3/U905/A (ISO_ND2D1C)                 0.15      0.00       4.81 r
+  u_b3/U905/Y (ISO_ND2D1C)                 0.11      0.15       4.96 f
+  u_b3/n790 (net)                1                   0.00       4.96 f
+  u_b3/U1321/B0 (ISO_OAI211D2C)            0.11      0.00       4.96 f
+  u_b3/U1321/Y (ISO_OAI211D2C)             0.25      0.16       5.13 r
+  u_b3/n1051 (net)               4                   0.00       5.13 r
+  u_b3/U62/A (ISO_ND2D1C)                  0.25      0.00       5.13 r
+  u_b3/U62/Y (ISO_ND2D1C)                  0.13      0.22       5.34 f
+  u_b3/n1276 (net)               3                   0.00       5.34 f
+  u_b3/U654/A1 (ISO_OAI21D0C)              0.13      0.00       5.34 f
+  u_b3/U654/Y (ISO_OAI21D0C)               0.27      0.39       5.73 r
+  u_b3/n1789 (net)               3                   0.00       5.73 r
+  u_b3/U1393/A1 (ISO_AOI21D1C)             0.27      0.00       5.73 r
+  u_b3/U1393/Y (ISO_AOI21D1C)              0.15      0.24       5.97 f
+  u_b3/n1775 (net)               3                   0.00       5.97 f
+  u_b3/U1401/A1 (ISO_OAI21D1C)             0.15      0.00       5.97 f
+  u_b3/U1401/Y (ISO_OAI21D1C)              0.20      0.30       6.28 r
+  u_b3/n1059 (net)               1                   0.00       6.28 r
+  u_b3/U1402/B0 (ISO_AOI21D4C)             0.20      0.00       6.28 r
+  u_b3/U1402/Y (ISO_AOI21D4C)              0.10      0.11       6.39 f
+  u_b3/n1765 (net)               7                   0.00       6.39 f
+  u_b3/U233/A0 (ISO_OAI21D2C)              0.10      0.00       6.39 f
+  u_b3/U233/Y (ISO_OAI21D2C)               0.15      0.23       6.62 r
+  u_b3/n1077 (net)               1                   0.00       6.62 r
+  u_b3/U1417/A (ISO_XN2D2C)                0.15      0.00       6.62 r
+  u_b3/U1417/Y (ISO_XN2D2C)                0.25      0.26       6.88 r
+  u_b3/n1137 (net)               3                   0.00       6.88 r
+  u_b3/U1420/A (ISO_IVD2C)                 0.25      0.00       6.88 r
+  u_b3/U1420/Y (ISO_IVD2C)                 0.07      0.10       6.98 f
+  u_b3/n1772 (net)               2                   0.00       6.98 f
+  u_b3/U1807/A0 (ISO_AOI31D1C)             0.07      0.00       6.98 f
+  u_b3/U1807/Y (ISO_AOI31D1C)              0.24      0.32       7.30 r
+  u_b3/n1816 (net)               5                   0.00       7.30 r
+  u_b3/U1808/B0 (ISO_OAI2I11D0C)           0.24      0.00       7.30 r
+  u_b3/U1808/Y (ISO_OAI2I11D0C)            0.18      0.29       7.59 f
+  u_b3/n869 (net)                1                   0.00       7.59 f
+  u_b3/w1_q16_reg[26]/D (ISO_FD1D1C)       0.18      0.00       7.59 f
+  data arrival time                                             7.59
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b3/w1_q16_reg[26]/CK (ISO_FD1D1C)                0.00       7.75 r
+  library setup time                                -0.16       7.59
+  data required time                                            7.59
+  ---------------------------------------------------------------------
+  data required time                                            7.59
+  data arrival time                                            -7.59
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/w1_q16_reg[22]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)       0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)        0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)           2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                 0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                 0.04      0.21       0.74 f
+  u_b3/n401 (net)                3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                0.09      0.13       0.86 r
+  u_b3/n287 (net)                2                   0.00       0.86 r
+  u_b3/U1079/A (ISO_ND3D2C)                0.09      0.00       0.86 r
+  u_b3/U1079/Y (ISO_ND3D2C)                0.14      0.21       1.07 f
+  u_b3/n415 (net)                4                   0.00       1.07 f
+  u_b3/U488/A (ISO_CKIVD1C)                0.14      0.00       1.07 f
+  u_b3/U488/Y (ISO_CKIVD1C)                0.13      0.22       1.29 r
+  u_b3/n407 (net)                3                   0.00       1.29 r
+  u_b3/U494/B (ISO_ND2ID2C)                0.13      0.00       1.29 r
+  u_b3/U494/Y (ISO_ND2ID2C)                0.12      0.19       1.48 f
+  u_b3/n357 (net)                3                   0.00       1.48 f
+  u_b3/U321/A (ISO_IVD4C)                  0.12      0.00       1.48 f
+  u_b3/U321/Y (ISO_IVD4C)                  0.11      0.19       1.67 r
+  u_b3/n346 (net)                8                   0.00       1.67 r
+  u_b3/U29/A (ISO_ND3D4C)                  0.11      0.00       1.67 r
+  u_b3/U29/Y (ISO_ND3D4C)                  0.12      0.16       1.83 f
+  u_b3/n302 (net)                4                   0.00       1.83 f
+  u_b3/U24/A (ISO_CKIVD2C)                 0.12      0.00       1.83 f
+  u_b3/U24/Y (ISO_CKIVD2C)                 0.07      0.13       1.96 r
+  u_b3/n297 (net)                2                   0.00       1.96 r
+  u_b3/U1085/A (ISO_ND2D2C)                0.07      0.00       1.96 r
+  u_b3/U1085/Y (ISO_ND2D2C)                0.10      0.14       2.10 f
+  u_b3/n299 (net)                2                   0.00       2.10 f
+  u_b3/U238/A (ISO_XN2D2C)                 0.10      0.00       2.10 f
+  u_b3/U238/Y (ISO_XN2D2C)                 0.08      0.21       2.31 f
+  u_b3/n298 (net)                1                   0.00       2.31 f
+  u_b3/U164/A (ISO_MX2D2C)                 0.08      0.00       2.31 f
+  u_b3/U164/Y (ISO_MX2D2C)                 0.07      0.28       2.59 f
+  u_b3/n541 (net)                3                   0.00       2.59 f
+  u_b3/U15/A (ISO_IVD2C)                   0.07      0.00       2.59 f
+  u_b3/U15/Y (ISO_IVD2C)                   0.08      0.14       2.72 r
+  u_b3/n787 (net)                4                   0.00       2.72 r
+  u_b3/U1086/B (ISO_XO2D2C)                0.08      0.00       2.72 r
+  u_b3/U1086/Y (ISO_XO2D2C)                0.12      0.18       2.91 f
+  u_b3/n380 (net)                4                   0.00       2.91 f
+  u_b3/U1089/B0 (ISO_AOI22D1C)             0.12      0.00       2.91 f
+  u_b3/U1089/Y (ISO_AOI22D1C)              0.15      0.27       3.18 r
+  u_b3/n309 (net)                1                   0.00       3.18 r
+  u_b3/U1096/A (ISO_ND3D2C)                0.15      0.00       3.18 r
+  u_b3/U1096/Y (ISO_ND3D2C)                0.13      0.20       3.38 f
+  u_b3/n474 (net)                4                   0.00       3.38 f
+  u_b3/U1167/A (ISO_ND2D1C)                0.13      0.00       3.38 f
+  u_b3/U1167/Y (ISO_ND2D1C)                0.09      0.11       3.49 r
+  u_b3/n442 (net)                1                   0.00       3.49 r
+  u_b3/U1169/A (ISO_ND3D1C)                0.09      0.00       3.49 r
+  u_b3/U1169/Y (ISO_ND3D1C)                0.16      0.22       3.71 f
+  u_b3/n572 (net)                2                   0.00       3.71 f
+  u_b3/U10/A (ISO_NR2D2C)                  0.16      0.00       3.71 f
+  u_b3/U10/Y (ISO_NR2D2C)                  0.19      0.29       4.01 r
+  u_b3/n601 (net)                3                   0.00       4.01 r
+  u_b3/U1173/B (ISO_ND2D4C)                0.19      0.00       4.01 r
+  u_b3/U1173/Y (ISO_ND2D4C)                0.11      0.17       4.18 f
+  u_b3/n714 (net)                8                   0.00       4.18 f
+  u_b3/U126/A (ISO_NR2D6C)                 0.11      0.00       4.18 f
+  u_b3/U126/Y (ISO_NR2D6C)                 0.15      0.22       4.41 r
+  u_b3/n782 (net)               11                   0.00       4.41 r
+  u_b3/U623/A (ISO_ND3D1C)                 0.15      0.00       4.41 r
+  u_b3/U623/Y (ISO_ND3D1C)                 0.14      0.22       4.62 f
+  u_b3/n784 (net)                1                   0.00       4.62 f
+  u_b3/U622/A (ISO_XO2D1C)                 0.14      0.00       4.62 f
+  u_b3/U622/Y (ISO_XO2D1C)                 0.15      0.19       4.81 r
+  u_b3/n786 (net)                1                   0.00       4.81 r
+  u_b3/U905/A (ISO_ND2D1C)                 0.15      0.00       4.81 r
+  u_b3/U905/Y (ISO_ND2D1C)                 0.11      0.15       4.96 f
+  u_b3/n790 (net)                1                   0.00       4.96 f
+  u_b3/U1321/B0 (ISO_OAI211D2C)            0.11      0.00       4.96 f
+  u_b3/U1321/Y (ISO_OAI211D2C)             0.25      0.16       5.13 r
+  u_b3/n1051 (net)               4                   0.00       5.13 r
+  u_b3/U62/A (ISO_ND2D1C)                  0.25      0.00       5.13 r
+  u_b3/U62/Y (ISO_ND2D1C)                  0.13      0.22       5.34 f
+  u_b3/n1276 (net)               3                   0.00       5.34 f
+  u_b3/U654/A1 (ISO_OAI21D0C)              0.13      0.00       5.34 f
+  u_b3/U654/Y (ISO_OAI21D0C)               0.27      0.39       5.73 r
+  u_b3/n1789 (net)               3                   0.00       5.73 r
+  u_b3/U1393/A1 (ISO_AOI21D1C)             0.27      0.00       5.73 r
+  u_b3/U1393/Y (ISO_AOI21D1C)              0.15      0.24       5.97 f
+  u_b3/n1775 (net)               3                   0.00       5.97 f
+  u_b3/U1401/A1 (ISO_OAI21D1C)             0.15      0.00       5.97 f
+  u_b3/U1401/Y (ISO_OAI21D1C)              0.20      0.30       6.28 r
+  u_b3/n1059 (net)               1                   0.00       6.28 r
+  u_b3/U1402/B0 (ISO_AOI21D4C)             0.20      0.00       6.28 r
+  u_b3/U1402/Y (ISO_AOI21D4C)              0.10      0.11       6.39 f
+  u_b3/n1765 (net)               7                   0.00       6.39 f
+  u_b3/U233/A0 (ISO_OAI21D2C)              0.10      0.00       6.39 f
+  u_b3/U233/Y (ISO_OAI21D2C)               0.15      0.23       6.62 r
+  u_b3/n1077 (net)               1                   0.00       6.62 r
+  u_b3/U1417/A (ISO_XN2D2C)                0.15      0.00       6.62 r
+  u_b3/U1417/Y (ISO_XN2D2C)                0.25      0.26       6.88 r
+  u_b3/n1137 (net)               3                   0.00       6.88 r
+  u_b3/U1420/A (ISO_IVD2C)                 0.25      0.00       6.88 r
+  u_b3/U1420/Y (ISO_IVD2C)                 0.07      0.10       6.98 f
+  u_b3/n1772 (net)               2                   0.00       6.98 f
+  u_b3/U1807/A0 (ISO_AOI31D1C)             0.07      0.00       6.98 f
+  u_b3/U1807/Y (ISO_AOI31D1C)              0.24      0.32       7.30 r
+  u_b3/n1816 (net)               5                   0.00       7.30 r
+  u_b3/U1811/B0 (ISO_OAI2I11D0C)           0.24      0.00       7.30 r
+  u_b3/U1811/Y (ISO_OAI2I11D0C)            0.18      0.29       7.59 f
+  u_b3/n864 (net)                1                   0.00       7.59 f
+  u_b3/w1_q16_reg[22]/D (ISO_FD1D1C)       0.18      0.00       7.59 f
+  data arrival time                                             7.59
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b3/w1_q16_reg[22]/CK (ISO_FD1D1C)                0.00       7.75 r
+  library setup time                                -0.16       7.59
+  data required time                                            7.59
+  ---------------------------------------------------------------------
+  data required time                                            7.59
+  data arrival time                                            -7.59
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/w1_q16_reg[20]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)       0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)        0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)           2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                 0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                 0.04      0.21       0.74 f
+  u_b3/n401 (net)                3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                0.09      0.13       0.86 r
+  u_b3/n287 (net)                2                   0.00       0.86 r
+  u_b3/U1079/A (ISO_ND3D2C)                0.09      0.00       0.86 r
+  u_b3/U1079/Y (ISO_ND3D2C)                0.14      0.21       1.07 f
+  u_b3/n415 (net)                4                   0.00       1.07 f
+  u_b3/U488/A (ISO_CKIVD1C)                0.14      0.00       1.07 f
+  u_b3/U488/Y (ISO_CKIVD1C)                0.13      0.22       1.29 r
+  u_b3/n407 (net)                3                   0.00       1.29 r
+  u_b3/U494/B (ISO_ND2ID2C)                0.13      0.00       1.29 r
+  u_b3/U494/Y (ISO_ND2ID2C)                0.12      0.19       1.48 f
+  u_b3/n357 (net)                3                   0.00       1.48 f
+  u_b3/U321/A (ISO_IVD4C)                  0.12      0.00       1.48 f
+  u_b3/U321/Y (ISO_IVD4C)                  0.11      0.19       1.67 r
+  u_b3/n346 (net)                8                   0.00       1.67 r
+  u_b3/U29/A (ISO_ND3D4C)                  0.11      0.00       1.67 r
+  u_b3/U29/Y (ISO_ND3D4C)                  0.12      0.16       1.83 f
+  u_b3/n302 (net)                4                   0.00       1.83 f
+  u_b3/U24/A (ISO_CKIVD2C)                 0.12      0.00       1.83 f
+  u_b3/U24/Y (ISO_CKIVD2C)                 0.07      0.13       1.96 r
+  u_b3/n297 (net)                2                   0.00       1.96 r
+  u_b3/U1085/A (ISO_ND2D2C)                0.07      0.00       1.96 r
+  u_b3/U1085/Y (ISO_ND2D2C)                0.10      0.14       2.10 f
+  u_b3/n299 (net)                2                   0.00       2.10 f
+  u_b3/U238/A (ISO_XN2D2C)                 0.10      0.00       2.10 f
+  u_b3/U238/Y (ISO_XN2D2C)                 0.08      0.21       2.31 f
+  u_b3/n298 (net)                1                   0.00       2.31 f
+  u_b3/U164/A (ISO_MX2D2C)                 0.08      0.00       2.31 f
+  u_b3/U164/Y (ISO_MX2D2C)                 0.07      0.28       2.59 f
+  u_b3/n541 (net)                3                   0.00       2.59 f
+  u_b3/U15/A (ISO_IVD2C)                   0.07      0.00       2.59 f
+  u_b3/U15/Y (ISO_IVD2C)                   0.08      0.14       2.72 r
+  u_b3/n787 (net)                4                   0.00       2.72 r
+  u_b3/U1086/B (ISO_XO2D2C)                0.08      0.00       2.72 r
+  u_b3/U1086/Y (ISO_XO2D2C)                0.12      0.18       2.91 f
+  u_b3/n380 (net)                4                   0.00       2.91 f
+  u_b3/U1089/B0 (ISO_AOI22D1C)             0.12      0.00       2.91 f
+  u_b3/U1089/Y (ISO_AOI22D1C)              0.15      0.27       3.18 r
+  u_b3/n309 (net)                1                   0.00       3.18 r
+  u_b3/U1096/A (ISO_ND3D2C)                0.15      0.00       3.18 r
+  u_b3/U1096/Y (ISO_ND3D2C)                0.13      0.20       3.38 f
+  u_b3/n474 (net)                4                   0.00       3.38 f
+  u_b3/U1167/A (ISO_ND2D1C)                0.13      0.00       3.38 f
+  u_b3/U1167/Y (ISO_ND2D1C)                0.09      0.11       3.49 r
+  u_b3/n442 (net)                1                   0.00       3.49 r
+  u_b3/U1169/A (ISO_ND3D1C)                0.09      0.00       3.49 r
+  u_b3/U1169/Y (ISO_ND3D1C)                0.16      0.22       3.71 f
+  u_b3/n572 (net)                2                   0.00       3.71 f
+  u_b3/U10/A (ISO_NR2D2C)                  0.16      0.00       3.71 f
+  u_b3/U10/Y (ISO_NR2D2C)                  0.19      0.29       4.01 r
+  u_b3/n601 (net)                3                   0.00       4.01 r
+  u_b3/U1173/B (ISO_ND2D4C)                0.19      0.00       4.01 r
+  u_b3/U1173/Y (ISO_ND2D4C)                0.11      0.17       4.18 f
+  u_b3/n714 (net)                8                   0.00       4.18 f
+  u_b3/U126/A (ISO_NR2D6C)                 0.11      0.00       4.18 f
+  u_b3/U126/Y (ISO_NR2D6C)                 0.15      0.22       4.41 r
+  u_b3/n782 (net)               11                   0.00       4.41 r
+  u_b3/U623/A (ISO_ND3D1C)                 0.15      0.00       4.41 r
+  u_b3/U623/Y (ISO_ND3D1C)                 0.14      0.22       4.62 f
+  u_b3/n784 (net)                1                   0.00       4.62 f
+  u_b3/U622/A (ISO_XO2D1C)                 0.14      0.00       4.62 f
+  u_b3/U622/Y (ISO_XO2D1C)                 0.15      0.19       4.81 r
+  u_b3/n786 (net)                1                   0.00       4.81 r
+  u_b3/U905/A (ISO_ND2D1C)                 0.15      0.00       4.81 r
+  u_b3/U905/Y (ISO_ND2D1C)                 0.11      0.15       4.96 f
+  u_b3/n790 (net)                1                   0.00       4.96 f
+  u_b3/U1321/B0 (ISO_OAI211D2C)            0.11      0.00       4.96 f
+  u_b3/U1321/Y (ISO_OAI211D2C)             0.25      0.16       5.13 r
+  u_b3/n1051 (net)               4                   0.00       5.13 r
+  u_b3/U62/A (ISO_ND2D1C)                  0.25      0.00       5.13 r
+  u_b3/U62/Y (ISO_ND2D1C)                  0.13      0.22       5.34 f
+  u_b3/n1276 (net)               3                   0.00       5.34 f
+  u_b3/U654/A1 (ISO_OAI21D0C)              0.13      0.00       5.34 f
+  u_b3/U654/Y (ISO_OAI21D0C)               0.27      0.39       5.73 r
+  u_b3/n1789 (net)               3                   0.00       5.73 r
+  u_b3/U1393/A1 (ISO_AOI21D1C)             0.27      0.00       5.73 r
+  u_b3/U1393/Y (ISO_AOI21D1C)              0.15      0.24       5.97 f
+  u_b3/n1775 (net)               3                   0.00       5.97 f
+  u_b3/U1401/A1 (ISO_OAI21D1C)             0.15      0.00       5.97 f
+  u_b3/U1401/Y (ISO_OAI21D1C)              0.20      0.30       6.28 r
+  u_b3/n1059 (net)               1                   0.00       6.28 r
+  u_b3/U1402/B0 (ISO_AOI21D4C)             0.20      0.00       6.28 r
+  u_b3/U1402/Y (ISO_AOI21D4C)              0.10      0.11       6.39 f
+  u_b3/n1765 (net)               7                   0.00       6.39 f
+  u_b3/U233/A0 (ISO_OAI21D2C)              0.10      0.00       6.39 f
+  u_b3/U233/Y (ISO_OAI21D2C)               0.15      0.23       6.62 r
+  u_b3/n1077 (net)               1                   0.00       6.62 r
+  u_b3/U1417/A (ISO_XN2D2C)                0.15      0.00       6.62 r
+  u_b3/U1417/Y (ISO_XN2D2C)                0.25      0.26       6.88 r
+  u_b3/n1137 (net)               3                   0.00       6.88 r
+  u_b3/U1420/A (ISO_IVD2C)                 0.25      0.00       6.88 r
+  u_b3/U1420/Y (ISO_IVD2C)                 0.07      0.10       6.98 f
+  u_b3/n1772 (net)               2                   0.00       6.98 f
+  u_b3/U1807/A0 (ISO_AOI31D1C)             0.07      0.00       6.98 f
+  u_b3/U1807/Y (ISO_AOI31D1C)              0.24      0.32       7.30 r
+  u_b3/n1816 (net)               5                   0.00       7.30 r
+  u_b3/U1817/B0 (ISO_OAI2I11D0C)           0.24      0.00       7.30 r
+  u_b3/U1817/Y (ISO_OAI2I11D0C)            0.18      0.29       7.59 f
+  u_b3/n862 (net)                1                   0.00       7.59 f
+  u_b3/w1_q16_reg[20]/D (ISO_FD1D1C)       0.18      0.00       7.59 f
+  data arrival time                                             7.59
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b3/w1_q16_reg[20]/CK (ISO_FD1D1C)                0.00       7.75 r
+  library setup time                                -0.16       7.59
+  data required time                                            7.59
+  ---------------------------------------------------------------------
+  data required time                                            7.59
+  data arrival time                                            -7.59
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/w1_q16_reg[17]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)       0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)        0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)           2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                 0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                 0.04      0.21       0.74 f
+  u_b3/n401 (net)                3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                0.09      0.13       0.86 r
+  u_b3/n287 (net)                2                   0.00       0.86 r
+  u_b3/U1079/A (ISO_ND3D2C)                0.09      0.00       0.86 r
+  u_b3/U1079/Y (ISO_ND3D2C)                0.14      0.21       1.07 f
+  u_b3/n415 (net)                4                   0.00       1.07 f
+  u_b3/U488/A (ISO_CKIVD1C)                0.14      0.00       1.07 f
+  u_b3/U488/Y (ISO_CKIVD1C)                0.13      0.22       1.29 r
+  u_b3/n407 (net)                3                   0.00       1.29 r
+  u_b3/U494/B (ISO_ND2ID2C)                0.13      0.00       1.29 r
+  u_b3/U494/Y (ISO_ND2ID2C)                0.12      0.19       1.48 f
+  u_b3/n357 (net)                3                   0.00       1.48 f
+  u_b3/U321/A (ISO_IVD4C)                  0.12      0.00       1.48 f
+  u_b3/U321/Y (ISO_IVD4C)                  0.11      0.19       1.67 r
+  u_b3/n346 (net)                8                   0.00       1.67 r
+  u_b3/U29/A (ISO_ND3D4C)                  0.11      0.00       1.67 r
+  u_b3/U29/Y (ISO_ND3D4C)                  0.12      0.16       1.83 f
+  u_b3/n302 (net)                4                   0.00       1.83 f
+  u_b3/U24/A (ISO_CKIVD2C)                 0.12      0.00       1.83 f
+  u_b3/U24/Y (ISO_CKIVD2C)                 0.07      0.13       1.96 r
+  u_b3/n297 (net)                2                   0.00       1.96 r
+  u_b3/U1085/A (ISO_ND2D2C)                0.07      0.00       1.96 r
+  u_b3/U1085/Y (ISO_ND2D2C)                0.10      0.14       2.10 f
+  u_b3/n299 (net)                2                   0.00       2.10 f
+  u_b3/U238/A (ISO_XN2D2C)                 0.10      0.00       2.10 f
+  u_b3/U238/Y (ISO_XN2D2C)                 0.08      0.21       2.31 f
+  u_b3/n298 (net)                1                   0.00       2.31 f
+  u_b3/U164/A (ISO_MX2D2C)                 0.08      0.00       2.31 f
+  u_b3/U164/Y (ISO_MX2D2C)                 0.07      0.28       2.59 f
+  u_b3/n541 (net)                3                   0.00       2.59 f
+  u_b3/U15/A (ISO_IVD2C)                   0.07      0.00       2.59 f
+  u_b3/U15/Y (ISO_IVD2C)                   0.08      0.14       2.72 r
+  u_b3/n787 (net)                4                   0.00       2.72 r
+  u_b3/U1086/B (ISO_XO2D2C)                0.08      0.00       2.72 r
+  u_b3/U1086/Y (ISO_XO2D2C)                0.12      0.18       2.91 f
+  u_b3/n380 (net)                4                   0.00       2.91 f
+  u_b3/U1089/B0 (ISO_AOI22D1C)             0.12      0.00       2.91 f
+  u_b3/U1089/Y (ISO_AOI22D1C)              0.15      0.27       3.18 r
+  u_b3/n309 (net)                1                   0.00       3.18 r
+  u_b3/U1096/A (ISO_ND3D2C)                0.15      0.00       3.18 r
+  u_b3/U1096/Y (ISO_ND3D2C)                0.13      0.20       3.38 f
+  u_b3/n474 (net)                4                   0.00       3.38 f
+  u_b3/U1167/A (ISO_ND2D1C)                0.13      0.00       3.38 f
+  u_b3/U1167/Y (ISO_ND2D1C)                0.09      0.11       3.49 r
+  u_b3/n442 (net)                1                   0.00       3.49 r
+  u_b3/U1169/A (ISO_ND3D1C)                0.09      0.00       3.49 r
+  u_b3/U1169/Y (ISO_ND3D1C)                0.16      0.22       3.71 f
+  u_b3/n572 (net)                2                   0.00       3.71 f
+  u_b3/U10/A (ISO_NR2D2C)                  0.16      0.00       3.71 f
+  u_b3/U10/Y (ISO_NR2D2C)                  0.19      0.29       4.01 r
+  u_b3/n601 (net)                3                   0.00       4.01 r
+  u_b3/U1173/B (ISO_ND2D4C)                0.19      0.00       4.01 r
+  u_b3/U1173/Y (ISO_ND2D4C)                0.11      0.17       4.18 f
+  u_b3/n714 (net)                8                   0.00       4.18 f
+  u_b3/U126/A (ISO_NR2D6C)                 0.11      0.00       4.18 f
+  u_b3/U126/Y (ISO_NR2D6C)                 0.15      0.22       4.41 r
+  u_b3/n782 (net)               11                   0.00       4.41 r
+  u_b3/U623/A (ISO_ND3D1C)                 0.15      0.00       4.41 r
+  u_b3/U623/Y (ISO_ND3D1C)                 0.14      0.22       4.62 f
+  u_b3/n784 (net)                1                   0.00       4.62 f
+  u_b3/U622/A (ISO_XO2D1C)                 0.14      0.00       4.62 f
+  u_b3/U622/Y (ISO_XO2D1C)                 0.15      0.19       4.81 r
+  u_b3/n786 (net)                1                   0.00       4.81 r
+  u_b3/U905/A (ISO_ND2D1C)                 0.15      0.00       4.81 r
+  u_b3/U905/Y (ISO_ND2D1C)                 0.11      0.15       4.96 f
+  u_b3/n790 (net)                1                   0.00       4.96 f
+  u_b3/U1321/B0 (ISO_OAI211D2C)            0.11      0.00       4.96 f
+  u_b3/U1321/Y (ISO_OAI211D2C)             0.25      0.16       5.13 r
+  u_b3/n1051 (net)               4                   0.00       5.13 r
+  u_b3/U62/A (ISO_ND2D1C)                  0.25      0.00       5.13 r
+  u_b3/U62/Y (ISO_ND2D1C)                  0.13      0.22       5.34 f
+  u_b3/n1276 (net)               3                   0.00       5.34 f
+  u_b3/U654/A1 (ISO_OAI21D0C)              0.13      0.00       5.34 f
+  u_b3/U654/Y (ISO_OAI21D0C)               0.27      0.39       5.73 r
+  u_b3/n1789 (net)               3                   0.00       5.73 r
+  u_b3/U1393/A1 (ISO_AOI21D1C)             0.27      0.00       5.73 r
+  u_b3/U1393/Y (ISO_AOI21D1C)              0.15      0.24       5.97 f
+  u_b3/n1775 (net)               3                   0.00       5.97 f
+  u_b3/U1401/A1 (ISO_OAI21D1C)             0.15      0.00       5.97 f
+  u_b3/U1401/Y (ISO_OAI21D1C)              0.20      0.30       6.28 r
+  u_b3/n1059 (net)               1                   0.00       6.28 r
+  u_b3/U1402/B0 (ISO_AOI21D4C)             0.20      0.00       6.28 r
+  u_b3/U1402/Y (ISO_AOI21D4C)              0.10      0.11       6.39 f
+  u_b3/n1765 (net)               7                   0.00       6.39 f
+  u_b3/U233/A0 (ISO_OAI21D2C)              0.10      0.00       6.39 f
+  u_b3/U233/Y (ISO_OAI21D2C)               0.15      0.23       6.62 r
+  u_b3/n1077 (net)               1                   0.00       6.62 r
+  u_b3/U1417/A (ISO_XN2D2C)                0.15      0.00       6.62 r
+  u_b3/U1417/Y (ISO_XN2D2C)                0.25      0.26       6.88 r
+  u_b3/n1137 (net)               3                   0.00       6.88 r
+  u_b3/U1420/A (ISO_IVD2C)                 0.25      0.00       6.88 r
+  u_b3/U1420/Y (ISO_IVD2C)                 0.07      0.10       6.98 f
+  u_b3/n1772 (net)               2                   0.00       6.98 f
+  u_b3/U1807/A0 (ISO_AOI31D1C)             0.07      0.00       6.98 f
+  u_b3/U1807/Y (ISO_AOI31D1C)              0.24      0.32       7.30 r
+  u_b3/n1816 (net)               5                   0.00       7.30 r
+  u_b3/U1825/B0 (ISO_OAI2I11D0C)           0.24      0.00       7.30 r
+  u_b3/U1825/Y (ISO_OAI2I11D0C)            0.18      0.29       7.59 f
+  u_b3/n859 (net)                1                   0.00       7.59 f
+  u_b3/w1_q16_reg[17]/D (ISO_FD1D1C)       0.18      0.00       7.59 f
+  data arrival time                                             7.59
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b3/w1_q16_reg[17]/CK (ISO_FD1D1C)                0.00       7.75 r
+  library setup time                                -0.16       7.59
+  data required time                                            7.59
+  ---------------------------------------------------------------------
+  data required time                                            7.59
+  data arrival time                                            -7.59
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/w1_q16_reg[16]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)       0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)        0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)           2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                 0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                 0.04      0.21       0.74 f
+  u_b3/n401 (net)                3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                0.09      0.13       0.86 r
+  u_b3/n287 (net)                2                   0.00       0.86 r
+  u_b3/U1079/A (ISO_ND3D2C)                0.09      0.00       0.86 r
+  u_b3/U1079/Y (ISO_ND3D2C)                0.14      0.21       1.07 f
+  u_b3/n415 (net)                4                   0.00       1.07 f
+  u_b3/U488/A (ISO_CKIVD1C)                0.14      0.00       1.07 f
+  u_b3/U488/Y (ISO_CKIVD1C)                0.13      0.22       1.29 r
+  u_b3/n407 (net)                3                   0.00       1.29 r
+  u_b3/U494/B (ISO_ND2ID2C)                0.13      0.00       1.29 r
+  u_b3/U494/Y (ISO_ND2ID2C)                0.12      0.19       1.48 f
+  u_b3/n357 (net)                3                   0.00       1.48 f
+  u_b3/U321/A (ISO_IVD4C)                  0.12      0.00       1.48 f
+  u_b3/U321/Y (ISO_IVD4C)                  0.11      0.19       1.67 r
+  u_b3/n346 (net)                8                   0.00       1.67 r
+  u_b3/U29/A (ISO_ND3D4C)                  0.11      0.00       1.67 r
+  u_b3/U29/Y (ISO_ND3D4C)                  0.12      0.16       1.83 f
+  u_b3/n302 (net)                4                   0.00       1.83 f
+  u_b3/U24/A (ISO_CKIVD2C)                 0.12      0.00       1.83 f
+  u_b3/U24/Y (ISO_CKIVD2C)                 0.07      0.13       1.96 r
+  u_b3/n297 (net)                2                   0.00       1.96 r
+  u_b3/U1085/A (ISO_ND2D2C)                0.07      0.00       1.96 r
+  u_b3/U1085/Y (ISO_ND2D2C)                0.10      0.14       2.10 f
+  u_b3/n299 (net)                2                   0.00       2.10 f
+  u_b3/U238/A (ISO_XN2D2C)                 0.10      0.00       2.10 f
+  u_b3/U238/Y (ISO_XN2D2C)                 0.08      0.21       2.31 f
+  u_b3/n298 (net)                1                   0.00       2.31 f
+  u_b3/U164/A (ISO_MX2D2C)                 0.08      0.00       2.31 f
+  u_b3/U164/Y (ISO_MX2D2C)                 0.07      0.28       2.59 f
+  u_b3/n541 (net)                3                   0.00       2.59 f
+  u_b3/U15/A (ISO_IVD2C)                   0.07      0.00       2.59 f
+  u_b3/U15/Y (ISO_IVD2C)                   0.08      0.14       2.72 r
+  u_b3/n787 (net)                4                   0.00       2.72 r
+  u_b3/U1086/B (ISO_XO2D2C)                0.08      0.00       2.72 r
+  u_b3/U1086/Y (ISO_XO2D2C)                0.12      0.18       2.91 f
+  u_b3/n380 (net)                4                   0.00       2.91 f
+  u_b3/U1089/B0 (ISO_AOI22D1C)             0.12      0.00       2.91 f
+  u_b3/U1089/Y (ISO_AOI22D1C)              0.15      0.27       3.18 r
+  u_b3/n309 (net)                1                   0.00       3.18 r
+  u_b3/U1096/A (ISO_ND3D2C)                0.15      0.00       3.18 r
+  u_b3/U1096/Y (ISO_ND3D2C)                0.13      0.20       3.38 f
+  u_b3/n474 (net)                4                   0.00       3.38 f
+  u_b3/U1167/A (ISO_ND2D1C)                0.13      0.00       3.38 f
+  u_b3/U1167/Y (ISO_ND2D1C)                0.09      0.11       3.49 r
+  u_b3/n442 (net)                1                   0.00       3.49 r
+  u_b3/U1169/A (ISO_ND3D1C)                0.09      0.00       3.49 r
+  u_b3/U1169/Y (ISO_ND3D1C)                0.16      0.22       3.71 f
+  u_b3/n572 (net)                2                   0.00       3.71 f
+  u_b3/U10/A (ISO_NR2D2C)                  0.16      0.00       3.71 f
+  u_b3/U10/Y (ISO_NR2D2C)                  0.19      0.29       4.01 r
+  u_b3/n601 (net)                3                   0.00       4.01 r
+  u_b3/U1173/B (ISO_ND2D4C)                0.19      0.00       4.01 r
+  u_b3/U1173/Y (ISO_ND2D4C)                0.11      0.17       4.18 f
+  u_b3/n714 (net)                8                   0.00       4.18 f
+  u_b3/U126/A (ISO_NR2D6C)                 0.11      0.00       4.18 f
+  u_b3/U126/Y (ISO_NR2D6C)                 0.15      0.22       4.41 r
+  u_b3/n782 (net)               11                   0.00       4.41 r
+  u_b3/U623/A (ISO_ND3D1C)                 0.15      0.00       4.41 r
+  u_b3/U623/Y (ISO_ND3D1C)                 0.14      0.22       4.62 f
+  u_b3/n784 (net)                1                   0.00       4.62 f
+  u_b3/U622/A (ISO_XO2D1C)                 0.14      0.00       4.62 f
+  u_b3/U622/Y (ISO_XO2D1C)                 0.15      0.19       4.81 r
+  u_b3/n786 (net)                1                   0.00       4.81 r
+  u_b3/U905/A (ISO_ND2D1C)                 0.15      0.00       4.81 r
+  u_b3/U905/Y (ISO_ND2D1C)                 0.11      0.15       4.96 f
+  u_b3/n790 (net)                1                   0.00       4.96 f
+  u_b3/U1321/B0 (ISO_OAI211D2C)            0.11      0.00       4.96 f
+  u_b3/U1321/Y (ISO_OAI211D2C)             0.25      0.16       5.13 r
+  u_b3/n1051 (net)               4                   0.00       5.13 r
+  u_b3/U62/A (ISO_ND2D1C)                  0.25      0.00       5.13 r
+  u_b3/U62/Y (ISO_ND2D1C)                  0.13      0.22       5.34 f
+  u_b3/n1276 (net)               3                   0.00       5.34 f
+  u_b3/U654/A1 (ISO_OAI21D0C)              0.13      0.00       5.34 f
+  u_b3/U654/Y (ISO_OAI21D0C)               0.27      0.39       5.73 r
+  u_b3/n1789 (net)               3                   0.00       5.73 r
+  u_b3/U1393/A1 (ISO_AOI21D1C)             0.27      0.00       5.73 r
+  u_b3/U1393/Y (ISO_AOI21D1C)              0.15      0.24       5.97 f
+  u_b3/n1775 (net)               3                   0.00       5.97 f
+  u_b3/U1401/A1 (ISO_OAI21D1C)             0.15      0.00       5.97 f
+  u_b3/U1401/Y (ISO_OAI21D1C)              0.20      0.30       6.28 r
+  u_b3/n1059 (net)               1                   0.00       6.28 r
+  u_b3/U1402/B0 (ISO_AOI21D4C)             0.20      0.00       6.28 r
+  u_b3/U1402/Y (ISO_AOI21D4C)              0.10      0.11       6.39 f
+  u_b3/n1765 (net)               7                   0.00       6.39 f
+  u_b3/U233/A0 (ISO_OAI21D2C)              0.10      0.00       6.39 f
+  u_b3/U233/Y (ISO_OAI21D2C)               0.15      0.23       6.62 r
+  u_b3/n1077 (net)               1                   0.00       6.62 r
+  u_b3/U1417/A (ISO_XN2D2C)                0.15      0.00       6.62 r
+  u_b3/U1417/Y (ISO_XN2D2C)                0.25      0.26       6.88 r
+  u_b3/n1137 (net)               3                   0.00       6.88 r
+  u_b3/U1420/A (ISO_IVD2C)                 0.25      0.00       6.88 r
+  u_b3/U1420/Y (ISO_IVD2C)                 0.07      0.10       6.98 f
+  u_b3/n1772 (net)               2                   0.00       6.98 f
+  u_b3/U1807/A0 (ISO_AOI31D1C)             0.07      0.00       6.98 f
+  u_b3/U1807/Y (ISO_AOI31D1C)              0.24      0.32       7.30 r
+  u_b3/n1816 (net)               5                   0.00       7.30 r
+  u_b3/U1814/B0 (ISO_OAI2I11D0C)           0.24      0.00       7.30 r
+  u_b3/U1814/Y (ISO_OAI2I11D0C)            0.18      0.29       7.59 f
+  u_b3/n858 (net)                1                   0.00       7.59 f
+  u_b3/w1_q16_reg[16]/D (ISO_FD1D1C)       0.18      0.00       7.59 f
+  data arrival time                                             7.59
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b3/w1_q16_reg[16]/CK (ISO_FD1D1C)                0.00       7.75 r
+  library setup time                                -0.16       7.59
+  data required time                                            7.59
+  ---------------------------------------------------------------------
+  data required time                                            7.59
+  data arrival time                                            -7.59
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b2/dly_reg[1][6]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b2/sub_q_reg[25]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock adc_clk (rise edge)                          0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  u_b2/dly_reg[1][6]/CK (ISO_FD1D4C)       0.00      0.00       0.00 r
+  u_b2/dly_reg[1][6]/Q (ISO_FD1D4C)        0.05      0.39       0.39 f
+  u_b2/d_use_w[6] (net)          1                   0.00       0.39 f
+  u_b2/U42/A (ISO_IVD6C)                   0.05      0.00       0.39 f
+  u_b2/U42/Y (ISO_IVD6C)                   0.10      0.15       0.53 r
+  u_b2/n1286 (net)               6                   0.00       0.53 r
+  u_b2/U15/A (ISO_IVD12C)                  0.10      0.00       0.53 r
+  u_b2/U15/Y (ISO_IVD12C)                  0.07      0.12       0.66 f
+  u_b2/n1484 (net)              16                   0.00       0.66 f
+  u_b2/U1017/B (ISO_ND3D2C)                0.07      0.00       0.66 f
+  u_b2/U1017/Y (ISO_ND3D2C)                0.07      0.12       0.77 r
+  u_b2/n12 (net)                 1                   0.00       0.77 r
+  u_b2/U1018/C0 (ISO_OAI211D2C)            0.07      0.00       0.77 r
+  u_b2/U1018/Y (ISO_OAI211D2C)             0.09      0.15       0.93 f
+  u_b2/n20 (net)                 2                   0.00       0.93 f
+  u_b2/U22/A (ISO_CKNID2C)                 0.09      0.00       0.93 f
+  u_b2/U22/Y (ISO_CKNID2C)                 0.23      0.42       1.34 f
+  u_b2/n764 (net)               20                   0.00       1.34 f
+  u_b2/U520/A (ISO_NR2D0C)                 0.23      0.00       1.34 f
+  u_b2/U520/Y (ISO_NR2D0C)                 0.24      0.38       1.72 r
+  u_b2/n61 (net)                 1                   0.00       1.72 r
+  u_b2/U1054/B (ISO_HAD1C)                 0.24      0.00       1.72 r
+  u_b2/U1054/CO (ISO_HAD1C)                0.06      0.30       2.02 r
+  u_b2/n54 (net)                 1                   0.00       2.02 r
+  u_b2/U1046/CI (ISO_FAD1C)                0.06      0.00       2.02 r
+  u_b2/U1046/S (ISO_FAD1C)                 0.06      0.38       2.40 f
+  u_b2/n108 (net)                1                   0.00       2.40 f
+  u_b2/U557/CI (ISO_FAD0C)                 0.06      0.00       2.40 f
+  u_b2/U557/S (ISO_FAD0C)                  0.12      0.60       3.00 r
+  u_b2/n169 (net)                3                   0.00       3.00 r
+  u_b2/U1106/A (ISO_NR2D0C)                0.12      0.00       3.00 r
+  u_b2/U1106/Y (ISO_NR2D0C)                0.05      0.09       3.09 f
+  u_b2/n171 (net)                1                   0.00       3.09 f
+  u_b2/U393/A1 (ISO_OAI21D0C)              0.05      0.00       3.09 f
+  u_b2/U393/Y (ISO_OAI21D0C)               0.14      0.22       3.30 r
+  u_b2/n181 (net)                1                   0.00       3.30 r
+  u_b2/U391/A1 (ISO_AOI21D0C)              0.14      0.00       3.30 r
+  u_b2/U391/Y (ISO_AOI21D0C)               0.13      0.21       3.51 f
+  u_b2/n544 (net)                2                   0.00       3.51 f
+  u_b2/U28/A0 (ISO_OAI21D0C)               0.13      0.00       3.51 f
+  u_b2/U28/Y (ISO_OAI21D0C)                0.27      0.38       3.89 r
+  u_b2/n1119 (net)               2                   0.00       3.89 r
+  u_b2/U1446/A (ISO_IVD2C)                 0.27      0.00       3.89 r
+  u_b2/U1446/Y (ISO_IVD2C)                 0.09      0.13       4.02 f
+  u_b2/n1254 (net)               5                   0.00       4.02 f
+  u_b2/U267/A0 (ISO_OAI21D0C)              0.09      0.00       4.02 f
+  u_b2/U267/Y (ISO_OAI21D0C)               0.26      0.35       4.37 r
+  u_b2/n1143 (net)               2                   0.00       4.37 r
+  u_b2/U722/A0 (ISO_AOI21D0C)              0.26      0.00       4.37 r
+  u_b2/U722/Y (ISO_AOI21D0C)               0.14      0.24       4.61 f
+  u_b2/n1144 (net)               1                   0.00       4.61 f
+  u_b2/U453/B (ISO_XO2D1C)                 0.14      0.00       4.61 f
+  u_b2/U453/Y (ISO_XO2D1C)                 0.17      0.24       4.86 r
+  u_b2/n1162 (net)               1                   0.00       4.86 r
+  u_b2/U1455/A (ISO_MX2D2C)                0.17      0.00       4.86 r
+  u_b2/U1455/Y (ISO_MX2D2C)                0.04      0.23       5.09 r
+  u_b2/n1163 (net)               1                   0.00       5.09 r
+  u_b2/U452/A (ISO_CKIVD1C)                0.04      0.00       5.09 r
+  u_b2/U452/Y (ISO_CKIVD1C)                0.07      0.11       5.20 f
+  u_b2/n1303 (net)               2                   0.00       5.20 f
+  u_b2/U62/A (ISO_NR2D1C)                  0.07      0.00       5.20 f
+  u_b2/U62/Y (ISO_NR2D1C)                  0.17      0.23       5.43 r
+  u_b2/n1627 (net)               3                   0.00       5.43 r
+  u_b2/U727/A1 (ISO_OAI21D0C)              0.17      0.00       5.43 r
+  u_b2/U727/Y (ISO_OAI21D0C)               0.10      0.18       5.62 f
+  u_b2/n1304 (net)               1                   0.00       5.62 f
+  u_b2/U287/B0 (ISO_AOI21D0C)              0.10      0.00       5.62 f
+  u_b2/U287/Y (ISO_AOI21D0C)               0.18      0.25       5.87 r
+  u_b2/n1306 (net)               1                   0.00       5.87 r
+  u_b2/U1488/B0 (ISO_OAI21D2C)             0.18      0.00       5.87 r
+  u_b2/U1488/Y (ISO_OAI21D2C)              0.12      0.20       6.06 f
+  u_b2/n1471 (net)               2                   0.00       6.06 f
+  u_b2/U1495/A1 (ISO_AOI21D4C)             0.12      0.00       6.06 f
+  u_b2/U1495/Y (ISO_AOI21D4C)              0.12      0.22       6.28 r
+  u_b2/n1691 (net)               2                   0.00       6.28 r
+  u_b2/U1509/A0 (ISO_OAI21D4C)             0.12      0.00       6.28 r
+  u_b2/U1509/Y (ISO_OAI21D4C)              0.08      0.12       6.41 f
+  u_b2/n1718 (net)               2                   0.00       6.41 f
+  u_b2/U45/A0 (ISO_AOI21D4C)               0.08      0.00       6.41 f
+  u_b2/U45/Y (ISO_AOI21D4C)                0.12      0.19       6.60 r
+  u_b2/n1724 (net)               2                   0.00       6.60 r
+  u_b2/U150/A0 (ISO_OAI21D4C)              0.12      0.00       6.60 r
+  u_b2/U150/Y (ISO_OAI21D4C)               0.09      0.11       6.71 f
+  u_b2/n1731 (net)               2                   0.00       6.71 f
+  u_b2/U1513/A0 (ISO_AOI21D2C)             0.09      0.00       6.71 f
+  u_b2/U1513/Y (ISO_AOI21D2C)              0.14      0.22       6.93 r
+  u_b2/n1431 (net)               2                   0.00       6.93 r
+  u_b2/U151/A0 (ISO_OAI21D2C)              0.14      0.00       6.93 r
+  u_b2/U151/Y (ISO_OAI21D2C)               0.08      0.13       7.06 f
+  u_b2/n1465 (net)               1                   0.00       7.06 f
+  u_b2/U1522/A (ISO_XO2D2C)                0.08      0.00       7.06 f
+  u_b2/U1522/Y (ISO_XO2D2C)                0.09      0.22       7.27 f
+  u_b2/n1466 (net)               1                   0.00       7.27 f
+  u_b2/U3/A0 (ISO_AOI222D2C)               0.09      0.00       7.27 f
+  u_b2/U3/Y (ISO_AOI222D2C)                0.23      0.25       7.52 r
+  u_b2/n1467 (net)               1                   0.00       7.52 r
+  u_b2/U43/A (ISO_CKIVD1C)                 0.23      0.00       7.52 r
+  u_b2/U43/Y (ISO_CKIVD1C)                 0.07      0.11       7.63 f
+  u_b2/n285 (net)                1                   0.00       7.63 f
+  u_b2/sub_q_reg[25]/D (ISO_FD1D1C)        0.07      0.00       7.63 f
+  data arrival time                                             7.63
+
+  clock adc_clk (rise edge)                          8.00       8.00
+  clock network delay (ideal)                        0.00       8.00
+  clock uncertainty                                 -0.25       7.75
+  u_b2/sub_q_reg[25]/CK (ISO_FD1D1C)                 0.00       7.75 r
+  library setup time                                -0.12       7.63
+  data required time                                            7.63
+  ---------------------------------------------------------------------
+  data required time                                            7.63
+  data arrival time                                            -7.63
+  ---------------------------------------------------------------------
+  slack (MET)                                                   0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/alpha_q16_reg[22]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock adc_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)                      0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)                       0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)                          2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                                0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                                0.04      0.21       0.74 f
+  u_b3/n401 (net)                               3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                               0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                               0.09      0.13       0.86 r
+  u_b3/n287 (net)                               2                   0.00       0.86 r
+  u_b3/U513/A (ISO_ND2D1C)                                0.09      0.00       0.86 r
+  u_b3/U513/Y (ISO_ND2D1C)                                0.15      0.22       1.08 f
+  u_b3/n398 (net)                               3                   0.00       1.08 f
+  u_b3/U874/A (ISO_CKIVD1C)                               0.15      0.00       1.08 f
+  u_b3/U874/Y (ISO_CKIVD1C)                               0.08      0.14       1.22 r
+  u_b3/n397 (net)                               1                   0.00       1.22 r
+  u_b3/U259/C (ISO_ND4ID2C)                               0.08      0.00       1.22 r
+  u_b3/U259/Y (ISO_ND4ID2C)                               0.14      0.22       1.44 f
+  u_b3/n284 (net)                               3                   0.00       1.44 f
+  u_b3/U538/AN (ISO_ND2ID2C)                              0.14      0.00       1.44 f
+  u_b3/U538/Y (ISO_ND2ID2C)                               0.10      0.34       1.78 f
+  u_b3/n281 (net)                               3                   0.00       1.78 f
+  u_b3/U241/B (ISO_ND2ID4C)                               0.10      0.00       1.78 f
+  u_b3/U241/Y (ISO_ND2ID4C)                               0.11      0.18       1.96 r
+  u_b3/n93 (net)                                7                   0.00       1.96 r
+  u_b3/U478/A (ISO_CKIVD1C)                               0.11      0.00       1.96 r
+  u_b3/U478/Y (ISO_CKIVD1C)                               0.08      0.14       2.10 f
+  u_b3/n96 (net)                                2                   0.00       2.10 f
+  u_b3/U26/B0 (ISO_OA22D1C)                               0.08      0.00       2.10 f
+  u_b3/U26/Y (ISO_OA22D1C)                                0.17      0.63       2.73 f
+  u_b3/n263 (net)                               6                   0.00       2.73 f
+  u_b3/U987/B (ISO_OR2D4C)                                0.17      0.00       2.73 f
+  u_b3/U987/Y (ISO_OR2D4C)                                0.04      0.24       2.97 f
+  u_b3/n113 (net)                               3                   0.00       2.97 f
+  u_b3/U988/B0 (ISO_OAI2II1D2C)                           0.04      0.00       2.97 f
+  u_b3/U988/Y (ISO_OAI2II1D2C)                            0.06      0.10       3.07 r
+  u_b3/n114 (net)                               2                   0.00       3.07 r
+  u_b3/U992/A (ISO_MX2D2C)                                0.06      0.00       3.07 r
+  u_b3/U992/Y (ISO_MX2D2C)                                0.06      0.22       3.29 r
+  u_b3/n122 (net)                               2                   0.00       3.29 r
+  u_b3/U41/A (ISO_MX2D2C)                                 0.06      0.00       3.29 r
+  u_b3/U41/Y (ISO_MX2D2C)                                 0.07      0.23       3.53 r
+  u_b3/n134 (net)                               2                   0.00       3.53 r
+  u_b3/U11/A0 (ISO_OAI21D2C)                              0.07      0.00       3.53 r
+  u_b3/U11/Y (ISO_OAI21D2C)                               0.11      0.16       3.68 f
+  u_b3/n190 (net)                               3                   0.00       3.68 f
+  u_b3/U867/A (ISO_NR2D4C)                                0.11      0.00       3.68 f
+  u_b3/U867/Y (ISO_NR2D4C)                                0.09      0.16       3.84 r
+  u_b3/n192 (net)                               3                   0.00       3.84 r
+  u_b3/U1009/A (ISO_ND2D2C)                               0.09      0.00       3.84 r
+  u_b3/U1009/Y (ISO_ND2D2C)                               0.07      0.12       3.96 f
+  u_b3/n177 (net)                               3                   0.00       3.96 f
+  u_b3/U569/A (ISO_NR2D2C)                                0.07      0.00       3.96 f
+  u_b3/U569/Y (ISO_NR2D2C)                                0.16      0.22       4.18 r
+  u_b3/n223 (net)                               3                   0.00       4.18 r
+  u_b3/U228/A (ISO_ND2D2C)                                0.16      0.00       4.18 r
+  u_b3/U228/Y (ISO_ND2D2C)                                0.08      0.13       4.31 f
+  u_b3/n220 (net)                               2                   0.00       4.31 f
+  u_b3/U881/A0 (ISO_OA21D4C)                              0.08      0.00       4.31 f
+  u_b3/U881/Y (ISO_OA21D4C)                               0.07      0.37       4.69 f
+  u_b3/n1402 (net)                              3                   0.00       4.69 f
+  u_b3/U116/A (ISO_IVD6C)                                 0.07      0.00       4.69 f
+  u_b3/U116/Y (ISO_IVD6C)                                 0.08      0.13       4.82 r
+  u_b3/n1421 (net)                              8                   0.00       4.82 r
+  u_b3/U245/B0 (ISO_OAI21D8C)                             0.08      0.00       4.82 r
+  u_b3/U245/Y (ISO_OAI21D8C)                              0.12      0.16       4.98 f
+  u_b3/n1453 (net)                             17                   0.00       4.98 f
+  u_b3/U75/A (ISO_IVD2C)                                  0.12      0.00       4.98 f
+  u_b3/U75/Y (ISO_IVD2C)                                  0.11      0.19       5.17 r
+  u_b3/n18 (net)                                8                   0.00       5.17 r
+  u_b3/U1657/A (ISO_CKIVD1C)                              0.11      0.00       5.17 r
+  u_b3/U1657/Y (ISO_CKIVD1C)                              0.10      0.16       5.34 f
+  u_b3/n1450 (net)                              3                   0.00       5.34 f
+  u_b3/U1667/A (ISO_ND2D1C)                               0.10      0.00       5.34 f
+  u_b3/U1667/Y (ISO_ND2D1C)                               0.11      0.15       5.49 r
+  u_b3/n1541 (net)                              3                   0.00       5.49 r
+  u_b3/U1668/B (ISO_ND2D1C)                               0.11      0.00       5.49 r
+  u_b3/U1668/Y (ISO_ND2D1C)                               0.08      0.13       5.62 f
+  u_b3/n1497 (net)                              2                   0.00       5.62 f
+  u_b3/U1672/A (ISO_NR2D0C)                               0.08      0.00       5.62 f
+  u_b3/U1672/Y (ISO_NR2D0C)                               0.12      0.18       5.81 r
+  u_b3/n1457 (net)                              1                   0.00       5.81 r
+  u_b3/U1679/A (ISO_ND2D1C)                               0.12      0.00       5.81 r
+  u_b3/U1679/Y (ISO_ND2D1C)                               0.11      0.17       5.98 f
+  u_b3/n1516 (net)                              2                   0.00       5.98 f
+  u_b3/U222/A (ISO_NR2D2C)                                0.11      0.00       5.98 f
+  u_b3/U222/Y (ISO_NR2D2C)                                0.13      0.21       6.18 r
+  u_b3/n1461 (net)                              1                   0.00       6.18 r
+  u_b3/U229/B0 (ISO_OAI21D4C)                             0.13      0.00       6.18 r
+  u_b3/U229/Y (ISO_OAI21D4C)                              0.07      0.13       6.32 f
+  u_b3/n1574 (net)                              2                   0.00       6.32 f
+  u_b3/U243/A0 (ISO_AOI21D4C)                             0.07      0.00       6.32 f
+  u_b3/U243/Y (ISO_AOI21D4C)                              0.13      0.20       6.52 r
+  u_b3/n1468 (net)                              2                   0.00       6.52 r
+  u_b3/U1686/A0 (ISO_OAI21D4C)                            0.13      0.00       6.52 r
+  u_b3/U1686/Y (ISO_OAI21D4C)                             0.07      0.12       6.64 f
+  u_b3/n1470 (net)                              1                   0.00       6.64 f
+  u_b3/U244/A (ISO_XN2D4C)                                0.07      0.00       6.64 f
+  u_b3/U244/Y (ISO_XN2D4C)                                0.10      0.21       6.84 f
+  u_b3/n1759 (net)                              3                   0.00       6.84 f
+  u_b3/U77/A (ISO_IVD3C)                                  0.10      0.00       6.84 f
+  u_b3/U77/Y (ISO_IVD3C)                                  0.05      0.10       6.94 r
+  u_b3/n1839 (net)                              2                   0.00       6.94 r
+  u_b3/U1690/C (ISO_ND3D2C)                               0.05      0.00       6.94 r
+  u_b3/U1690/Y (ISO_ND3D2C)                               0.12      0.15       7.10 f
+  u_b3/n1824 (net)                              2                   0.00       7.10 f
+  u_b3/U65/A (ISO_ND2D2C)                                 0.12      0.00       7.10 f
+  u_b3/U65/Y (ISO_ND2D2C)                                 0.19      0.28       7.37 r
+  u_b3/n1585 (net)                             14                   0.00       7.37 r
+  u_b3/U751/B0 (ISO_AOI21D0C)                             0.19      0.00       7.37 r
+  u_b3/U751/Y (ISO_AOI21D0C)                              0.12      0.11       7.48 f
+  u_b3/n1569 (net)                              1                   0.00       7.48 f
+  u_b3/U750/B0 (ISO_OAI2II1D0C)                           0.12      0.00       7.48 f
+  u_b3/U750/Y (ISO_OAI2II1D0C)                            0.07      0.13       7.61 r
+  u_b3/n833 (net)                               1                   0.00       7.61 r
+  u_b3/alpha_q16_reg[22]/D (ISO_FD1D1C)                   0.07      0.00       7.61 r
+  data arrival time                                                            7.61
+
+  clock adc_clk (rise edge)                                         8.00       8.00
+  clock network delay (ideal)                                       0.00       8.00
+  clock uncertainty                                                -0.25       7.75
+  u_b3/alpha_q16_reg[22]/CK (ISO_FD1D1C)                            0.00       7.75 r
+  library setup time                                               -0.13       7.62
+  data required time                                                           7.62
+  ------------------------------------------------------------------------------------
+  data required time                                                           7.62
+  data arrival time                                                           -7.61
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/alpha_q16_reg[21]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock adc_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)                      0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)                       0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)                          2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                                0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                                0.04      0.21       0.74 f
+  u_b3/n401 (net)                               3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                               0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                               0.09      0.13       0.86 r
+  u_b3/n287 (net)                               2                   0.00       0.86 r
+  u_b3/U513/A (ISO_ND2D1C)                                0.09      0.00       0.86 r
+  u_b3/U513/Y (ISO_ND2D1C)                                0.15      0.22       1.08 f
+  u_b3/n398 (net)                               3                   0.00       1.08 f
+  u_b3/U874/A (ISO_CKIVD1C)                               0.15      0.00       1.08 f
+  u_b3/U874/Y (ISO_CKIVD1C)                               0.08      0.14       1.22 r
+  u_b3/n397 (net)                               1                   0.00       1.22 r
+  u_b3/U259/C (ISO_ND4ID2C)                               0.08      0.00       1.22 r
+  u_b3/U259/Y (ISO_ND4ID2C)                               0.14      0.22       1.44 f
+  u_b3/n284 (net)                               3                   0.00       1.44 f
+  u_b3/U538/AN (ISO_ND2ID2C)                              0.14      0.00       1.44 f
+  u_b3/U538/Y (ISO_ND2ID2C)                               0.10      0.34       1.78 f
+  u_b3/n281 (net)                               3                   0.00       1.78 f
+  u_b3/U241/B (ISO_ND2ID4C)                               0.10      0.00       1.78 f
+  u_b3/U241/Y (ISO_ND2ID4C)                               0.11      0.18       1.96 r
+  u_b3/n93 (net)                                7                   0.00       1.96 r
+  u_b3/U478/A (ISO_CKIVD1C)                               0.11      0.00       1.96 r
+  u_b3/U478/Y (ISO_CKIVD1C)                               0.08      0.14       2.10 f
+  u_b3/n96 (net)                                2                   0.00       2.10 f
+  u_b3/U26/B0 (ISO_OA22D1C)                               0.08      0.00       2.10 f
+  u_b3/U26/Y (ISO_OA22D1C)                                0.17      0.63       2.73 f
+  u_b3/n263 (net)                               6                   0.00       2.73 f
+  u_b3/U987/B (ISO_OR2D4C)                                0.17      0.00       2.73 f
+  u_b3/U987/Y (ISO_OR2D4C)                                0.04      0.24       2.97 f
+  u_b3/n113 (net)                               3                   0.00       2.97 f
+  u_b3/U988/B0 (ISO_OAI2II1D2C)                           0.04      0.00       2.97 f
+  u_b3/U988/Y (ISO_OAI2II1D2C)                            0.06      0.10       3.07 r
+  u_b3/n114 (net)                               2                   0.00       3.07 r
+  u_b3/U992/A (ISO_MX2D2C)                                0.06      0.00       3.07 r
+  u_b3/U992/Y (ISO_MX2D2C)                                0.06      0.22       3.29 r
+  u_b3/n122 (net)                               2                   0.00       3.29 r
+  u_b3/U41/A (ISO_MX2D2C)                                 0.06      0.00       3.29 r
+  u_b3/U41/Y (ISO_MX2D2C)                                 0.07      0.23       3.53 r
+  u_b3/n134 (net)                               2                   0.00       3.53 r
+  u_b3/U11/A0 (ISO_OAI21D2C)                              0.07      0.00       3.53 r
+  u_b3/U11/Y (ISO_OAI21D2C)                               0.11      0.16       3.68 f
+  u_b3/n190 (net)                               3                   0.00       3.68 f
+  u_b3/U867/A (ISO_NR2D4C)                                0.11      0.00       3.68 f
+  u_b3/U867/Y (ISO_NR2D4C)                                0.09      0.16       3.84 r
+  u_b3/n192 (net)                               3                   0.00       3.84 r
+  u_b3/U1009/A (ISO_ND2D2C)                               0.09      0.00       3.84 r
+  u_b3/U1009/Y (ISO_ND2D2C)                               0.07      0.12       3.96 f
+  u_b3/n177 (net)                               3                   0.00       3.96 f
+  u_b3/U569/A (ISO_NR2D2C)                                0.07      0.00       3.96 f
+  u_b3/U569/Y (ISO_NR2D2C)                                0.16      0.22       4.18 r
+  u_b3/n223 (net)                               3                   0.00       4.18 r
+  u_b3/U228/A (ISO_ND2D2C)                                0.16      0.00       4.18 r
+  u_b3/U228/Y (ISO_ND2D2C)                                0.08      0.13       4.31 f
+  u_b3/n220 (net)                               2                   0.00       4.31 f
+  u_b3/U881/A0 (ISO_OA21D4C)                              0.08      0.00       4.31 f
+  u_b3/U881/Y (ISO_OA21D4C)                               0.07      0.37       4.69 f
+  u_b3/n1402 (net)                              3                   0.00       4.69 f
+  u_b3/U116/A (ISO_IVD6C)                                 0.07      0.00       4.69 f
+  u_b3/U116/Y (ISO_IVD6C)                                 0.08      0.13       4.82 r
+  u_b3/n1421 (net)                              8                   0.00       4.82 r
+  u_b3/U245/B0 (ISO_OAI21D8C)                             0.08      0.00       4.82 r
+  u_b3/U245/Y (ISO_OAI21D8C)                              0.12      0.16       4.98 f
+  u_b3/n1453 (net)                             17                   0.00       4.98 f
+  u_b3/U75/A (ISO_IVD2C)                                  0.12      0.00       4.98 f
+  u_b3/U75/Y (ISO_IVD2C)                                  0.11      0.19       5.17 r
+  u_b3/n18 (net)                                8                   0.00       5.17 r
+  u_b3/U1657/A (ISO_CKIVD1C)                              0.11      0.00       5.17 r
+  u_b3/U1657/Y (ISO_CKIVD1C)                              0.10      0.16       5.34 f
+  u_b3/n1450 (net)                              3                   0.00       5.34 f
+  u_b3/U1667/A (ISO_ND2D1C)                               0.10      0.00       5.34 f
+  u_b3/U1667/Y (ISO_ND2D1C)                               0.11      0.15       5.49 r
+  u_b3/n1541 (net)                              3                   0.00       5.49 r
+  u_b3/U1668/B (ISO_ND2D1C)                               0.11      0.00       5.49 r
+  u_b3/U1668/Y (ISO_ND2D1C)                               0.08      0.13       5.62 f
+  u_b3/n1497 (net)                              2                   0.00       5.62 f
+  u_b3/U1672/A (ISO_NR2D0C)                               0.08      0.00       5.62 f
+  u_b3/U1672/Y (ISO_NR2D0C)                               0.12      0.18       5.81 r
+  u_b3/n1457 (net)                              1                   0.00       5.81 r
+  u_b3/U1679/A (ISO_ND2D1C)                               0.12      0.00       5.81 r
+  u_b3/U1679/Y (ISO_ND2D1C)                               0.11      0.17       5.98 f
+  u_b3/n1516 (net)                              2                   0.00       5.98 f
+  u_b3/U222/A (ISO_NR2D2C)                                0.11      0.00       5.98 f
+  u_b3/U222/Y (ISO_NR2D2C)                                0.13      0.21       6.18 r
+  u_b3/n1461 (net)                              1                   0.00       6.18 r
+  u_b3/U229/B0 (ISO_OAI21D4C)                             0.13      0.00       6.18 r
+  u_b3/U229/Y (ISO_OAI21D4C)                              0.07      0.13       6.32 f
+  u_b3/n1574 (net)                              2                   0.00       6.32 f
+  u_b3/U243/A0 (ISO_AOI21D4C)                             0.07      0.00       6.32 f
+  u_b3/U243/Y (ISO_AOI21D4C)                              0.13      0.20       6.52 r
+  u_b3/n1468 (net)                              2                   0.00       6.52 r
+  u_b3/U1686/A0 (ISO_OAI21D4C)                            0.13      0.00       6.52 r
+  u_b3/U1686/Y (ISO_OAI21D4C)                             0.07      0.12       6.64 f
+  u_b3/n1470 (net)                              1                   0.00       6.64 f
+  u_b3/U244/A (ISO_XN2D4C)                                0.07      0.00       6.64 f
+  u_b3/U244/Y (ISO_XN2D4C)                                0.10      0.21       6.84 f
+  u_b3/n1759 (net)                              3                   0.00       6.84 f
+  u_b3/U77/A (ISO_IVD3C)                                  0.10      0.00       6.84 f
+  u_b3/U77/Y (ISO_IVD3C)                                  0.05      0.10       6.94 r
+  u_b3/n1839 (net)                              2                   0.00       6.94 r
+  u_b3/U1690/C (ISO_ND3D2C)                               0.05      0.00       6.94 r
+  u_b3/U1690/Y (ISO_ND3D2C)                               0.12      0.15       7.10 f
+  u_b3/n1824 (net)                              2                   0.00       7.10 f
+  u_b3/U65/A (ISO_ND2D2C)                                 0.12      0.00       7.10 f
+  u_b3/U65/Y (ISO_ND2D2C)                                 0.19      0.28       7.37 r
+  u_b3/n1585 (net)                             14                   0.00       7.37 r
+  u_b3/U748/B0 (ISO_AOI21D0C)                             0.19      0.00       7.37 r
+  u_b3/U748/Y (ISO_AOI21D0C)                              0.12      0.11       7.48 f
+  u_b3/n1514 (net)                              1                   0.00       7.48 f
+  u_b3/U747/B0 (ISO_OAI2II1D0C)                           0.12      0.00       7.48 f
+  u_b3/U747/Y (ISO_OAI2II1D0C)                            0.07      0.13       7.61 r
+  u_b3/n832 (net)                               1                   0.00       7.61 r
+  u_b3/alpha_q16_reg[21]/D (ISO_FD1D1C)                   0.07      0.00       7.61 r
+  data arrival time                                                            7.61
+
+  clock adc_clk (rise edge)                                         8.00       8.00
+  clock network delay (ideal)                                       0.00       8.00
+  clock uncertainty                                                -0.25       7.75
+  u_b3/alpha_q16_reg[21]/CK (ISO_FD1D1C)                            0.00       7.75 r
+  library setup time                                               -0.13       7.62
+  data required time                                                           7.62
+  ------------------------------------------------------------------------------------
+  data required time                                                           7.62
+  data arrival time                                                           -7.61
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/alpha_q16_reg[20]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock adc_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)                      0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)                       0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)                          2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                                0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                                0.04      0.21       0.74 f
+  u_b3/n401 (net)                               3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                               0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                               0.09      0.13       0.86 r
+  u_b3/n287 (net)                               2                   0.00       0.86 r
+  u_b3/U513/A (ISO_ND2D1C)                                0.09      0.00       0.86 r
+  u_b3/U513/Y (ISO_ND2D1C)                                0.15      0.22       1.08 f
+  u_b3/n398 (net)                               3                   0.00       1.08 f
+  u_b3/U874/A (ISO_CKIVD1C)                               0.15      0.00       1.08 f
+  u_b3/U874/Y (ISO_CKIVD1C)                               0.08      0.14       1.22 r
+  u_b3/n397 (net)                               1                   0.00       1.22 r
+  u_b3/U259/C (ISO_ND4ID2C)                               0.08      0.00       1.22 r
+  u_b3/U259/Y (ISO_ND4ID2C)                               0.14      0.22       1.44 f
+  u_b3/n284 (net)                               3                   0.00       1.44 f
+  u_b3/U538/AN (ISO_ND2ID2C)                              0.14      0.00       1.44 f
+  u_b3/U538/Y (ISO_ND2ID2C)                               0.10      0.34       1.78 f
+  u_b3/n281 (net)                               3                   0.00       1.78 f
+  u_b3/U241/B (ISO_ND2ID4C)                               0.10      0.00       1.78 f
+  u_b3/U241/Y (ISO_ND2ID4C)                               0.11      0.18       1.96 r
+  u_b3/n93 (net)                                7                   0.00       1.96 r
+  u_b3/U478/A (ISO_CKIVD1C)                               0.11      0.00       1.96 r
+  u_b3/U478/Y (ISO_CKIVD1C)                               0.08      0.14       2.10 f
+  u_b3/n96 (net)                                2                   0.00       2.10 f
+  u_b3/U26/B0 (ISO_OA22D1C)                               0.08      0.00       2.10 f
+  u_b3/U26/Y (ISO_OA22D1C)                                0.17      0.63       2.73 f
+  u_b3/n263 (net)                               6                   0.00       2.73 f
+  u_b3/U987/B (ISO_OR2D4C)                                0.17      0.00       2.73 f
+  u_b3/U987/Y (ISO_OR2D4C)                                0.04      0.24       2.97 f
+  u_b3/n113 (net)                               3                   0.00       2.97 f
+  u_b3/U988/B0 (ISO_OAI2II1D2C)                           0.04      0.00       2.97 f
+  u_b3/U988/Y (ISO_OAI2II1D2C)                            0.06      0.10       3.07 r
+  u_b3/n114 (net)                               2                   0.00       3.07 r
+  u_b3/U992/A (ISO_MX2D2C)                                0.06      0.00       3.07 r
+  u_b3/U992/Y (ISO_MX2D2C)                                0.06      0.22       3.29 r
+  u_b3/n122 (net)                               2                   0.00       3.29 r
+  u_b3/U41/A (ISO_MX2D2C)                                 0.06      0.00       3.29 r
+  u_b3/U41/Y (ISO_MX2D2C)                                 0.07      0.23       3.53 r
+  u_b3/n134 (net)                               2                   0.00       3.53 r
+  u_b3/U11/A0 (ISO_OAI21D2C)                              0.07      0.00       3.53 r
+  u_b3/U11/Y (ISO_OAI21D2C)                               0.11      0.16       3.68 f
+  u_b3/n190 (net)                               3                   0.00       3.68 f
+  u_b3/U867/A (ISO_NR2D4C)                                0.11      0.00       3.68 f
+  u_b3/U867/Y (ISO_NR2D4C)                                0.09      0.16       3.84 r
+  u_b3/n192 (net)                               3                   0.00       3.84 r
+  u_b3/U1009/A (ISO_ND2D2C)                               0.09      0.00       3.84 r
+  u_b3/U1009/Y (ISO_ND2D2C)                               0.07      0.12       3.96 f
+  u_b3/n177 (net)                               3                   0.00       3.96 f
+  u_b3/U569/A (ISO_NR2D2C)                                0.07      0.00       3.96 f
+  u_b3/U569/Y (ISO_NR2D2C)                                0.16      0.22       4.18 r
+  u_b3/n223 (net)                               3                   0.00       4.18 r
+  u_b3/U228/A (ISO_ND2D2C)                                0.16      0.00       4.18 r
+  u_b3/U228/Y (ISO_ND2D2C)                                0.08      0.13       4.31 f
+  u_b3/n220 (net)                               2                   0.00       4.31 f
+  u_b3/U881/A0 (ISO_OA21D4C)                              0.08      0.00       4.31 f
+  u_b3/U881/Y (ISO_OA21D4C)                               0.07      0.37       4.69 f
+  u_b3/n1402 (net)                              3                   0.00       4.69 f
+  u_b3/U116/A (ISO_IVD6C)                                 0.07      0.00       4.69 f
+  u_b3/U116/Y (ISO_IVD6C)                                 0.08      0.13       4.82 r
+  u_b3/n1421 (net)                              8                   0.00       4.82 r
+  u_b3/U245/B0 (ISO_OAI21D8C)                             0.08      0.00       4.82 r
+  u_b3/U245/Y (ISO_OAI21D8C)                              0.12      0.16       4.98 f
+  u_b3/n1453 (net)                             17                   0.00       4.98 f
+  u_b3/U75/A (ISO_IVD2C)                                  0.12      0.00       4.98 f
+  u_b3/U75/Y (ISO_IVD2C)                                  0.11      0.19       5.17 r
+  u_b3/n18 (net)                                8                   0.00       5.17 r
+  u_b3/U1657/A (ISO_CKIVD1C)                              0.11      0.00       5.17 r
+  u_b3/U1657/Y (ISO_CKIVD1C)                              0.10      0.16       5.34 f
+  u_b3/n1450 (net)                              3                   0.00       5.34 f
+  u_b3/U1667/A (ISO_ND2D1C)                               0.10      0.00       5.34 f
+  u_b3/U1667/Y (ISO_ND2D1C)                               0.11      0.15       5.49 r
+  u_b3/n1541 (net)                              3                   0.00       5.49 r
+  u_b3/U1668/B (ISO_ND2D1C)                               0.11      0.00       5.49 r
+  u_b3/U1668/Y (ISO_ND2D1C)                               0.08      0.13       5.62 f
+  u_b3/n1497 (net)                              2                   0.00       5.62 f
+  u_b3/U1672/A (ISO_NR2D0C)                               0.08      0.00       5.62 f
+  u_b3/U1672/Y (ISO_NR2D0C)                               0.12      0.18       5.81 r
+  u_b3/n1457 (net)                              1                   0.00       5.81 r
+  u_b3/U1679/A (ISO_ND2D1C)                               0.12      0.00       5.81 r
+  u_b3/U1679/Y (ISO_ND2D1C)                               0.11      0.17       5.98 f
+  u_b3/n1516 (net)                              2                   0.00       5.98 f
+  u_b3/U222/A (ISO_NR2D2C)                                0.11      0.00       5.98 f
+  u_b3/U222/Y (ISO_NR2D2C)                                0.13      0.21       6.18 r
+  u_b3/n1461 (net)                              1                   0.00       6.18 r
+  u_b3/U229/B0 (ISO_OAI21D4C)                             0.13      0.00       6.18 r
+  u_b3/U229/Y (ISO_OAI21D4C)                              0.07      0.13       6.32 f
+  u_b3/n1574 (net)                              2                   0.00       6.32 f
+  u_b3/U243/A0 (ISO_AOI21D4C)                             0.07      0.00       6.32 f
+  u_b3/U243/Y (ISO_AOI21D4C)                              0.13      0.20       6.52 r
+  u_b3/n1468 (net)                              2                   0.00       6.52 r
+  u_b3/U1686/A0 (ISO_OAI21D4C)                            0.13      0.00       6.52 r
+  u_b3/U1686/Y (ISO_OAI21D4C)                             0.07      0.12       6.64 f
+  u_b3/n1470 (net)                              1                   0.00       6.64 f
+  u_b3/U244/A (ISO_XN2D4C)                                0.07      0.00       6.64 f
+  u_b3/U244/Y (ISO_XN2D4C)                                0.10      0.21       6.84 f
+  u_b3/n1759 (net)                              3                   0.00       6.84 f
+  u_b3/U77/A (ISO_IVD3C)                                  0.10      0.00       6.84 f
+  u_b3/U77/Y (ISO_IVD3C)                                  0.05      0.10       6.94 r
+  u_b3/n1839 (net)                              2                   0.00       6.94 r
+  u_b3/U1690/C (ISO_ND3D2C)                               0.05      0.00       6.94 r
+  u_b3/U1690/Y (ISO_ND3D2C)                               0.12      0.15       7.10 f
+  u_b3/n1824 (net)                              2                   0.00       7.10 f
+  u_b3/U65/A (ISO_ND2D2C)                                 0.12      0.00       7.10 f
+  u_b3/U65/Y (ISO_ND2D2C)                                 0.19      0.28       7.37 r
+  u_b3/n1585 (net)                             14                   0.00       7.37 r
+  u_b3/U728/B0 (ISO_AOI21D0C)                             0.19      0.00       7.37 r
+  u_b3/U728/Y (ISO_AOI21D0C)                              0.12      0.11       7.48 f
+  u_b3/n1487 (net)                              1                   0.00       7.48 f
+  u_b3/U727/B0 (ISO_OAI2II1D0C)                           0.12      0.00       7.48 f
+  u_b3/U727/Y (ISO_OAI2II1D0C)                            0.07      0.13       7.61 r
+  u_b3/n831 (net)                               1                   0.00       7.61 r
+  u_b3/alpha_q16_reg[20]/D (ISO_FD1D1C)                   0.07      0.00       7.61 r
+  data arrival time                                                            7.61
+
+  clock adc_clk (rise edge)                                         8.00       8.00
+  clock network delay (ideal)                                       0.00       8.00
+  clock uncertainty                                                -0.25       7.75
+  u_b3/alpha_q16_reg[20]/CK (ISO_FD1D1C)                            0.00       7.75 r
+  library setup time                                               -0.13       7.62
+  data required time                                                           7.62
+  ------------------------------------------------------------------------------------
+  data required time                                                           7.62
+  data arrival time                                                           -7.61
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.00
+
+
+  Startpoint: u_b3/ehp2_r_reg[1]
+              (rising edge-triggered flip-flop clocked by adc_clk)
+  Endpoint: u_b3/alpha_q16_reg[19]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock adc_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b3/ehp2_r_reg[1]/CK (ISO_FD1D1C)                      0.00      0.00       0.00 r
+  u_b3/ehp2_r_reg[1]/Q (ISO_FD1D1C)                       0.11      0.53       0.53 f
+  u_b3/ehp2_r[1] (net)                          2                   0.00       0.53 f
+  u_b3/U964/A (ISO_OR2D4C)                                0.11      0.00       0.53 f
+  u_b3/U964/Y (ISO_OR2D4C)                                0.04      0.21       0.74 f
+  u_b3/n401 (net)                               3                   0.00       0.74 f
+  u_b3/U481/A (ISO_CKIVD1C)                               0.04      0.00       0.74 f
+  u_b3/U481/Y (ISO_CKIVD1C)                               0.09      0.13       0.86 r
+  u_b3/n287 (net)                               2                   0.00       0.86 r
+  u_b3/U513/A (ISO_ND2D1C)                                0.09      0.00       0.86 r
+  u_b3/U513/Y (ISO_ND2D1C)                                0.15      0.22       1.08 f
+  u_b3/n398 (net)                               3                   0.00       1.08 f
+  u_b3/U874/A (ISO_CKIVD1C)                               0.15      0.00       1.08 f
+  u_b3/U874/Y (ISO_CKIVD1C)                               0.08      0.14       1.22 r
+  u_b3/n397 (net)                               1                   0.00       1.22 r
+  u_b3/U259/C (ISO_ND4ID2C)                               0.08      0.00       1.22 r
+  u_b3/U259/Y (ISO_ND4ID2C)                               0.14      0.22       1.44 f
+  u_b3/n284 (net)                               3                   0.00       1.44 f
+  u_b3/U538/AN (ISO_ND2ID2C)                              0.14      0.00       1.44 f
+  u_b3/U538/Y (ISO_ND2ID2C)                               0.10      0.34       1.78 f
+  u_b3/n281 (net)                               3                   0.00       1.78 f
+  u_b3/U241/B (ISO_ND2ID4C)                               0.10      0.00       1.78 f
+  u_b3/U241/Y (ISO_ND2ID4C)                               0.11      0.18       1.96 r
+  u_b3/n93 (net)                                7                   0.00       1.96 r
+  u_b3/U478/A (ISO_CKIVD1C)                               0.11      0.00       1.96 r
+  u_b3/U478/Y (ISO_CKIVD1C)                               0.08      0.14       2.10 f
+  u_b3/n96 (net)                                2                   0.00       2.10 f
+  u_b3/U26/B0 (ISO_OA22D1C)                               0.08      0.00       2.10 f
+  u_b3/U26/Y (ISO_OA22D1C)                                0.17      0.63       2.73 f
+  u_b3/n263 (net)                               6                   0.00       2.73 f
+  u_b3/U987/B (ISO_OR2D4C)                                0.17      0.00       2.73 f
+  u_b3/U987/Y (ISO_OR2D4C)                                0.04      0.24       2.97 f
+  u_b3/n113 (net)                               3                   0.00       2.97 f
+  u_b3/U988/B0 (ISO_OAI2II1D2C)                           0.04      0.00       2.97 f
+  u_b3/U988/Y (ISO_OAI2II1D2C)                            0.06      0.10       3.07 r
+  u_b3/n114 (net)                               2                   0.00       3.07 r
+  u_b3/U992/A (ISO_MX2D2C)                                0.06      0.00       3.07 r
+  u_b3/U992/Y (ISO_MX2D2C)                                0.06      0.22       3.29 r
+  u_b3/n122 (net)                               2                   0.00       3.29 r
+  u_b3/U41/A (ISO_MX2D2C)                                 0.06      0.00       3.29 r
+  u_b3/U41/Y (ISO_MX2D2C)                                 0.07      0.23       3.53 r
+  u_b3/n134 (net)                               2                   0.00       3.53 r
+  u_b3/U11/A0 (ISO_OAI21D2C)                              0.07      0.00       3.53 r
+  u_b3/U11/Y (ISO_OAI21D2C)                               0.11      0.16       3.68 f
+  u_b3/n190 (net)                               3                   0.00       3.68 f
+  u_b3/U867/A (ISO_NR2D4C)                                0.11      0.00       3.68 f
+  u_b3/U867/Y (ISO_NR2D4C)                                0.09      0.16       3.84 r
+  u_b3/n192 (net)                               3                   0.00       3.84 r
+  u_b3/U1009/A (ISO_ND2D2C)                               0.09      0.00       3.84 r
+  u_b3/U1009/Y (ISO_ND2D2C)                               0.07      0.12       3.96 f
+  u_b3/n177 (net)                               3                   0.00       3.96 f
+  u_b3/U569/A (ISO_NR2D2C)                                0.07      0.00       3.96 f
+  u_b3/U569/Y (ISO_NR2D2C)                                0.16      0.22       4.18 r
+  u_b3/n223 (net)                               3                   0.00       4.18 r
+  u_b3/U228/A (ISO_ND2D2C)                                0.16      0.00       4.18 r
+  u_b3/U228/Y (ISO_ND2D2C)                                0.08      0.13       4.31 f
+  u_b3/n220 (net)                               2                   0.00       4.31 f
+  u_b3/U881/A0 (ISO_OA21D4C)                              0.08      0.00       4.31 f
+  u_b3/U881/Y (ISO_OA21D4C)                               0.07      0.37       4.69 f
+  u_b3/n1402 (net)                              3                   0.00       4.69 f
+  u_b3/U116/A (ISO_IVD6C)                                 0.07      0.00       4.69 f
+  u_b3/U116/Y (ISO_IVD6C)                                 0.08      0.13       4.82 r
+  u_b3/n1421 (net)                              8                   0.00       4.82 r
+  u_b3/U245/B0 (ISO_OAI21D8C)                             0.08      0.00       4.82 r
+  u_b3/U245/Y (ISO_OAI21D8C)                              0.12      0.16       4.98 f
+  u_b3/n1453 (net)                             17                   0.00       4.98 f
+  u_b3/U75/A (ISO_IVD2C)                                  0.12      0.00       4.98 f
+  u_b3/U75/Y (ISO_IVD2C)                                  0.11      0.19       5.17 r
+  u_b3/n18 (net)                                8                   0.00       5.17 r
+  u_b3/U1657/A (ISO_CKIVD1C)                              0.11      0.00       5.17 r
+  u_b3/U1657/Y (ISO_CKIVD1C)                              0.10      0.16       5.34 f
+  u_b3/n1450 (net)                              3                   0.00       5.34 f
+  u_b3/U1667/A (ISO_ND2D1C)                               0.10      0.00       5.34 f
+  u_b3/U1667/Y (ISO_ND2D1C)                               0.11      0.15       5.49 r
+  u_b3/n1541 (net)                              3                   0.00       5.49 r
+  u_b3/U1668/B (ISO_ND2D1C)                               0.11      0.00       5.49 r
+  u_b3/U1668/Y (ISO_ND2D1C)                               0.08      0.13       5.62 f
+  u_b3/n1497 (net)                              2                   0.00       5.62 f
+  u_b3/U1672/A (ISO_NR2D0C)                               0.08      0.00       5.62 f
+  u_b3/U1672/Y (ISO_NR2D0C)                               0.12      0.18       5.81 r
+  u_b3/n1457 (net)                              1                   0.00       5.81 r
+  u_b3/U1679/A (ISO_ND2D1C)                               0.12      0.00       5.81 r
+  u_b3/U1679/Y (ISO_ND2D1C)                               0.11      0.17       5.98 f
+  u_b3/n1516 (net)                              2                   0.00       5.98 f
+  u_b3/U222/A (ISO_NR2D2C)                                0.11      0.00       5.98 f
+  u_b3/U222/Y (ISO_NR2D2C)                                0.13      0.21       6.18 r
+  u_b3/n1461 (net)                              1                   0.00       6.18 r
+  u_b3/U229/B0 (ISO_OAI21D4C)                             0.13      0.00       6.18 r
+  u_b3/U229/Y (ISO_OAI21D4C)                              0.07      0.13       6.32 f
+  u_b3/n1574 (net)                              2                   0.00       6.32 f
+  u_b3/U243/A0 (ISO_AOI21D4C)                             0.07      0.00       6.32 f
+  u_b3/U243/Y (ISO_AOI21D4C)                              0.13      0.20       6.52 r
+  u_b3/n1468 (net)                              2                   0.00       6.52 r
+  u_b3/U1686/A0 (ISO_OAI21D4C)                            0.13      0.00       6.52 r
+  u_b3/U1686/Y (ISO_OAI21D4C)                             0.07      0.12       6.64 f
+  u_b3/n1470 (net)                              1                   0.00       6.64 f
+  u_b3/U244/A (ISO_XN2D4C)                                0.07      0.00       6.64 f
+  u_b3/U244/Y (ISO_XN2D4C)                                0.10      0.21       6.84 f
+  u_b3/n1759 (net)                              3                   0.00       6.84 f
+  u_b3/U77/A (ISO_IVD3C)                                  0.10      0.00       6.84 f
+  u_b3/U77/Y (ISO_IVD3C)                                  0.05      0.10       6.94 r
+  u_b3/n1839 (net)                              2                   0.00       6.94 r
+  u_b3/U1690/C (ISO_ND3D2C)                               0.05      0.00       6.94 r
+  u_b3/U1690/Y (ISO_ND3D2C)                               0.12      0.15       7.10 f
+  u_b3/n1824 (net)                              2                   0.00       7.10 f
+  u_b3/U65/A (ISO_ND2D2C)                                 0.12      0.00       7.10 f
+  u_b3/U65/Y (ISO_ND2D2C)                                 0.19      0.28       7.37 r
+  u_b3/n1585 (net)                             14                   0.00       7.37 r
+  u_b3/U725/B0 (ISO_AOI21D0C)                             0.19      0.00       7.37 r
+  u_b3/U725/Y (ISO_AOI21D0C)                              0.12      0.11       7.48 f
+  u_b3/n1475 (net)                              1                   0.00       7.48 f
+  u_b3/U724/B0 (ISO_OAI2II1D0C)                           0.12      0.00       7.48 f
+  u_b3/U724/Y (ISO_OAI2II1D0C)                            0.07      0.13       7.61 r
+  u_b3/n830 (net)                               1                   0.00       7.61 r
+  u_b3/alpha_q16_reg[19]/D (ISO_FD1D1C)                   0.07      0.00       7.61 r
+  data arrival time                                                            7.61
+
+  clock adc_clk (rise edge)                                         8.00       8.00
+  clock network delay (ideal)                                       0.00       8.00
+  clock uncertainty                                                -0.25       7.75
+  u_b3/alpha_q16_reg[19]/CK (ISO_FD1D1C)                            0.00       7.75 r
+  library setup time                                               -0.13       7.62
+  data required time                                                           7.62
+  ------------------------------------------------------------------------------------
+  data required time                                                           7.62
+  data arrival time                                                           -7.61
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.00
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[2]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1117/B0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1117/Y (ISO_AOI22D0C)                             0.31      0.45       3.54 f
+  u_b9/n243 (net)                               1                   0.00       3.54 f
+  u_b9/U1121/A (ISO_ND4D1C)                               0.31      0.00       3.54 f
+  u_b9/U1121/Y (ISO_ND4D1C)                               0.12      0.20       3.74 r
+  u_b9/n254 (net)                               2                   0.00       3.74 r
+  u_b9/U1131/A0 (ISO_OAI32D0C)                            0.12      0.00       3.74 r
+  u_b9/U1131/Y (ISO_OAI32D0C)                             0.16      0.22       3.96 f
+  u_b9/n265 (net)                               1                   0.00       3.96 f
+  u_b9/U1141/C (ISO_ND4D1C)                               0.16      0.00       3.96 f
+  u_b9/U1141/Y (ISO_ND4D1C)                               0.14      0.17       4.13 r
+  u_b9/n278 (net)                               2                   0.00       4.13 r
+  u_b9/U1152/A0 (ISO_OAI32D0C)                            0.14      0.00       4.13 r
+  u_b9/U1152/Y (ISO_OAI32D0C)                             0.18      0.21       4.34 f
+  u_b9/n280 (net)                               1                   0.00       4.34 f
+  u_b9/U1154/A0 (ISO_OAI21D0C)                            0.18      0.00       4.34 f
+  u_b9/U1154/Y (ISO_OAI21D0C)                             0.15      0.25       4.59 r
+  u_b9/n1484 (net)                              1                   0.00       4.59 r
+  u_b9/spi_tx_sh_reg[2]/D (ISO_FDN4D1C)                   0.15      0.00       4.59 r
+  data arrival time                                                            4.59
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[2]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.18      24.32
+  data required time                                                          24.32
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.32
+  data arrival time                                                           -4.59
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 19.72
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[4]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1207/B0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1207/Y (ISO_AOI22D0C)                             0.31      0.45       3.54 f
+  u_b9/n340 (net)                               1                   0.00       3.54 f
+  u_b9/U1211/A (ISO_ND4D1C)                               0.31      0.00       3.54 f
+  u_b9/U1211/Y (ISO_ND4D1C)                               0.12      0.20       3.74 r
+  u_b9/n351 (net)                               2                   0.00       3.74 r
+  u_b9/U1221/A0 (ISO_OAI32D0C)                            0.12      0.00       3.74 r
+  u_b9/U1221/Y (ISO_OAI32D0C)                             0.16      0.22       3.96 f
+  u_b9/n362 (net)                               1                   0.00       3.96 f
+  u_b9/U1231/C (ISO_ND4D1C)                               0.16      0.00       3.96 f
+  u_b9/U1231/Y (ISO_ND4D1C)                               0.14      0.17       4.13 r
+  u_b9/n375 (net)                               2                   0.00       4.13 r
+  u_b9/U1241/A0 (ISO_OAI32D0C)                            0.14      0.00       4.13 r
+  u_b9/U1241/Y (ISO_OAI32D0C)                             0.18      0.21       4.34 f
+  u_b9/n377 (net)                               1                   0.00       4.34 f
+  u_b9/U1243/A0 (ISO_OAI21D0C)                            0.18      0.00       4.34 f
+  u_b9/U1243/Y (ISO_OAI21D0C)                             0.15      0.25       4.59 r
+  u_b9/n1486 (net)                              1                   0.00       4.59 r
+  u_b9/spi_tx_sh_reg[4]/D (ISO_FDN4D1C)                   0.15      0.00       4.59 r
+  data arrival time                                                            4.59
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[4]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.18      24.32
+  data required time                                                          24.32
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.32
+  data arrival time                                                           -4.59
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 19.72
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[1]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1292/A0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1292/Y (ISO_AOI22D0C)                             0.27      0.28       3.37 f
+  u_b9/n455 (net)                               1                   0.00       3.37 f
+  u_b9/U1296/A (ISO_ND4D1C)                               0.27      0.00       3.37 f
+  u_b9/U1296/Y (ISO_ND4D1C)                               0.11      0.19       3.56 r
+  u_b9/n467 (net)                               2                   0.00       3.56 r
+  u_b9/U1305/A0 (ISO_OAI32D0C)                            0.11      0.00       3.56 r
+  u_b9/U1305/Y (ISO_OAI32D0C)                             0.16      0.21       3.78 f
+  u_b9/n491 (net)                               1                   0.00       3.78 f
+  u_b9/U476/C (ISO_ND4D1C)                                0.16      0.00       3.78 f
+  u_b9/U476/Y (ISO_ND4D1C)                                0.14      0.17       3.95 r
+  u_b9/n521 (net)                               2                   0.00       3.95 r
+  u_b9/U1325/A0 (ISO_OAI32D0C)                            0.14      0.00       3.95 r
+  u_b9/U1325/Y (ISO_OAI32D0C)                             0.18      0.21       4.16 f
+  u_b9/n524 (net)                               1                   0.00       4.16 f
+  u_b9/U1326/B0 (ISO_OAI2II2D0C)                          0.18      0.00       4.16 f
+  u_b9/U1326/Y (ISO_OAI2II2D0C)                           0.16      0.27       4.43 r
+  u_b9/n1490 (net)                              1                   0.00       4.43 r
+  u_b9/spi_tx_sh_reg[1]/D (ISO_FDN4D1C)                   0.16      0.00       4.43 r
+  data arrival time                                                            4.43
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[1]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.18      24.32
+  data required time                                                          24.32
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.32
+  data arrival time                                                           -4.43
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 19.89
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[3]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1155/B0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1155/Y (ISO_AOI22D0C)                             0.31      0.45       3.54 f
+  u_b9/n315 (net)                               1                   0.00       3.54 f
+  u_b9/U1185/A (ISO_ND4D1C)                               0.31      0.00       3.54 f
+  u_b9/U1185/Y (ISO_ND4D1C)                               0.14      0.20       3.74 r
+  u_b9/n326 (net)                               2                   0.00       3.74 r
+  u_b9/U1196/A0 (ISO_OAI32D0C)                            0.14      0.00       3.74 r
+  u_b9/U1196/Y (ISO_OAI32D0C)                             0.18      0.21       3.95 f
+  u_b9/n328 (net)                               1                   0.00       3.95 f
+  u_b9/U1198/A0 (ISO_OAI21D0C)                            0.18      0.00       3.95 f
+  u_b9/U1198/Y (ISO_OAI21D0C)                             0.15      0.25       4.20 r
+  u_b9/n1485 (net)                              1                   0.00       4.20 r
+  u_b9/spi_tx_sh_reg[3]/D (ISO_FDN4D1C)                   0.15      0.00       4.20 r
+  data arrival time                                                            4.20
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[3]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.18      24.32
+  data required time                                                          24.32
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.32
+  data arrival time                                                           -4.20
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 20.11
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[5]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1028/A0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1028/Y (ISO_AOI22D0C)                             0.26      0.27       3.37 f
+  u_b9/n143 (net)                               1                   0.00       3.37 f
+  u_b9/U1029/D (ISO_ND4D1C)                               0.26      0.00       3.37 f
+  u_b9/U1029/Y (ISO_ND4D1C)                               0.11      0.20       3.57 r
+  u_b9/n153 (net)                               1                   0.00       3.57 r
+  u_b9/U1036/B0 (ISO_AOI211D0C)                           0.11      0.00       3.57 r
+  u_b9/U1036/Y (ISO_AOI211D0C)                            0.32      0.12       3.68 f
+  u_b9/n155 (net)                               1                   0.00       3.68 f
+  u_b9/U1038/A2 (ISO_AOI32D0C)                            0.32      0.00       3.68 f
+  u_b9/U1038/Y (ISO_AOI32D0C)                             0.18      0.38       4.06 r
+  u_b9/n1487 (net)                              1                   0.00       4.06 r
+  u_b9/spi_tx_sh_reg[5]/D (ISO_FDN4D1C)                   0.18      0.00       4.06 r
+  data arrival time                                                            4.06
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[5]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.19      24.31
+  data required time                                                          24.31
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.31
+  data arrival time                                                           -4.06
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 20.25
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[6]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1066/A0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1066/Y (ISO_AOI22D0C)                             0.26      0.27       3.37 f
+  u_b9/n182 (net)                               1                   0.00       3.37 f
+  u_b9/U1067/D (ISO_ND4D1C)                               0.26      0.00       3.37 f
+  u_b9/U1067/Y (ISO_ND4D1C)                               0.11      0.20       3.57 r
+  u_b9/n189 (net)                               1                   0.00       3.57 r
+  u_b9/U1071/B0 (ISO_AOI211D0C)                           0.11      0.00       3.57 r
+  u_b9/U1071/Y (ISO_AOI211D0C)                            0.32      0.12       3.68 f
+  u_b9/n191 (net)                               1                   0.00       3.68 f
+  u_b9/U1072/A2 (ISO_AOI32D0C)                            0.32      0.00       3.68 f
+  u_b9/U1072/Y (ISO_AOI32D0C)                             0.18      0.38       4.06 r
+  u_b9/n1488 (net)                              1                   0.00       4.06 r
+  u_b9/spi_tx_sh_reg[6]/D (ISO_FDN4D1C)                   0.18      0.00       4.06 r
+  data arrival time                                                            4.06
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[6]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.19      24.31
+  data required time                                                          24.31
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.31
+  data arrival time                                                           -4.06
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 20.25
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_tx_sh_reg[7]
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1101/A0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1101/Y (ISO_AOI22D0C)                             0.26      0.27       3.37 f
+  u_b9/n218 (net)                               1                   0.00       3.37 f
+  u_b9/U474/D (ISO_ND4D1C)                                0.26      0.00       3.37 f
+  u_b9/U474/Y (ISO_ND4D1C)                                0.11      0.20       3.57 r
+  u_b9/n225 (net)                               1                   0.00       3.57 r
+  u_b9/U1105/B0 (ISO_AOI211D0C)                           0.11      0.00       3.57 r
+  u_b9/U1105/Y (ISO_AOI211D0C)                            0.32      0.12       3.68 f
+  u_b9/n227 (net)                               1                   0.00       3.68 f
+  u_b9/U496/A2 (ISO_AOI32D0C)                             0.32      0.00       3.68 f
+  u_b9/U496/Y (ISO_AOI32D0C)                              0.18      0.38       4.06 r
+  u_b9/n1489 (net)                              1                   0.00       4.06 r
+  u_b9/spi_tx_sh_reg[7]/D (ISO_FDN4D1C)                   0.18      0.00       4.06 r
+  data arrival time                                                            4.06
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_tx_sh_reg[7]/CKN (ISO_FDN4D1C)                           0.00      24.50 f
+  library setup time                                               -0.19      24.31
+  data required time                                                          24.31
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.31
+  data arrival time                                                           -4.06
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 20.25
+
+
+  Startpoint: u_b9/spi_addr_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_miso_reg
+            (falling edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_b9/spi_addr_reg[2]/CK (ISO_FD2D1C)                    0.00      0.00       0.00 r
+  u_b9/spi_addr_reg[2]/QN (ISO_FD2D1C)                    0.11      0.55       0.55 r
+  u_b9/n661 (net)                               4                   0.00       0.55 r
+  u_b9/U584/A (ISO_ND2D1C)                                0.11      0.00       0.55 r
+  u_b9/U584/Y (ISO_ND2D1C)                                0.16      0.23       0.78 f
+  u_b9/n65 (net)                                6                   0.00       0.78 f
+  u_b9/U685/A (ISO_NR2D0C)                                0.16      0.00       0.78 f
+  u_b9/U685/Y (ISO_NR2D0C)                                0.48      0.62       1.40 r
+  u_b9/n474 (net)                               9                   0.00       1.40 r
+  u_b9/U478/A (ISO_CKIVD1C)                               0.48      0.00       1.40 r
+  u_b9/U478/Y (ISO_CKIVD1C)                               0.24      0.38       1.78 f
+  u_b9/n428 (net)                               8                   0.00       1.78 f
+  u_b9/U686/C (ISO_NR4D0C)                                0.24      0.00       1.78 f
+  u_b9/U686/Y (ISO_NR4D0C)                                1.03      1.31       3.09 r
+  u_b9/n445 (net)                               9                   0.00       3.09 r
+  u_b9/U1255/A0 (ISO_AOI22D0C)                            1.03      0.00       3.09 r
+  u_b9/U1255/Y (ISO_AOI22D0C)                             0.26      0.27       3.37 f
+  u_b9/n388 (net)                               1                   0.00       3.37 f
+  u_b9/U1256/D (ISO_ND4D1C)                               0.26      0.00       3.37 f
+  u_b9/U1256/Y (ISO_ND4D1C)                               0.11      0.20       3.56 r
+  u_b9/n418 (net)                               1                   0.00       3.56 r
+  u_b9/U1281/B (ISO_NR4D0C)                               0.11      0.00       3.56 r
+  u_b9/U1281/Y (ISO_NR4D0C)                               0.10      0.13       3.69 f
+  u_b9/n421 (net)                               1                   0.00       3.69 f
+  u_b9/U1282/B0 (ISO_OAI2II2D0C)                          0.10      0.00       3.69 f
+  u_b9/U1282/Y (ISO_OAI2II2D0C)                           0.16      0.23       3.92 r
+  u_b9/N904 (net)                               1                   0.00       3.92 r
+  u_b9/spi_miso_reg/D (ISO_FDN4D1C)                       0.16      0.00       3.92 r
+  data arrival time                                                            3.92
+
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  clock uncertainty                                                -0.50      24.50
+  u_b9/spi_miso_reg/CKN (ISO_FDN4D1C)                               0.00      24.50 f
+  library setup time                                               -0.18      24.32
+  data required time                                                          24.32
+  ------------------------------------------------------------------------------------
+  data required time                                                          24.32
+  data arrival time                                                           -3.92
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 20.40
+
+
+  Startpoint: u_b9/spi_miso_reg
+              (falling edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: spi_miso (output port clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (fall edge)                                       25.00      25.00
+  clock network delay (ideal)                                       0.00      25.00
+  u_b9/spi_miso_reg/CKN (ISO_FDN4D1C)                     0.00      0.00      25.00 f
+  u_b9/spi_miso_reg/Q (ISO_FDN4D1C)                       0.15      0.80      25.80 r
+  u_b9/spi_miso (net)                           1                   0.00      25.80 r
+  u_b9/spi_miso (adc_cfg_spi_top_CHIP_ID0)                          0.00      25.80 r
+  spi_miso (net)                                                    0.00      25.80 r
+  spi_miso (out)                                          0.15      0.00      25.80 r
+  data arrival time                                                           25.80
+
+  clock spi_sclk (rise edge)                                       50.00      50.00
+  clock network delay (ideal)                                       0.00      50.00
+  clock uncertainty                                                -0.50      49.50
+  output external delay                                            -2.00      47.50
+  data required time                                                          47.50
+  ------------------------------------------------------------------------------------
+  data required time                                                          47.50
+  data arrival time                                                          -25.80
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 21.70
+
+
+  Startpoint: spi_cs_n (input port clocked by spi_sclk)
+  Endpoint: u_b9/sh_lut_reg[0][0]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              2.00       2.00 f
+  spi_cs_n (in)                                           0.00      0.00       2.00 f
+  spi_cs_n (net)                                2                   0.00       2.00 f
+  u_b9/spi_cs_n (adc_cfg_spi_top_CHIP_ID0)                          0.00       2.00 f
+  u_b9/spi_cs_n (net)                                               0.00       2.00 f
+  u_b9/U540/A (ISO_NR4D0C)                                0.00      0.00       2.00 f
+  u_b9/U540/Y (ISO_NR4D0C)                                2.81      3.12       5.12 r
+  u_b9/n98 (net)                               21                   0.00       5.12 r
+  u_b9/U620/B (ISO_ND2D1C)                                2.81      0.00       5.12 r
+  u_b9/U620/Y (ISO_ND2D1C)                                0.69      0.89       6.01 f
+  u_b9/n87 (net)                               16                   0.00       6.01 f
+  u_b9/U638/B (ISO_NR2D0C)                                0.69      0.00       6.01 f
+  u_b9/U638/Y (ISO_NR2D0C)                                0.55      0.85       6.87 r
+  u_b9/n573 (net)                               9                   0.00       6.87 r
+  u_b9/U640/A (ISO_CKIVD1C)                               0.55      0.00       6.87 r
+  u_b9/U640/Y (ISO_CKIVD1C)                               0.24      0.38       7.25 f
+  u_b9/n572 (net)                               8                   0.00       7.25 f
+  u_b9/U641/B0 (ISO_AOI22D0C)                             0.24      0.00       7.25 f
+  u_b9/U641/Y (ISO_AOI22D0C)                              0.20      0.32       7.56 r
+  u_b9/n1738 (net)                              1                   0.00       7.56 r
+  u_b9/sh_lut_reg[0][0]/D (ISO_FD2D1C)                    0.20      0.00       7.56 r
+  data arrival time                                                            7.56
+
+  clock spi_sclk (rise edge)                                       50.00      50.00
+  clock network delay (ideal)                                       0.00      50.00
+  clock uncertainty                                                -0.50      49.50
+  u_b9/sh_lut_reg[0][0]/CK (ISO_FD2D1C)                             0.00      49.50 r
+  library setup time                                               -0.25      49.25
+  data required time                                                          49.25
+  ------------------------------------------------------------------------------------
+  data required time                                                          49.25
+  data arrival time                                                           -7.56
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 41.69
+
+
+1

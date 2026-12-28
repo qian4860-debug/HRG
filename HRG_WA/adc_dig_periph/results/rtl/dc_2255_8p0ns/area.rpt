@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : area
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Mon Dec 28 09:00:56 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C (File: /mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/IP/DBH_STD_1830AN18BA_HD1P8V_ISO_24Q2_V3.9.10/LIBERTY/DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C.db)
+
+Number of ports:                         2449
+Number of nets:                         12059
+Number of cells:                         9274
+Number of combinational cells:           7757
+Number of sequential cells:              1502
+Number of macros/black boxes:               0
+Number of buf/inv:                       1300
+Number of references:                      26
+
+Combinational area:             106805.259756
+Buf/Inv area:                     8802.751865
+Noncombinational area:           66936.040157
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                173741.299913
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------------------------------------------------------
+pipe_adc_dig_top                  173741.2999    100.0    1009.7920     41.7088  0.0000  pipe_adc_dig_top
+u_b0                                2502.5280      1.4    1071.2576   1431.2704  0.0000  adc_raw_sync_align_CHIP_ID0
+u_b1                               33020.1983     19.0   18885.3055   1126.1376  0.0000  adc_dec_weight_recomb_CHIP_ID0
+u_b1/u_sum4_0                       2941.5680      1.7    2941.5680      0.0000  0.0000  adc_b1_sum4_4
+u_b1/u_sum4_1                       2313.7408      1.3    2313.7408      0.0000  0.0000  adc_b1_sum4_3
+u_b1/u_sum4_2                       2144.7104      1.2    2144.7104      0.0000  0.0000  adc_b1_sum4_2
+u_b1/u_sum4_3                       1235.8976      0.7    1235.8976      0.0000  0.0000  adc_b1_sum4_1
+u_b1/u_sum4_top                     4372.8384      2.5    4372.8384      0.0000  0.0000  adc_b1_sum4_0
+u_b2                               27290.7264     15.7   22347.1358   4943.5905  0.0000  adc_dither_engine_DLY_DEPTH2
+u_b3                               31185.0111     17.9   23460.1021   7724.9090  0.0000  adc_cal_lms_engine_CHIP_ID0
+u_b4                                1363.2192      0.8    1363.2192      0.0000  0.0000  adc_of_format_unit_N_OUT14
+u_b5                                 285.3760      0.2     285.3760      0.0000  0.0000  adc_emi_scrambler_N_OUT14
+u_b6                                5411.1680      3.1    2783.5136   2627.6545  0.0000  adc_bist_patgen_N_OUT14
+u_b7                                3163.2832      1.8    1161.2608   2002.0225  0.0000  adc_out_if_formatter_N_OUT14
+u_b8                                2836.1984      1.6    1620.0576   1216.1408  0.0000  adc_pwr_clk_ctrl_fsm_WAKE_SLEEP_CLKS100000_WAKE_NAP_CLKS100_WAKE_GYRO_CLKS4_DCS_LOCK_CLKS100
+u_b9                               65632.0904     37.8   19809.4845  45822.6059  0.0000  adc_cfg_spi_top_CHIP_ID0
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------------------------------------------------------
+Total                                                   106805.2598  66936.0402  0.0000
+
+1

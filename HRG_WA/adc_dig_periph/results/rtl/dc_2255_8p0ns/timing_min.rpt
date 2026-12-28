@@ -1,0 +1,373 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 6
+Design : pipe_adc_dig_top
+Version: L-2016.03-SP1
+Date   : Mon Dec 28 09:00:57 2026
+****************************************
+
+Operating Conditions: SS125_1P62   Library: DBH_1830AN18BA_HD1P8V_ISO_SS_1P62V_125C
+Wire Load Model Mode: top
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[15]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/U1167/Y (ISO_ND2D1C)                               0.05       0.40 r
+  u_b2/lfsr31_reg[15]/D (ISO_FD1D1C)                      0.00       0.40 r
+  data arrival time                                                  0.40
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[15]/CK (ISO_FD1D1C)                     0.00       0.10 r
+  library hold time                                      -0.12      -0.02
+  data required time                                                -0.02
+  --------------------------------------------------------------------------
+  data required time                                                -0.02
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[7]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/U1171/Y (ISO_ND2D1C)                               0.05       0.40 r
+  u_b2/lfsr31_reg[7]/D (ISO_FD1D1C)                       0.00       0.40 r
+  data arrival time                                                  0.40
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[7]/CK (ISO_FD1D1C)                      0.00       0.10 r
+  library hold time                                      -0.12      -0.02
+  data required time                                                -0.02
+  --------------------------------------------------------------------------
+  data required time                                                -0.02
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[18]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/U1169/Y (ISO_ND2D1C)                               0.05       0.40 r
+  u_b2/lfsr31_reg[18]/D (ISO_FD1D1C)                      0.00       0.40 r
+  data arrival time                                                  0.40
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[18]/CK (ISO_FD1D1C)                     0.00       0.10 r
+  library hold time                                      -0.12      -0.02
+  data required time                                                -0.02
+  --------------------------------------------------------------------------
+  data required time                                                -0.02
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[10]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/U1175/Y (ISO_ND2D1C)                               0.05       0.40 r
+  u_b2/lfsr31_reg[10]/D (ISO_FD1D1C)                      0.00       0.40 r
+  data arrival time                                                  0.40
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[10]/CK (ISO_FD1D1C)                     0.00       0.10 r
+  library hold time                                      -0.12      -0.02
+  data required time                                                -0.02
+  --------------------------------------------------------------------------
+  data required time                                                -0.02
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[9]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/U1173/Y (ISO_ND2D1C)                               0.05       0.40 r
+  u_b2/lfsr31_reg[9]/D (ISO_FD1D1C)                       0.00       0.40 r
+  data arrival time                                                  0.40
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[9]/CK (ISO_FD1D1C)                      0.00       0.10 r
+  library hold time                                      -0.12      -0.02
+  data required time                                                -0.02
+  --------------------------------------------------------------------------
+  data required time                                                -0.02
+  data arrival time                                                 -0.40
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.41
+
+
+  Startpoint: rst_n (input port clocked by adc_clk)
+  Endpoint: u_b2/lfsr31_reg[0]
+            (rising edge-triggered flip-flop clocked by adc_clk)
+  Path Group: adc_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.35       0.35 f
+  rst_n (in)                                              0.00       0.35 f
+  u_b2/rst_n (adc_dither_engine_DLY_DEPTH2)               0.00       0.35 f
+  u_b2/lfsr31_reg[0]/D (ISO_FD5D1C)                       0.00       0.35 f
+  data arrival time                                                  0.35
+
+  clock adc_clk (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  u_b2/lfsr31_reg[0]/CK (ISO_FD5D1C)                      0.00       0.10 r
+  library hold time                                      -0.17      -0.07
+  data required time                                                -0.07
+  --------------------------------------------------------------------------
+  data required time                                                -0.07
+  data arrival time                                                 -0.35
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.42
+
+
+  Startpoint: u_b9/spi_bit_cnt_reg[0]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/spi_bit_cnt_reg[0]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_b9/spi_bit_cnt_reg[0]/CK (ISO_FD2D1C)                 0.00       0.00 r
+  u_b9/spi_bit_cnt_reg[0]/QN (ISO_FD2D1C)                 0.45       0.45 f
+  u_b9/spi_bit_cnt_reg[0]/D (ISO_FD2D1C)                  0.00       0.45 f
+  data arrival time                                                  0.45
+
+  clock spi_sclk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.15       0.15
+  u_b9/spi_bit_cnt_reg[0]/CK (ISO_FD2D1C)                 0.00       0.15 r
+  library hold time                                      -0.01       0.14
+  data required time                                                 0.14
+  --------------------------------------------------------------------------
+  data required time                                                 0.14
+  data arrival time                                                 -0.45
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+  Startpoint: u_b9/sh_dos_reg[4]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_dos_reg[4]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_b9/sh_dos_reg[4]/CK (ISO_FD2D1C)       0.00       0.00 r
+  u_b9/sh_dos_reg[4]/QN (ISO_FD2D1C)       0.48       0.48 r
+  u_b9/U742/Y (ISO_AOI22D0C)               0.12       0.61 f
+  u_b9/sh_dos_reg[4]/D (ISO_FD2D1C)        0.00       0.61 f
+  data arrival time                                   0.61
+
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.15       0.15
+  u_b9/sh_dos_reg[4]/CK (ISO_FD2D1C)       0.00       0.15 r
+  library hold time                       -0.01       0.14
+  data required time                                  0.14
+  -----------------------------------------------------------
+  data required time                                  0.14
+  data arrival time                                  -0.61
+  -----------------------------------------------------------
+  slack (MET)                                         0.47
+
+
+  Startpoint: u_b9/sh_dos_reg[3]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_dos_reg[3]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_b9/sh_dos_reg[3]/CK (ISO_FD2D1C)       0.00       0.00 r
+  u_b9/sh_dos_reg[3]/QN (ISO_FD2D1C)       0.48       0.48 r
+  u_b9/U740/Y (ISO_AOI22D0C)               0.12       0.61 f
+  u_b9/sh_dos_reg[3]/D (ISO_FD2D1C)        0.00       0.61 f
+  data arrival time                                   0.61
+
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.15       0.15
+  u_b9/sh_dos_reg[3]/CK (ISO_FD2D1C)       0.00       0.15 r
+  library hold time                       -0.01       0.14
+  data required time                                  0.14
+  -----------------------------------------------------------
+  data required time                                  0.14
+  data arrival time                                  -0.61
+  -----------------------------------------------------------
+  slack (MET)                                         0.47
+
+
+  Startpoint: u_b9/sh_dos_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_dos_reg[2]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_b9/sh_dos_reg[2]/CK (ISO_FD2D1C)       0.00       0.00 r
+  u_b9/sh_dos_reg[2]/QN (ISO_FD2D1C)       0.48       0.48 r
+  u_b9/U743/Y (ISO_AOI22D0C)               0.12       0.61 f
+  u_b9/sh_dos_reg[2]/D (ISO_FD2D1C)        0.00       0.61 f
+  data arrival time                                   0.61
+
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.15       0.15
+  u_b9/sh_dos_reg[2]/CK (ISO_FD2D1C)       0.00       0.15 r
+  library hold time                       -0.01       0.14
+  data required time                                  0.14
+  -----------------------------------------------------------
+  data required time                                  0.14
+  data arrival time                                  -0.61
+  -----------------------------------------------------------
+  slack (MET)                                         0.47
+
+
+  Startpoint: u_b9/sh_dos_reg[1]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_dos_reg[1]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_b9/sh_dos_reg[1]/CK (ISO_FD2D1C)       0.00       0.00 r
+  u_b9/sh_dos_reg[1]/QN (ISO_FD2D1C)       0.48       0.48 r
+  u_b9/U739/Y (ISO_AOI22D0C)               0.12       0.61 f
+  u_b9/sh_dos_reg[1]/D (ISO_FD2D1C)        0.00       0.61 f
+  data arrival time                                   0.61
+
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.15       0.15
+  u_b9/sh_dos_reg[1]/CK (ISO_FD2D1C)       0.00       0.15 r
+  library hold time                       -0.01       0.14
+  data required time                                  0.14
+  -----------------------------------------------------------
+  data required time                                  0.14
+  data arrival time                                  -0.61
+  -----------------------------------------------------------
+  slack (MET)                                         0.47
+
+
+  Startpoint: u_b9/sh_dos_reg[0]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_b9/sh_dos_reg[0]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_b9/sh_dos_reg[0]/CK (ISO_FD2D1C)       0.00       0.00 r
+  u_b9/sh_dos_reg[0]/QN (ISO_FD2D1C)       0.48       0.48 r
+  u_b9/U499/Y (ISO_AOI22D0C)               0.12       0.61 f
+  u_b9/sh_dos_reg[0]/D (ISO_FD2D1C)        0.00       0.61 f
+  data arrival time                                   0.61
+
+  clock spi_sclk (rise edge)               0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.15       0.15
+  u_b9/sh_dos_reg[0]/CK (ISO_FD2D1C)       0.00       0.15 r
+  library hold time                       -0.01       0.14
+  data required time                                  0.14
+  -----------------------------------------------------------
+  data required time                                  0.14
+  data arrival time                                  -0.61
+  -----------------------------------------------------------
+  slack (MET)                                         0.47
+
+
+1

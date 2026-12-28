@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-28T16:36:09",
+  "roundtrip": [
+    {
+      "abp": 0,
+      "rand": 0,
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "abp": 1,
+      "rand": 0,
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "abp": 0,
+      "rand": 1,
+      "codes": 65536,
+      "mismatches": 0
+    },
+    {
+      "abp": 1,
+      "rand": 1,
+      "codes": 65536,
+      "mismatches": 0
+    }
+  ],
+  "midrail": {
+    "off_up": 1,
+    "off_down": 15,
+    "off_net_imbalance": 14,
+    "abp_up": 7,
+    "abp_down": 9,
+    "abp_net_imbalance": 2,
+    "reduction_x": 7
+  },
+  "tones": [
+    {
+      "level_dbfs": -40,
+      "mode": "off",
+      "max_cm_step": 13,
+      "rms_cm_step": 1.836533201454789,
+      "worst_spur_dbfs": -97.740971158173622,
+      "spur_suppression_db": 0
+    },
+    {
+      "level_dbfs": -40,
+      "mode": "ABP",
+      "max_cm_step": 5,
+      "rms_cm_step": 1.6493754756969756,
+      "worst_spur_dbfs": -98.5841135317314,
+      "spur_suppression_db": 0.84314237355778232
+    },
+    {
+      "level_dbfs": -40,
+      "mode": "RAND",
+      "max_cm_step": 13,
+      "rms_cm_step": 4.5034781366947367,
+      "worst_spur_dbfs": -107.29696382509191,
+      "spur_suppression_db": 9.5559926669182857
+    },
+    {
+      "level_dbfs": -40,
+      "mode": "ABP_RAND",
+      "max_cm_step": 9,
+      "rms_cm_step": 2.2719911970317224,
+      "worst_spur_dbfs": -110.22343699114867,
+      "spur_suppression_db": 12.482465832975052
+    },
+    {
+      "level_dbfs": -1,
+      "mode": "off",
+      "max_cm_step": 10,
+      "rms_cm_step": 2.43569623707559,
+      "worst_spur_dbfs": -95.536415225284784,
+      "spur_suppression_db": 0
+    },
+    {
+      "level_dbfs": -1,
+      "mode": "ABP",
+      "max_cm_step": 11,
+      "rms_cm_step": 2.4916737826426782,
+      "worst_spur_dbfs": -96.45865136195124,
+      "spur_suppression_db": 0.92223613666645576
+    },
+    {
+      "level_dbfs": -1,
+      "mode": "RAND",
+      "max_cm_step": 12,
+      "rms_cm_step": 2.7349733722495113,
+      "worst_spur_dbfs": -110.84083457492854,
+      "spur_suppression_db": 15.304419349643752
+    },
+    {
+      "level_dbfs": -1,
+      "mode": "ABP_RAND",
+      "max_cm_step": 12,
+      "rms_cm_step": 2.7995438270787067,
+      "worst_spur_dbfs": -110.59457954945863,
+      "spur_suppression_db": 15.058164324173845
+    }
+  ],
+  "gates": {
+    "roundtrip_zero_all": true,
+    "midrail_reduction_ge_6x": true,
+    "lowlevel_abp_cm_cut_ge_2p5x": true,
+    "lowlevel_abp_rand_ge_10db": true,
+    "fullscale_rand_ge_12db": true
+  },
+  "all_pass": true
+}
