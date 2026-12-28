@@ -91,7 +91,8 @@
 
 | 74 | 2026-12-27 14:08 | `SPI采用202610acc中的新版本` | B9 SPI 由旧自写16-bit帧替换为202610acc `3channels_newspi` 新版本栈，重跑VCS/综合与文档 | 原样引入2026-11-11新版 `spiRegSlave.v`（新增 `readOutByteCnt[3:0]`、112-bit MSB对齐修正）+ `rwRegPG2.v`+`AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl`；B9直接实例化，新协议为burstMode=0两字节帧、3×112B页、0x70页选、0x71–0x7F直接RO，写经异步FIFO到sysClk（逐字节、取消旧0xFF原子transfer），Pin-Strap默认经intWEn装入。VCS：12向量219,264样本0误仍过；新SPI压力1000 trials/8000字节/1000读回，boot/transient/write/read/page错误全0；上游原版 `tb_spi_frame` N=3/2/1共33字节全过；RX/B8B7仍PASS。DC新版SPI：8ns WNS−0.39ns/TNS−7.22ns未达125MHz；8.5ns WNS/TNS0无违例，面积383,304μm²（u_b9约260.5k，其中RWRegPG2 243.2k）；报告56/README/REGISTER_MAP已同步修订 | 本次 |
 | 75 | 2026-12-28 | `ssh到anqi@192.168.1.3后，在服务器检查数字电路实现是否正确`（附 DSH 既有会话摘要） | 服务器既有 DSH 数字外围电路实现全代码/综合级独立穿透审计与黄金 OA 零污染核验 | 确认全部 8 座黄金模拟 OA 原库零改动；穿透核查 DSH 11 份 RTL、4 份 TB、DC 报告与 MATLAB 脚本，裁定**未达流片正确标准**，实证查出 **12 项缺陷**（含 5 项 P0：`125 MHz` DC FAIL `WNS=-0.39 ns` 且未综 `2217`、`B7` 组合门控主时钟报 `TIM-052`、`B3` Sign-LMS 符号反写正反馈发散、`B2` Dither 顶层悬空+LFSR 抽头重叠、`B9` Pin-Strap `dith_pin=1` 漏置 `DITH_SUB_EN=1` 毁 SNR `>30 dB`；及 `u_b9` 膨胀 `260.5k µm²`/丢 `0xFF` 原子提交/0 次真实 SPI 向量/无 PT·FM·门仿），一并写入报告 [`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md) | 本次 |
-| 76 | 2026-12-28 | `先按 Phase M0 → M5 在 HRG_WA/adc_dig_periph/matlab/ 编写全套定点 MATLAB 模型并用真实 Step-23/24 OA 数据跑出基线与黄金向量，随后推进 Phase R0 → R4 RTL 与 Vivado xsim或服务器中的vcs综合验证` | 在 `HRG_WA/adc_dig_periph/` 独立落地 M0→M5 MATLAB R2025a 定点全套 + R0→R4 可综合 RTL，并于服务器隔离目录完成 VCS + DC 180 nm + PT 多角 STA + Formality LEC + 180 nm 门级 VCS 仿真全闭环 | ① **MATLAB R2025a M0→M5 6/6 全绿**：16 份真实 OA CSV 回放（`2255` 实 14b 输出 `Δ=0.0000 dB` 根除 `-0.732 dB` 损）、`TPDF+DWA` `-25 dBFS` `SFDR +13.96 dB`/噪底 `+0.448 dB`、2-tap `e_hp2` 无偏活信号 Sign-LMS `SINAD +26~29 dB`、冻结 **14 组 93,384 拍全 SPI 黄金向量**；② **服务器 Synopsys 全流程一次全绿**：**VCS 4/4（0 错、0 后门）**、**DBH 180 nm DC 3/3 零违例**（`2255@125 MHz` **`173,741 µm²`** 较 DSH 缩 `2.22×`，`2217@105/125 MHz` 双闭合，`0 TIM-052`）、**PrimeTime 6/6 全 MET**（SS `0.00` / FF Hold `+0.02`）、**Formality LEC 3/3 `Verification SUCCEEDED`**（`1,681/1,681`、`1,796/1,796`）、**180 nm 门级 VCS 3/3 `errors=0`**；诚实说明无 Vivado（已备 `artix7_ooc.tcl`），产出 `HRG_WA/adc_dig_periph/` 与报告 [`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md) | `ed9e3f0`、本次 |
+| 76 | 2026-12-28 | `先按 Phase M0 → M5 在 HRG_WA/adc_dig_periph/matlab/ 编写全套定点 MATLAB 模型并用真实 Step-23/24 OA 数据跑出基线与黄金向量，随后推进 Phase R0 → R4 RTL 与 Vivado xsim或服务器中的vcs综合验证` | 在 `HRG_WA/adc_dig_periph/` 独立落地 M0→M5 MATLAB R2025a 定点全套 + R0→R4 可综合 RTL，并于服务器隔离目录完成 VCS + DC 180 nm + PT 多角 STA + Formality LEC + 180 nm 门级 VCS 仿真全闭环 | ① **MATLAB R2025a M0→M5 6/6 全绿**：16 份真实 OA CSV 回放（`2255` 实 14b 输出 `Δ=0.0000 dB` 根除 `-0.732 dB` 损）、`TPDF+DWA` `-25 dBFS` `SFDR +13.96 dB`/噪底 `+0.448 dB`、2-tap `e_hp2` 无偏活信号 Sign-LMS `SINAD +26~29 dB`、冻结 **14 组 93,384 拍全 SPI 黄金向量**；② **服务器 Synopsys 全流程一次全绿**：**VCS 4/4（0 错、0 后门）**、**DBH 180 nm DC 3/3 零违例**（`2255@125 MHz` **`173,741 µm²`** 较 DSH 缩 `2.22×`，`2217@105/125 MHz` 双闭合，`0 TIM-052`）、**PrimeTime 6/6 全 MET**（SS `0.00` / FF Hold `+0.02`）、**Formality LEC 3/3 `Verification SUCCEEDED`**（`1,681/1,681`、`1,796/1,796`）、**180 nm 门级 VCS 3/3 `errors=0`**；诚实说明无 Vivado（已备 `artix7_ooc.tcl`），产出 `HRG_WA/adc_dig_periph/` 与报告 [`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md) | `ed9e3f0`、`c114cea` |
+| 77 | 2026-12-28 23:33 | `我们做了多少工作，是否可以签核，还差什么` | 双芯 ADC（模拟核 + 外围数字核）全栈进度盘点、分级签核裁决与距流片签核（`Signoff-TO`）五大差距清单 | 给出明确分级裁决：① **前仿原理图与数字综合签核已 100% 达标可冻结**（模拟 Pure-OA `2255` 21/21 + `2217` 20/20 = 41/41 零 SOA + 7/7 可视化 OA 台架；外围数字核 `adc_dig_periph` M0–M5 全过 + VCS 4/4 + DC 3/3 + PT 6/6 + FM 3/3 + 门仿 3/3）；② **距最终整芯流片签核（`Signoff-TO`）尚不可签核**，缺 5 项硬闭环：4 个模拟/混合信号物理宏（Dither Cap-DAC、模拟 DCS、4 电平窗口比较器、CMOS/LVDS/ESD Pad 环）、Phase R5 Cadence AMS 整芯混仿、数字后端 APR/CTS/SDF/IR-EM、模拟与整芯版图 DRC/LVS/ANT 及 PEX 后仿与全码直方图/抖动验证 | 本次 |
 
 ---
 
@@ -2214,4 +2215,27 @@
 **产出文件与提交**
 
 - 全栈工程目录：[`HRG_WA/adc_dig_periph/`](../adc_dig_periph/README.md)（MATLAB M0–M5、16 份 OA CSV、14 组黄金向量、RTL/RX/TB/Syn、35 份服务器签核证据，代码提交 `ed9e3f0`）。
-- 专题报告与台账：[`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 75–76 与沟通 75–76）。
+- 专题报告与台账：[`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 75–76 与沟通 75–76，文档提交 `c114cea`）。
+
+---
+
+### 沟通 77 · 双芯 ADC 全栈工作盘点、分级签核裁决与流片差距清单（2026-12-28 23:33）
+
+**用户提问原文**
+
+> 我们做了多少工作，是否可以签核，还差什么
+
+**做了什么**
+
+1. 核对 Git 最新历史（`c114cea`）与已交付的 `mems_ctrl/01–24`（24 包）、`HRG_WA/adc_dig_periph/`（161 文件）及 `google_md/03..57` 全部实测证据；
+2. 面向用户系统梳理模拟核心（`mypipe2255_v1` / `mypipe2217_b1`）、外围数字核（`pipe_adc_dig_top`）与 DSH 审计三线已完成工作量，给出清晰的“前仿/综合签核 vs 整芯流片签核（`Signoff-TO`）”分级裁决与 5 大剩余差距清单；
+3. 更新本沟通台账、双仓镜像并经代理提交推送至 GitHub。
+
+**核心结论要点**
+
+- **已达标可冻结的签核层级**：① 模拟核 Pure-OA 前仿签核（`Signoff-Sch`）——`mypipe2255_v1` 21/21 + `mypipe2217_b1` 20/20 合计 **41/41 零 SOA** + 7/7 `mypipe_tb_sch` 可视化 OA 台架，可直接冻结原理图进版图；② 外围数字核 RTL/综合签核（`Signoff-RTL/Syn`）——MATLAB M0–M5 全绿 + VCS 4/4 + DBH 180 nm DC 3/3（`WNS=0.00 / TIM-052=0`）+ PT 6/6 + Formality LEC 3/3 + 180 nm 门仿 3/3，可直接进数字后端 APR。
+- **尚未达标的签核层级**：**整芯流片签核（`Signoff-TO` / Tape-Out）尚不可签核**，还差 5 大硬闭环：① 4 个模拟/混合信号物理宏（Dither Cap-DAC、低抖动模拟 DCS、4 电平窗口比较器、CMOS/LVDS/ESD Pad 环）；② Phase R5 Cadence AMS 整芯数模混仿；③ 数字后端 APR/CTS/SPEF/后布线 STA·LEC·SDF/IR-EM；④ 模拟与整芯版图及代工厂 DRC/LVS/ANT/ERC；⑤ 整芯 PEX (`R+C+CC`) 后仿与全码直方图 INL/DNL、孔径抖动（`<100 fs`）验证（另：FPGA 伴随原型缺 Vivado 主机运行 `artix7_ooc.tcl`）。
+
+**产出文件与提交**
+
+- 沟通记录更新：[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 77 与沟通 77）。
