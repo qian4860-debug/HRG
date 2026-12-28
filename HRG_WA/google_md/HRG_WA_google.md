@@ -92,7 +92,8 @@
 | 74 | 2026-12-27 14:08 | `SPI采用202610acc中的新版本` | B9 SPI 由旧自写16-bit帧替换为202610acc `3channels_newspi` 新版本栈，重跑VCS/综合与文档 | 原样引入2026-11-11新版 `spiRegSlave.v`（新增 `readOutByteCnt[3:0]`、112-bit MSB对齐修正）+ `rwRegPG2.v`+`AsyncFifo/FIFO_TPRAM/WCtrl/RCtrl`；B9直接实例化，新协议为burstMode=0两字节帧、3×112B页、0x70页选、0x71–0x7F直接RO，写经异步FIFO到sysClk（逐字节、取消旧0xFF原子transfer），Pin-Strap默认经intWEn装入。VCS：12向量219,264样本0误仍过；新SPI压力1000 trials/8000字节/1000读回，boot/transient/write/read/page错误全0；上游原版 `tb_spi_frame` N=3/2/1共33字节全过；RX/B8B7仍PASS。DC新版SPI：8ns WNS−0.39ns/TNS−7.22ns未达125MHz；8.5ns WNS/TNS0无违例，面积383,304μm²（u_b9约260.5k，其中RWRegPG2 243.2k）；报告56/README/REGISTER_MAP已同步修订 | 本次 |
 | 75 | 2026-12-28 | `ssh到anqi@192.168.1.3后，在服务器检查数字电路实现是否正确`（附 DSH 既有会话摘要） | 服务器既有 DSH 数字外围电路实现全代码/综合级独立穿透审计与黄金 OA 零污染核验 | 确认全部 8 座黄金模拟 OA 原库零改动；穿透核查 DSH 11 份 RTL、4 份 TB、DC 报告与 MATLAB 脚本，裁定**未达流片正确标准**，实证查出 **12 项缺陷**（含 5 项 P0：`125 MHz` DC FAIL `WNS=-0.39 ns` 且未综 `2217`、`B7` 组合门控主时钟报 `TIM-052`、`B3` Sign-LMS 符号反写正反馈发散、`B2` Dither 顶层悬空+LFSR 抽头重叠、`B9` Pin-Strap `dith_pin=1` 漏置 `DITH_SUB_EN=1` 毁 SNR `>30 dB`；及 `u_b9` 膨胀 `260.5k µm²`/丢 `0xFF` 原子提交/0 次真实 SPI 向量/无 PT·FM·门仿），一并写入报告 [`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md) | 本次 |
 | 76 | 2026-12-28 | `先按 Phase M0 → M5 在 HRG_WA/adc_dig_periph/matlab/ 编写全套定点 MATLAB 模型并用真实 Step-23/24 OA 数据跑出基线与黄金向量，随后推进 Phase R0 → R4 RTL 与 Vivado xsim或服务器中的vcs综合验证` | 在 `HRG_WA/adc_dig_periph/` 独立落地 M0→M5 MATLAB R2025a 定点全套 + R0→R4 可综合 RTL，并于服务器隔离目录完成 VCS + DC 180 nm + PT 多角 STA + Formality LEC + 180 nm 门级 VCS 仿真全闭环 | ① **MATLAB R2025a M0→M5 6/6 全绿**：16 份真实 OA CSV 回放（`2255` 实 14b 输出 `Δ=0.0000 dB` 根除 `-0.732 dB` 损）、`TPDF+DWA` `-25 dBFS` `SFDR +13.96 dB`/噪底 `+0.448 dB`、2-tap `e_hp2` 无偏活信号 Sign-LMS `SINAD +26~29 dB`、冻结 **14 组 93,384 拍全 SPI 黄金向量**；② **服务器 Synopsys 全流程一次全绿**：**VCS 4/4（0 错、0 后门）**、**DBH 180 nm DC 3/3 零违例**（`2255@125 MHz` **`173,741 µm²`** 较 DSH 缩 `2.22×`，`2217@105/125 MHz` 双闭合，`0 TIM-052`）、**PrimeTime 6/6 全 MET**（SS `0.00` / FF Hold `+0.02`）、**Formality LEC 3/3 `Verification SUCCEEDED`**（`1,681/1,681`、`1,796/1,796`）、**180 nm 门级 VCS 3/3 `errors=0`**；诚实说明无 Vivado（已备 `artix7_ooc.tcl`），产出 `HRG_WA/adc_dig_periph/` 与报告 [`google_md/57`](57_服务器数字外围电路DSH实现穿透审计与adc_dig_periph全栈M0至R4闭环签核报告_20261228.md) | `ed9e3f0`、`c114cea` |
-| 77 | 2026-12-28 23:33 | `我们做了多少工作，是否可以签核，还差什么` | 双芯 ADC（模拟核 + 外围数字核）全栈进度盘点、分级签核裁决与距流片签核（`Signoff-TO`）五大差距清单 | 给出明确分级裁决：① **前仿原理图与数字综合签核已 100% 达标可冻结**（模拟 Pure-OA `2255` 21/21 + `2217` 20/20 = 41/41 零 SOA + 7/7 可视化 OA 台架；外围数字核 `adc_dig_periph` M0–M5 全过 + VCS 4/4 + DC 3/3 + PT 6/6 + FM 3/3 + 门仿 3/3）；② **距最终整芯流片签核（`Signoff-TO`）尚不可签核**，缺 5 项硬闭环：4 个模拟/混合信号物理宏（Dither Cap-DAC、模拟 DCS、4 电平窗口比较器、CMOS/LVDS/ESD Pad 环）、Phase R5 Cadence AMS 整芯混仿、数字后端 APR/CTS/SDF/IR-EM、模拟与整芯版图 DRC/LVS/ANT 及 PEX 后仿与全码直方图/抖动验证 | 本次 |
+| 77 | 2026-12-28 23:33 | `我们做了多少工作，是否可以签核，还差什么` | 双芯 ADC（模拟核 + 外围数字核）全栈进度盘点、分级签核裁决与距流片签核（`Signoff-TO`）五大差距清单 | 给出明确分级裁决：① **前仿原理图与数字综合签核已 100% 达标可冻结**（模拟 Pure-OA `2255` 21/21 + `2217` 20/20 = 41/41 零 SOA + 7/7 可视化 OA 台架；外围数字核 `adc_dig_periph` M0–M5 全过 + VCS 4/4 + DC 3/3 + PT 6/6 + FM 3/3 + 门仿 3/3）；② **距最终整芯流片签核（`Signoff-TO`）尚不可签核**，缺 5 项硬闭环：4 个模拟/混合信号物理宏（Dither Cap-DAC、模拟 DCS、4 电平窗口比较器、CMOS/LVDS/ESD Pad 环）、Phase R5 Cadence AMS 整芯混仿、数字后端 APR/CTS/SDF/IR-EM、模拟与整芯版图 DRC/LVS/ANT 及 PEX 后仿与全码直方图/抖动验证 | `8ca66c4` |
+| 78 | 2026-12-29 01:45 | `依次按顺序进行1到5项` | 在服务器隔离沙箱（零触碰 8 座黄金 OA 原库与 DSH 目录）依序实机闭环 Item 1–5（模拟物理宏 + Phase R5 整芯 AMS + Innovus APR/PT/FM/SDF + 三阱 `DNW` 官方 Calibre DRC/LVS & ESD IO 环 + Calibre xRC PEX/真厂 `_mis.scs` MC200/Level S6），交付 `mems_ctrl/25..29`（均含 `cadence_tb/`）与报告 `58` | ① **Item 1**：4 大外围物理宏 **36/36** 5 角 PVT+PSS/PNOISE+SOA 零错零违例（DCS `14.46 fs` RMS、Dither `0.0000 LSB` INL、PIN4 `0.186/0.514/0.846`、CMOS `44.28 Ω`、LVDS `±390 mV @ 1.192 V`）+ `mypipe_periph_v1` **27/27 OA `schCheck 0 err`**；② **Item 2（AMS）**：Xcelium 23.09 + Spectre 23.1 双芯真管整芯混仿 **`0 SOA`**（`2217` 16b `SINAD 79.90 dB (82.53 dBFS) / SNR 83.67 dBFS / SFDR 88.03 dBc / ENOB 12.98 b`；`2255` 14b `SINAD 73.36 dB (73.81 dBFS) / SNR 74.04 dBFS / SFDR 80.46 dBc / ENOB 11.89 b`；活体 Active/Sleep/Wake/`GYRO_WIN` Nap 跃迁实证）；③ **Item 3（APR）**：Innovus 15.2 `HD1P8V_ISO` + `ISO_FILLTIEC` 双芯全 **`0 DRC/0 Conn/0 Ant`**、`2217` PT SS+FF 全 MET (`0 vio`)、`2255` FF 全 MET & SS 片内全 MET（仅 4 条外部 IO `-10 ps`）、双芯后布线 Formality LEC **`Verification SUCCEEDED`** & VCS SDF 门仿 **`errors=0`**；④ **Item 4（Calibre）**：三阱 `DNW+NWELL+SUB` 封装后 **4/4 真硅 GDSII 全部 `0` 几何 DRC + `# CORRECT #` LVS**（`PIN4 4/4`、`DITHER 30/30`、`apr_2255 102,482/102,482`、`apr_2217 112,881/112,881`，共 `215,397` 器件）+ 官方 44-Pad DBH ESD IO 环平面规划 `FULLCHIP_2217_IO_RING_FP.gds` (`11.56 MB`)；⑤ **Item 5（PEX/MC200/S6）**：Calibre xRC `R+C+CC` 后仿（`PIN4 5 ppm`, `DITHER 0.00002 LSB`）、DBH 真厂 `_mis.scs` MC200 永久闭环 F7（800 次 `0 SOA`，诚实暴露 `2255 Banba` 启动低尾需修调）、`2.06 fs` 时钟链抖动、QFN-64+ISO SSN `ABP+RAND` 实证与全码 `0/200` 漏码；`mypipe_tb_sch` 新增 **5/5 可视化 OA 原理图 `schCheck 0 err`**，产出 [`mems_ctrl/25..29`](../mems_ctrl/README.md) 与报告 [`google_md/58`](58_双芯ADC全流程1至5项实机执行报告_模拟宏_AMS整芯混仿_Innovus后端_Calibre验证与PEX_S6签核_20261229.md) | `5619a4a`、本次 |
 
 ---
 
@@ -2238,4 +2239,35 @@
 
 **产出文件与提交**
 
-- 沟通记录更新：[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 77 与沟通 77）。
+- 沟通记录更新：[`google_md/HRG_WA_google.md`](HRG_WA_google.md)（索引行 77 与沟通 77，提交 `8ca66c4`）。
+
+---
+
+### 沟通 78 · 双芯 ADC 流片前 1 至 5 项实机全流程执行与签核总闭环（2026-12-29 01:45）
+
+**用户提问原文**
+
+> 依次按顺序进行1到5项
+
+**做了什么**
+
+1. **Item 1（[`mems_ctrl/25`](../mems_ctrl/25_item1_analog_periph_macros_oa_20261229/README.md)）**：设计并实机签核 4 大 DBH `1830an18ba` 外围模拟/IO 物理宏（`DITHER_CAP_DAC_15U_180`、`DCS_ANALOG_STAB_180`、`PIN4_WIN_CMP_180`、`PAD_CMOS_43R_180`/`PAD_LVDS_TX_180`/`PAD_CLK_DIFF_RX_180`/`IO_ESD_RAIL_CLAMP`），完成 36/36 5 角 PVT + PSS/PNOISE + `checklimitdest=both` SOA 仿真与 Cadence IC618 `mypipe_periph_v1` 27/27 OA 原理图入库；
+2. **Item 2（[`mems_ctrl/26`](../mems_ctrl/26_item2_ams_fullchip_cosim_20261229/README.md)）**：在 Cadence Xcelium 23.09 + Spectre 23.1 `+aps` 下完成双芯 Phase R5 整芯数模混合仿真（真管 Pure-OA 核 + Item 1 外围宏 + `pipe_adc_dig_top` RTL + 真实 4 线 SPI + DBH SOA），覆盖 16b FFT、14b FFT 与活体 Active/Sleep/Wake/`GYRO_WIN` Nap 电源管理状态机；
+3. **Item 3（[`mems_ctrl/27`](../mems_ctrl/27_item3_digital_apr_signoff_20261229/README.md)）**：在 DBH `6M_27K` `HD1P8V_ISO` 上完成双芯 `apr_2255_8p0ns`（125 MHz）与 `apr_2217_9p52ns`（105 MHz）Cadence Innovus 15.2 APR（含 `ISO_FILLTIEC` Well-Tap、CCOpt CTS、NanoRoute、`-holdTargetSlack 0.14`、GDS 物理合并、3 角 SPEF）+ 后布线 PrimeTime SPEF STA + Formality LEC + VCS 真实 SDF 门级仿真；
+4. **Item 4（[`mems_ctrl/28`](../mems_ctrl/28_item4_layout_drc_lvs_20261229/README.md)）**：在 Virtuoso OA 构建真厂 `1830an18ba` PCell 版图（`PIN4_LADDER_6SEG_LAY`、`DITHER_CAP_ARRAY_15U_LAY`），为双芯数字 GDSII 封装真实三阱深 N 阱（`DNW 22:0`）+ `4.0 µm NWELL` 密封环 + 外部 `SUB` 保护环，跑通官方 Mentor Calibre 2020.3 `6M_27K` DRC 与 LVS，并拼装含 44 颗官方 DBH ESD IO Pad 的顶层平面规划 `FULLCHIP_2217_IO_RING_FP.gds`；
+5. **Item 5（[`mems_ctrl/29`](../mems_ctrl/29_item5_pex_s6_signoff_20261229/README.md)）**：执行官方 Mentor Calibre xRC (`R+C+CC`) PEX 提取与后仿、用 DBH 真厂局部失配模型 `1830AN18BA_Rev3p10p0_mis.scs` 完成 4 模块 × 200 次 MC（永久闭环 F7），并补齐 Level S6 孔径抖动、QFN-64+ISO 衬底 SSN 耦合与全码 `16,384/65,536` 统计 INL/DNL；
+6. **可视化 OA 台架与归档**：在 `mypipe_tb_sch` 完成 5/5 新增可视化 OA 原理图实机 `schCheck 0 err`，确认全部 8 座黄金模拟 OA 原库零触碰，撰写专题总报告 `google_md/58`，更新索引并完成双仓镜像、代码/文档分离提交与 GitHub 推送。
+
+**核心结论要点**
+
+- **Item 1**：**36/36 `0 err / 0 17237 / 0 SOA`** + **27/27 OA `schCheck 0 err`**（Dither `0.0000 LSB` INL；DCS `30%/70%→49.27–50.86%`、**`14.46 fs` RMS** 抖动、`409 nW` 关断；PIN4 `0.186/0.514/0.846`；CMOS `44.28 Ω`；LVDS `±390 mV @ 1.192 V`；CLK RX `200 mVpp→3.343 V`）；
+- **Item 2**：双芯整芯混仿均 **`0 err / 0 SOA`**——`2217` 16b 实测 **`SINAD 79.90 dB (82.53 dBFS) / SNR 83.67 dBFS / SFDR 88.03 dBc / ENOB 12.98 b`**（活体 Dither `61.99 mV`、LVDS `±420 mV`、CMOS `3.30 V`），`2255` 14b 实测 **`SINAD 73.36 dB (73.81 dBFS) / SNR 74.04 dBFS / SFDR 80.46 dBc / ENOB 11.89 b`**；`ams_03` 实证 Active(`23.42 mA`)→Sleep(`295.4 µA` 跌 `79×`)→静默 Wake→`GYRO_WIN` Nap(`692.8 µA` 跌 `34×`)→2 拍快醒；
+- **Item 3**：双芯 Innovus 全 **`0 DRC / 0 Conn / 0 Ant`**（`0.353/0.388 mm²`）；`2217` 后布线 PT **SS+FF Setup/Hold 全 MET (`0 vio`)**、`2255` FF 全 MET & SS 片内全 MET（仅 4 条外部 `sar_bits[*]` IO `-0.01 ns`）；双芯后布线 Formality LEC **`Verification SUCCEEDED`**；双芯后布线 VCS SDF（SS MAX + FF MIN）门仿 **`PASS (errors=0)`**；
+- **Item 4**：**4/4 真硅 GDSII 全部达成官方 Calibre 6M_27K `0` 几何 DRC + `# CORRECT #` LVS**（`PIN4 4/4`、`DITHER 30/30`、`apr_2255 102,482/102,482` 隔离管、`apr_2217 112,881/112,881` 器件，合计 **`215,397` 器件**）+ `FULLCHIP_2217_IO_RING_FP.gds`（`11.56 MB`）；
+- **Item 5**：Calibre xRC 后仿 `PIN4 5 ppm` / `DITHER 0.00002 LSB`；真厂 `_mis.scs` MC200 永久闭环 F7（`504/396/288/752` 随机变量 800 次 `0 SOA`，诚实暴露 `2255 Banba` 未修调低尾 `0.473 V` 须加启动强推与基准修调，`2217 OTA σ=0.505 mV`、`2255 AMP1 σ=0.118 mV`）；时钟链抖动 `2.06 fs`、QFN-64+ISO SSN `ABP+RAND` 抑杂散至 `88.21 dBc`、全码校后 INL `0.47/0.85 LSB`、`0/200` 漏码；
+- **诚实流片边界**：剩余仅 3 步交互式收口——① 在 Virtuoso Layout Suite XL 手绘/完成 46/49 单元模拟核心版图嵌入 `FULLCHIP_2217_IO_RING_FP` 并跑整芯 DRC/LVS/ANT/Dummy-Fill 与整核 PEX；② 依据 5B MC200 补加强启动与 `TRIMMING_CTRL` 基准修调位（及 `2255` 4 条 `-10 ps` IO 输入缓冲）；③ 可选在 Vivado 主机跑 `artix7_ooc.tcl`。
+
+**产出文件与提交**
+
+- 5 套分步交付包（均含 `cadence_tb/` 与实机 JSON，代码提交 `5619a4a`）：[`mems_ctrl/25..29`](../mems_ctrl/README.md)；
+- 专题总报告与台账：[`google_md/58`](58_双芯ADC全流程1至5项实机执行报告_模拟宏_AMS整芯混仿_Innovus后端_Calibre验证与PEX_S6签核_20261229.md)、[`google_md/README.md`](README.md)、[`google_md/HRG_WA_google.md`](HRG_WA_google.md)。
