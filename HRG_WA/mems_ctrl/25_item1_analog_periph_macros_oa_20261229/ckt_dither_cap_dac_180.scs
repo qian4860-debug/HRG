@@ -1,0 +1,111 @@
+// ============================================================================
+// Item 1 Macro 1: DITHER_CAP_DAC_15U_180 (DBH 1830an18ba 180nm BSIM3v3)
+// 15-Unit Differential Switched-Capacitor Internal Dither DAC for Stage-1 MDAC
+// Driven by B2 digital dith_dwa_therm[14:0] (1.8V) + DITH_EN (1.8V)
+// Integrates 15x 1.8V->3.3V 5p0v level shifters, complementary 5p0v TG switches
+// and 15x matched cap_mim_2f (2u x 2u = 10.15 fF -> +/-6.3% FS @ 2.4 pF Cs1).
+// Zero 1p8v exposure to 3.3V rail -> guaranteed 0 SOA across 5 PVT corners.
+// ============================================================================
+simulator lang=spectre
+
+// Compact 1.8V inverter (used solely in 1.8V digital input pre-stage)
+subckt DITH_INV_1V8 IN OUT VDD18 VSS
+    Mp (OUT IN VDD18 VDD18 VSS) pch_svt_iso_1p8v length=240n width=1.6u
+    Mn (OUT IN VSS VSS VDD18 VSS) nch_svt_iso_1p8v length=240n width=0.8u
+ends DITH_INV_1V8
+
+// 5p0v inverter (3.3V domain, 5.5V rated -> 0 SOA)
+subckt DITH_INV_3V3 IN OUT VDD33 VSS
+    Mp (OUT IN VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=3.0u
+    Mn (OUT IN VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=1.5u
+ends DITH_INV_3V3
+
+// 5p0v NAND2 (3.3V domain)
+subckt DITH_NAND2_3V3 A B OUT VDD33 VSS
+    Mp1 (OUT A VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2.4u
+    Mp2 (OUT B VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2.4u
+    Mn1 (OUT A NM VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2.4u
+    Mn2 (NM  B VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2.4u
+ends DITH_NAND2_3V3
+
+// 5p0v NOR2 (3.3V domain)
+subckt DITH_NOR2_3V3 A B OUT VDD33 VSS
+    Mp1 (PM  A VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=4.0u
+    Mp2 (OUT B PM VDD33 VSS)    pch_svt_iso_5p0v length=500n width=4.0u
+    Mn1 (OUT A VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=1.5u
+    Mn2 (OUT B VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=1.5u
+ends DITH_NOR2_3V3
+
+// 1.8V -> 3.3V Cross-Coupled Level Shifter (5p0v HV-safe, fast @ SS 1.62V)
+subckt DITH_LS_1V8_3V3 IN OUT OUTB VDD18 VDD33 VSS
+    Xinv (IN INB VDD18 VSS) DITH_INV_1V8
+    Mn1  (QB IN  VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=4.5u
+    Mn2  (Q  INB VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=4.5u
+    Mp1  (QB Q   VDD33 VDD33 VSS)   pch_svt_iso_5p0v length=800n width=0.9u
+    Mp2  (Q  QB  VDD33 VDD33 VSS)   pch_svt_iso_5p0v length=800n width=0.9u
+    Xbo  (QB OUT  VDD33 VSS) DITH_INV_3V3
+    Xbob (Q  OUTB VDD33 VSS) DITH_INV_3V3
+ends DITH_LS_1V8_3V3
+
+// 5p0v Complementary Transmission Gate
+subckt DITH_TG_3V3 A B EN ENB VDD33 VSS
+    Mn (A EN  B VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2.5u
+    Mp (A ENB B VDD33 VSS)     pch_svt_iso_5p0v length=500n width=5.0u
+ends DITH_TG_3V3
+
+// Single Differential Dither Unit Slice:
+//   PHI1=1 (or EN=0): C_p and C_n bottom plates connect to VCM (zero injection)
+//   PHI2=1 & EN=1:    DTH=1 -> C_p=REFH, C_n=REFL; DTH=0 -> C_p=REFL, C_n=REFH
+subckt DITH_SLICE_3V3 DTH_1V8 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS
+    Xls  (DTH_1V8 D3 D3B VDD18 VDD33 VSS) DITH_LS_1V8_3V3
+
+    // Active hold enable = PHI2_3V & EN_3V
+    Xan_act (PHI2_3V EN_3V ACTB VDD33 VSS) DITH_NAND2_3V3
+    Xinv_act (ACTB ACT VDD33 VSS) DITH_INV_3V3
+
+    // SEL_P = ACT & D3  (C_p->REFH, C_n->REFL)
+    // SEL_N = ACT & D3B (C_p->REFL, C_n->REFH)
+    // SEL_CM = ACTB     (C_p->VCM,  C_n->VCM)
+    Xsp  (ACT D3  SEL_PB VDD33 VSS) DITH_NAND2_3V3
+    Xspi (SEL_PB SEL_P VDD33 VSS)   DITH_INV_3V3
+    Xsn  (ACT D3B SEL_NB VDD33 VSS) DITH_NAND2_3V3
+    Xsni (SEL_NB SEL_N VDD33 VSS)   DITH_INV_3V3
+
+    // Bottom plate switches for P-side capacitor
+    Xtg_ph (BOT_P REFH SEL_P  SEL_PB VDD33 VSS) DITH_TG_3V3
+    Xtg_pl (BOT_P REFL SEL_N  SEL_NB VDD33 VSS) DITH_TG_3V3
+    Xtg_pc (BOT_P VCM  ACTB   ACT    VDD33 VSS) DITH_TG_3V3
+
+    // Bottom plate switches for N-side capacitor (complementary polarity)
+    Xtg_nl (BOT_N REFL SEL_P  SEL_PB VDD33 VSS) DITH_TG_3V3
+    Xtg_nh (BOT_N REFH SEL_N  SEL_NB VDD33 VSS) DITH_TG_3V3
+    Xtg_nc (BOT_N VCM  ACTB   ACT    VDD33 VSS) DITH_TG_3V3
+
+    // Matched unit MIM capacitors (2u x 2u = 10.15 fF each)
+    C_p (VIP_SUM BOT_P) cap_mim_2f w=2u l=2u
+    C_n (VIN_SUM BOT_N) cap_mim_2f w=2u l=2u
+ends DITH_SLICE_3V3
+
+// Top-Level 15-Unit Differential Dither Cap-DAC Macro
+subckt DITHER_CAP_DAC_15U_180 DTH0 DTH1 DTH2 DTH3 DTH4 DTH5 DTH6 DTH7 \
+                              DTH8 DTH9 DTH10 DTH11 DTH12 DTH13 DTH14 \
+                              DITH_EN PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM \
+                              VDD18 VDD33 VSS
+    Xls_en (DITH_EN EN_3V EN_3VB VDD18 VDD33 VSS) DITH_LS_1V8_3V3
+
+    X_u0  (DTH0  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u1  (DTH1  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u2  (DTH2  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u3  (DTH3  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u4  (DTH4  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u5  (DTH5  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u6  (DTH6  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u7  (DTH7  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u8  (DTH8  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u9  (DTH9  EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u10 (DTH10 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u11 (DTH11 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u12 (DTH12 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u13 (DTH13 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+    X_u14 (DTH14 EN_3V PHI2_3V VIP_SUM VIN_SUM REFH REFL VCM VDD18 VDD33 VSS) DITH_SLICE_3V3
+ends DITHER_CAP_DAC_15U_180

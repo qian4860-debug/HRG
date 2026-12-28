@@ -1,0 +1,124 @@
+{
+  "apr_2255_8p0ns": {
+    "tag": "apr_2255_8p0ns",
+    "chip_id": 0,
+    "out_dir": "/home/anqi/workspace/anqi/google/item3_apr_work/apr_2255_8p0ns",
+    "innovus_rc": 0,
+    "drc_vio": 0,
+    "conn_vio": 0,
+    "ant_vio": 0,
+    "summary": {
+      "die_area_um2": 353024.851,
+      "core_area_um2": 289614.931,
+      "stdcell_area_um2": 289614.931,
+      "total_wirelength_um": 392208.49
+    },
+    "gds_bytes": 9992626,
+    "gds_sha256": "b0b3e4fa77970b88bd114336a53f73287ac43280a78d661b95b33e86fa2f4dc5",
+    "pt": {
+      "SS": {
+        "rc": 0,
+        "setup": {
+          "status": "MET",
+          "slack": 0.15
+        },
+        "hold": {
+          "status": "VIOLATED",
+          "slack": -0.01
+        },
+        "all_violators_count": 4
+      },
+      "FF": {
+        "rc": 0,
+        "setup": {
+          "status": "MET",
+          "slack": 4.7
+        },
+        "hold": {
+          "status": "MET",
+          "slack": 0.12
+        },
+        "all_violators_count": 0
+      }
+    },
+    "fm_lec": {
+      "rc": 0,
+      "succeeded": true
+    },
+    "sdf_sim": {
+      "SS": {
+        "rc": 0,
+        "pass": true,
+        "timing_violations": 24,
+        "summary": "POSTROUTE_SDF_SIM chip=0 half_per=4.000ns vecs=3 cycles=2841 errors=0"
+      },
+      "FF": {
+        "rc": 0,
+        "pass": true,
+        "timing_violations": 0,
+        "summary": "POSTROUTE_SDF_SIM chip=0 half_per=4.000ns vecs=3 cycles=2841 errors=0"
+      }
+    }
+  },
+  "apr_2217_9p52ns": {
+    "tag": "apr_2217_9p52ns",
+    "chip_id": 1,
+    "out_dir": "/home/anqi/workspace/anqi/google/item3_apr_work/apr_2217_9p52ns",
+    "innovus_rc": 0,
+    "drc_vio": 0,
+    "conn_vio": 0,
+    "ant_vio": 0,
+    "summary": {
+      "die_area_um2": 387775.181,
+      "core_area_um2": 321166.541,
+      "stdcell_area_um2": 321166.541,
+      "total_wirelength_um": 431151.73
+    },
+    "gds_bytes": 10465450,
+    "gds_sha256": "7ecfef036ceca3d9c6e0b6e6571adec6e90c3fed8c8265ab557ed576d3c96379",
+    "pt": {
+      "SS": {
+        "rc": 0,
+        "setup": {
+          "status": "MET",
+          "slack": 0.2
+        },
+        "hold": {
+          "status": "MET",
+          "slack": 0.06
+        },
+        "all_violators_count": 0
+      },
+      "FF": {
+        "rc": 0,
+        "setup": {
+          "status": "MET",
+          "slack": 5.63
+        },
+        "hold": {
+          "status": "MET",
+          "slack": 0.15
+        },
+        "all_violators_count": 0
+      }
+    },
+    "fm_lec": {
+      "rc": 0,
+      "succeeded": true
+    },
+    "sdf_sim": {
+      "SS": {
+        "rc": 0,
+        "pass": true,
+        "timing_violations": 4,
+        "summary": "POSTROUTE_SDF_SIM chip=1 half_per=4.760ns vecs=4 cycles=4968 errors=0"
+      },
+      "FF": {
+        "rc": 0,
+        "pass": true,
+        "timing_violations": 0,
+        "summary": "POSTROUTE_SDF_SIM chip=1 half_per=4.760ns vecs=4 cycles=4968 errors=0"
+      }
+    }
+  }
+}

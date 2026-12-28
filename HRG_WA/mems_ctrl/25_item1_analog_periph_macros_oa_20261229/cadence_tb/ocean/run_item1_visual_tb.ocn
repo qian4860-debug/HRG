@@ -1,0 +1,20 @@
+;; ============================================================================
+;; Item 1 Cadence OCEAN Launch Script (Forces DBH SOA + checklimitdest=both)
+;; ============================================================================
+simulator('spectre)
+design("mypipe_tb_sch" "tb_item1_4macros_vis" "schematic")
+resultsDir("/tmp/item1_ocean_sim")
+modelFile(
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_svt018")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_svt050")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "typ_res")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "typ_cap")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_dio")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_esd")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_SOA.scs" "")
+)
+option('checklimitdest "both" 'redefinedparams "warning" 'reltol "1e-4")
+analysis('tran ?stop "500n" ?errpreset "moderate")
+temp(27)
+run()
+printf("[ITEM1-OCEAN] Completed with checklimitdest=both\n")

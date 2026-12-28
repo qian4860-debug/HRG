@@ -1,0 +1,73 @@
+// ============================================================================
+// Item 1 Cadence Visual TB: Behavioral Dither 15-bit Thermometer & Clock Driver
+//   Generates 15-bit 1.8V thermometer DWA code + PHI2_DTH + DITH_EN for live
+//   inspection of DITHER_CAP_DAC_15U_180 in Virtuoso Schematic / ADE L.
+// ============================================================================
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_item1_macro_stim(clk_in, phi2_dth, dith_en,
+                           d0, d1, d2, d3, d4, d5, d6, d7,
+                           d8, d9, d10, d11, d12, d13, d14,
+                           v_pin4, lvds_din, lvds_oen, cmos_din, cmos_oen, gnd);
+    output clk_in, phi2_dth, dith_en;
+    output d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14;
+    output v_pin4, lvds_din, lvds_oen, cmos_din, cmos_oen;
+    inout  gnd;
+    electrical clk_in, phi2_dth, dith_en;
+    electrical d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14;
+    electrical v_pin4, lvds_din, lvds_oen, cmos_din, cmos_oen, gnd;
+
+    parameter real fs      = 105.0e6;
+    parameter real vdd18   = 1.8;
+    parameter real vdd33   = 3.3;
+    parameter real tr      = 120.0e-12;
+
+    integer cyc, code;
+    real clk_v, p2_v, pin4_v, din_v;
+
+    analog begin
+        @(initial_step) begin
+            cyc = 0; code = 0;
+            clk_v = 0.0; p2_v = 0.0; pin4_v = 0.1; din_v = 0.0;
+        end
+        @(timer(0.0, 0.5/fs)) begin
+            if (clk_v < 0.5) begin
+                clk_v = vdd33;
+                p2_v  = 0.0;
+                cyc   = cyc + 1;
+                code  = cyc % 16;
+                din_v = (cyc % 2) ? vdd18 : 0.0;
+                pin4_v = (cyc < 8) ? 0.15 : ((cyc < 16) ? 1.10 : ((cyc < 24) ? 2.20 : 3.15));
+            end else begin
+                clk_v = 0.0;
+                p2_v  = vdd33;
+            end
+        end
+
+        V(clk_in,   gnd) <+ transition(clk_v, 0.0, tr, tr);
+        V(phi2_dth, gnd) <+ transition(p2_v,  0.0, tr, tr);
+        V(dith_en,  gnd) <+ vdd18;
+        V(v_pin4,   gnd) <+ transition(pin4_v, 0.0, 2.0e-9, 2.0e-9);
+        V(lvds_din, gnd) <+ transition(din_v,  0.0, tr, tr);
+        V(lvds_oen, gnd) <+ vdd18;
+        V(cmos_din, gnd) <+ transition(din_v,  0.0, tr, tr);
+        V(cmos_oen, gnd) <+ vdd18;
+
+        V(d0,  gnd) <+ transition((code >  0) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d1,  gnd) <+ transition((code >  1) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d2,  gnd) <+ transition((code >  2) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d3,  gnd) <+ transition((code >  3) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d4,  gnd) <+ transition((code >  4) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d5,  gnd) <+ transition((code >  5) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d6,  gnd) <+ transition((code >  6) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d7,  gnd) <+ transition((code >  7) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d8,  gnd) <+ transition((code >  8) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d9,  gnd) <+ transition((code >  9) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d10, gnd) <+ transition((code > 10) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d11, gnd) <+ transition((code > 11) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d12, gnd) <+ transition((code > 12) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d13, gnd) <+ transition((code > 13) ? vdd18 : 0.0, 0.0, tr, tr);
+        V(d14, gnd) <+ transition((code > 14) ? vdd18 : 0.0, 0.0, tr, tr);
+    end
+endmodule

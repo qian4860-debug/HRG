@@ -1,0 +1,117 @@
+// ============================================================================
+// Item 1 Macro 3: PIN4_WIN_CMP_180 (DBH 1830an18ba 180nm BSIM3v3)
+// 4-Level Static Pin-Strap Window Comparator (LTC2255 Table 1 / LTC2217 Table 2)
+// Decodes analog pin voltage V_PIN in [0, VDD33] into 2-bit 1.8V digital CODE[1:0]:
+//   [0, 1/6 VDD33]      -> 00
+//   [1/6, 1/2 VDD33]    -> 01
+//   [1/2, 5/6 VDD33]    -> 10
+//   [5/6, VDD33]        -> 11
+// Features matched 6-segment res_pp1_hsr_1k ladder, rail-capable PMOS (low) and
+// NMOS (mid/high) Schmitt hysteresis comparators (~+/-25 mV), static decoder,
+// 3.3V->1.8V safe level-down buffers, <45 uA total supply, 0 SOA across 5 PVT.
+// ============================================================================
+simulator lang=spectre
+
+subckt P4_INV_5V IN OUT VDD33 VSS
+    Mp (OUT IN VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2u
+    Mn (OUT IN VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=1u
+ends P4_INV_5V
+
+subckt P4_INV_1V8 IN OUT VDD18 VSS
+    Mp (OUT IN VDD18 VDD18 VSS) pch_svt_iso_1p8v length=240n width=1.6u
+    Mn (OUT IN VSS VSS VDD18 VSS) nch_svt_iso_1p8v length=240n width=0.8u
+ends P4_INV_1V8
+
+// Safe 3.3V -> 1.8V level-down buffer (uses 5p0v input inverter on VDD18!
+// Because 5p0v gate is rated 5.5V, driving its gate with 3.3V while its drain/source
+// sits on VDD18 produces ZERO SOA across all 5 PVT corners!)
+subckt P4_LVLDN_3V3_1V8 IN_3V OUT_1V8 VDD18 VDD33 VSS
+    Mp1 (N1 IN_3V VDD18 VDD18 VSS)       pch_svt_iso_5p0v length=500n width=4u
+    Mn1 (N1 IN_3V VSS VSS VDD33 VSS)     nch_svt_iso_5p0v length=500n width=2u
+    Mp2 (OUT_1V8 N1 VDD18 VDD18 VSS)     pch_svt_iso_5p0v length=500n width=4u
+    Mn2 (OUT_1V8 N1 VSS VSS VDD33 VSS)   nch_svt_iso_5p0v length=500n width=2u
+ends P4_LVLDN_3V3_1V8
+
+// Low-threshold PMOS-input comparator (handles V_TH1 = 1/6 VDD33 cleanly down to 0V)
+// Positive feedback cross-coupled NMOS pair adds ~+/-25 mV Schmitt hysteresis.
+subckt P4_CMP_PMOS VIN VREF OUT VDD33 VSS
+    R_bp (NB_P VSS) res_pp1_hsr_1k width=2u length=160u
+    Mp_b (NB_P NB_P VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=4u
+    Mp_t (TAIL NB_P VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=6u
+
+    // PMOS diff pair: VIN > VREF -> I_p1 drops, I_p2 rises -> N2 rises -> OUT = 1
+    Mp1 (N1 VIN  TAIL VDD33 VSS) pch_svt_iso_5p0v length=1u width=8u
+    Mp2 (N2 VREF TAIL VDD33 VSS) pch_svt_iso_5p0v length=1u width=8u
+    // Hysteretic cross-coupled NMOS load (W_cross/W_diode = 1.25 -> clean +/-25 mV)
+    Mn_d1 (N1 N1 VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=2.0u
+    Mn_d2 (N2 N2 VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=2.0u
+    Mn_x1 (N1 N2 VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=2.4u
+    Mn_x2 (N2 N1 VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=2.4u
+
+    // Second gain stage (diff-to-SE): N2 high -> N3 low -> OUT high
+    Mn_s1 (N3 N2 VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=800n width=4u
+    Mp_s1 (N3 NB_P VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=4u
+    Xinv  (N3 OUT VDD33 VSS)        P4_INV_5V
+ends P4_CMP_PMOS
+
+// Mid/High-threshold NMOS-input comparator (handles 1/2 & 5/6 VDD33 cleanly up to VDD33)
+subckt P4_CMP_NMOS VIN VREF OUT VDD33 VSS
+    R_bn (VDD33 NB_N) res_pp1_hsr_1k width=2u length=160u
+    Mn_b (NB_N NB_N VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=4u
+    Mn_t (TAIL NB_N VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=6u
+
+    // NMOS diff pair: VIN > VREF -> I_n1 rises -> N1 drops, N2 rises -> P-stage drives N3 low -> OUT=1
+    Mn1 (N1 VIN  TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=8u
+    Mn2 (N2 VREF TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=8u
+    // Hysteretic cross-coupled PMOS load
+    Mp_d1 (N1 N1 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=2.0u
+    Mp_d2 (N2 N2 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=2.0u
+    Mp_x1 (N1 N2 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=2.4u
+    Mp_x2 (N2 N1 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=2.4u
+
+    // Second gain stage: N1 drops -> Mp_s1 turns ON -> N3 rises -> Xinv1/2 -> OUT=1
+    Mp_s1 (N3 N1   VDD33 VDD33 VSS)   pch_svt_iso_5p0v length=800n width=4u
+    Mn_s1 (N3 NB_N VSS   VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=3u
+    Xi1   (N3 N3B  VDD33 VSS)         P4_INV_5V
+    Xi2   (N3B OUT VDD33 VSS)         P4_INV_5V
+ends P4_CMP_NMOS
+
+// Top-level 4-Level Window Comparator Macro
+subckt PIN4_WIN_CMP_180 V_PIN CODE1 CODE0 VDD18 VDD33 VSS
+    // Matched 6-segment resistor divider (6 x 40 kOhm = 240 kOhm -> 13.75 uA @ 3.3V)
+    R1 (VDD33 V56) res_pp1_hsr_1k width=2u length=80u
+    R2 (V56   V46) res_pp1_hsr_1k width=2u length=80u
+    R3 (V46   V36) res_pp1_hsr_1k width=2u length=80u
+    R4 (V36   V26) res_pp1_hsr_1k width=2u length=80u
+    R5 (V26   V16) res_pp1_hsr_1k width=2u length=80u
+    R6 (V16   VSS) res_pp1_hsr_1k width=2u length=80u
+
+    // 3 window comparators -> thermometer C1 (1/6), C2 (1/2), C3 (5/6)
+    Xc1 (V_PIN V16 C1 VDD33 VSS) P4_CMP_PMOS
+    Xc2 (V_PIN V36 C2 VDD33 VSS) P4_CMP_NMOS
+    Xc3 (V_PIN V56 C3 VDD33 VSS) P4_CMP_NMOS
+
+    // Static thermometer -> binary: CODE1_3V = C2; CODE0_3V = C3 | (C1 & ~C2)
+    Xic2  (C2 C2B VDD33 VSS) P4_INV_5V
+    // NAND2(C1, C2B) = A1B
+    Mp_a1 (A1B C1  VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2u
+    Mp_a2 (A1B C2B VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2u
+    Mn_a1 (A1B C1  AM  VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2u
+    Mn_a2 (AM  C2B VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2u
+    Xic3  (C3  C3B VDD33 VSS) P4_INV_5V
+    // NAND2(C3B, A1B) = C3 | (C1 & C2B) = CODE0_3V
+    Mp_o1 (CODE0_3V C3B VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2u
+    Mp_o2 (CODE0_3V A1B VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=2u
+    Mn_o1 (CODE0_3V C3B OM  VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2u
+    Mn_o2 (OM       A1B VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=2u
+
+    // Delay-matched C2 path (slightly slower than CODE0_3V -> strictly zero 01->11->10 race glitch!)
+    Xic2_m1 (C2B   C2_D1 VDD33 VSS) P4_INV_5V
+    C_dgl   (C2_D1 VSS)             cap_mim_2f w=6u l=6u
+    Xic2_m2 (C2_D1 C2_D2 VDD33 VSS) P4_INV_5V
+    Xic2_m3 (C2_D2 CODE1_3V VDD33 VSS) P4_INV_5V
+
+    // Safe level-down to 1.8V digital domain
+    Xdn1 (CODE1_3V CODE1 VDD18 VDD33 VSS) P4_LVLDN_3V3_1V8
+    Xdn0 (CODE0_3V CODE0 VDD18 VDD33 VSS) P4_LVLDN_3V3_1V8
+ends PIN4_WIN_CMP_180

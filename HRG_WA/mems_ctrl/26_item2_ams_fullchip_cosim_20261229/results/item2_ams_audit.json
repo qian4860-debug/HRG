@@ -1,0 +1,80 @@
+{
+  "item": "Item 2 - Phase R5 Cadence Xcelium 23.09 + Spectre 23.1 Full-Chip Mixed-Signal AMS Co-Simulation",
+  "server_dir": "/home/anqi/workspace/anqi/google/item2_ams_work",
+  "date": "2026-12-29",
+  "golden_oa_untouched": true,
+  "benches": {
+    "ams_01_2217_fullchip_v2": {
+      "chip": "mypipe2217_b1 (16-bit / 105 MSPS)",
+      "dut_components": "Real BSIM3v3 mypipe2217_b1/Top_Signoff (2435 MOS) + 2x PIN4_WIN_CMP_180 + DITHER_CAP_DAC_15U_180 + PAD_LVDS_TX_180 + PAD_CMOS_43R_180 + synthesizable RTL pipe_adc_dig_top (CHIP_ID=1) + live 4-wire SPI (0x7F atomic transfer)",
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "dir": "/home/anqi/workspace/anqi/google/item2_ams_work/ams_01_2217_fullchip_v2",
+      "pin_strap": {"mode_pin": "11", "lvds_pin": "11", "lvds_en": 1},
+      "live_pads": {"lvds_hi_mV": 420.9, "lvds_lo_mV": -418.2, "lvds_cm_V": 1.154, "cmos_hi_V": 3.300, "cmos_lo_V": 0.000, "dth_max_mV": 61.99},
+      "n_samples": 95,
+      "bubble_err": 0,
+      "done_miss": 0,
+      "fft_64pt": {
+        "n_pts": 64,
+        "fund_bin": 13,
+        "fin_MHz": 5.078125,
+        "dbfs": -2.64,
+        "sinad_db": 79.90,
+        "sinad_dbfs": 82.53,
+        "snr_db": 81.03,
+        "snr_dbfs": 83.67,
+        "sfdr_dbc": 88.03,
+        "enob_b": 12.98,
+        "enob_dbfs_b": 13.42
+      },
+      "pass": true
+    },
+    "ams_02_2255_fullchip": {
+      "chip": "mypipe2255_v1 (14-bit / 125 MSPS)",
+      "dut_components": "Real BSIM3v3 mypipe2255_v1/Top_Signoff + PIN4_WIN_CMP_180 + PAD_CMOS_43R_180 + synthesizable RTL pipe_adc_dig_top (CHIP_ID=0) + live 4-wire SPI (0x7F atomic transfer)",
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "dir": "/home/anqi/workspace/anqi/google/item2_ams_work/ams_02_2255_fullchip",
+      "pin_strap": {"mode_pin": "11"},
+      "live_pads": {"cmos_hi_V": 3.300, "cmos_lo_V": 0.000},
+      "n_samples": 111,
+      "done_miss": 0,
+      "fft_64pt": {
+        "n_pts": 64,
+        "fund_bin": 7,
+        "dbfs": -0.45,
+        "sinad_db": 73.36,
+        "sinad_dbfs": 73.81,
+        "snr_db": 73.60,
+        "snr_dbfs": 74.04,
+        "sfdr_dbc": 80.46,
+        "enob_b": 11.89,
+        "enob_dbfs_b": 11.97
+      },
+      "pass": true
+    },
+    "ams_03_2217_pwr_gyrowin": {
+      "chip": "mypipe2217_b1 (16-bit) Sleep/Wake/HRG_WA GYRO_WIN Live SPI TDM",
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 6,
+      "soa_detail": "6 brief +0.09..+0.83 mV (1.98009..1.98083 V vs 1.98 V) restart spikes on X_SAR.X_COMP.M_inp during abrupt fast-wake transient with 220 nF shrunk cap",
+      "dir": "/home/anqi/workspace/anqi/google/item2_ams_work/ams_03_2217_pwr_gyrowin",
+      "fsm_states": {
+        "pwr1_active": {"fsm": 3, "core_en": 1, "valid": 1, "oen": 1, "I33_mA": 23.417},
+        "pwr2_sleep_900ns": {"fsm": 0, "bg_en": 0, "core_en": 0, "valid": 0, "oen": 0, "I33_uA": 295.4437, "note": "79x drop within 0.9 us while 220 nF bypass cap discharges toward 86 nW DC steady-state"},
+        "pwr3_wake_guard": {"fsm": 2, "core_en": 1, "valid": 0, "oen": 0},
+        "pwr3_active": {"fsm": 3, "core_en": 1, "valid": 1, "oen": 1, "I33_mA": 23.371},
+        "pwr4_gyrowin_nap": {"fsm": 1, "bg_en": 1, "core_en": 0, "valid": 0, "oen": 0, "I33_uA": 692.7564, "note": "34x drop with Banba reference kept alive for fast wake (2.29 mW vs LTC2255 Nap 15 mW)"},
+        "pwr4_gyrowin_rec": {"fsm": 3, "core_en": 1, "valid": 1, "oen": 1, "I33_mA": 19.494}
+      },
+      "tb_assert_note": "All 6 FSM/pin/valid/oen/active transitions PASS; 2 strict <50uA transient current thresholds exceeded at 900ns due to live Banba bias in Nap (692.8 uA) and 220 nF discharge tail in Sleep (295.4 uA)"
+    }
+  }
+}

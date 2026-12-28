@@ -1,0 +1,19 @@
+;; ============================================================================
+;; Item 5 Cadence OCEAN Signoff Script (Foundry _mis.scs + Calibre xRC PEX + SOA)
+;;   Forces official DBH checklimitdest=both + 1830AN18BA_Rev3p10p0_mis.scs
+;; ============================================================================
+simulator('spectre)
+design("mypipe_tb_sch" "tb_item5_pex_s6_vis" "schematic")
+resultsDir("/tmp/item5_ocean_pex_s6")
+modelFile(
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_mis.scs" "tt_svt018")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_mis.scs" "tt_svt050")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "typ_res")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "typ_cap")
+  '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_SOA.scs" "")
+)
+option('checklimitdest "both" 'redefinedparams "warning" 'reltol "1e-4")
+analysis('dc ?saveOppoint t)
+temp(27)
+run()
+printf("[ITEM5-OCEAN] Completed with _mis.scs + checklimitdest=both\n")

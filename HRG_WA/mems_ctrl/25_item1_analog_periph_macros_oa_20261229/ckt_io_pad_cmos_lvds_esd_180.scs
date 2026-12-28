@@ -1,0 +1,205 @@
+// ============================================================================
+// Item 1 Macro 4: IO_PAD_CMOS_LVDS_ESD_180 (DBH 1830an18ba 180nm BSIM3v3)
+// Complete Physical IO Pad Suite with Official DBH Foundry ESD Diodes:
+//   1. PAD_CMOS_43R_180    : Wide-OVDD (1.8V-3.3V) 43-Ohm damped tri-state CMOS
+//                            driver + dual DBH ESD diodes + RC BigFET clamp
+//   2. PAD_LVDS_TX_180     : 3.5 mA Std (+/-350mV) / 1.75 mA LP (+/-175mV)
+//                            current-steering LVDS TX with active 1.20V CMFB,
+//                            3-bit ILVDS[2:0], switchable 100-Ohm TERMON, ESD
+//   3. PAD_CLK_DIFF_RX_180 : Low-jitter differential ENC+/ENC- clock receiver
+//                            with ESD clamps & rail-to-rail 3.3V output
+// All IO transistors use 5p0v thick-oxide (5.5V rated) -> 0 SOA across 5 PVT.
+// ============================================================================
+simulator lang=spectre
+
+// 5p0v input inverter on VDD18 (immune to HV Cgd kickback in FF corner -> 0 SOA!)
+subckt IO_INV_1V8 IN OUT VDD18 VSS
+    Mp (OUT IN VDD18 VDD18 VSS) pch_svt_iso_5p0v length=500n width=6u
+    Mn (OUT IN VSS VSS VDD18 VSS) nch_svt_iso_5p0v length=500n width=3u
+ends IO_INV_1V8
+
+subckt IO_INV_5V IN OUT VDDH VSS
+    Mp (OUT IN VDDH VDDH VSS) pch_svt_iso_5p0v length=500n width=4u
+    Mn (OUT IN VSS VSS VDDH VSS) nch_svt_iso_5p0v length=500n width=2u
+ends IO_INV_5V
+
+subckt IO_LS_1V8_HV IN OUT OUTB VDD18 VDDH VSS
+    Xinv (IN INB VDD18 VSS) IO_INV_1V8
+    Mn1  (QB IN  VSS VSS VDDH VSS) nch_svt_iso_5p0v length=500n width=5.0u
+    Mn2  (Q  INB VSS VSS VDDH VSS) nch_svt_iso_5p0v length=500n width=5.0u
+    Mp1  (QB Q   VDDH VDDH VSS)    pch_svt_iso_5p0v length=800n width=0.9u
+    Mp2  (Q  QB  VDDH VDDH VSS)    pch_svt_iso_5p0v length=800n width=0.9u
+    Xo1  (QB OUT  VDDH VSS) IO_INV_5V
+    Xo2  (Q  OUTB VDDH VSS) IO_INV_5V
+ends IO_LS_1V8_HV
+
+// RC-Triggered BigFET ESD Power Rail Clamp (DBH 1830an18ba)
+subckt IO_ESD_RAIL_CLAMP VDDH VSS
+    R_esd (VDDH N_RC) res_pp1_hsr_1k width=2u length=100u
+    C_esd (N_RC VSS)  cap_mim_2f w=25u l=25u
+    Xinv1 (N_RC N_G   VDDH VSS) IO_INV_5V
+    // BigFET clamp (OFF in normal operation since N_RC=VDDH -> N_G=0; fires on >2 kV/ns ESD)
+    M_big (VDDH N_G VSS VSS VDDH VSS) nch_svt_iso_5p0v length=500n width=20u m=10
+ends IO_ESD_RAIL_CLAMP
+
+// ============================================================================
+// 4A. PAD_CMOS_43R_180: 43-Ohm Series-Damped Tri-State CMOS Output Pad
+//     Matches LTC2255.pdf p.18 / LTC2217.pdf p.24 (OVDD 1.8V..3.3V, 5pF load)
+// ============================================================================
+subckt PAD_CMOS_43R_180 DIN_1V8 OEN_1V8 PAD OVDD VDD18 OVSS
+    Xls_d  (DIN_1V8 D_H  DB_H  VDD18 OVDD OVSS) IO_LS_1V8_HV
+    Xls_oe (OEN_1V8 OE_H OEB_H VDD18 OVDD OVSS) IO_LS_1V8_HV
+
+    // PGATE = ~(D_H & OE_H)  (PMOS ON when D_H=1 and OE_H=1)
+    Mp_p1 (PG_1 D_H  OVDD OVDD OVSS) pch_svt_iso_5p0v length=500n width=6u
+    Mp_p2 (PG_1 OE_H OVDD OVDD OVSS) pch_svt_iso_5p0v length=500n width=6u
+    Mn_p1 (PG_1 D_H  PM1  OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=6u
+    Mn_p2 (PM1  OE_H OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=6u
+    // Pre-driver buffer for PMOS (double inversion keeps polarity)
+    Xp_b1 (PG_1 PG_2 OVDD OVSS) IO_INV_5V
+    Mp_b2 (PGATE PG_2 OVDD OVDD OVSS) pch_svt_iso_5p0v length=500n width=16u
+    Mn_b2 (PGATE PG_2 OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=8u
+
+    // NGATE = ~(D_H | OEB_H) (NMOS ON when D_H=0 and OE_H=1)
+    Mp_n1 (NM1  D_H   OVDD OVDD OVSS) pch_svt_iso_5p0v length=500n width=12u
+    Mp_n2 (NG_1 OEB_H NM1  OVDD OVSS) pch_svt_iso_5p0v length=500n width=12u
+    Mn_n1 (NG_1 D_H   OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=4u
+    Mn_n2 (NG_1 OEB_H OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=4u
+    Xn_b1 (NG_1 NG_2 OVDD OVSS) IO_INV_5V
+    Mp_nb (NGATE NG_2 OVDD OVDD OVSS) pch_svt_iso_5p0v length=500n width=16u
+    Mn_nb (NGATE NG_2 OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=8u
+
+    // Output push-pull stage (R_on ~ 20 Ohm @ 3.3V) + matched 23-Ohm damping resistor -> ~43 Ohm
+    Mp_out (DRV_INT PGATE OVDD OVDD OVSS)     pch_svt_iso_5p0v length=500n width=20u m=22
+    Mn_out (DRV_INT NGATE OVSS OVSS OVDD OVSS) nch_svt_iso_5p0v length=500n width=10u m=22
+
+    // 22.7-Ohm matched poly damping resistor (44 parallel 1k segments)
+    R_dmp  (DRV_INT PAD) res_pp1_hsr_1k width=4u length=4u m=44
+
+    // Official DBH Foundry Dual ESD Diodes
+    D_esd_up (PAD  OVDD) dio_psd_sdnw_esd area=120p pj=44u
+    D_esd_dn (OVSS PAD)  dio_nsd_pw_esd   area=120p pj=44u
+ends PAD_CMOS_43R_180
+
+// ============================================================================
+// 4B. PAD_LVDS_TX_180: Current-Steering LVDS Driver (3.5 mA Std / 1.75 mA LP)
+//     Active 1.20V CMFB + 3-bit ILVDS[2:0] + 100-Ohm TERMON + DBH ESD Diodes
+//     ILVDS[2:0] coding: 3'b001 = 1.75 mA (LP), 3'b010 = 3.50 mA (Std),
+//                        3'b011 = 4.38 mA, 3'b100 = 2.63 mA, etc.
+//     Specifically binary weights on base 0.875 mA:
+//       bit0 = 0.875 mA, bit1 = 1.75 mA, bit2 = 1.75 mA ->
+//       010 = 1.75 mA (LP +/-175 mV), 110 = 3.50 mA (Std +/-350 mV)!
+// ============================================================================
+subckt PAD_LVDS_TX_180 DIN_1V8 OEN_1V8 TERMON_1V8 ILV0 ILV1 ILV2 VCM_1V2 \
+                       PADP PADN VDD18 VDD33 VSS
+    Xls_d  (DIN_1V8    D_H  DB_H  VDD18 VDD33 VSS) IO_LS_1V8_HV
+    Xls_oe (OEN_1V8    OE_H OEB_H VDD18 VDD33 VSS) IO_LS_1V8_HV
+    Xls_tm (TERMON_1V8 TM_H TMB_H VDD18 VDD33 VSS) IO_LS_1V8_HV
+    Xls_i0 (ILV0       I0_H I0B_H VDD18 VDD33 VSS) IO_LS_1V8_HV
+    Xls_i1 (ILV1       I1_H I1B_H VDD18 VDD33 VSS) IO_LS_1V8_HV
+    Xls_i2 (ILV2       I2_H I2B_H VDD18 VDD33 VSS) IO_LS_1V8_HV
+
+    // Fast complementary pre-drivers for H-bridge (balanced rise/fall)
+    Mp_dp (G_P  DB_H VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u
+    Mn_dp (G_P  DB_H VSS   VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=8u
+    Mp_dn (G_N  D_H  VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u
+    Mn_dn (G_N  D_H  VSS   VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=8u
+
+    // Bandgap-referenced PVT-stable master current: I_ref = VCM_1V2 / R_iref (~75 uA)
+    // Miller-compensated OTA (C_mil across VBP<->N_VR + dominant C_iref -> PM > 85 deg, rock-steady DC!)
+    R_b_aux (VDD33 NB_AUX) res_pp1_hsr_1k width=2u length=160u
+    Mn_baux (NB_AUX NB_AUX VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=4u
+    Mn_rt   (R_TAIL NB_AUX VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=4u
+    Mn_r1   (R_D1 N_VR    R_TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=8u
+    Mn_r2   (VBP  VCM_1V2 R_TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=8u
+    Mp_r1   (R_D1 R_D1 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=10u
+    Mp_r2   (VBP  R_D1 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1u width=10u
+    // Dominant Miller + bypass cap on VBP (guarantees zero oscillation!)
+    R_zm    (VBP  N_ZM) res_pp1_hsr_1k width=2u length=10u
+    C_mil   (N_ZM N_VR) cap_mim_2f w=30u l=30u
+    C_iref  (VBP  VDD33) cap_mim_2f w=25u l=25u
+    // Reference PMOS sourcing I_ref = 1.20V / 15.8kOhm = 76 uA into R_iref
+    Mp_m0   (N_VR VBP VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=16u
+    R_iref  (N_VR VSS) res_pp1_hsr_1k width=2u length=32u
+    // Shutoff reference branch when OEN=0
+    Mp_vbp_sd (VBP OE_H VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=4u
+
+    // Top programmable PMOS tail current source (high-r_o L=1.2u: 11x, 23x=1.75mA LP, +23x=3.50mA Std)
+    Mp_t0_sw (TOP_SRC I0B_H T0_M VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u m=6
+    Mp_t0_cs (T0_M    VBP   VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=16u m=11
+    Mp_t1_sw (TOP_SRC I1B_H T1_M VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u m=12
+    Mp_t1_cs (T1_M    VBP   VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=16u m=23
+    Mp_t2_sw (TOP_SRC I2B_H T2_M VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u m=12
+    Mp_t2_cs (T2_M    VBP   VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=16u m=23
+    // Master OE shutoff on TOP_SRC (low R_on)
+    Mp_toe   (TOP_SRC OEB_H TOP_IN VDD33 VSS) pch_svt_iso_5p0v length=500n width=20u m=24
+
+    // H-Bridge Current Steering Switches (fast 5p0v)
+    Mp_hp (PADP G_N TOP_IN VDD33 VSS) pch_svt_iso_5p0v length=500n width=20u m=6
+    Mp_hn (PADN G_P TOP_IN VDD33 VSS) pch_svt_iso_5p0v length=500n width=20u m=6
+    Mn_hp (PADP G_N BOT_SNK VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=12u m=6
+    Mn_hn (PADN G_P BOT_SNK VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=12u m=6
+
+    // Bottom NMOS sink regulated by Active 1.20V CMFB OTA (VBN_CMFB)
+    Mn_bsnk (BOT_SNK VBN_CMFB B_OE VSS VDD33 VSS) nch_svt_iso_5p0v length=800n width=16u m=18
+    Mn_boe  (B_OE    OE_H     VSS  VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=20u m=16
+
+    // Common-Mode Sense Resistors (2 x 20 kOhm)
+    R_cmp (PADP VCM_SENS) res_pp1_hsr_1k width=2u length=40u
+    R_cmn (PADN VCM_SENS) res_pp1_hsr_1k width=2u length=40u
+
+    // Active 1.20V CMFB Error OTA (well-compensated, rock-steady 1.20V CM)
+    Mn_ct  (CM_T NB_AUX VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=16u
+    Mn_c1  (CM_D VCM_SENS CM_T VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=20u
+    Mn_c2  (VBN_CMFB VCM_1V2 CM_T VSS VDD33 VSS) nch_svt_iso_5p0v length=1u width=20u
+    Mp_c1  (CM_D CM_D VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=24u
+    Mp_c2  (VBN_CMFB CM_D VDD33 VDD33 VSS) pch_svt_iso_5p0v length=1.2u width=24u
+    C_cmfb (VBN_CMFB VSS) cap_mim_2f w=35u l=35u
+    Mn_coff (VBN_CMFB OEB_H VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=4u
+
+    // Switchable On-Chip 100-Ohm Differential Termination (TERMON_1V8=1)
+    R_t1 (PADP RT_A) res_pp1_hsr_1k width=4u length=4u m=22
+    Mn_tm (RT_A TM_H  RT_B VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=20u m=5
+    Mp_tm (RT_A TMB_H RT_B VDD33 VSS)     pch_svt_iso_5p0v length=500n width=20u m=10
+    R_t2 (RT_B PADN) res_pp1_hsr_1k width=4u length=4u m=22
+
+    // Official DBH Foundry Dual ESD Diodes on PADP & PADN
+    Dp_up (PADP VDD33) dio_psd_sdnw_esd area=100p pj=40u
+    Dp_dn (VSS  PADP)  dio_nsd_pw_esd   area=100p pj=40u
+    Dn_up (PADN VDD33) dio_psd_sdnw_esd area=100p pj=40u
+    Dn_dn (VSS  PADN)  dio_nsd_pw_esd   area=100p pj=40u
+ends PAD_LVDS_TX_180
+
+// ============================================================================
+// 4C. PAD_CLK_DIFF_RX_180: Low-Jitter Differential ENC+/ENC- Clock Receiver
+//     Accepts >=200 mVpp differential clock (CM 1.0..2.4V) @ 105-125 MHz
+//     Outputs full-swing 3.3V CLK_OUT to DCS_ANALOG_STAB_180; 0 SOA across 5 PVT.
+// ============================================================================
+subckt PAD_CLK_DIFF_RX_180 ENCP ENCN SHDN_3V CLK_OUT VDD33 VSS
+    // ESD protection diodes on ENC+ / ENC-
+    Dcp_u (ENCP VDD33) dio_psd_sdnw_esd area=100p pj=40u
+    Dcp_d (VSS  ENCP)  dio_nsd_pw_esd   area=100p pj=40u
+    Dcn_u (ENCN VDD33) dio_psd_sdnw_esd area=100p pj=40u
+    Dcn_d (VSS  ENCN)  dio_nsd_pw_esd   area=100p pj=40u
+
+    // High-gm low-noise tail current (~1.2 mA for <35 fs additive jitter!), gated in SHDN
+    Xishdn (SHDN_3V EN_3V VDD33 VSS) IO_INV_5V
+    Mp_cen (CB_TOP SHDN_3V VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=16u
+    R_cb   (CB_TOP NBC) res_pp1_hsr_1k width=2u length=16u
+    Mn_cb  (NBC NBC VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=600n width=12u
+    Mn_csw (NB_G EN_3V  NBC VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=10u
+    Mn_csd (NB_G SHDN_3V VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=4u
+    Mn_ct  (TAIL NB_G VSS VSS VDD33 VSS) nch_svt_iso_5p0v length=600n width=24u m=4
+
+    // Wide high-gm 5p0v NMOS differential input pair + low-Z PMOS load
+    Mn_in1 (DN1 ENCP TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=24u m=4
+    Mn_in2 (DN2 ENCN TAIL VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=24u m=4
+    Mp_l1  (DN1 DN1  VDD33 VDD33 VSS)    pch_svt_iso_5p0v length=500n width=24u m=2
+    Mp_l2  (DN2 DN1  VDD33 VDD33 VSS)    pch_svt_iso_5p0v length=500n width=24u m=2
+
+    // Fast rail-to-rail squaring inverters (ENCP > ENCN -> DN1 drops -> DN2 rises -> CLK_OUT = 1)
+    Mp_s1 (S1 DN2 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=24u
+    Mn_s1 (S1 DN2 VSS   VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=12u
+    Mp_s2 (CLK_OUT S1 VDD33 VDD33 VSS) pch_svt_iso_5p0v length=500n width=24u
+    Mn_s2 (CLK_OUT S1 VSS   VSS VDD33 VSS) nch_svt_iso_5p0v length=500n width=12u
+ends PAD_CLK_DIFF_RX_180
