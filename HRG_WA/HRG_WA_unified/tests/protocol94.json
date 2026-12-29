@@ -1,0 +1,54 @@
+{
+  "experiment": "WA94",
+  "date": "2026-12-29",
+  "purpose": "Single-turn L2 convergence closing #91-#93 forensic root causes (CF-1..CF-4) with zero-bus scalar native Simulink models and hardware-anchored converter budgets (mypipe2217/2255 + AD9707/DAC11001B).",
+  "frozen_invariants": {
+    "no_bus_no_blackbox_no_matrix": true,
+    "preserve_existing_100_slx": true,
+    "zThr_frozen_mrad_s": 0.08485160462989885,
+    "carrier_Hz": 6800,
+    "frame_Hz": 1700,
+    "N_base": 200
+  },
+  "tracks": {
+    "Track_94A_ADC_DAC_Joint_Floor": {
+      "models": ["WA94_DAC_DEF_AW", "WA94_M2_N200"],
+      "gates": {
+        "overload_reopen_max_lsb": 0.0,
+        "def2_vs_ef1_14b_improvement_min_x": 50.0,
+        "matched_psd_and_mypipe_cic_scale_rms_pct_max": 1.0,
+        "native_max_abs_err": 1e-10
+      }
+    },
+    "Track_94B_MainChain_DualTone_Adaptive": {
+      "models": ["WA94_MainPilot_DualTone", "WA94_M2_N200", "WA94_Nav_N200"],
+      "pilot_harmonics": [5, 9],
+      "pilot_freq_kHz": [34.0, 61.2],
+      "pilot_window": "Hann2_N200_505_704",
+      "zero_external_witness_ports": true,
+      "gates": {
+        "nonlinear_5pct_pole_err_mrad_max": 0.01,
+        "nonlinear_5pct_false_delay_ns_max": 0.2,
+        "step_t90_ms_max": 6.0,
+        "g7_g9_angleValid_ratio_min": 0.99,
+        "g7_g9_epoch_max": 1,
+        "g7_g9_rev_fls_max": 0,
+        "native_discrete_diff": 0,
+        "native_max_abs_err": 1e-7
+      }
+    },
+    "Track_94C_Decoupled_CUSUM_Direction": {
+      "models": ["WA94_Direction", "WA94_Nav_N200"],
+      "gates": {
+        "static_7p5urad_50x10s_false_frames_max": 0,
+        "glitch_12urads_200ms_better_than_dir92": true,
+        "dynamic_8p6s_stop_max_ms_max": 280.0,
+        "dynamic_8p6s_rev_opp_mean_better_than_dir93": true,
+        "holdout86b_144_wrong_max": 0,
+        "holdout86b_144_baduse_max": 10,
+        "native_discrete_diff": 0,
+        "native_max_abs_err": 1e-9
+      }
+    }
+  }
+}
