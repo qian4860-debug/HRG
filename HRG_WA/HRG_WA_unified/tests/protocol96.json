@@ -1,0 +1,145 @@
+{
+  "experiment": "WA96",
+  "date": "2026-12-30",
+  "scope": "Simulation only. #95 gates retained, diagnosis and relative change are not signoff.",
+  "base": "2937fd2",
+  "frozen": {
+    "frameHz": 1700,
+    "mode": "TDM_NonMux",
+    "N": 200,
+    "previousSLX": 116,
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "adc": 2217,
+    "dacBits": 14,
+    "dacMode": 2,
+    "track": 1,
+    "pilotVolts": 0.12,
+    "angleFull": true,
+    "epoch": 1,
+    "fls": 0,
+    "rev": 0,
+    "clips": 0,
+    "alarm": 0,
+    "good": 3400,
+    "zero": 2,
+    "scalePct": 2,
+    "scaleRmsStrict": 0.8,
+    "polePPMStrict": 50,
+    "stopMsMax": 280,
+    "lateValid": 1700,
+    "controlCodeDifferences": 0
+  },
+  "A": {
+    "T": 85,
+    "Q": [
+      30000,
+      24000
+    ],
+    "seconds": 6,
+    "hotWindow_s": [
+      2,
+      3
+    ],
+    "tail_s": [
+      5,
+      6
+    ],
+    "arms": [
+      "original",
+      "ap",
+      "eq",
+      "both"
+    ],
+    "gatePreserved": true,
+    "slewCperFrame": 0.0625,
+    "Qfrac": 16,
+    "holdFrames": 425,
+    "seed": "case93 50/g1",
+    "newAngleRule": "original eligibility only"
+  },
+  "B": {
+    "independent": "replace 10% of ADC T5 term with opposite-signed sin(3*pi*x); leave DAC transient intact",
+    "arms": [
+      "uncorrected",
+      "transfer of frozen #95",
+      "per-axis external odd polynomial fit order 7 on independent 65-point stimulus"
+    ],
+    "units": [
+      50,
+      100
+    ],
+    "g": [
+      1,
+      6
+    ],
+    "rates": [
+      -10,
+      0,
+      10
+    ],
+    "hotCrossCheck": {
+      "Q": [
+        30000,
+        24000
+      ],
+      "rates": [
+        -10,
+        0,
+        10
+      ],
+      "T": 85,
+      "unit": 50,
+      "g": 1,
+      "seconds": 6
+    }
+  },
+  "C": {
+    "g": [
+      7,
+      9
+    ],
+    "unit": [
+      50,
+      100
+    ],
+    "rates": [
+      -10,
+      0,
+      10
+    ],
+    "dynamic": [
+      11,
+      12
+    ],
+    "targets": [
+      -1,
+      0,
+      -1,
+      1
+    ],
+    "seconds": 8.6,
+    "geometry": "frozen direction reference; compare conservative early veto at fixed start threshold, preserve all silence as misses"
+  },
+  "D": {
+    "Q": [
+      24000,
+      30000
+    ],
+    "slopes": [
+      -20,
+      -10,
+      10,
+      20
+    ],
+    "temperature": [
+      -40,
+      85
+    ],
+    "unit": 50,
+    "static": true,
+    "health": "check raw fixed controller and output timing, never certify unobserved registers"
+  },
+  "noRefit": "No true temperature, Q, angle, motion labels or target edges in the added algorithms"
+}

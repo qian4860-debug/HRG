@@ -1,0 +1,321 @@
+{
+  "experiment": "WA96",
+  "scope": "Simulation only, X excluded from primary results",
+  "structure": {
+    "count": 119,
+    "blocks": 213439,
+    "ports": 484749,
+    "new": 3,
+    "pass": true
+  },
+  "checks": {
+    "primaryTraces": 74,
+    "supplementaryTraces": 6,
+    "primaryTicksInclInitial": 508374,
+    "allTicksInclInitial": 569580,
+    "bypassMismatches": 0,
+    "nativeMismatches": 0,
+    "thermalDiff": 0,
+    "wordDiff": 0,
+    "directionDiff": 0,
+    "peak": 2.0135680245941E+13,
+    "saturations": 0,
+    "fullChainBitAndOverflowProven": false,
+    "pass": true
+  },
+  "primaryPairs": 18,
+  "strictPairs": 0,
+  "vetoStrictPairs": 0,
+  "A": [
+    {
+      "Q": 30000,
+      "arm": 0,
+      "changes": 41,
+      "qThenBand2": 20,
+      "hotValid": 0,
+      "tailValid": 0,
+      "tailFalse": 0,
+      "lostAfterFirst": 0,
+      "epoch": 0,
+      "continuousAfterFirst": false,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 30000,
+      "arm": 1,
+      "changes": 3,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1685,
+      "lostAfterFirst": 0,
+      "epoch": 1,
+      "continuousAfterFirst": true,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 30000,
+      "arm": 2,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1671,
+      "lostAfterFirst": 442,
+      "epoch": 2,
+      "continuousAfterFirst": false,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 30000,
+      "arm": 3,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1681,
+      "lostAfterFirst": 445,
+      "epoch": 2,
+      "continuousAfterFirst": false,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 24000,
+      "arm": 0,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1685,
+      "lostAfterFirst": 0,
+      "epoch": 1,
+      "continuousAfterFirst": true,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 24000,
+      "arm": 1,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1687,
+      "lostAfterFirst": 0,
+      "epoch": 1,
+      "continuousAfterFirst": true,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 24000,
+      "arm": 2,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1687,
+      "lostAfterFirst": 441,
+      "epoch": 2,
+      "continuousAfterFirst": false,
+      "hotAndTailPass": false
+    },
+    {
+      "Q": 24000,
+      "arm": 3,
+      "changes": 1,
+      "qThenBand2": 0,
+      "hotValid": 1700,
+      "tailValid": 1700,
+      "tailFalse": 1677,
+      "lostAfterFirst": 445,
+      "epoch": 2,
+      "continuousAfterFirst": false,
+      "hotAndTailPass": false
+    }
+  ],
+  "holdout": [
+    {
+      "axis": "A",
+      "cal": 1,
+      "rms_uV": 24.0350288715536,
+      "peak_uV": 44.2504882812722
+    },
+    {
+      "axis": "A",
+      "cal": 2,
+      "rms_uV": 4.6266293816567,
+      "peak_uV": 8.73804092405006
+    },
+    {
+      "axis": "A",
+      "cal": 3,
+      "rms_uV": 1.52614372812624,
+      "peak_uV": 3.03983688365594
+    },
+    {
+      "axis": "B",
+      "cal": 1,
+      "rms_uV": 24.6694688906981,
+      "peak_uV": 50.3540039062944
+    },
+    {
+      "axis": "B",
+      "cal": 2,
+      "rms_uV": 3.58692570515919,
+      "peak_uV": 7.80820846557617
+    },
+    {
+      "axis": "B",
+      "cal": 3,
+      "rms_uV": 1.51083923432228,
+      "peak_uV": 2.96831130985886
+    }
+  ],
+  "B": [
+    {
+      "cal": 1,
+      "maxAbsZero": 34.6504817284243,
+      "scaleRMS": 0.48720884055119806,
+      "zeroPass": 0,
+      "strict": 0,
+      "good": 6800,
+      "fls": 6800,
+      "rev": 5773,
+      "vetoGood": 6800,
+      "vetoFls": 6767,
+      "vetoRev": 5356,
+      "unitPass": 0
+    },
+    {
+      "cal": 2,
+      "maxAbsZero": 15.9514705206996,
+      "scaleRMS": 0.67609161628524617,
+      "zeroPass": 2,
+      "strict": 0,
+      "good": 8937,
+      "fls": 4180,
+      "rev": 2340,
+      "vetoGood": 8595,
+      "vetoFls": 3194,
+      "vetoRev": 2004,
+      "unitPass": 0
+    },
+    {
+      "cal": 3,
+      "maxAbsZero": 7.54504936044754,
+      "scaleRMS": 0.54759887215742864,
+      "zeroPass": 1,
+      "strict": 0,
+      "good": 9406,
+      "fls": 2908,
+      "rev": 1325,
+      "vetoGood": 8991,
+      "vetoFls": 2424,
+      "vetoRev": 759,
+      "unitPass": 0
+    }
+  ],
+  "H": [
+    {
+      "Q": 30000,
+      "zero": -1.6622822674375,
+      "scalePct": -0.106929945430892,
+      "valid": 5100,
+      "epoch": 2,
+      "fls": 0,
+      "good": 636,
+      "rev": 0,
+      "maxPolePPM": 68.132267441845,
+      "strict": 0
+    },
+    {
+      "Q": 24000,
+      "zero": -2.45554482224826,
+      "scalePct": 0.000592387683695961,
+      "valid": 5100,
+      "epoch": 2,
+      "fls": 0,
+      "good": 609,
+      "rev": 0,
+      "maxPolePPM": 69.0406976744384,
+      "strict": 0
+    }
+  ],
+  "X": [
+    {
+      "Q": 30000,
+      "zero": -1.74223300484364,
+      "scalePct": 0.422145478254407,
+      "valid": 5100,
+      "epoch": 1,
+      "fls": 0,
+      "good": 668,
+      "rev": 0,
+      "maxPolePPM": 67.5872093023333,
+      "strict": 0
+    },
+    {
+      "Q": 24000,
+      "zero": -2.77823792356846,
+      "scalePct": 0.0820548126301333,
+      "valid": 5100,
+      "epoch": 1,
+      "fls": 0,
+      "good": 623,
+      "rev": 0,
+      "maxPolePPM": 67.9505813954151,
+      "strict": 0
+    }
+  ],
+  "C": {
+    "valid": 4,
+    "polePass": 2,
+    "preEdgeUnder50": 4,
+    "maxPole": 1227.00309374824,
+    "strict": 0,
+    "g7LastBadMs": 5.29411764705882,
+    "g7Censored": 0,
+    "g9False": 1225,
+    "g9Good": 3265
+  },
+  "D": {
+    "valid": 107710,
+    "frames": 127500,
+    "afterLock": 8,
+    "entire": 0,
+    "strict": 0,
+    "fls": 15729,
+    "vetoFls": 10121,
+    "maxFirst_s": 1.50235294117647,
+    "alarms": 0,
+    "observedHot": 4,
+    "hotMax": 66.1337209302282
+  },
+  "E": [
+    {
+      "rule": 0,
+      "firstStopWithin280": 3,
+      "stable50StopWithin280": 3,
+      "settledStopWithin280": 0,
+      "stopCensored": 3,
+      "latePass": 5,
+      "lateReversals": 3,
+      "wrong": 4500,
+      "missing": 9538,
+      "falseStop": 6938
+    },
+    {
+      "rule": 1,
+      "firstStopWithin280": 4,
+      "stable50StopWithin280": 3,
+      "settledStopWithin280": 0,
+      "stopCensored": 1,
+      "latePass": 1,
+      "lateReversals": 0,
+      "wrong": 2851,
+      "missing": 13308,
+      "falseStop": 4743
+    }
+  ],
+  "primaryPerformancePass": false,
+  "pass": false
+}
