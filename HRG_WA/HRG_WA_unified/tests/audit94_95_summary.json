@@ -1,0 +1,178 @@
+{
+  "converter22": {
+    "total": 22,
+    "fullyMeasured": 22,
+    "decidable": 22,
+    "pass": 14,
+    "fail": 8,
+    "unknown": 0
+  },
+  "pilotAB4": {
+    "total": 4,
+    "fullyMeasured": 0,
+    "decidable": 2,
+    "pass": 0,
+    "fail": 2,
+    "unknown": 2
+  },
+  "diffMeasured16": {
+    "total": 16,
+    "fullyMeasured": 16,
+    "decidable": 16,
+    "pass": 6,
+    "fail": 10,
+    "unknown": 0
+  },
+  "track7to9": {
+    "total": 6,
+    "fullyMeasured": 6,
+    "decidable": 6,
+    "pass": 2,
+    "fail": 4,
+    "unknown": 0,
+    "selectedPass": 6,
+    "goodTotal": 19207,
+    "goodPossible": 20400
+  },
+  "track7to10": {
+    "total": 8,
+    "fullyMeasured": 8,
+    "decidable": 8,
+    "pass": 4,
+    "fail": 4,
+    "unknown": 0,
+    "maxTau_ns": 0.0184388401116412
+  },
+  "recordedPassConflicts": 2,
+  "recordedPassUnverifiable": 2,
+  "events": {
+    "stopCount": 8,
+    "stopPass": 6,
+    "meanStop_ms": 263.4558823529411,
+    "maxStop_ms": 327.058823529412,
+    "meanOpp94": 240.9375,
+    "meanOpp93": 267.25,
+    "revCount": 16,
+    "oppWorse93": 3,
+    "oppTied93": 1,
+    "lateMissingCount": 3,
+    "lateMissingFrames": 234,
+    "ev4MaxSettle": 1561.76470588235
+  },
+  "link": {
+    "cases": 16,
+    "portRows": 1216,
+    "samplesPerPort": 81616,
+    "discreteDiff": 0,
+    "maxCont": 6.71831122773733E-8,
+    "maxCarrierCommon": 0,
+    "maxDirectionCont": 1.30781068960473E-9,
+    "dirPortsOver": 1,
+    "allContPortsOverC": 18,
+    "standaloneDirectionCont": 0,
+    "standaloneDirDiff": 0,
+    "reportedPassDisagree": 0
+  },
+  "holdout": {
+    "wrong": 0,
+    "badUse": 10,
+    "nominalNonzero93": 550446,
+    "nominalNonzero94": 528815,
+    "stressWrong": 0,
+    "stressBadUse": 0,
+    "truthMatchedFalseAlarms": "not derivable from aggregate nnz",
+    "guardScope": "wrong86b at front/back, badUse86b on fault fronts, not all samples"
+  },
+  "inventory": {
+    "count": 105,
+    "blocks": 173286,
+    "ports": 393008,
+    "oldStatsMatching": 100,
+    "oldByteIdentity": "not established by model statistics",
+    "forbidden": 0,
+    "matrix": 0,
+    "nonScalar": 0,
+    "zeroWitness": true,
+    "countsConsistent": true,
+    "zThr": 0.084851604629898852,
+    "zThrSourcesMatch": true,
+    "xmlBlocks": 8534,
+    "xmlLinkedBlocks": 17,
+    "xmlForbidden": 0,
+    "xmlExplicitNonElementwise": 0,
+    "xmlTopIO": true,
+    "xmlFrozenParameters": true,
+    "xmlScope": "Five WA94 archives before library expansion. No compiled port-width inference."
+  },
+  "rmsScalePct": [
+    0.17683483211149278,
+    0.33239056620267254
+  ],
+  "odd14Gain": 93.003965586715125,
+  "converterSelected": {
+    "total": 4,
+    "fullyMeasured": 4,
+    "decidable": 4,
+    "pass": 4,
+    "fail": 0,
+    "unknown": 0
+  },
+  "gates": {
+    "total": 20,
+    "strictPass": 18,
+    "asReviewedPass": 20,
+    "allPassed": false,
+    "strictFailed": [
+      "C.dynamic_8p6s_stop_max_ms_max",
+      "C.native_max_abs_err"
+    ],
+    "standaloneCStrictPass": 19,
+    "note": "C native uses WA94_Direction plus direction outputs of WA94_Nav_N200. Standalone-only results reported separately."
+  },
+  "static7p5": 0,
+  "glitch12": [
+    3970,
+    8520,
+    2540
+  ],
+  "glitch80": [
+    22265,
+    24012,
+    23362
+  ],
+  "syntheticTrials": 26,
+  "late24": 204000,
+  "late24Possible": 204000,
+  "aaf": [
+    {
+      "aaf_kHz": 80,
+      "diffErrEnd_mrad": 0.366502777909006,
+      "validFrames": 0,
+      "alarmFrames": 0
+    },
+    {
+      "aaf_kHz": 120,
+      "diffErrEnd_mrad": 3.12149075674834,
+      "validFrames": 400,
+      "alarmFrames": 400
+    },
+    {
+      "aaf_kHz": 200,
+      "diffErrEnd_mrad": 0.854506724712878,
+      "validFrames": 400,
+      "alarmFrames": 400
+    },
+    {
+      "aaf_kHz": 300,
+      "diffErrEnd_mrad": 0.268776375700663,
+      "validFrames": 400,
+      "alarmFrames": 400
+    }
+  ],
+  "summaryComparison": {
+    "fields": 29,
+    "mismatches": 0,
+    "names": []
+  },
+  "scope": "Archived aggregates, no resimulation. No inference of per-frame direction truth or chip behavior."
+}

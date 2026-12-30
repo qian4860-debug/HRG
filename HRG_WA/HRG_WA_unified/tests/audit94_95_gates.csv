@@ -1,0 +1,21 @@
+track,key,measure,limit,observed,pass,asReviewed,passAsReviewed
+A,overload_reopen_max_lsb,"max abs LSB, 3 modes",0,0,1,0,1
+A,def2_vs_ef1_14b_improvement_min_x,"EF1/DEF2 odd fundamental",50,93.0039655867151,1,93.0039655867151,1
+A,matched_psd_and_mypipe_cic_scale_rms_pct_max,"max pair RMS, 2217/2255 + AD9707 equivalent",1,0.332390566202673,1,0.332390566202673,1
+A,native_max_abs_err,"DAC standalone, carrier shared-path ports 1..30",1e-10,0,1,0,1
+B,nonlinear_5pct_pole_err_mrad_max,"absolute endpoint only",0.01,6.1381429048879e-05,1,6.1381429048879e-05,1
+B,nonlinear_5pct_false_delay_ns_max,"absolute endpoint only",0.2,0.000374532736644435,1,0.000374532736644435,1
+B,step_t90_ms_max,"worst first crossing at 10/35 urad",6,2.35294117647059,1,2.35294117647059,1
+B,g7_g9_angleValid_ratio_min,"minimum over 6 tracked cases",0.99,1,1,1,1
+B,g7_g9_epoch_max,"maximum over 6 tracked cases",1,1,1,1,1
+B,g7_g9_rev_fls_max,"maximum sum over 6 tracked cases",0,0,1,0,1
+B,native_discrete_diff,"pilot standalone and all integrated ports",0,0,1,0,1
+B,native_max_abs_err,"pilot standalone and all integrated ports",1e-07,6.71831122773733e-08,1,6.71831122773733e-08,1
+C,static_7p5urad_50x10s_false_frames_max,"nonzero frames",0,0,1,0,1
+C,glitch_12urads_200ms_better_than_dir92,"aggregate count strictly smaller",1,1,1,1,1
+C,dynamic_8p6s_stop_max_ms_max,"maximum of 8 stops (review used mean)",280,327.058823529412,0,263.455882352941,1
+C,dynamic_8p6s_rev_opp_mean_better_than_dir93,"16 paired reversals, events 1 and 4",1,1,1,1,1
+C,holdout86b_144_wrong_max,"144 nominal traces only",0,0,1,0,1
+C,holdout86b_144_baduse_max,"144 nominal traces only",10,10,1,10,1
+C,native_discrete_diff,"standalone and linked motion/valid",0,0,1,0,1
+C,native_max_abs_err,"standalone and linked direction slow (port 67)",1e-09,1.30781068960473e-09,0,0,1

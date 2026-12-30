@@ -1,0 +1,188 @@
+{
+  "vectors": {
+    "control95": {
+      "records": 4096,
+      "bits": 32,
+      "inputs": 4,
+      "fields": [
+        "Ix",
+        "Iy",
+        "Qx",
+        "Qy",
+        "cmdIx",
+        "cmdIy",
+        "cmdQx",
+        "cmdQy",
+        "E",
+        "S3",
+        "angle4",
+        "phase2",
+        "lead"
+      ],
+      "fractionalBits": [
+        22,
+        22,
+        22,
+        22,
+        24,
+        24,
+        24,
+        24,
+        22,
+        22,
+        24,
+        24,
+        24
+      ],
+      "pack": "MSB first, signed two complement",
+      "hexSHA256": "abfef856edbfb2fc9cdf787eebc827da14e4e776d9902e6fb992934872a61e40"
+    },
+    "fixed95_direction": {
+      "records": 12000,
+      "bits": 24,
+      "inputs": 5,
+      "fields": [
+        "r80Q22",
+        "r480Q22",
+        "ready",
+        "angleValid",
+        "blank",
+        "direction",
+        "valid",
+        "slowQ22"
+      ],
+      "fractionalBits": [
+        22,
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        22
+      ],
+      "pack": "MSB first, signed two complement",
+      "hexSHA256": "72070f33630b53ad7a2204eefa10c5459eb0d950691eada3c8d88e9ff79d4fa0"
+    },
+    "fixed95_dac": {
+      "records": 8000,
+      "bits": 24,
+      "inputs": 2,
+      "fields": [
+        "commandQ24",
+        "gate",
+        "code",
+        "carryQ22"
+      ],
+      "fractionalBits": [
+        24,
+        0,
+        0,
+        22
+      ],
+      "pack": "MSB first, signed two complement",
+      "hexSHA256": "47e41535e9abf7721d4c54861a5e6a427265d4c48f0158c7bc218c825a52edd1"
+    },
+    "fixed95_pilot": {
+      "records": 400,
+      "bits": 24,
+      "inputs": 10,
+      "fields": [
+        "IA1Q23",
+        "QA1Q23",
+        "IA2Q23",
+        "QA2Q23",
+        "IB1Q23",
+        "QB1Q23",
+        "IB2Q23",
+        "QB2Q23",
+        "tempQ16",
+        "ready",
+        "fcAQ8",
+        "fcBQ8",
+        "diffMradQ16",
+        "tauAQ9",
+        "tauBQ9",
+        "valid",
+        "delayAlarm",
+        "fast"
+      ],
+      "fractionalBits": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        16,
+        0,
+        8,
+        8,
+        16,
+        9,
+        9,
+        0,
+        0,
+        0
+      ],
+      "pack": "MSB first, signed two complement",
+      "hexSHA256": "4b5961f4c45d0db3a9b882dfcb49a8d2307c65b49ceeae692f3d72a1d4127ee3"
+    },
+    "fixed95_readout": {
+      "records": 2401,
+      "bits": 24,
+      "inputs": 8,
+      "fields": [
+        "uAQ19",
+        "uBQ19",
+        "alphaQ22",
+        "betaQ22",
+        "repoleQ23",
+        "apCoeffQ23",
+        "tick",
+        "reset",
+        "eqQ22",
+        "apQ22",
+        "IA1Q23",
+        "QA1Q23",
+        "IA2Q23",
+        "QA2Q23",
+        "IB1Q23",
+        "QB1Q23",
+        "IB2Q23",
+        "QB2Q23"
+      ],
+      "fractionalBits": [
+        19,
+        19,
+        22,
+        22,
+        23,
+        23,
+        0,
+        0,
+        22,
+        22,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "pack": "MSB first, signed two complement",
+      "hexSHA256": "9abad2bd60ba060e2cb8806a688c92520b610c8b8141e2bed7c40cce71650aac"
+    }
+  },
+  "nativeParentConnections": {
+    "WA95_Fixed_Nav_N200": 83,
+    "WA95_FixedCIC_Nav_N200": 83
+  },
+  "comparedTo": "WA94_Nav_N200",
+  "codeDifferences": 0,
+  "scope": "CSV/HEX signed word equivalence and scalar parent wiring only"
+}

@@ -1,0 +1,173 @@
+{
+  "scope": "Saved CIC5 A/B and following two delays, linear response from ToVolts. No full-loop or silicon claim.",
+  "samplesPerChannel": 3200,
+  "seed": 9502,
+  "releaseTick": 200,
+  "maskedFastSamples": 9,
+  "comparisonColumns": [
+    "CIC",
+    "Flat",
+    "ADC"
+  ],
+  "comparisonRows": [
+    "A",
+    "B"
+  ],
+  "maskEvidence": "2+7 from protocol95. Item2 covers the 2217 power FSM, not sample-by-sample recovery of both chips.",
+  "tolerance": 1e-12,
+  "passed": true,
+  "converters": [
+    {
+      "adc": "2217",
+      "rawBits": 16,
+      "item5PostcalB3INLP99LSB": 0.85,
+      "item2SNRdBFS": 83.67,
+      "item2SFDRdBc": 88.03,
+      "modelParameterMatch": true,
+      "equivalentBits": 20,
+      "inputNoiseUV": 5.2812854272377345,
+      "rawHzNominal": 105000000,
+      "rawHzEquivalent": 104720000,
+      "equivalentErrorPPM": -2666.666666666706,
+      "R": 77,
+      "phaseZeroBased": 74,
+      "rawImpulse": [
+        0.008326306677137836,
+        0.21665260766486752,
+        0.5500421713159896,
+        0.21665260766486746,
+        0.008326306677137834
+      ],
+      "eqTaps": [
+        -0.24995783437341884,
+        1.4999156687468376,
+        -0.24995783437341884
+      ],
+      "maxCoefficientError": 5.551115123125783e-16,
+      "maxNativeAbsErrorAB": [
+        [
+          1.1102230246251565e-15,
+          1.6653345369377348e-15,
+          1.6653345369377348e-15
+        ],
+        [
+          1.1102230246251565e-15,
+          1.6653345369377348e-15,
+          1.6653345369377348e-15
+        ]
+      ],
+      "maskTwoOnlyMaxDelta": 0.04476230093436323,
+      "gain": [
+        {
+          "hz": 6800,
+          "rawGain": 0.9997533299044944,
+          "flatGain": 0.9999999472611097,
+          "flatGainErrorPPM": -0.052738890254921955,
+          "flatDb": -4.5808419246770184e-07,
+          "phaseRadAtADC": -0.15707963267948963
+        },
+        {
+          "hz": 34000,
+          "rawGain": 0.993850256860162,
+          "flatGain": 0.9999671979184626,
+          "flatGainErrorPPM": -32.80208153744191,
+          "flatDb": -0.0002849199331420181,
+          "phaseRadAtADC": -0.7853981633974483
+        },
+        {
+          "hz": 61200,
+          "rawGain": 0.9802027000556252,
+          "flatGain": 0.9996595361176658,
+          "flatGainErrorPPM": -340.46388233421874,
+          "flatDb": -0.002957735237288603,
+          "phaseRadAtADC": -1.413716694115407
+        }
+      ],
+      "delayTicks": {
+        "CIC": 2,
+        "equalizer": 1,
+        "additionalRegisters": 2,
+        "totalMeasured": 5.0
+      },
+      "delayUs": 3.676470588235294,
+      "whiteNoiseRMSGainAfterHold": 0.7654362447800757,
+      "passNumerics": true
+    },
+    {
+      "adc": "2255",
+      "rawBits": 14,
+      "item5PostcalB3INLP99LSB": 0.47,
+      "item2SNRdBFS": 74.04,
+      "item2SFDRdBc": 80.46,
+      "modelParameterMatch": true,
+      "equivalentBits": 18,
+      "inputNoiseUV": 14.641685986223468,
+      "rawHzNominal": 125000000,
+      "rawHzEquivalent": 125120000,
+      "equivalentErrorPPM": 960.0000000000719,
+      "R": 92,
+      "phaseZeroBased": 89,
+      "rawImpulse": [
+        0.008328410988293351,
+        0.21665681918482288,
+        0.5500295396537678,
+        0.2166568191848228,
+        0.008328410988293353
+      ],
+      "eqTaps": [
+        -0.24997046313799626,
+        1.4999409262759924,
+        -0.24997046313799626
+      ],
+      "maxCoefficientError": 2.220446049250313e-16,
+      "maxNativeAbsErrorAB": [
+        [
+          6.661338147750939e-16,
+          9.992007221626409e-16,
+          9.992007221626409e-16
+        ],
+        [
+          6.661338147750939e-16,
+          9.992007221626409e-16,
+          9.992007221626409e-16
+        ]
+      ],
+      "maskTwoOnlyMaxDelta": 0.0370608943509827,
+      "gain": [
+        {
+          "hz": 6800,
+          "rawGain": 0.9997533174434777,
+          "flatGain": 0.9999999472570107,
+          "flatGainErrorPPM": -0.052742989309351174,
+          "flatDb": -4.581197964039723e-07,
+          "phaseRadAtADC": -0.15707963267948963
+        },
+        {
+          "hz": 34000,
+          "rawGain": 0.9938499471739259,
+          "flatGain": 0.9999671953758352,
+          "flatGainErrorPPM": -32.80462416477281,
+          "flatDb": -0.0002849420188468902,
+          "phaseRadAtADC": -0.7853981633974483
+        },
+        {
+          "hz": 61200,
+          "rawGain": 0.9802017104427887,
+          "flatGain": 0.9996595098892195,
+          "flatGainErrorPPM": -340.4901107805225,
+          "flatDb": -0.002957963132271574,
+          "phaseRadAtADC": -1.413716694115407
+        }
+      ],
+      "delayTicks": {
+        "CIC": 2,
+        "equalizer": 1,
+        "additionalRegisters": 2,
+        "totalMeasured": 5.0
+      },
+      "delayUs": 3.676470588235294,
+      "whiteNoiseRMSGainAfterHold": 0.7654280364580036,
+      "passNumerics": true
+    }
+  ]
+}

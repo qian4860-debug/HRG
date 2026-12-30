@@ -1,0 +1,169 @@
+{
+  "experiment": "WA95",
+  "scope": "Civilian sensor simulation, no silicon, board or RTL qualification",
+  "prior": {
+    "gatesIncludingLinked": 18,
+    "gatesStandalone": 19,
+    "originalReview": 20
+  },
+  "A": {
+    "staticPass": 1,
+    "staticCases": 8,
+    "maxDeltaZero": 0.43727598829021097,
+    "maxDeltaScalePct": 0.511872126768554,
+    "validityPass": 6,
+    "strictPass": 3,
+    "g11": [
+      {
+        "unit": 50,
+        "deltaZero": 0.22245990265006,
+        "deltaScalePct": -0.44668541926078831,
+        "pass": false
+      },
+      {
+        "unit": 100,
+        "deltaZero": -0.60935596327750408,
+        "deltaScalePct": 0.42331568217566229,
+        "pass": false
+      }
+    ],
+    "linkedFramesWithInitial": 119026,
+    "ctrlWordDiff": 0,
+    "directionDifferences": 0,
+    "ctrlSaturations": 0,
+    "maxTimingError": 1.77635683940025E-15,
+    "moduleCases": [
+      795600,
+      72000,
+      5600,
+      28801,
+      4096
+    ],
+    "moduleDifferences": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "peakCheckedInteger": 6.4211485773005E+13,
+    "moduleSaturations": 0,
+    "fullChainBitAndOverflowProven": false,
+    "pass": false
+  },
+  "B": {
+    "strictPairs": 0,
+    "validPairs": 18,
+    "polePass": 0,
+    "anglePass": 10,
+    "maxPolePPM": 1510.2882036705,
+    "blindPass": 0,
+    "latePass": 12,
+    "ev4Pass": 4,
+    "stopMaxMs": 1600,
+    "stopWithin280": 0,
+    "pass": false
+  },
+  "supplementaryOnly": {
+    "strictPairs": 8,
+    "validPairs": 20,
+    "polePass": 8,
+    "anglePass": 12,
+    "maxPolePPM": 1199.2052316796,
+    "blindPass": 3,
+    "latePass": 19,
+    "ev4Pass": 5,
+    "stopMaxMs": 1600,
+    "stopWithin280": 2,
+    "pass": false
+  },
+  "cicVerified": true,
+  "C": {
+    "track": "95-C",
+    "nativeCases": 435,
+    "nativeActiveFrames": 174000,
+    "nativeResetFrames": 435,
+    "maxContinuousError": 0,
+    "discreteDifferences": 0,
+    "archived94_mrad": 0.854506724712878,
+    "nominal200_mrad": 1.49924517245381E-9,
+    "nominal200Pass": true,
+    "phasePassCases": 256,
+    "phasePassNoAlarmCases": 171,
+    "allSweptPass": false,
+    "mode1Trials": 27,
+    "mode1Frames": 100980,
+    "budgetGroups": 9,
+    "mode1ZeroWithin2": 0,
+    "mode1ScaleWithin2pct": 5,
+    "mode1JointWithin2": 0,
+    "mode1Clips": 0,
+    "benchSamples": 81600,
+    "benchMaxDiff_V": 3.33066907387547E-16,
+    "mode1BudgetComplete": true,
+    "directionAssessed": false,
+    "hardwareValidated": false,
+    "pass": true
+  },
+  "D": {
+    "pipe95_ramps": {
+      "frames": 127500,
+      "valid": 111405,
+      "alarm": 0,
+      "strict": 0,
+      "afterLock": 8,
+      "maxAcquisition_s": 1.68176470588235,
+      "gapsAfterLock": 0,
+      "falsePublished": 30842,
+      "hotObservedCases": 4,
+      "maxHotPPM": 61.731789098074
+    },
+    "thermal95_nav": {
+      "frames": 127500,
+      "valid": 111400,
+      "alarm": 0,
+      "strict": 0,
+      "afterLock": 8,
+      "maxAcquisition_s": 1.68176470588235,
+      "gapsAfterLock": 0,
+      "falsePublished": 30836,
+      "hotObservedCases": 4,
+      "maxHotPPM": 61.9549418605647
+    },
+    "endpointDiagnostic": [
+      {
+        "Q": 30000,
+        "tempC": 85,
+        "expectedShiftHz": -10.2,
+        "frames": 1700,
+        "pilotValid": 445,
+        "angleValid": 0,
+        "alarms": 0,
+        "fls": 0,
+        "rmsPolePPM": 142.17177280369,
+        "maxPolePPM": 332.770270270233,
+        "clips": 0
+      },
+      {
+        "Q": 24000,
+        "tempC": 85,
+        "expectedShiftHz": -10.2,
+        "frames": 1700,
+        "pilotValid": 1700,
+        "angleValid": 1700,
+        "alarms": 0,
+        "fls": 1700,
+        "rmsPolePPM": 26.162390156868,
+        "maxPolePPM": 62.8633720929361,
+        "clips": 0
+      }
+    ],
+    "models": 116,
+    "blocks": 204181,
+    "ports": 463417,
+    "structuralPass": true,
+    "vectorFilesPass": true,
+    "pass": false
+  },
+  "pass": false
+}

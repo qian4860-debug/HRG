@@ -1,0 +1,165 @@
+{
+  "experiment": "WA95",
+  "date": "2026-12-30",
+  "source": "google_md/60 §6.1; thresholds fixed before results, fail closed for missing tests",
+  "common": {
+    "N": 200,
+    "fs": 1360000,
+    "frameHz": 1700,
+    "carrier": 6800,
+    "mode": "TDM_NonMux",
+    "preserveModels": 105,
+    "strict_min_models": 110,
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "units_mHz": [
+      50,
+      100
+    ],
+    "window_s": "(1.2,2.2]",
+    "omega_urads": [
+      -10,
+      0,
+      10
+    ],
+    "groups": [
+      1,
+      6,
+      7,
+      8,
+      9
+    ],
+    "strict": {
+      "absZero": 2,
+      "absScalePct": 2,
+      "angleValid": 5100,
+      "good": 3400,
+      "epoch": 1,
+      "rev": 0,
+      "fls": 0,
+      "clips": 0
+    }
+  },
+  "A": {
+    "bit_diff": 0,
+    "overflow": 0,
+    "maxDeltaZero": 0.15,
+    "maxDeltaScalePct": 0.15,
+    "groups": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "g7_9": {
+      "angleValid": 5100,
+      "epoch": 1,
+      "rev": 0,
+      "fls": 0
+    },
+    "require_full_chain": true
+  },
+  "B": {
+    "adc": [
+      "2217",
+      "2255"
+    ],
+    "p99INLLSB": [
+      0.85,
+      0.47
+    ],
+    "R": [
+      77,
+      92
+    ],
+    "adcBitsEff": [
+      20,
+      18
+    ],
+    "dacBits": 14,
+    "mode": 2,
+    "pilotVolts": 0.12,
+    "track": 1,
+    "g1g6": {
+      "absZero": 2,
+      "rmsScalePctStrictLess": 0.8
+    },
+    "g7g9": {
+      "angleValid": 5100,
+      "polePPMStrictLess": 50,
+      "measure": "abs worst A and B relative to imposed poles, all frames in window incl. g7 edge, require pilot valid; also report RMS and differential"
+    },
+    "dynamic": {
+      "chip": 2217,
+      "groups": [
+        11,
+        12
+      ],
+      "dacModes": [
+        0,
+        2
+      ],
+      "seconds": 8.6,
+      "events": [
+        2.2,
+        3.8,
+        5.4,
+        7
+      ],
+      "targets": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "lateOK": 1700,
+      "stop_max_ms": 280,
+      "tailRule": "last 1 s of each 1.6 s segment all correct, valid; also score WA94 maximum stop separately"
+    },
+    "wake": "drive slot nap, first 2 raw samples plus 7 refill masked on release; ZOH equivalent"
+  },
+  "C": {
+    "AAF_kHz": [
+      120,
+      200,
+      300
+    ],
+    "tolerancePct": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "at200NominalAbsMradStrictLess": 0.05,
+    "mode1": "AF1G 4-bit delta-sigma vs two PCM budgets"
+  },
+  "D": {
+    "T": [
+      -40,
+      85
+    ],
+    "rates": [
+      -20,
+      -10,
+      10,
+      20
+    ],
+    "Q": [
+      30000,
+      24000
+    ],
+    "chip": 2217,
+    "unit": 50,
+    "g": 1,
+    "omega": 0,
+    "track": 1,
+    "angleValid": "all, also report gaps after acquisition",
+    "delayAlarm": 0,
+    "require_fixed_nav": true,
+    "require_hex": true
+  }
+}
