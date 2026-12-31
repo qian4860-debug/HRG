@@ -1,0 +1,19 @@
+;; ============================================================================
+;; Step 30 · ADE L / OCEAN Verification Script for MPW-4900 Visual OA Testbenches
+;;   Mandatory checklimitdest="both" + official DBH 1830an18ba SOA model include!
+;; ============================================================================
+simulator('spectre)
+envSetVal("asimenv.startup" "projectDir" 'string "/tmp/mpw4900_tb_sim")
+design("mypipe_tb_sch" "tb_mpw4900_2217_vis" "schematic")
+resultsDir("/tmp/mpw4900_tb_2217_raw")
+modelFile(
+    '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_svt018")
+    '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0.scs" "tt_svt050")
+    '("/mnt/nfs/PDK/DBH/DPDK_IC6p1_1830an18ba_Rev3p10p0_0/models/Spectre_lib/1830AN18BA_Rev3p10p0_SOA.scs" "")
+)
+option('checklimitdest "both" 'reltol "1e-4")
+analysis('tran ?stop "100n" ?errpreset "conservative")
+save('v "/AVDD_CORE" "/DVDD_CORE" "/SUB_MOAT" "/SOA_STATUS_OK")
+run()
+printf("[MPW-TB-OCN] 2217 Visual TB finished with checklimitdest=both\n")
+exit()

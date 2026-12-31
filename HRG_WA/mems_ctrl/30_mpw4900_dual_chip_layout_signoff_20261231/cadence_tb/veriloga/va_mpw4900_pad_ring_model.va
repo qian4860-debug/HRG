@@ -1,0 +1,55 @@
+// ============================================================================
+// Step 30 · MPW-4900 Dual-Chip Pad-Ring & Power-Bus Parasitic Behavioral Model
+//   Models exact 4900 x 1100 um (5000 x 1200 um w/ 100um scribe) physical ring:
+//     - Analog side : 22+22 DBH_ANALOG_PAD (78x170.235um, 20um gap, MET3/MET5 bus)
+//     - Digital side: 24+24 V3.9.04 ISO MINI (75x100.22um, 20um empty gap, MET4/5/6 bus)
+//     - Isolation   : 224um moat + 2x PHB2BIOD_ISO back-to-back clamp
+// ============================================================================
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_mpw4900_pad_ring_model(
+    avdd_ext, agnd_ext, dvdd_ext, dvss_ext,
+    avdd_core, agnd_core, dvdd_core, dvss_core,
+    sub_moat, ain_p, ain_n, dig_clk
+);
+    inout avdd_ext, agnd_ext, dvdd_ext, dvss_ext;
+    inout avdd_core, agnd_core, dvdd_core, dvss_core;
+    inout sub_moat, ain_p, ain_n, dig_clk;
+    electrical avdd_ext, agnd_ext, dvdd_ext, dvss_ext;
+    electrical avdd_core, agnd_core, dvdd_core, dvss_core;
+    electrical sub_moat, ain_p, ain_n, dig_clk;
+
+    parameter integer chip_id      = 1;        // 1=mypipe2217_b1 (16b), 0=mypipe2255_v1 (14b)
+    parameter real    r_abus_ohm   = 0.18;     // 20um-gap bridged MET3+MET5 analog bus R
+    parameter real    r_dbus_ohm   = 0.12;     // 20um-gap bridged MET4+MET5+MET6 digital bus R
+    parameter real    c_pad_esd_f  = 0.85e-12; // DBH_ANALOG_PAD 5V ESD input capacitance
+    parameter real    c_decap_f    = 120.0e-12;// On-die cavity decoupling C
+    parameter real    r_moat_ohm   = 2.5e3;    // 224um twin-SUB-guard triple-well moat R
+    parameter real    i_dig_dc_a   = 0.0085;   // Strip digital macro average current
+
+    real i_sw;
+    analog begin
+        // Analog & Digital bridged power rail IR impedance across 20um pad gaps
+        V(avdd_ext, avdd_core) <+ I(avdd_ext, avdd_core) * r_abus_ohm;
+        V(agnd_ext, agnd_core) <+ I(agnd_ext, agnd_core) * r_abus_ohm;
+        V(dvdd_ext, dvdd_core) <+ I(dvdd_ext, dvdd_core) * r_dbus_ohm;
+        V(dvss_ext, dvss_core) <+ I(dvss_ext, dvss_core) * r_dbus_ohm;
+
+        // Cavity decoupling + analog pad ESD capacitance
+        I(avdd_core, agnd_core) <+ c_decap_f * ddt(V(avdd_core, agnd_core));
+        I(dvdd_core, dvss_core) <+ c_decap_f * ddt(V(dvdd_core, dvss_core));
+        I(ain_p, agnd_core)     <+ c_pad_esd_f * ddt(V(ain_p, agnd_core));
+        I(ain_n, agnd_core)     <+ c_pad_esd_f * ddt(V(ain_n, agnd_core));
+
+        // 224um isolation moat + PHB2BIOD_ISO resistive/capacitive coupling
+        I(agnd_core, sub_moat)  <+ V(agnd_core, sub_moat) / r_moat_ohm;
+        I(dvss_core, sub_moat)  <+ V(dvss_core, sub_moat) / r_moat_ohm;
+        I(sub_moat, agnd_ext)   <+ V(sub_moat, agnd_ext) / 10.0;
+
+        // Dynamic digital strip switching current proportional to clock transitions
+        i_sw = i_dig_dc_a * (1.0 + 0.35 * tanh(5.0 * (V(dig_clk, dvss_core) - 0.9)));
+        I(dvdd_core, dvss_core) <+ i_sw;
+        I(avdd_core, agnd_core) <+ (chip_id == 1 ? 0.042 : 0.0095);
+    end
+endmodule

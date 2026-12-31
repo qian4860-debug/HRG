@@ -1,0 +1,528 @@
+{
+  "PIN4_LADDER_6SEG_LAY": {
+    "gds_bytes": 4096,
+    "gds_sha256": "c6e605326bf6f57420f17089141fed6f325337cd27f6078827425a0002ca7663",
+    "drc": {
+      "exists": true,
+      "total_results": 15,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_18Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_18Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        5,
+        5
+      ],
+      "nets": [
+        5,
+        5
+      ],
+      "insts": [
+        4,
+        4
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_PIN4_LADDER_6SEG_LAY/PIN4_LADDER_6SEG_LAY.pex.netlist",
+      "n_parasitic_res": 110,
+      "n_parasitic_cap": 35
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "V16_V": 0.54998,
+      "V12_V": 1.65,
+      "V56_V": 2.75001
+    }
+  },
+  "DITHER_CAP_ARRAY_15U_LAY": {
+    "gds_bytes": 8192,
+    "gds_sha256": "0212e1dcb2878611809098147f27c8eef546bf3117dca5d55980ccd5a94889f3",
+    "drc": {
+      "exists": true,
+      "total_results": 14,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        32,
+        32
+      ],
+      "nets": [
+        32,
+        32
+      ],
+      "insts": [
+        30,
+        30
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_DITHER_CAP_ARRAY_15U_LAY/DITHER_CAP_ARRAY_15U_LAY.pex.netlist",
+      "n_parasitic_res": 570,
+      "n_parasitic_cap": 218
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0
+    }
+  },
+  "DCS_RC_FILT_ARRAY_LAY": {
+    "gds_bytes": 14336,
+    "gds_sha256": "28f7296de1995df355d012bc037fd9605f827e813bd2198e61584744e9e3cfd3",
+    "drc": {
+      "exists": true,
+      "total_results": 16,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_18Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_18Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        6,
+        6
+      ],
+      "nets": [
+        6,
+        6
+      ],
+      "insts": [
+        4,
+        4
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_DCS_RC_FILT_ARRAY_LAY/DCS_RC_FILT_ARRAY_LAY.pex.netlist",
+      "n_parasitic_res": 145,
+      "n_parasitic_cap": 53
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "FILTP_dc_V": 0.9,
+      "FILTN_dc_V": 0.9
+    }
+  },
+  "OTA_DIFF_PAIR_5V_ISO_LAY": {
+    "gds_bytes": 24576,
+    "gds_sha256": "9266210c000d45d32a2bc58f6d2ed0998212f1f8218ceaa7ba736b6096ef98f7",
+    "drc": {
+      "exists": true,
+      "total_results": 14,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_18Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_18Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": null,
+      "nets": null,
+      "insts": [
+        16,
+        16
+      ],
+      "rc": 4
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_OTA_DIFF_PAIR_5V_ISO_LAY/OTA_DIFF_PAIR_5V_ISO_LAY.pex.netlist",
+      "n_parasitic_res": 580,
+      "n_parasitic_cap": 135
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "V_OUTP_V": 0.75219,
+      "V_OUTN_V": 0.74781,
+      "gm_eff_mS": 2.922
+    }
+  },
+  "BANBA_BJT_RES_2217_LAY": {
+    "gds_bytes": 22528,
+    "gds_sha256": "71d8511b4df121cccaa00f78ab2fbe39b63e1f1402c16e438b26e7ece248d8d4",
+    "drc": {
+      "exists": true,
+      "total_results": 16,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_18Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_18Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        5,
+        5
+      ],
+      "nets": [
+        5,
+        5
+      ],
+      "insts": [
+        13,
+        13
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_BANBA_BJT_RES_2217_LAY/BANBA_BJT_RES_2217_LAY.pex.netlist",
+      "n_parasitic_res": 900,
+      "n_parasitic_cap": 240
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0,
+      "VE1_27C_V": -0.41767,
+      "dVBE_1to8_mV_sweep": [
+        463.019,
+        437.669,
+        417.035,
+        401.126
+      ]
+    }
+  },
+  "SAR13_CDAC_2217_LAY": {
+    "gds_bytes": 10240,
+    "gds_sha256": "bc19571bb6c8b755fa5d153d5ce5acdb451164b1eae8a21a580a6afd2b601a4f",
+    "drc": {
+      "exists": true,
+      "total_results": 14,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        30,
+        30
+      ],
+      "nets": [
+        30,
+        30
+      ],
+      "insts": [
+        28,
+        28
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_SAR13_CDAC_2217_LAY/SAR13_CDAC_2217_LAY.pex.netlist",
+      "n_parasitic_res": 894,
+      "n_parasitic_cap": 222
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0
+    }
+  },
+  "STAGE1_MDAC_CAP_2217_LAY": {
+    "gds_bytes": 14336,
+    "gds_sha256": "c71f7d03ed8f6869b1a0202c3db90a7c73f2693a8198f0d645dee0191286ca82",
+    "drc": {
+      "exists": true,
+      "total_results": 13,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        34,
+        34
+      ],
+      "nets": [
+        34,
+        34
+      ],
+      "insts": [
+        32,
+        32
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_STAGE1_MDAC_CAP_2217_LAY/STAGE1_MDAC_CAP_2217_LAY.pex.netlist",
+      "n_parasitic_res": 1024,
+      "n_parasitic_cap": 260
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0
+    }
+  },
+  "SAR11_CDAC_2255_LAY": {
+    "gds_bytes": 6144,
+    "gds_sha256": "e0ae3174f68aeeb8b5db699be86871ffd27e0a369468ea065bc280c7f4a6bb77",
+    "drc": {
+      "exists": true,
+      "total_results": 14,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        30,
+        30
+      ],
+      "nets": [
+        30,
+        30
+      ],
+      "insts": [
+        26,
+        26
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_SAR11_CDAC_2255_LAY/SAR11_CDAC_2255_LAY.pex.netlist",
+      "n_parasitic_res": 522,
+      "n_parasitic_cap": 186
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0
+    }
+  },
+  "STAGE1_ISH_CAP_2255_LAY": {
+    "gds_bytes": 12288,
+    "gds_sha256": "31a6e612181b3f96739243d9140bf8592d6fa6fc8611abb87a126a3b16192007",
+    "drc": {
+      "exists": true,
+      "total_results": 14,
+      "geom_violations_total": 0,
+      "geom_rules_top10": {},
+      "density_or_chiplevel_rules": {
+        "SEALRING_WARNING": 1,
+        "_3Rg_min": 1,
+        "_3Rj": 1,
+        "_6Re": 1,
+        "_10Rb": 1,
+        "_12Rb": 1,
+        "_14Rb": 1,
+        "_16Rb": 1,
+        "_10Rb2": 1,
+        "_12Rb2": 1,
+        "_14Rb2": 1,
+        "_16Rb2": 1,
+        "_20Rc": 1,
+        "_20Rc2": 1
+      },
+      "rc": 0
+    },
+    "lvs": {
+      "exists": true,
+      "correct": true,
+      "ports": [
+        22,
+        22
+      ],
+      "nets": [
+        22,
+        22
+      ],
+      "insts": [
+        20,
+        20
+      ],
+      "rc": 0
+    },
+    "xrc": {
+      "rc": 0,
+      "exists": true,
+      "pex_netlist": "/home/anqi/workspace/anqi/google/mpw4900_work/analog_pcells/xrc_STAGE1_ISH_CAP_2255_LAY/STAGE1_ISH_CAP_2255_LAY.pex.netlist",
+      "n_parasitic_res": 634,
+      "n_parasitic_cap": 159
+    },
+    "postsim": {
+      "rc": 0,
+      "err": 0,
+      "s17237": 0,
+      "soa": 0
+    }
+  }
+}

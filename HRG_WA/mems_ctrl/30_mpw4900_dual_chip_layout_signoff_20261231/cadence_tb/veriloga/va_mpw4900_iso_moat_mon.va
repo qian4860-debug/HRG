@@ -1,0 +1,22 @@
+// ============================================================================
+// Step 30 · MPW-4900 Multi-Domain Supply & Isolation Moat SOA Monitor
+// ============================================================================
+`include "constants.vams"
+`include "disciplines.vams"
+
+module va_mpw4900_iso_moat_mon(avdd_core, agnd_core, dvdd_core, dvss_core, sub_moat, status_ok);
+    input avdd_core, agnd_core, dvdd_core, dvss_core, sub_moat;
+    output status_ok;
+    electrical avdd_core, agnd_core, dvdd_core, dvss_core, sub_moat, status_ok;
+
+    parameter real avdd_max_v = 3.63;
+    parameter real dvdd_max_v = 1.98;
+    real v_ana, v_dig, ok_v;
+
+    analog begin
+        v_ana = V(avdd_core, agnd_core);
+        v_dig = V(dvdd_core, dvss_core);
+        ok_v  = ((v_ana > 1.5 && v_ana <= avdd_max_v) && (v_dig > 1.4 && v_dig <= dvdd_max_v)) ? 1.8 : 0.0;
+        V(status_ok) <+ transition(ok_v, 0, 100p, 100p);
+    end
+endmodule
