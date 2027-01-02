@@ -1,0 +1,31 @@
+{
+  "experiment": "WA98",
+  "date": "2027-01-02",
+  "scope": "L2 full-digital-chain fixed-point verification in MATLAB + zero-bus pure-scalar native Simulink (Carrier + Bridge + Guard + Motion). Piezo5E physical plant, analog C/V, and legacy Guard/Separate/Anchor remain floating-point/behavioral references; RTL deferred; no L3/L4 hardware signoff claimed.",
+  "base": "419db87",
+  "upgrades": [
+    "Track 98-A: Chebyshev-Lobatto 257-pt x 2048 minimax independent voltage sweep (0.387 s @ 1.36 MSPS, cond 10.82 -> 8.55, 3.5x lower dSlope_AB variance, zero gyro/angle/motion truth, zero sin/atan basis) + 4-seed repeatability",
+    "Track 98-B: WA98_Fixed_Direction C2 (wBox=272=2x136 harmonic-matched, 7/3 convex, k=0.0062, h=0.40, frozen zThr=0.0848516) strictly Pareto-dominating WA97 across 97401 stress, 4/4 H98=3400/3400, and closed-loop E group 4/4 sustained stops <= 280 ms",
+    "Track 98-C: Full fixed-point Bridge/NavComp (25-stage 4-quadrant CORDIC + Q32 rad accum + Q25 rad out + Q16/Q24 qual) & Guard/SlopesEpoch (zero-drift 48-bit integer OLS on Q25 rad + int32 Q22 rate +/-512 mrad/s + FillF=137/FillS=817 gate + Q25 epoch) & Guard/Bound86B (Q16 mHz tri-witness bound)",
+    "Track 98-D: #86B 144+11 fault regression on WA98_Fixed_BoundGuard + full Carrier+Bridge+Guard+Motion register audit (ports 77/78) + 128-SLX strict compilation & 123 prior SHA-256 immutability"
+  ],
+  "frozen": {
+    "previousSLX": 123,
+    "newSLX": 5,
+    "totalSLX": 128,
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "pilotHarmonics": [6, 12],
+    "zThrFrozen": 0.08485160462989885,
+    "zeroMaxUradS": 2.0,
+    "scaleMaxPct": 2.0,
+    "scaleRmsStrictPct": 0.8,
+    "poleSteadyMaxPPM": 50.0,
+    "poleStepSettleMaxFrames": 4,
+    "stopMsMax": 280.0,
+    "lateValid": 1700,
+    "fixedSatTotal": 0,
+    "bitDiffs": 0
+  }
+}
