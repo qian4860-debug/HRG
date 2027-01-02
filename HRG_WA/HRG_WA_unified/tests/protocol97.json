@@ -1,0 +1,75 @@
+{
+  "experiment": "WA97",
+  "date": "2027-01-02",
+  "scope": "L2 algorithm/behavioral verification in MATLAB + zero-bus pure-scalar native Simulink. RTL deferred; Piezo5E/analog C/V/#92 Guard remain floating-point behavioral references; no L3/L4 hardware signoff claimed.",
+  "base": "59f706c",
+  "priorityOrder": [
+    "P0-1: ADC/DAC Dynamic Transfer Mechanism & Parity-Mod-4 (6,12) Pilot + Odd Deg-15 Independent Calibration (promoted from P1 to root prerequisite)",
+    "P0-2: Hot +85C Dual-Rate Coordinated AP(1/16)/EQ(1/2) Thermal Slew & Multi-Azimuth/Multi-Seed Continuity",
+    "P0-3: Differential Pole Step Transient (1-hit 550 ppm jump) vs Slow Thermal Drift 2x2 Separation + -40..+85C Ramps (with causality-corrected step-settling vs steady-state gate)",
+    "P0-4: Low-Speed Joint Direction Estimation (frozen zThr=0.0848516, 272-frame 7/3 convex, k=0.0054, h=0.44)",
+    "P1-5: Full-Chain Fixed-Point Register Peak, Saturation, Headroom & Cycle-by-Cycle Verification + 123-SLX Strict Audit"
+  ],
+  "frozen": {
+    "frameHz": 1700,
+    "mode": "TDM_NonMux",
+    "N": 200,
+    "previousSLX": 119,
+    "newSLX": 4,
+    "totalSLX": 123,
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "pilotHarmonics": [6, 12],
+    "pilotFreqKHz": [40.8, 81.6],
+    "adc": 2217,
+    "dacBits": 14,
+    "dacMode": 2,
+    "zThrFrozen": 0.08485160462989885,
+    "zeroMaxUradS": 2.0,
+    "scaleMaxPct": 2.0,
+    "scaleRmsStrictPct": 0.8,
+    "poleSteadyMaxPPM": 50.0,
+    "poleStepSettleMaxFrames": 4,
+    "stopMsMax": 280.0,
+    "lateValid": 1700,
+    "fixedSatTotal": 0,
+    "bitDiffs": 0
+  },
+  "tracks": {
+    "T1_cal": {
+      "models": ["WA96_sin3pi (unseen=0)", "Unseen_atan_sin4pi (unseen=1)"],
+      "arms": ["cal=1 uncalibrated", "cal=2 #96 deg-7", "cal=3 #97 deg-15 + DAC glitch pre-emphasis"],
+      "units": [50, 100],
+      "g": [1, 6],
+      "rates": [-10, 0, 10],
+      "noTruthLeakage": "Independent 65-point voltage sweep only; zero gyro, angle, motion truth; zero sin/atan basis functions"
+    },
+    "T2_hot": {
+      "T": 85,
+      "Q": [30000, 24000],
+      "seconds": 6,
+      "apStepCperFrame": 0.0625,
+      "eqStepCperFrame": 0.5,
+      "azimuthsDeg": [5.625, 28.125, 53.4375, 84.375],
+      "seedsPerAzimuthQ": 3,
+      "tripletsUnits": [50, 100]
+    },
+    "T3_pole": {
+      "factorial2x2": "poleStep {OFF,ON} x tempRamp {OFF,ON} at u=50, g=9 (53.4375 deg)",
+      "groupC": {"units": [50, 100], "g": [7, 9], "rates": [-10, 0, 10]},
+      "groupD": {"Q": [30000, 24000], "slopes": [-20, -10, 10, 20], "rangeC": [-40, 85]}
+    },
+    "T4_direction": {
+      "standaloneTraces": 26,
+      "staticNoiseUrad": [5.0, 7.5, 10.0],
+      "glitchUradS": [12.0, 20.0, 40.0],
+      "closedLoopE": {"units": [50, 100], "g": [11, 12], "seconds": 8.6, "targets": [-1, 0, -1, 1]}
+    },
+    "T5_fixed": {
+      "standaloneModels": ["WA97_ThermalSlew", "WA97_Fixed_MainPilot", "WA97_Fixed_Direction"],
+      "closedLoopTelemetryPorts": [77, 78],
+      "integerReplaySubsystems": ["control95_kernel", "WA97_Fixed_MainPilot", "WA97_ThermalSlew_AP", "WA97_ThermalSlew_EQ", "WA97_Fixed_Direction", "ExternalCal15", "DAC_EF2_Predistort"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "release": "2025a",
+  "count": 4,
+  "blocks": 12799,
+  "ports": 29465,
+  "forbidden": 0,
+  "matrix_gains": 0,
+  "non_scalar": 0,
+  "models": [
+    {
+      "name": "WA97_Fixed_Direction",
+      "blocks": 167,
+      "ports": 422,
+      "inputs": 5,
+      "outputs": 5
+    },
+    {
+      "name": "WA97_Fixed_MainPilot",
+      "blocks": 2908,
+      "ports": 6611,
+      "inputs": 10,
+      "outputs": 10
+    },
+    {
+      "name": "WA97_Nav_N200",
+      "blocks": 9677,
+      "ports": 22332,
+      "inputs": 0,
+      "outputs": 78
+    },
+    {
+      "name": "WA97_ThermalSlew",
+      "blocks": 47,
+      "ports": 100,
+      "inputs": 2,
+      "outputs": 5
+    }
+  ]
+}
