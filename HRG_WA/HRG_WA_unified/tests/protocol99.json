@@ -1,0 +1,36 @@
+{
+  "experiment": "WA99",
+  "date": "2027-01-03",
+  "scope": "L2 high-headroom full-digital-chain fixed-point verification in MATLAB + zero-bus pure-scalar native Simulink (Carrier DSP + Bridge/NavComp99 + GuardFront99/SlopesEpoch99/Bound86B + Motion99) with frozen RTL-ready two's-complement .hex golden vectors. Piezo5E physical plant, analog C/V, Carrier/ThermalEQ exp() slow thermal math, and legacy Guard/Separate/Anchor/Fusion logic remain behavioral/float references; RTL synthesis deferred; no L3/L4 hardware signoff claimed.",
+  "base": "0c0a4f0",
+  "upgrades": [
+    "Track 99-A: Cold-pull-in transient flush gate (|r480|>40 urad/s -> wait exact W_slow=816 frames) + instantaneous consistency floor (aS*s>4.0 urad/s) in WA99_Fixed_Direction, crushing -40..+85 C 8-ramp false alarms 667 -> 0 (8/8 zero fls) with zero degradation on B/MS/H/C/E/97401",
+    "Track 99-B: Zero-Trigonometry Guard front-end WA99_Fixed_GuardFront (mod-2pi 25-stage CORDIC S3_sensor + branchless integer wrap 425-frame zero-drift Phase_425 -> 0 Trigonometry in Guard) + high-headroom WA99_Fixed_NavComp (az Q20 +/-8 rad, >=1.35 bit) + WA99_Fixed_SlopesEpoch (int32 Q20 +/-2048 mrad/s, >=2.37 bit cold-pull-in headroom)",
+    "Track 99-C: Frozen bit-exact 24/32-bit signed two's-complement .hex + .csv RTL golden scoreboard vectors for 5 digital cores + independent Python stdlib XML & vector verifier (check99_vectors.py -> vectors99.json)",
+    "Track 99-D: Full-repo 133-SLX strict compilation & 128/128 prior golden SHA-256 immutability audit + full closed-loop B/MS/E/H/C/D + #86B 144+11 regression"
+  ],
+  "frozen": {
+    "previousSLX": 128,
+    "newSLX": 5,
+    "totalSLX": 133,
+    "forbidden": 0,
+    "matrix_gains": 0,
+    "non_scalar": 0,
+    "guardTrigCount": 0,
+    "navCompTrigCount": 0,
+    "zThrFrozen": 0.08485160462989885,
+    "zeroMaxUradS": 2.0,
+    "scaleMaxPct": 2.0,
+    "scaleRmsStrictPct": 0.8,
+    "poleSteadyMaxPPM": 50.0,
+    "poleStepSettleMaxFrames": 4,
+    "rampTotalFls": 0,
+    "stopMsMax": 280.0,
+    "lateValid": 1700,
+    "standaloneMinHeadroomBits": 1.3,
+    "closedLoopMinHeadroomBits": 0.5,
+    "fixedSatTotal": 0,
+    "bitDiffs": 0,
+    "hexVectorSets": 5
+  }
+}
